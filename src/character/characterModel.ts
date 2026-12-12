@@ -76,6 +76,10 @@ export class CharacterModel {
   private aimChild = new Map<THREE.Bone, THREE.Bone>();
   private restWorldQuat = new Map<THREE.Bone, THREE.Quaternion>();
   private restDir = new Map<THREE.Bone, THREE.Vector3>();
+  private restWorldPos = new Map<Role, THREE.Vector3>();
+  private boneLen = new Map<string, number>();       // rest joint-to-joint lengths (world)
+  private socketOffset = new Map<Role, THREE.Vector3>(); // shoulder/hip sockets in torso-frame coords
+  private restBasisQ = new THREE.Quaternion();        // rest torso frame orientation
   private shaped = new Map<string, THREE.Vector3>(); // eased pose targets (hands/feet/head)
   private tauntTimer = 0;
   private walkPhase = 0;
@@ -104,11 +108,13 @@ export class CharacterModel {
       const missing = needed.filter(r => !this.bones.has(r));
       if (missing.length > 0) throw new Error('missing bones: ' + missing.join(','));
 
-      // Scale so the model's head sits at the ragdoll's head height (~1.75 m)
+      // Scale uniformly so the model's TOTAL height is ~1.75 m. (The old
+      // code scaled the head BONE to 1.75 m, making the whole girl ~1.95 m
+      // with limbs longer than the physics body — one source of stretch.)
       this.group.updateMatrixWorld(true);
-      const headPos = new THREE.Vector3();
-      this.bones.get('head')!.getWorldPosition(headPos);
-      const s = headPos.y > 0.2 ? 1.75 / headPos.y : 1;
+      const bbox = new THREE.Box3().setFromObject(gltf.scene);
+      const height = bbox.max.y - bbox.min.y;
+      const s = height > 0.2 ? 1.75 / height : 1;
       this.group.scale.setScalar(s);
       this.group.updateMatrixWorld(true);
 
@@ -133,6 +139,53 @@ export class CharacterModel {
         const pa = new THREE.Vector3(); const pb = new THREE.Vector3();
         bone.getWorldPosition(pa); child.getWorldPosition(pb);
         this.restDir.set(bone, pb.sub(pa).normalize());
+      });
+
+      // Rest joint positions + true bone lengths. The driver NEVER moves a
+      // descendant bone's position again (that is what stretched the mesh:
+      // joints were teleported to physics targets whose spacing did not
+      // match the skeleton). Only socket roots (pelvis, shoulders, hips —
+      // parented to the armature on these rigs) get positioned; every
+      // other bone is rotation-only, aimed by two-bone IK.
+      this.bones.forEach((bone, role) => {
+        const p = new THREE.Vector3();
+        bone.getWorldPosition(p);
+        this.restWorldPos.set(role, p);
+      });
+      const len = (a: Role, b: Role) => {
+        const pa = this.restWorldPos.get(a), pb = this.restWorldPos.get(b);
+        if (pa && pb) this.boneLen.set(a + '>' + b, pa.distanceTo(pb));
+      };
+      len('upperArmL', 'foreArmL'); len('foreArmL', 'handL');
+      len('upperArmR', 'foreArmR'); len('foreArmR', 'handR');
+      len('thighL', 'shinL'); len('shinL', 'footL');
+      len('thighR', 'shinR'); len('shinR', 'footR');
+      len('pelvis', 'chest'); len('chest', 'head');
+
+      // Rest torso frame (side = her left->right? use shoulder line R-L so
+      // +side points to her right, matching drive()'s side vector).
+      const rp = this.restWorldPos.get('pelvis')!;
+      const rc = this.restWorldPos.get('chest')!;
+      const rUp = rc.clone().sub(rp).normalize();
+      const rSideRaw = (this.restWorldPos.get('upperArmR') ?? rc).clone()
+        .sub(this.restWorldPos.get('upperArmL') ?? rp);
+      let rSide = rSideRaw.addScaledVector(rUp, -rSideRaw.dot(rUp));
+      if (rSide.lengthSq() < 0.001) rSide.set(1, 0, 0); else rSide.normalize();
+      const rFwd = new THREE.Vector3().crossVectors(rUp, rSide).normalize();
+      // Re-orthogonalize side so the basis is a pure rotation
+      rSide = new THREE.Vector3().crossVectors(rFwd, rUp).normalize();
+      const restBasis = new THREE.Matrix4().makeBasis(rSide, rUp, rFwd.clone().negate());
+      this.restBasisQ.setFromRotationMatrix(restBasis);
+      const toFrame = (world: THREE.Vector3, origin: THREE.Vector3) => {
+        const d = world.clone().sub(origin);
+        return new THREE.Vector3(d.dot(rSide), d.dot(rUp), d.dot(rFwd));
+      };
+      // Shoulder sockets measured from chest, hip sockets from pelvis
+      (['upperArmL', 'upperArmR'] as Role[]).forEach(r => {
+        const p = this.restWorldPos.get(r); if (p) this.socketOffset.set(r, toFrame(p, rc));
+      });
+      (['thighL', 'thighR'] as Role[]).forEach(r => {
+        const p = this.restWorldPos.get(r); if (p) this.socketOffset.set(r, toFrame(p, rp));
       });
 
       // Shadows on the real model
@@ -190,12 +243,28 @@ export class CharacterModel {
     const N = rag.nodes;
     const pelvis = N[2].pos, chest = N[1].pos, head = N[0].pos;
 
-    // Torso frame
-    const up = chest.clone().sub(pelvis).normalize();
-    const fwdGuess = new THREE.Vector3(-Math.sin(rag.characterHeading), 0, -Math.cos(rag.characterHeading));
-    let side = new THREE.Vector3().crossVectors(up, fwdGuess);
-    if (side.lengthSq() < 0.01) side.set(1, 0, 0); else side.normalize();
-    const fwd = new THREE.Vector3().crossVectors(side, up).normalize();
+    // Torso frame from the BODY itself (shoulder line + spine), so it
+    // tracks the tumble instead of the heading. +side = her right.
+    const up = chest.clone().sub(pelvis);
+    if (up.lengthSq() < 0.0001) up.set(0, 1, 0); else up.normalize();
+    let side = N[5].pos.clone().sub(N[3].pos);
+    side.addScaledVector(up, -side.dot(up));
+    if (side.lengthSq() < 0.001) {
+      const fwdGuess = new THREE.Vector3(-Math.sin(rag.characterHeading), 0, -Math.cos(rag.characterHeading));
+      side = new THREE.Vector3().crossVectors(fwdGuess, up);
+      if (side.lengthSq() < 0.001) side.set(1, 0, 0);
+    }
+    side.normalize();
+    const fwd = new THREE.Vector3().crossVectors(up, side).normalize();
+    // Current torso orientation as a quaternion (basis: side, up, -fwd)
+    const basisQ = new THREE.Quaternion().setFromRotationMatrix(
+      new THREE.Matrix4().makeBasis(side, up, fwd.clone().negate()));
+    const basisDelta = basisQ.clone().multiply(this.restBasisQ.clone().invert());
+    const socketAt = (role: Role, origin: THREE.Vector3) => {
+      const o = this.socketOffset.get(role);
+      if (!o) return origin.clone();
+      return origin.clone().addScaledVector(side, o.x).addScaledVector(up, o.y).addScaledVector(fwd, o.z);
+    };
     const at = (su: number, ss: number, sf: number, base: THREE.Vector3 = pelvis) =>
       base.clone().addScaledVector(up, su).addScaledVector(side, ss).addScaledVector(fwd, sf);
 
@@ -206,16 +275,21 @@ export class CharacterModel {
     T.set('chest', chest.clone());
     T.set('neck', chest.clone().lerp(head, 0.55));
     T.set('head', head.clone());
-    T.set('upperArmL', N[3].pos.clone());
-    T.set('upperArmR', N[5].pos.clone());
+    // Shoulder/hip sockets sit where HER skeleton puts them (rest offsets
+    // in the torso frame) — the old code pinned them to physics nodes
+    // spaced wider than the model, stretching shoulders and hips apart.
+    T.set('upperArmL', socketAt('upperArmL', chest));
+    T.set('upperArmR', socketAt('upperArmR', chest));
     const elbow = (sh: THREE.Vector3, ha: THREE.Vector3, sgn: number) =>
       sh.clone().lerp(ha, 0.5).addScaledVector(side, sgn * 0.07).addScaledVector(fwd, -0.09);
-    T.set('foreArmL', elbow(N[3].pos, N[4].pos, -1));
-    T.set('foreArmR', elbow(N[5].pos, N[6].pos, 1));
+    // Elbow/knee targets come from the physics nodes when present
+    // (nodes 11/12 are the elbows); IK poles handle the bend direction.
+    T.set('foreArmL', N[11] ? N[11].pos.clone() : elbow(T.get('upperArmL')!, N[4].pos, -1));
+    T.set('foreArmR', N[12] ? N[12].pos.clone() : elbow(T.get('upperArmR')!, N[6].pos, 1));
     T.set('handL', N[4].pos.clone());
     T.set('handR', N[6].pos.clone());
-    T.set('thighL', pelvis.clone().lerp(N[7].pos, 0.15));
-    T.set('thighR', pelvis.clone().lerp(N[9].pos, 0.15));
+    T.set('thighL', socketAt('thighL', pelvis));
+    T.set('thighR', socketAt('thighR', pelvis));
     T.set('shinL', N[7].pos.clone());
     T.set('shinR', N[9].pos.clone());
     T.set('footL', N[8].pos.clone());
@@ -270,8 +344,8 @@ export class CharacterModel {
       T.set('chest', pelvisT.clone().addScaledVector(fwd, leanF).add(new THREE.Vector3(0, 0.42, 0)));
       T.set('head', T.get('chest')!.clone().addScaledVector(fwd, 0.08).add(new THREE.Vector3(0, 0.34, 0)));
       T.set('neck', T.get('chest')!.clone().lerp(T.get('head')!, 0.55));
-      T.set('upperArmL', T.get('chest')!.clone().addScaledVector(side, -0.2));
-      T.set('upperArmR', T.get('chest')!.clone().addScaledVector(side, 0.2));
+      T.set('upperArmL', socketAt('upperArmL', T.get('chest')!));
+      T.set('upperArmR', socketAt('upperArmR', T.get('chest')!));
       bikeDesired.set('handL', f.gripL);
       bikeDesired.set('handR', f.gripR);
       bikeDesired.set('footL', f.pedalL.clone().add(new THREE.Vector3(0, 0.03, 0)));
@@ -279,8 +353,8 @@ export class CharacterModel {
       // Knees track between pelvis and pedals, pushed outboard
       T.set('shinL', pelvisT.clone().lerp(f.pedalL, 0.55).addScaledVector(side, -0.07).add(new THREE.Vector3(0, 0.05, 0)));
       T.set('shinR', pelvisT.clone().lerp(f.pedalR, 0.55).addScaledVector(side, 0.07).add(new THREE.Vector3(0, 0.05, 0)));
-      T.set('thighL', pelvisT.clone().lerp(T.get('shinL')!, 0.15));
-      T.set('thighR', pelvisT.clone().lerp(T.get('shinR')!, 0.15));
+      T.set('thighL', socketAt('thighL', pelvisT));
+      T.set('thighR', socketAt('thighR', pelvisT));
       // Air grabs: one hand leaves the bars
       if (rag.bike.grab === 'one_hand') bikeDesired.set('handR', T.get('head')!.clone().addScaledVector(side, 0.38).add(new THREE.Vector3(0, 0.28, 0)));
       if (rag.bike.grab === 'seat_grab') bikeDesired.set('handR', f.seat.clone().addScaledVector(side, 0.09).add(new THREE.Vector3(0, 0.06, 0)));
@@ -393,50 +467,134 @@ export class CharacterModel {
     T.set('foreArmR', elbow(T.get('upperArmR')!, T.get('handR')!, 1));
     T.set('shinL', T.get('shinL')!.clone().lerp(T.get('footL')!, 0.0)); // knees stay on physics nodes
 
-    // --- Solve: position bones parent-first, aim each at its child target ---
-    const tmpV = new THREE.Vector3();
+    // --- Solve: ROTATION-ONLY driving (the anti-stretch fix) ---
+    // Only socket roots (pelvis/shoulders/hips, parented to the armature
+    // on these rigs) are positioned. Every descendant bone keeps its rest
+    // local position exactly and is only ROTATED — aimed by analytic
+    // two-bone IK using the model's true rest lengths, with end targets
+    // clamped to reach. The mesh therefore cannot stretch: proportions
+    // are the source model's, always.
     const tmpQ = new THREE.Quaternion();
     const tmpQ2 = new THREE.Quaternion();
-    for (const bone of this.order) {
-      const role = [...this.bones.entries()].find(([, b]) => b === bone)?.[0] as Role | undefined;
-      if (!role) continue;
-      const target = T.get(role);
-      if (!target) continue;
-      bone.parent?.updateWorldMatrix(true, false);
-      // Position
-      if (bone.parent) {
-        tmpV.copy(target);
-        bone.parent.worldToLocal(tmpV);
-        bone.position.copy(tmpV);
-      } else {
-        bone.position.copy(target);
-      }
-      bone.updateWorldMatrix(false, false);
-      // Aim at child
-      const child = this.aimChild.get(bone);
-      const restDir = this.restDir.get(bone);
-      const restQ = this.restWorldQuat.get(bone);
-      if (child && restDir && restQ) {
-        const childRole = [...this.bones.entries()].find(([, b]) => b === child)?.[0] as Role | undefined;
-        const childTarget = childRole ? T.get(childRole) : undefined;
-        if (childTarget) {
-          const boneWorld = new THREE.Vector3();
-          bone.getWorldPosition(boneWorld);
-          const dir = childTarget.clone().sub(boneWorld);
-          if (dir.lengthSq() > 0.0001) {
-            dir.normalize();
-            tmpQ.setFromUnitVectors(restDir, dir);
-            const worldQ = tmpQ.multiply(restQ);
-            if (bone.parent) {
-              bone.parent.getWorldQuaternion(tmpQ2);
-              bone.quaternion.copy(tmpQ2.invert().multiply(worldQ));
-            } else {
-              bone.quaternion.copy(worldQ);
-            }
-          }
+    const worldPos = (b: THREE.Bone) => { const v = new THREE.Vector3(); b.getWorldPosition(v); return v; };
+    const setWorldPos = (b: THREE.Bone, target: THREE.Vector3) => {
+      if (b.parent) {
+        b.parent.updateWorldMatrix(true, false);
+        b.position.copy(b.parent.worldToLocal(target.clone()));
+      } else b.position.copy(target);
+      b.updateWorldMatrix(false, false);
+    };
+    const setWorldQuat = (b: THREE.Bone, worldQ: THREE.Quaternion) => {
+      if (b.parent) {
+        b.parent.updateWorldMatrix(true, false);
+        b.parent.getWorldQuaternion(tmpQ2);
+        b.quaternion.copy(tmpQ2.invert().multiply(worldQ));
+      } else b.quaternion.copy(worldQ);
+      b.updateWorldMatrix(false, false);
+    };
+    // Rotate a bone so its rest direction points at a world target,
+    // preserving its rest twist (no candy-wrapper, no position change).
+    const aimBone = (role: Role, target: THREE.Vector3) => {
+      const bone = this.bones.get(role);
+      const restDir = this.restDir.get(bone!);
+      const restQ = this.restWorldQuat.get(bone!);
+      if (!bone || !restDir || !restQ) return;
+      const dir = target.clone().sub(worldPos(bone));
+      if (dir.lengthSq() < 0.000001) return;
+      dir.normalize();
+      tmpQ.setFromUnitVectors(restDir, dir);
+      setWorldQuat(bone, tmpQ.multiply(restQ));
+    };
+    // Analytic two-bone IK: returns the mid-joint (elbow/knee) position.
+    const ikMid = (root: THREE.Vector3, target: THREE.Vector3, l1: number, l2: number, pole: THREE.Vector3) => {
+      const toT = target.clone().sub(root);
+      let d = toT.length();
+      const maxD = Math.max(0.01, l1 + l2 - 0.001);
+      const minD = Math.abs(l1 - l2) + 0.01;
+      d = THREE.MathUtils.clamp(d, minD, maxD);
+      const axis = toT.lengthSq() > 0.000001 ? toT.normalize() : pole.clone();
+      const clampedTarget = root.clone().addScaledVector(axis, d);
+      const cosA = THREE.MathUtils.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1);
+      const along = l1 * cosA;
+      const h = Math.sqrt(Math.max(0, l1 * l1 - along * along));
+      let poleDir = pole.clone().addScaledVector(axis, -pole.dot(axis));
+      if (poleDir.lengthSq() < 0.0001) poleDir = new THREE.Vector3(0, -1, 0).addScaledVector(axis, axis.y);
+      poleDir.normalize();
+      return {
+        mid: root.clone().addScaledVector(axis, along).addScaledVector(poleDir, h),
+        end: clampedTarget,
+      };
+    };
+    const lenOf = (a: Role, b: Role, fallback: number) => this.boneLen.get(a + '>' + b) ?? fallback;
+
+    // 1) Pelvis root: position + torso orientation
+    const pelvisBone = this.bones.get('pelvis')!;
+    setWorldPos(pelvisBone, T.get('pelvis')!);
+    const restPelvisQ = this.restWorldQuat.get(pelvisBone);
+    if (restPelvisQ) setWorldQuat(pelvisBone, basisDelta.clone().multiply(restPelvisQ));
+
+    // 2) Spine chain: rotation-only aims up the torso
+    if (this.bones.has('spine')) aimBone('spine', T.get('chest')!);
+    aimBone('chest', T.get('neck') ?? T.get('head')!);
+    if (this.bones.has('neck')) aimBone('neck', T.get('head')!);
+    // Head orientation follows the torso frame (looks where the body faces,
+    // tilts with pose head targets) instead of flopping on the neck aim.
+    const headBone = this.bones.get('head')!;
+    const restHeadQ = this.restWorldQuat.get(headBone);
+    if (restHeadQ) setWorldQuat(headBone, basisDelta.clone().multiply(restHeadQ));
+
+    // 3) Arms: position shoulder socket, IK elbow (pole: back+down), aim
+    const solveArm = (upper: Role, fore: Role, hand: Role, sgn: number) => {
+      const shoulder = T.get(upper)!;
+      const upperBone = this.bones.get(upper)!;
+      // Only position the socket if it is not already carried by the torso
+      // (flat rigs parent it to the armature; hierarchical rigs follow chest)
+      const parentRole = [...this.bones.entries()].find(([, b]) => b === upperBone.parent)?.[0];
+      if (!parentRole) setWorldPos(upperBone, shoulder);
+      const root = worldPos(upperBone);
+      const pole = fwd.clone().multiplyScalar(-1).addScaledVector(up, -0.35).addScaledVector(side, sgn * 0.25);
+      // Blend pole toward the physics elbow so tumbles bend naturally
+      const physElbow = T.get(fore);
+      if (physElbow && rag.isBailed) pole.add(physElbow.clone().sub(root).multiplyScalar(0.6));
+      const { mid, end } = ikMid(root, T.get(hand)!, lenOf(upper, fore, 0.28), lenOf(fore, hand, 0.26), pole);
+      aimBone(upper, mid);
+      aimBone(fore, end);
+    };
+    solveArm('upperArmL', 'foreArmL', 'handL', -1);
+    solveArm('upperArmR', 'foreArmR', 'handR', 1);
+
+    // 4) Legs: position hip socket, IK knee (pole: forward), aim, foot flat
+    const solveLeg = (thigh: Role, shin: Role, foot: Role, sgn: number) => {
+      const hip = T.get(thigh)!;
+      const thighBone = this.bones.get(thigh)!;
+      const parentRole = [...this.bones.entries()].find(([, b]) => b === thighBone.parent)?.[0];
+      if (!parentRole) setWorldPos(thighBone, hip);
+      const root = worldPos(thighBone);
+      const pole = fwd.clone().addScaledVector(side, sgn * 0.12);
+      const physKnee = T.get(shin);
+      if (physKnee && rag.isBailed) pole.add(physKnee.clone().sub(root).multiplyScalar(0.6));
+      const { mid, end } = ikMid(root, T.get(foot)!, lenOf(thigh, shin, 0.42), lenOf(shin, foot, 0.42), pole);
+      aimBone(thigh, mid);
+      aimBone(shin, end);
+      // Foot orientation: flat to the torso frame when standing/riding so
+      // feet plant on board/pedals/ground instead of dangling at rest angle
+      if (!rag.isBailed) {
+        const footBone = this.bones.get(foot);
+        const restFootQ = footBone ? this.restWorldQuat.get(footBone) : undefined;
+        if (footBone && restFootQ) {
+          const flatQ = new THREE.Quaternion().setFromRotationMatrix(
+            new THREE.Matrix4().makeBasis(
+              new THREE.Vector3(side.x, 0, side.z).normalize(),
+              new THREE.Vector3(0, 1, 0),
+              new THREE.Vector3(-fwd.x, 0, -fwd.z).normalize()));
+          const restFlat = this.restBasisQ.clone();
+          setWorldQuat(footBone, flatQ.multiply(restFlat.invert()).multiply(restFootQ));
         }
       }
-    }
+    };
+    solveLeg('thighL', 'shinL', 'footL', -1);
+    solveLeg('thighR', 'shinR', 'footR', 1);
+
     this.group.updateMatrixWorld(true);
   }
 }

@@ -71,7 +71,7 @@ export default function App() {
   const [characterId, setCharacterId] = useState<string>('laura');
   const [grab, setGrab] = useState<GrabType>('none');
   const [tint, setTint] = useState<string | null>(null);
-  const [muscleTension, setMuscleTension] = useState<number>(0.7);
+  const [muscleTension, setMuscleTension] = useState<number>(0.85);
   const [flipSignal, setFlipSignal] = useState<{ kind: string; n: number }>({ kind: '', n: 0 });
   const [tauntSignal, setTauntSignal] = useState<{ n: number }>({ n: 0 });
   const [ledgeSignal, setLedgeSignal] = useState<{ n: number }>({ n: 0 });

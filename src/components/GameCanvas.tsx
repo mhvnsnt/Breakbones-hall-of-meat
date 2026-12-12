@@ -160,7 +160,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     // Initial Spawn
     const spawnVec = new THREE.Vector3(...activeSpot.spawnPosition);
-    ragdoll.resetTo(spawnVec, activeSpot.spawnRotation);
+    ragdoll.resetTo(spawnVec, activeSpot.spawnRotation,
+      (x, z) => world.getTerrainHeight(x, z),
+      [...world.colliders, ...destructibles.objects.map(o => o.collider)]);
 
     // 3. Particle System for Dust & Debris
     const particleCount = 200;
@@ -213,7 +215,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // 'KeyR' to Respawn
       if (e.code === 'KeyR') {
         const spawn = new THREE.Vector3(...activeSpot.spawnPosition);
-        ragdoll.resetTo(spawn, activeSpot.spawnRotation);
+        ragdoll.resetTo(spawn, activeSpot.spawnRotation,
+          (x, z) => world.getTerrainHeight(x, z),
+          [...world.colliders, ...destructibles.objects.map(o => o.collider)]);
+        snapCamera = true;
         onBailChange(false);
       }
 
@@ -305,6 +310,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let lastFlipN = 0;
     let lastTauntN = 0;
     let lastLedgeN = 0;
+    let snapCamera = true;
 
     const animate = (time: number) => {
       animId = requestAnimationFrame(animate);
@@ -475,8 +481,53 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const camY = targetPos.y + dist * Math.cos(phi);
       const camZ = targetPos.z + dist * Math.sin(phi) * Math.cos(theta);
 
-      const camFloor = world.getTerrainHeight(camX, camZ) + 0.8;
-      camera.position.lerp(new THREE.Vector3(camX, Math.max(0.6, camY, camFloor), camZ), 0.12);
+      const desiredCam = new THREE.Vector3(camX, Math.max(0.6, camY), camZ);
+      // Camera collision: ray from the target out along the boom; if a
+      // collider (or the terrain) blocks it, pull the camera in front of
+      // the blocker instead of clipping through walls/floor.
+      const boom = desiredCam.clone().sub(targetPos);
+      const boomLen = boom.length();
+      const boomDir = boom.clone().normalize();
+      let allowed = boomLen;
+      for (const c of world.colliders) {
+        if (c.isBroken) continue;
+        const hx = c.size.x / 2 + 0.25, hy = c.size.y / 2 + 0.25, hz = c.size.z / 2 + 0.25;
+        let tmin = 0, tmax = boomLen;
+        let hit = true;
+        const axes: Array<[number, number, number, number]> = [
+          [targetPos.x, boomDir.x, c.center.x - hx, c.center.x + hx],
+          [targetPos.y, boomDir.y, c.center.y - hy, c.center.y + hy],
+          [targetPos.z, boomDir.z, c.center.z - hz, c.center.z + hz],
+        ];
+        for (const [o, d, lo, hi] of axes) {
+          if (Math.abs(d) < 0.00001) { if (o < lo || o > hi) { hit = false; break; } }
+          else {
+            let t1 = (lo - o) / d, t2 = (hi - o) / d;
+            if (t1 > t2) { const tt = t1; t1 = t2; t2 = tt; }
+            tmin = Math.max(tmin, t1); tmax = Math.min(tmax, t2);
+            if (tmin > tmax) { hit = false; break; }
+          }
+        }
+        if (hit && tmin > 0.3 && tmin < allowed) allowed = tmin;
+      }
+      // Terrain along the boom (sampled)
+      for (let i = 1; i <= 6; i++) {
+        const t = (i / 6) * allowed;
+        const px = targetPos.x + boomDir.x * t;
+        const py = targetPos.y + boomDir.y * t;
+        const pz = targetPos.z + boomDir.z * t;
+        if (py < world.getTerrainHeight(px, pz) + 0.45) { allowed = Math.max(1.1, t - boomLen / 6); break; }
+      }
+      allowed = Math.max(1.1, allowed - 0.15);
+      const finalCam = targetPos.clone().addScaledVector(boomDir, allowed);
+      const camFloor = world.getTerrainHeight(finalCam.x, finalCam.z) + 0.5;
+      finalCam.y = Math.max(finalCam.y, camFloor, 0.5);
+      if (snapCamera || camera.position.distanceTo(finalCam) > 25) {
+        camera.position.copy(finalCam);
+        snapCamera = false;
+      } else {
+        camera.position.lerp(finalCam, 0.18);
+      }
       camera.lookAt(targetPos);
 
       // Render Scene

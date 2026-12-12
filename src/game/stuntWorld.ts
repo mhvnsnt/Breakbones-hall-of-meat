@@ -386,7 +386,7 @@ export class StuntWorld {
     this.scene.add(pad);
 
     // Plaza concrete apron with painted border
-    const apron = this.box(76, 0.12, 52, mat(TEX.concrete(), 10, 7, 0.9), -2, 0.06, 18);
+    const apron = this.box(76, 0.12, 52, mat(TEX.concrete(), 10, 7, 0.9), -2, 0.06, 18, true);
     apron.castShadow = false;
 
     // Highway with painted lanes (texture repeat along length)
@@ -410,28 +410,35 @@ export class StuntWorld {
     const g = new THREE.Group();
     const concrete = mat(TEX.concrete(), 5, 5, 0.82);
     this.box(24, 4, 30, concrete, -60, 50, -10, true, g);
-    // platform edge trim + safety fence posts
     this.box(24.4, 0.35, 30.4, mat(TEX.hazard(), 12, 1, 0.7), -60, 52.1, -10, false, g);
-    const ramp = this.box(20, 2, 60, mat(TEX.concrete(), 4, 10, 0.8), -36, 26, -10, false, g);
-    ramp.rotation.z = 0.75;
-    this.colliders.push({ type: 'ramp', center: new THREE.Vector3(-36, 26, -10), size: new THREE.Vector3(20, 2, 60) });
-    // wet streak down the spillway center
-    const wet = this.box(7, 2.06, 60, new THREE.MeshStandardMaterial({ color: 0x4d6a72, roughness: 0.25, metalness: 0.1 }), -36, 26, -10, false, g);
-    wet.rotation.z = 0.75;
-    // side walls so it reads as a channel, not a slab
-    for (const dz of [-10.6, 10.6]) {
-      const wall = this.box(1.2, 3.4, 60, concrete, -36, 27.2, -10 + dz, false, g);
-      wall.rotation.z = 0.75;
+    // Slope surface runs (-48,52) -> (-18,0): length 60, angle atan(52/30).
+    // Visual and getTerrainHeight now describe the SAME surface (before,
+    // the ramp mesh and the heightfield disagreed by meters — sinking
+    // into / floating over the spillway).
+    const slopeAng = Math.atan2(52, 30);
+    const ramp = this.box(60, 2, 24, mat(TEX.concrete(), 10, 4, 0.8), -33, 25, -10, false, g);
+    ramp.rotation.z = -slopeAng;
+    const wet = this.box(60, 2.06, 7, new THREE.MeshStandardMaterial({ color: 0x4d6a72, roughness: 0.25, metalness: 0.1 }), -33, 25, -10, false, g);
+    wet.rotation.z = -slopeAng;
+    for (const dz of [-12.6, 12.6]) {
+      const wall = this.box(60, 3.4, 1.2, concrete, -33, 26.2, -10 + dz, false, g);
+      wall.rotation.z = -slopeAng;
+      // channel wall colliders (segmented AABBs along the slope)
+      for (let i = 0; i < 6; i++) {
+        const t = i / 5;
+        const x = -46 + t * 26;
+        const y = 52 * (1 - t) + 1.2;
+        this.colliders.push({ type: 'box', center: new THREE.Vector3(x, y, -10 + dz), size: new THREE.Vector3(6, 3.4, 1.2) });
+      }
     }
     const kicker = this.box(18, 3.5, 8, mat(TEX.diamondPlate(), 6, 2, 0.5, 0.65), -18, 2, -10, true, g);
     kicker.rotation.z = -0.3;
     this.box(18.2, 0.5, 8.2, mat(TEX.hazard(), 9, 1, 0.7), -18, 3.6, -10, false, g).rotation.z = -0.3;
-    // guard rails with posts
     const railMat = new THREE.MeshStandardMaterial({ color: 0xd8dde2, metalness: 0.9, roughness: 0.25 });
-    for (const dz of [10, -10]) {
-      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 65, 10), railMat);
-      rail.geometry.rotateZ(0.75);
-      rail.position.set(-36, 29.4, -10 + dz);
+    for (const dz of [11, -11]) {
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 62, 10), railMat);
+      rail.geometry.rotateZ(Math.PI / 2 - slopeAng);
+      rail.position.set(-33, 27.6, -10 + dz);
       rail.castShadow = true;
       g.add(rail);
     }
@@ -451,22 +458,22 @@ export class StuntWorld {
     this.colliders.push({ type: 'box', center: new THREE.Vector3(0, 22.5, -40), size: new THREE.Vector3(32, 45, 32) });
     // parapet + rooftop units so the roof reads as a real roof
     for (const [x, z, w, d] of [[0, -55.7, 32, 0.6], [0, -24.3, 32, 0.6], [-15.7, -40, 0.6, 32], [15.7, -40, 0.6, 32]] as const)
-      this.box(w, 1.1, d, mat(TEX.concrete(), 8, 1, 0.85), x, 45.55, z, false, g);
-    this.box(6, 2.2, 4, mat(TEX.diamondPlate(), 3, 1, 0.55, 0.6), -10, 46.1, -50, false, g);
-    this.box(4, 1.6, 3, mat(TEX.diamondPlate(), 2, 1, 0.55, 0.6), 11, 45.8, -30, false, g);
+      this.box(w, 1.1, d, mat(TEX.concrete(), 8, 1, 0.85), x, 45.55, z, true, g);
+    this.box(6, 2.2, 4, mat(TEX.diamondPlate(), 3, 1, 0.55, 0.6), -10, 46.1, -50, true, g);
+    this.box(4, 1.6, 3, mat(TEX.diamondPlate(), 2, 1, 0.55, 0.6), 11, 45.8, -30, true, g);
     const heli = this.box(20, 0.4, 20, mat(TEX.helipad(), 1, 1, 0.8), 0, 45.2, -40, false, g);
     heli.castShadow = false;
 
     // Crane: lattice-look mast (cross braces), cab, counter-jib, cables
     const craneMat = new THREE.MeshStandardMaterial({ color: 0xe8a90c, metalness: 0.55, roughness: 0.4 });
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x2b2f36, metalness: 0.6, roughness: 0.45 });
-    this.box(2.5, 32, 2.5, craneMat, 0, 61, -45, false, g);
+    this.box(2.5, 32, 2.5, craneMat, 0, 61, -45, true, g);
     for (let i = 0; i < 8; i++) {
       const brace = this.box(3.1, 0.28, 3.1, darkMat, 0, 47 + i * 4, -45, false, g);
       brace.rotation.y = i % 2 ? Math.PI / 4 : 0;
     }
     this.box(3, 2, 40, craneMat, 0, 77, -30, true, g);
-    this.box(3, 2, 12, craneMat, 0, 77, -54, false, g);           // counter-jib
+    this.box(3, 2, 12, craneMat, 0, 77, -54, true, g);           // counter-jib
     this.box(3.4, 3.4, 3.4, darkMat, 0, 74.6, -58, false, g);      // counterweight
     this.box(2.6, 2.6, 2.6, mat(TEX.facade(), 1, 1, 0.4, 0.3), 2.4, 75.4, -44, false, g); // cab
     const cableMat = new THREE.MeshBasicMaterial({ color: 0x1c1f24 });
@@ -491,6 +498,7 @@ export class StuntWorld {
     board.position.set(0, 30, -23.5);
     board.castShadow = true;
     g.add(board);
+    this.colliders.push({ type: 'box', center: new THREE.Vector3(0, 30, -23.5), size: new THREE.Vector3(24, 8, 0.8) });
     this.box(24.6, 0.5, 1, darkMat, 0, 34.2, -23.5, false, g);
     this.box(24.6, 0.5, 1, darkMat, 0, 25.8, -23.5, false, g);
     this.scene.add(g);
@@ -539,8 +547,8 @@ export class StuntWorld {
     const rock = mat(TEX.rock(), 8, 5, 0.96);
     this.box(40, 24, 30, rock, 50, 12, -50, true, g);
     // terraced benches + scattered boulders break the box silhouette
-    this.box(44, 3, 34, rock, 50, 1.5, -50, false, g);
-    this.box(36, 2.4, 26, rock, 50, 23, -50, false, g);
+    this.box(44, 3, 34, rock, 50, 1.5, -50, true, g);
+    this.box(36, 2.4, 26, rock, 50, 23, -50, true, g);
     const boulderMat = mat(TEX.rock(), 2, 2, 0.97);
     const spots: [number, number, number, number][] = [
       [34, 1.6, -30, 3.2], [66, 2.2, -28, 4.4], [28, 1.1, -58, 2.2],
@@ -554,6 +562,7 @@ export class StuntWorld {
       b.castShadow = true;
       b.receiveShadow = true;
       g.add(b);
+      this.colliders.push({ type: 'box', center: new THREE.Vector3(x, y, z), size: new THREE.Vector3(r * 1.5, r * 1.2, r * 1.5) });
     }
     const chute = this.box(10, 1, 24, mat(TEX.diamondPlate(), 4, 8, 0.45, 0.7), 40, 24, -40, true, g);
     chute.rotation.x = -0.4;
@@ -583,6 +592,12 @@ export class StuntWorld {
     coping.position.set(-15, 1.62, 20);
     coping.castShadow = true;
     g.add(coping);
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      this.colliders.push({ type: 'box',
+        center: new THREE.Vector3(-15 + Math.cos(a) * 7.4, 0.8, 20 + Math.sin(a) * 7.4),
+        size: new THREE.Vector3(4.6, 1.6, 4.6) });
+    }
     const bowlFloor = new THREE.Mesh(new THREE.CircleGeometry(6.4, 36), mat(TEX.concrete(), 3, 3, 0.7));
     bowlFloor.rotation.x = -Math.PI / 2;
     bowlFloor.position.set(-15, 0.14, 20);
@@ -630,6 +645,7 @@ export class StuntWorld {
       post.position.set(8 + dx, 0.27, 16);
       g.add(post);
     }
+    this.colliders.push({ type: 'box', center: new THREE.Vector3(8, 0.5, 16), size: new THREE.Vector3(8, 0.35, 0.3) });
 
     // Benches: wood slats on steel legs
     for (let i = 0; i < 3; i++) {
@@ -670,6 +686,9 @@ export class StuntWorld {
     crateAt(18, 0.75, 24, 1.5); crateAt(19.6, 0.75, 24.2, 1.5, 0.3); crateAt(18.7, 2.25, 24.1, 1.5, -0.2);
     crateAt(-22, 0.6, 12, 1.2, 0.5); crateAt(-22.2, 1.8, 12.1, 1.2, 0.15);
     crateAt(34, 0.75, 14, 1.5, 0.4); crateAt(-34, 0.75, 32, 1.5);
+    for (const [x, y, z, sz] of [[18, 0.75, 24, 1.5], [19.6, 0.75, 24.2, 1.5], [18.7, 2.25, 24.1, 1.5],
+      [-22, 0.6, 12, 1.2], [-22.2, 1.8, 12.1, 1.2], [34, 0.75, 14, 1.5], [-34, 0.75, 32, 1.5]] as const)
+      this.colliders.push({ type: 'box', center: new THREE.Vector3(x, y, z), size: new THREE.Vector3(sz, sz, sz) });
     const barrelCols = [0x2456a6, 0xb02a2a, 0x2e7d46, 0xd8d8d8];
     const barrelAt = (x: number, z: number, i: number) => {
       const m = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.95, 16),
@@ -687,6 +706,8 @@ export class StuntWorld {
     };
     barrelAt(20.5, 22.6, 0); barrelAt(21.3, 23.3, 1); barrelAt(-23.6, 13.4, 2);
     barrelAt(35.8, 12.6, 3); barrelAt(-32.4, 33.6, 0); barrelAt(12, 36.5, 1);
+    for (const [x, z] of [[20.5, 22.6], [21.3, 23.3], [-23.6, 13.4], [35.8, 12.6], [-32.4, 33.6], [12, 36.5]] as const)
+      this.colliders.push({ type: 'box', center: new THREE.Vector3(x, 0.48, z), size: new THREE.Vector3(0.72, 0.95, 0.72) });
 
     // Streetlights along the highway + plaza
     const poleMat = new THREE.MeshStandardMaterial({ color: 0x3a4048, metalness: 0.7, roughness: 0.4 });
@@ -696,6 +717,7 @@ export class StuntWorld {
       pole.position.set(x, 3.75, z);
       pole.castShadow = true;
       g.add(pole);
+      this.colliders.push({ type: 'box', center: new THREE.Vector3(x, 3.75, z), size: new THREE.Vector3(0.3, 7.5, 0.3) });
       const arm = this.box(0.12, 0.12, 2.4, poleMat, x, 7.45, z + dir * 1.1, false, g);
       arm.castShadow = false;
       this.box(0.5, 0.14, 1.1, lampMat, x, 7.38, z + dir * 2.1, false, g);
@@ -707,7 +729,7 @@ export class StuntWorld {
     const brick = mat(TEX.brick(), 6, 3, 0.9);
     const facade2 = mat(TEX.facade(), 4, 3, 0.6, 0.2);
     const shop = (x: number, z: number, w: number, h: number, m: THREE.Material) => {
-      this.box(w, h, 14, m, x, h / 2, z, false, g);
+      this.box(w, h, 14, m, x, h / 2, z, true, g);
       this.box(w + 0.6, 0.5, 14.6, mat(TEX.concrete(), 6, 1, 0.85), x, h + 0.25, z, false, g);
     };
     shop(-46, 18, 26, 13, brick);
@@ -742,10 +764,9 @@ export class StuntWorld {
    * Terrain height calculation function (unchanged from proven build)
    */
   public getTerrainHeight(x: number, z: number): number {
-    if (x >= -60 && x <= -18 && z >= -25 && z <= 5) {
+    if (x >= -72 && x <= -18 && z >= -22 && z <= 2) {
       if (x <= -48) return 52;
-      const t = (x - -18) / (-48 - -18);
-      return Math.max(0, t * 50);
+      return Math.max(0, 52 * (-18 - x) / 30);
     }
     if (Math.abs(x) <= 16 && Math.abs(z - -40) <= 16) return 45;
     if (x >= 30 && x <= 70 && z >= -65 && z <= -35) return 24;

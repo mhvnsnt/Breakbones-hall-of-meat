@@ -8,6 +8,7 @@ export interface RagdollNode {
   boneId: string;
   pos: THREE.Vector3;
   prevPos: THREE.Vector3;
+  vel: THREE.Vector3;
   acc: THREE.Vector3;
   mass: number;
   radius: number;
@@ -19,6 +20,17 @@ export interface RagdollConstraint {
   nodeB: number;
   restLength: number;
   stiffness: number;
+  /** range constraints (joint limits): only enforce outside [min,max] */
+  minLength?: number;
+  maxLength?: number;
+}
+
+export interface Collider {
+  type: 'box' | 'cylinder' | 'ramp' | 'destructible';
+  center: THREE.Vector3;
+  size: THREE.Vector3;
+  onBreak?: () => void;
+  isBroken?: boolean;
 }
 
 export const INITIAL_BONES: BoneState[] = [
@@ -76,7 +88,7 @@ export class RagdollPhysics {
   private getUpHeading: number = 0;
 
   // --- Freedom controls (Hall of Meat body control, reimplemented in our own code) ---
-  public muscleTension: number = 0.7;      // 0 = limp, 1 = stiff (player slider / - = keys)
+  public muscleTension: number = 0.85;      // 0 = limp, 1 = stiff (player slider / - = keys)
   public poseHeldTime: number = 0;         // holding a pose through a break feeds the multiplier
   public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'bike_bail' | 'auto' = 'auto';
   // BIKES mode (own two-wheel physics, src/game/bike.ts)
@@ -99,6 +111,10 @@ export class RagdollPhysics {
   private vaultCycle: number = 0;
   // Waxline (MIT) skate push-stroke state
   private strokeTimer: number = 0;
+  private impactCooldown = new Map<number, number>(); // node idx -> time
+  private simTime: number = 0;
+  private lastColliders: Collider[] = [];
+  private lastTerrainFn: ((x: number, z: number) => number) | null = null;
 
   /** 1 = fresh muscle, ~0.15 = shattered bone that can barely hold itself. */
   public muscleStrength(boneId: string): number {
@@ -133,53 +149,66 @@ export class RagdollPhysics {
    * 10: R Knee/Foot
    */
   private initRagdollSkeleton() {
+    const mk = (name: string, boneId: string, x: number, y: number, z: number, mass: number, radius: number): RagdollNode => ({
+      name, boneId,
+      pos: new THREE.Vector3(x, y, z), prevPos: new THREE.Vector3(x, y, z),
+      vel: new THREE.Vector3(), acc: new THREE.Vector3(), mass, radius, isGrounded: false,
+    });
+    // Proportions matched to the character models (shoulder width, limb
+    // lengths) so physics and mesh agree — the old wide/long node spacing
+    // was half the stretch problem. Elbows are real nodes now (11/12) so
+    // arms bend at the elbow with joint limits instead of one rubber link.
     this.nodes = [
-      // 0: Head
-      { name: 'Head', boneId: 'skull', pos: new THREE.Vector3(0, 1.75, 0), prevPos: new THREE.Vector3(0, 1.75, 0), acc: new THREE.Vector3(), mass: 4.5, radius: 0.16, isGrounded: false },
-      // 1: Chest
-      { name: 'Chest', boneId: 'ribcage', pos: new THREE.Vector3(0, 1.35, 0), prevPos: new THREE.Vector3(0, 1.35, 0), acc: new THREE.Vector3(), mass: 18, radius: 0.22, isGrounded: false },
-      // 2: Pelvis
-      { name: 'Pelvis', boneId: 'pelvis', pos: new THREE.Vector3(0, 0.95, 0), prevPos: new THREE.Vector3(0, 0.95, 0), acc: new THREE.Vector3(), mass: 16, radius: 0.20, isGrounded: false },
-      // 3: L Shoulder
-      { name: 'L Shoulder', boneId: 'l_clavicle', pos: new THREE.Vector3(-0.35, 1.32, 0), prevPos: new THREE.Vector3(-0.35, 1.32, 0), acc: new THREE.Vector3(), mass: 3, radius: 0.12, isGrounded: false },
-      // 4: L Hand
-      { name: 'L Hand', boneId: 'l_radius', pos: new THREE.Vector3(-0.65, 0.95, 0), prevPos: new THREE.Vector3(-0.65, 0.95, 0), acc: new THREE.Vector3(), mass: 2.2, radius: 0.11, isGrounded: false },
-      // 5: R Shoulder
-      { name: 'R Shoulder', boneId: 'r_clavicle', pos: new THREE.Vector3(0.35, 1.32, 0), prevPos: new THREE.Vector3(0.35, 1.32, 0), acc: new THREE.Vector3(), mass: 3, radius: 0.12, isGrounded: false },
-      // 6: R Hand
-      { name: 'R Hand', boneId: 'r_radius', pos: new THREE.Vector3(0.65, 0.95, 0), prevPos: new THREE.Vector3(0.65, 0.95, 0), acc: new THREE.Vector3(), mass: 2.2, radius: 0.11, isGrounded: false },
-      // 7: L Knee
-      { name: 'L Knee', boneId: 'l_femur', pos: new THREE.Vector3(-0.20, 0.52, 0), prevPos: new THREE.Vector3(-0.20, 0.52, 0), acc: new THREE.Vector3(), mass: 6.5, radius: 0.13, isGrounded: false },
-      // 8: L Foot
-      { name: 'L Foot', boneId: 'l_tibia', pos: new THREE.Vector3(-0.22, 0.08, 0), prevPos: new THREE.Vector3(-0.22, 0.08, 0), acc: new THREE.Vector3(), mass: 4.5, radius: 0.12, isGrounded: false },
-      // 9: R Knee
-      { name: 'R Knee', boneId: 'r_femur', pos: new THREE.Vector3(0.20, 0.52, 0), prevPos: new THREE.Vector3(0.20, 0.52, 0), acc: new THREE.Vector3(), mass: 6.5, radius: 0.13, isGrounded: false },
-      // 10: R Foot
-      { name: 'R Foot', boneId: 'r_tibia', pos: new THREE.Vector3(0.22, 0.08, 0), prevPos: new THREE.Vector3(0.22, 0.08, 0), acc: new THREE.Vector3(), mass: 4.5, radius: 0.12, isGrounded: false },
+      mk('Head', 'skull', 0, 1.70, 0, 4.5, 0.15),          // 0
+      mk('Chest', 'ribcage', 0, 1.34, 0, 18, 0.21),        // 1
+      mk('Pelvis', 'pelvis', 0, 0.94, 0, 16, 0.19),        // 2
+      mk('L Shoulder', 'l_clavicle', -0.24, 1.30, 0, 3, 0.11), // 3
+      mk('L Hand', 'l_radius', -0.45, 0.80, 0.02, 2.2, 0.09),  // 4
+      mk('R Shoulder', 'r_clavicle', 0.24, 1.30, 0, 3, 0.11),  // 5
+      mk('R Hand', 'r_radius', 0.45, 0.80, 0.02, 2.2, 0.09),   // 6
+      mk('L Knee', 'l_femur', -0.16, 0.50, 0.02, 6.5, 0.12),   // 7
+      mk('L Foot', 'l_tibia', -0.17, 0.07, 0, 4.5, 0.10),      // 8
+      mk('R Knee', 'r_femur', 0.16, 0.50, 0.02, 6.5, 0.12),    // 9
+      mk('R Foot', 'r_tibia', 0.17, 0.07, 0, 4.5, 0.10),       // 10
+      mk('L Elbow', 'l_clavicle', -0.40, 1.06, 0.05, 2.4, 0.09), // 11
+      mk('R Elbow', 'r_clavicle', 0.40, 1.06, 0.05, 2.4, 0.09),  // 12
     ];
 
-    // Distance links
-    const addLink = (a: number, b: number, stiffness: number = 0.95) => {
+    // Distance links — RIGID bone lengths (stiffness ~1). The old solver
+    // applied half-strength corrections scaled down further by muscle
+    // tone, so bones visibly stretched under load; and pose code scaled
+    // rest lengths x0.65/x1.15, literally shrinking/growing limbs.
+    const addLink = (a: number, b: number, stiffness: number = 1) => {
       const dist = this.nodes[a].pos.distanceTo(this.nodes[b].pos);
       this.constraints.push({ nodeA: a, nodeB: b, restLength: dist, stiffness });
     };
+    const addRange = (a: number, b: number, min: number, max: number, stiffness: number = 1) => {
+      this.constraints.push({ nodeA: a, nodeB: b, restLength: max, stiffness, minLength: min, maxLength: max });
+    };
+    const L = (a: number, b: number) => this.nodes[a].pos.distanceTo(this.nodes[b].pos);
 
-    addLink(0, 1, 0.98); // Head - Chest
-    addLink(1, 2, 0.98); // Chest - Pelvis (Spine)
-    addLink(1, 3, 0.90); // Chest - L Shoulder
-    addLink(3, 4, 0.90); // L Shoulder - L Hand
-    addLink(1, 5, 0.90); // Chest - R Shoulder
-    addLink(5, 6, 0.90); // R Shoulder - R Hand
-    addLink(2, 7, 0.92); // Pelvis - L Knee
-    addLink(7, 8, 0.92); // L Knee - L Foot
-    addLink(2, 9, 0.92); // Pelvis - R Knee
-    addLink(9, 10, 0.92); // R Knee - R Foot
+    addLink(0, 1);        // Head - Chest (neck)
+    addLink(1, 2);        // Chest - Pelvis (spine)
+    addLink(1, 3); addLink(1, 5);   // Chest - Shoulders
+    addLink(3, 11); addLink(11, 4); // Upper arm / forearm L
+    addLink(5, 12); addLink(12, 6); // Upper arm / forearm R
+    addLink(2, 7); addLink(7, 8);   // Thigh / shin L
+    addLink(2, 9); addLink(9, 10);  // Thigh / shin R
+    addLink(3, 5, 0.9);   // Shoulder width
+    addLink(3, 2, 0.55); addLink(5, 2, 0.55); // torso diagonals (soft)
 
-    // Cross stabilizers for realistic torso stiffness
-    addLink(3, 5, 0.85); // Clavicle across shoulders
-    addLink(3, 2, 0.70); // Cross torso
-    addLink(5, 2, 0.70); // Cross torso
-    addLink(0, 2, 0.75); // Head to pelvis stiffness
+    // JOINT LIMITS (range constraints): elbows/knees cannot hyperextend
+    // past straight or fold through themselves; neck cannot fold flat;
+    // hips/shoulders stay in anatomical range. This is the difference
+    // between a simulation body and a floppy rubber doll.
+    addRange(3, 4, 0.16, (L(3, 11) + L(11, 4)) * 0.995);   // elbow L
+    addRange(5, 6, 0.16, (L(5, 12) + L(12, 6)) * 0.995);   // elbow R
+    addRange(2, 8, 0.28, (L(2, 7) + L(7, 8)) * 0.995);     // knee L
+    addRange(2, 10, 0.28, (L(2, 9) + L(9, 10)) * 0.995);   // knee R
+    addRange(0, 2, 0.52, L(0, 2) * 1.02);                  // neck/spine fold limit
+    addRange(3, 7, 0.35, 1.15); addRange(5, 9, 0.35, 1.15); // shoulder-hip
+    addRange(7, 9, 0.14, 0.85);                            // knees apart/together
+    addRange(11, 12, 0.2, 1.1);                            // elbows
   }
 
   private create3DVisuals() {
@@ -327,21 +356,23 @@ export class RagdollPhysics {
       baseVel.add(launchImpulse);
     }
 
-    const dt = 1 / 60;
     this.nodes.forEach(node => {
       const spread = new THREE.Vector3(
-        (Math.random() - 0.5) * 3,
-        (Math.random() - 0.5) * 3,
-        (Math.random() - 0.5) * 3
+        (Math.random() - 0.5) * 1.4,
+        (Math.random() - 0.5) * 1.0,
+        (Math.random() - 0.5) * 1.4
       );
-      node.prevPos.copy(node.pos).sub(baseVel.clone().add(spread).multiplyScalar(dt));
+      node.vel.copy(baseVel).add(spread);
+      node.prevPos.copy(node.pos).addScaledVector(node.vel, -1 / 60);
     });
   }
 
   /**
    * Resets character back to standing at a specific position
    */
-  public resetTo(position: THREE.Vector3, heading: number = 0) {
+  public resetTo(position: THREE.Vector3, heading: number = 0,
+                 terrainHeightFn?: (x: number, z: number) => number,
+                 colliders?: Collider[]) {
     this.isBailed = false;
     this.isSettled = false;
     this.isDownForCount = false;
@@ -356,6 +387,12 @@ export class RagdollPhysics {
     this.currentPose = 'none';
     this.bike.reset();
     this.characterPos.copy(position);
+    // Snap spawn onto the surface actually under it (crane plank, stair
+    // platform, plaza apron) instead of dropping through it on frame one.
+    if (terrainHeightFn) {
+      const g = this.groundHeightAt(position.x, position.z, position.y + 0.6, terrainHeightFn, colliders ?? []);
+      if (g > -Infinity && position.y - g < 4) this.characterPos.y = g;
+    }
     this.characterVel.set(0, 0, 0);
     this.characterHeading = heading;
     this.isGrounded = true;
@@ -368,9 +405,11 @@ export class RagdollPhysics {
     this.bones = JSON.parse(JSON.stringify(INITIAL_BONES));
 
     // Align all nodes relative to character position
+    const rot = new THREE.Matrix4().makeRotationY(heading);
     this.nodes.forEach(n => {
-      n.pos.addVectors(position, this.getInitialNodeOffset(n.name));
+      n.pos.addVectors(this.characterPos, this.getStandingNodeOffset(n.name).applyMatrix4(rot));
       n.prevPos.copy(n.pos);
+      n.vel.set(0, 0, 0);
       n.acc.set(0, 0, 0);
       n.isGrounded = false;
     });
@@ -380,19 +419,50 @@ export class RagdollPhysics {
 
   private getInitialNodeOffset(name: string): THREE.Vector3 {
     switch (name) {
-      case 'Head': return new THREE.Vector3(0, 1.75, 0);
-      case 'Chest': return new THREE.Vector3(0, 1.35, 0);
-      case 'Pelvis': return new THREE.Vector3(0, 0.95, 0);
-      case 'L Shoulder': return new THREE.Vector3(-0.35, 1.32, 0);
-      case 'L Hand': return new THREE.Vector3(-0.60, 0.95, 0);
-      case 'R Shoulder': return new THREE.Vector3(0.35, 1.32, 0);
-      case 'R Hand': return new THREE.Vector3(0.60, 0.95, 0);
-      case 'L Knee': return new THREE.Vector3(-0.20, 0.52, 0);
-      case 'L Foot': return new THREE.Vector3(-0.22, 0.08, 0);
-      case 'R Knee': return new THREE.Vector3(0.20, 0.52, 0);
-      case 'R Foot': return new THREE.Vector3(0.22, 0.08, 0);
+      case 'Head': return new THREE.Vector3(0, 1.70, 0);
+      case 'Chest': return new THREE.Vector3(0, 1.34, 0);
+      case 'Pelvis': return new THREE.Vector3(0, 0.94, 0);
+      case 'L Shoulder': return new THREE.Vector3(-0.24, 1.30, 0);
+      case 'L Elbow': return new THREE.Vector3(-0.40, 1.06, 0.05);
+      case 'L Hand': return new THREE.Vector3(-0.45, 0.80, 0.02);
+      case 'R Shoulder': return new THREE.Vector3(0.24, 1.30, 0);
+      case 'R Elbow': return new THREE.Vector3(0.40, 1.06, 0.05);
+      case 'R Hand': return new THREE.Vector3(0.45, 0.80, 0.02);
+      case 'L Knee': return new THREE.Vector3(-0.16, 0.50, 0.02);
+      case 'L Foot': return new THREE.Vector3(-0.17, 0.07, 0);
+      case 'R Knee': return new THREE.Vector3(0.16, 0.50, 0.02);
+      case 'R Foot': return new THREE.Vector3(0.17, 0.07, 0);
       default: return new THREE.Vector3(0, 1, 0);
     }
+  }
+
+  /** Standing offsets per vehicle so feet plant on the board / in the cart
+   *  instead of clipping through it (board runs fore-aft under the feet). */
+  private getStandingNodeOffset(name: string): THREE.Vector3 {
+    const o = this.getInitialNodeOffset(name);
+    if (this.vehicle === 'skateboard') {
+      if (name === 'L Foot') o.set(-0.02, 0.16, -0.30);
+      if (name === 'R Foot') o.set(0.02, 0.16, 0.30);
+      if (name === 'L Knee') o.set(-0.10, 0.52, -0.22);
+      if (name === 'R Knee') o.set(0.10, 0.52, 0.22);
+      if (name === 'Pelvis') o.y = 0.90;
+    } else if (this.vehicle === 'cart') {
+      // Seated in the cart: pelvis low, knees up, feet forward inside
+      if (name === 'Pelvis') o.set(0, 0.55, 0.15);
+      if (name === 'Chest') o.set(0, 0.98, 0.10);
+      if (name === 'Head') o.set(0, 1.34, 0.08);
+      if (name === 'L Shoulder') o.set(-0.24, 0.95, 0.10);
+      if (name === 'R Shoulder') o.set(0.24, 0.95, 0.10);
+      if (name === 'L Elbow') o.set(-0.38, 0.72, -0.05);
+      if (name === 'R Elbow') o.set(0.38, 0.72, -0.05);
+      if (name === 'L Hand') o.set(-0.30, 0.62, -0.35);
+      if (name === 'R Hand') o.set(0.30, 0.62, -0.35);
+      if (name === 'L Knee') o.set(-0.17, 0.62, -0.35);
+      if (name === 'R Knee') o.set(0.17, 0.62, -0.35);
+      if (name === 'L Foot') o.set(-0.17, 0.25, -0.55);
+      if (name === 'R Foot') o.set(0.17, 0.25, -0.55);
+    }
+    return o;
   }
 
   /**
@@ -404,8 +474,110 @@ export class RagdollPhysics {
     soundEngine.playPoseSwoosh();
   }
 
+
   /**
-   * Main Physics Step
+   * Highest walkable surface at (x,z) whose top is at or below maxTopY:
+   * terrain heightfield + tops of box colliders. This is what lets the
+   * character STAND on the crane plank, stairs, ledges, benches, dumpster
+   * and ramps instead of falling through everything that is not terrain.
+   */
+  public groundHeightAt(x: number, z: number, maxTopY: number,
+                        terrainHeightFn: (x: number, z: number) => number,
+                        colliders: Collider[]): number {
+    let g = terrainHeightFn(x, z);
+    if (g > maxTopY) g = -Infinity;
+    for (const c of colliders) {
+      if (c.isBroken || c.type === 'ramp') continue;
+      const top = c.center.y + c.size.y / 2;
+      if (top > maxTopY || top <= g) continue;
+      if (Math.abs(x - c.center.x) <= c.size.x / 2 && Math.abs(z - c.center.z) <= c.size.z / 2) g = top;
+    }
+    return g;
+  }
+
+  /** Terrain normal from heightfield gradient (for slope contact). */
+  private terrainNormal(x: number, z: number, fn: (x: number, z: number) => number): THREE.Vector3 {
+    const e = 0.35;
+    const dx = fn(x + e, z) - fn(x - e, z);
+    const dz = fn(x, z + e) - fn(x, z - e);
+    return new THREE.Vector3(-dx / (2 * e), 1, -dz / (2 * e)).normalize();
+  }
+
+  /**
+   * Sphere-vs-world contact for one ragdoll node: heightfield + AABB
+   * colliders, pushed out along the true contact normal (the old code
+   * teleported every touching node to the TOP of the box, which is the
+   * glitch/pop the boss saw). Returns impact normal speed (0 = no hit).
+   */
+  private collideNode(node: RagdollNode, terrainHeightFn: (x: number, z: number) => number,
+                      colliders: Collider[]): number {
+    let impact = 0;
+    const r = node.radius;
+    // Heightfield
+    const gy = terrainHeightFn(node.pos.x, node.pos.z);
+    if (node.pos.y - r < gy) {
+      const n = this.terrainNormal(node.pos.x, node.pos.z, terrainHeightFn);
+      const pen = gy - (node.pos.y - r);
+      node.pos.addScaledVector(n, pen / Math.max(0.35, n.y));
+      const vn = node.vel.dot(n);
+      if (vn < 0) {
+        impact = Math.max(impact, -vn);
+        const rest = -vn > 6 ? 0.18 : 0;               // small bounce on hard hits only
+        node.vel.addScaledVector(n, -(1 + rest) * vn);
+        // Ground friction on the tangential velocity
+        const vt = node.vel.clone().addScaledVector(n, -node.vel.dot(n));
+        node.vel.addScaledVector(vt, -0.35);
+      }
+      node.isGrounded = true;
+    }
+    // AABB colliders (sphere vs box, closest-point normal)
+    for (const c of colliders) {
+      if (c.isBroken || c.type === 'ramp') continue;
+      const hx = c.size.x / 2, hy = c.size.y / 2, hz = c.size.z / 2;
+      const dx = node.pos.x - c.center.x, dy = node.pos.y - c.center.y, dz = node.pos.z - c.center.z;
+      if (Math.abs(dx) > hx + r || Math.abs(dy) > hy + r || Math.abs(dz) > hz + r) continue;
+      const cx = THREE.MathUtils.clamp(dx, -hx, hx);
+      const cy = THREE.MathUtils.clamp(dy, -hy, hy);
+      const cz = THREE.MathUtils.clamp(dz, -hz, hz);
+      const ox = dx - cx, oy = dy - cy, oz = dz - cz;
+      const d2 = ox * ox + oy * oy + oz * oz;
+      let n: THREE.Vector3; let pen: number;
+      if (d2 > 0.000001) {
+        const d = Math.sqrt(d2);
+        if (d >= r) continue;
+        n = new THREE.Vector3(ox / d, oy / d, oz / d);
+        pen = r - d;
+      } else {
+        // Center inside the box: exit along the shallowest axis
+        const px = hx - Math.abs(dx), py = hy - Math.abs(dy), pz = hz - Math.abs(dz);
+        if (py <= px && py <= pz) { n = new THREE.Vector3(0, Math.sign(dy) || 1, 0); pen = py + r; }
+        else if (px <= pz) { n = new THREE.Vector3(Math.sign(dx) || 1, 0, 0); pen = px + r; }
+        else { n = new THREE.Vector3(0, 0, Math.sign(dz) || 1); pen = pz + r; }
+      }
+      node.pos.addScaledVector(n, pen);
+      const vn = node.vel.dot(n);
+      if (vn < 0) {
+        impact = Math.max(impact, -vn);
+        const rest = -vn > 6 ? 0.15 : 0;
+        node.vel.addScaledVector(n, -(1 + rest) * vn);
+        const vt = node.vel.clone().addScaledVector(n, -node.vel.dot(n));
+        node.vel.addScaledVector(vt, n.y > 0.6 ? -0.35 : -0.12);
+      }
+      if (n.y > 0.6) node.isGrounded = true;
+      if (c.type === 'destructible' && c.onBreak && impact > 3.5) {
+        c.onBreak();
+        this.scoreMultiplier += 0.5;
+        this.bailScore += 5000;
+      }
+    }
+    return impact;
+  }
+
+  /**
+   * Main Physics Step — fixed substeps (max 1/240 s) so a 75 m fall at
+   * ~55 m/s moves ~0.23 m per step and cannot tunnel through floors,
+   * stairs or ledges. Explicit velocities (the old Verlet prevPos scheme
+   * changed speed whenever frame dt changed — a glitch source).
    */
   public update(
     dt: number,
@@ -419,16 +591,20 @@ export class RagdollPhysics {
       isBroken?: boolean;
     }>
   ) {
-    const fixedDt = Math.min(dt, 0.033);
-
-    if (!this.isBailed) {
-      // 1. STANDING / RIDING / PARKOUR STATE
-      this.updateStandingState(fixedDt, input, terrainHeightFn, obstacleColliders);
-    } else {
-      // 2. HALL OF MEAT RAGDOLL STATE
-      this.updateRagdollState(fixedDt, input, terrainHeightFn, obstacleColliders);
+    this.lastColliders = obstacleColliders as Collider[];
+    this.lastTerrainFn = terrainHeightFn;
+    const total = Math.min(dt, 0.05);
+    if (total <= 0) { this.updateMeshTransforms(); return; }
+    const steps = Math.max(1, Math.min(16, Math.ceil(total / (1 / 360))));
+    const h = total / steps;
+    for (let i = 0; i < steps; i++) {
+      this.simTime += h;
+      if (!this.isBailed) {
+        this.updateStandingState(h, input, terrainHeightFn, obstacleColliders);
+      } else {
+        this.updateRagdollState(h, input, terrainHeightFn, obstacleColliders);
+      }
     }
-
     this.updateMeshTransforms();
   }
 
@@ -438,7 +614,9 @@ export class RagdollPhysics {
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
   ) {
-    const groundY = terrainHeightFn(this.characterPos.x, this.characterPos.z);
+    const colliders = obstacleColliders as Collider[];
+    const groundY = this.groundHeightAt(this.characterPos.x, this.characterPos.z,
+      this.characterPos.y + 0.62, terrainHeightFn, colliders);
 
     // VAULT (parkour): a timed arc over a low obstacle — position is driven,
     // the character driver poses hands/legs from currentVault + vaultPhase.
@@ -459,9 +637,10 @@ export class RagdollPhysics {
       }
       const rotMatV = new THREE.Matrix4().makeRotationY(this.characterHeading);
       this.nodes.forEach(n => {
-        const offset = this.getInitialNodeOffset(n.name).clone().applyMatrix4(rotMatV);
+        const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMatV);
         n.pos.addVectors(this.characterPos, offset);
         n.prevPos.copy(n.pos);
+        n.vel.copy(this.characterVel);
       });
       return;
     }
@@ -545,7 +724,7 @@ export class RagdollPhysics {
           const depth = Math.max(obs.size.x, obs.size.z);
           this.vaultFrom.copy(this.characterPos);
           this.vaultTo.copy(this.characterPos).addScaledVector(forward, depth + 1.6);
-          this.vaultTo.y = terrainHeightFn(this.vaultTo.x, this.vaultTo.z);
+          this.vaultTo.y = Math.max(0, this.groundHeightAt(this.vaultTo.x, this.vaultTo.z, top + 0.55, terrainHeightFn, colliders));
           this.vaultPeak = (top - groundY) + 0.55;
           const kinds: VaultType[] = ['kong', 'dash', 'lazy'];
           this.currentVault = input.sprint ? 'dash' : kinds[this.vaultCycle++ % kinds.length];
@@ -566,58 +745,98 @@ export class RagdollPhysics {
       soundEngine.playJump(this.vehicle);
     }
 
-    // Apply movement
+    // Apply movement with wall blocking: a surface rising more than a
+    // step (0.55 m) in front is a WALL, not ground — slide along it
+    // instead of teleporting up or clipping through.
+    const prevPos = this.characterPos.clone();
+    const prevGround = groundY === -Infinity ? prevPos.y : groundY;
     this.characterPos.addScaledVector(this.characterVel, dt);
+    const newGround = this.groundHeightAt(this.characterPos.x, this.characterPos.z,
+      prevPos.y + 0.62, terrainHeightFn, colliders);
+    if (newGround !== -Infinity && newGround > prevGround + 0.62 && this.characterVel.y <= 0.5
+        && prevPos.y < newGround - 0.05) {
+      // Blocked: try axis-separated slides
+      const tryX = new THREE.Vector3(this.characterPos.x, prevPos.y, prevPos.z);
+      const tryZ = new THREE.Vector3(prevPos.x, prevPos.y, this.characterPos.z);
+      const gX = this.groundHeightAt(tryX.x, tryX.z, prevPos.y + 0.62, terrainHeightFn, colliders);
+      const gZ = this.groundHeightAt(tryZ.x, tryZ.z, prevPos.y + 0.62, terrainHeightFn, colliders);
+      if (gX !== -Infinity && gX <= prevGround + 0.62) { this.characterPos.x = tryX.x; this.characterPos.z = prevPos.z; this.characterVel.z = 0; }
+      else if (gZ !== -Infinity && gZ <= prevGround + 0.62) { this.characterPos.z = tryZ.z; this.characterPos.x = prevPos.x; this.characterVel.x = 0; }
+      else { this.characterPos.x = prevPos.x; this.characterPos.z = prevPos.z; }
+    }
 
-    // Ground check
-    if (this.characterPos.y <= groundY) {
-      this.characterPos.y = groundY;
-      // High fall impact check -> automatic bail!
-      if (this.characterVel.y < -16) {
-        this.triggerBail();
-        return;
+    // Ground contact (sampled AFTER moving, at the new x/z — the old code
+    // sampled before moving, so fast falls tunneled and landed late)
+    const gNow = this.groundHeightAt(this.characterPos.x, this.characterPos.z,
+      Math.max(prevPos.y, this.characterPos.y) + 0.62, terrainHeightFn, colliders);
+    const floorY = gNow === -Infinity ? terrainHeightFn(this.characterPos.x, this.characterPos.z) : gNow;
+    if (this.characterPos.y <= floorY) {
+      const fallSpeed = -this.characterVel.y;
+      this.characterPos.y = floorY;
+      if (fallSpeed > 16) { this.triggerBail(); return; }
+      // Slope: kill velocity into the slope, keep tangential (ride ramps)
+      const n = this.terrainNormal(this.characterPos.x, this.characterPos.z, terrainHeightFn);
+      if (n.y < 0.98 && this.vehicle !== 'foot') {
+        const vn = this.characterVel.dot(n);
+        if (vn < 0) this.characterVel.addScaledVector(n, -vn);
+      } else if (this.characterVel.y < 0) {
+        this.characterVel.y = 0;
       }
-      this.characterVel.y = 0;
       this.isGrounded = true;
       this.currentAirTime = 0;
+    } else if (this.isGrounded && this.characterVel.y <= 0 && this.characterPos.y - floorY < 0.45) {
+      // Ground snap: stay glued rolling down slopes/stairs instead of
+      // launching off every lip at speed
+      this.characterPos.y = floorY;
+      this.characterVel.y = Math.min(this.characterVel.y, 0);
+      this.isGrounded = true;
     } else {
       this.isGrounded = false;
       this.currentAirTime += dt;
     }
 
-    // Check collision with obstacles while riding -> crash bail!
-    obstacleColliders.forEach(obs => {
-      const dist = this.characterPos.distanceTo(obs.center);
-      if (dist < (obs.size.x + obs.size.z) * 0.35) {
-        if (Math.abs(this.characterPos.y - obs.center.y) < obs.size.y) {
-          const speed = this.characterVel.length();
-          if (speed > 4) {
-            if (obs.onBreak) obs.onBreak();
-            if (this.vehicle === 'cart' && speed > 11) {
-              // WINDSHIELD EJECTION: hard head-on in the car throws the
-              // driver forward through the windshield into a Hall of Meat run.
-              const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
-              this.triggerBail(fwd.multiplyScalar(speed * 0.9).add(new THREE.Vector3(0, 7.5, 0)));
-              this.lastBailType = 'windshield';
-              this.slowMoBursts++; // dramatic bullet-time on the throw
-            } else {
-              this.triggerBail(new THREE.Vector3(0, 6, 0));
-              this.lastBailType = 'auto';
-            }
-          }
+    // Solid-obstacle crash: capsule (pos..pos+1.4) vs AABB. Steppable tops
+    // are ground (handled above); a tall solid hit at speed = crash bail,
+    // head-on in the car = windshield ejection. Slow contact just stops.
+    for (const obs of colliders) {
+      if (obs.isBroken || obs.type === 'ramp') continue;
+      const top = obs.center.y + obs.size.y / 2;
+      const bottom = obs.center.y - obs.size.y / 2;
+      if (top - this.characterPos.y <= 0.62) continue;
+      const within = Math.abs(this.characterPos.x - obs.center.x) < obs.size.x / 2 + 0.32
+        && Math.abs(this.characterPos.z - obs.center.z) < obs.size.z / 2 + 0.32
+        && this.characterPos.y < top && this.characterPos.y + 1.4 > bottom;
+      if (!within) continue;
+      const speed = Math.hypot(this.characterVel.x, this.characterVel.z);
+      if (speed > 4) {
+        if (obs.onBreak) obs.onBreak();
+        if (this.vehicle === 'cart' && speed > 11) {
+          const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+          this.triggerBail(fwd.multiplyScalar(speed * 0.9).add(new THREE.Vector3(0, 7.5, 0)));
+          this.lastBailType = 'windshield';
+          this.slowMoBursts++;
+        } else {
+          this.triggerBail(new THREE.Vector3(0, 5, 0));
+          this.lastBailType = 'auto';
         }
+        return;
       }
-    });
+      // Slow: push out horizontally along the shallow axis
+      const px = obs.size.x / 2 + 0.32 - Math.abs(this.characterPos.x - obs.center.x);
+      const pz = obs.size.z / 2 + 0.32 - Math.abs(this.characterPos.z - obs.center.z);
+      if (px < pz) { this.characterPos.x += Math.sign(this.characterPos.x - obs.center.x || 1) * px; this.characterVel.x = 0; }
+      else { this.characterPos.z += Math.sign(this.characterPos.z - obs.center.z || 1) * pz; this.characterVel.z = 0; }
+    }
 
-    // Sync ragdoll nodes to follow character smoothly
+    // Sync ragdoll nodes to the standing pose (vehicle-aware offsets)
     const rotMat = new THREE.Matrix4().makeRotationY(this.characterHeading);
     this.nodes.forEach(n => {
-      const offset = this.getInitialNodeOffset(n.name).clone().applyMatrix4(rotMat);
+      const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMat);
       n.pos.addVectors(this.characterPos, offset);
       n.prevPos.copy(n.pos);
+      n.vel.copy(this.characterVel);
     });
   }
-
 
   /** BIKES standing/riding state — delegates to BikeController. */
   private updateBikeState(
@@ -627,7 +846,11 @@ export class RagdollPhysics {
     obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
   ) {
     const headingRef = { value: this.characterHeading };
-    const events = this.bike.update(dt, input, this.characterPos, this.characterVel, headingRef, terrainHeightFn);
+    const bikeGround = (x: number, z: number) => {
+      const g = this.groundHeightAt(x, z, this.characterPos.y + 0.55, terrainHeightFn, obstacleColliders as Collider[]);
+      return g === -Infinity ? terrainHeightFn(x, z) : g;
+    };
+    const events = this.bike.update(dt, input, this.characterPos, this.characterVel, headingRef, bikeGround);
     this.characterHeading = headingRef.value;
     this.isGrounded = this.bike.grounded;
     this.currentAirTime = this.bike.airTime;
@@ -642,18 +865,21 @@ export class RagdollPhysics {
       }
     }
 
-    // Obstacle crash while riding (same contract as other vehicles):
-    // clipping something solid at speed ejects the rider.
-    for (const obs of obstacleColliders) {
-      const dist = this.characterPos.distanceTo(obs.center);
-      if (dist < (obs.size.x + obs.size.z) * 0.35 && Math.abs(this.characterPos.y - obs.center.y) < obs.size.y) {
-        if (Math.abs(this.bike.speed) > 4.5) {
-          if (obs.onBreak) obs.onBreak();
-          const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
-          this.triggerBail(fwd.multiplyScalar(this.bike.speed * 0.6).add(new THREE.Vector3(0, 5.5, 0)));
-          this.lastBailType = 'bike_bail';
-          return;
-        }
+    // Obstacle crash while riding: real AABB overlap with a solid whose
+    // top is above step-up height, at speed, ejects the rider.
+    for (const obs of obstacleColliders as Collider[]) {
+      if (obs.isBroken || obs.type === 'ramp') continue;
+      const top = obs.center.y + obs.size.y / 2;
+      if (top - this.characterPos.y <= 0.62) continue; // rideable surface
+      const within = Math.abs(this.characterPos.x - obs.center.x) < obs.size.x / 2 + 0.3
+        && Math.abs(this.characterPos.z - obs.center.z) < obs.size.z / 2 + 0.3
+        && this.characterPos.y < top && this.characterPos.y + 1.2 > obs.center.y - obs.size.y / 2;
+      if (within && Math.abs(this.bike.speed) > 4.5) {
+        if (obs.onBreak) obs.onBreak();
+        const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+        this.triggerBail(fwd.multiplyScalar(this.bike.speed * 0.6).add(new THREE.Vector3(0, 5.5, 0)));
+        this.lastBailType = 'bike_bail';
+        return;
       }
     }
 
@@ -673,6 +899,8 @@ export class RagdollPhysics {
       'L Shoulder': chest.clone().add(new THREE.Vector3(-0.2, 0.02, 0)),
       'R Shoulder': chest.clone().add(new THREE.Vector3(0.2, 0.02, 0)),
       'L Hand': f.gripL, 'R Hand': f.gripR,
+      'L Elbow': chest.clone().lerp(f.gripL, 0.5).add(new THREE.Vector3(-0.06, -0.08, 0)),
+      'R Elbow': chest.clone().lerp(f.gripR, 0.5).add(new THREE.Vector3(0.06, -0.08, 0)),
       'L Knee': pelvis.clone().lerp(f.pedalL, 0.55).add(new THREE.Vector3(0, 0.06, 0)),
       'R Knee': pelvis.clone().lerp(f.pedalR, 0.55).add(new THREE.Vector3(0, 0.06, 0)),
       'L Foot': f.pedalL, 'R Foot': f.pedalR,
@@ -682,7 +910,7 @@ export class RagdollPhysics {
     if (this.bike.grab === 'tire_grab') targets['R Hand'] = f.rearTire.clone().add(new THREE.Vector3(0.1, 0.12, 0));
     this.nodes.forEach(n => {
       const t = targets[n.name];
-      if (t) { n.pos.copy(t); n.prevPos.copy(t); }
+      if (t) { n.pos.copy(t); n.prevPos.copy(t); n.vel.copy(this.characterVel); }
     });
   }
 
@@ -721,7 +949,7 @@ export class RagdollPhysics {
       const center = this.nodes[2].pos;
       this.nodes.forEach(n => {
         n.pos.sub(center).applyAxisAngle(this.flipAxis!, step).add(center);
-        n.prevPos.sub(center).applyAxisAngle(this.flipAxis!, step).add(center);
+        n.vel.applyAxisAngle(this.flipAxis!, step);
       });
       this.flipRemaining -= Math.abs(step);
     }
@@ -736,9 +964,9 @@ export class RagdollPhysics {
       const roll = -input.x * 1.6 * dt;
       const yawA = (input.yaw ?? 0) * 1.8 * dt;
       this.nodes.forEach(n => {
-        if (Math.abs(pitch) > 0.0001) { n.pos.sub(center).applyAxisAngle(right, pitch).add(center); n.prevPos.sub(center).applyAxisAngle(right, pitch).add(center); }
-        if (Math.abs(roll) > 0.0001) { n.pos.sub(center).applyAxisAngle(fwd, roll).add(center); n.prevPos.sub(center).applyAxisAngle(fwd, roll).add(center); }
-        if (Math.abs(yawA) > 0.0001) { n.pos.sub(center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA).add(center); n.prevPos.sub(center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA).add(center); }
+        if (Math.abs(pitch) > 0.0001) { n.pos.sub(center).applyAxisAngle(right, pitch).add(center); n.vel.applyAxisAngle(right, pitch); }
+        if (Math.abs(roll) > 0.0001) { n.pos.sub(center).applyAxisAngle(fwd, roll).add(center); n.vel.applyAxisAngle(fwd, roll); }
+        if (Math.abs(yawA) > 0.0001) { n.pos.sub(center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA).add(center); n.vel.applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA); }
       });
     }
 
@@ -762,127 +990,107 @@ export class RagdollPhysics {
       return;
     }
 
-    // 1. Verlet Integration
+    // Pose muscle targets (torso frame) — muscles PULL limbs toward the
+    // pose; bone lengths never change. (Old code scaled rest lengths
+    // x0.65/x1.15 per pose: limbs literally shrank and grew.)
+    const poseTargets = this.poseTargetMap();
+
+    // 1. Integrate (explicit velocity, substepped by update())
     this.nodes.forEach((node, idx) => {
       node.acc.copy(gravity);
       node.acc.add(steerForce);
+      node.isGrounded = false;
 
-      // Apply air pose spring tensions
-      this.applyPoseForces(node);
+      // Pose muscles: spring toward the pose target, strength scales with
+      // the limp<->stiff slider and the bone's remaining health.
+      const pt = poseTargets.get(idx);
+      if (pt) {
+        const k = 260 * (0.15 + 0.85 * this.muscleTension) * this.muscleStrength(node.boneId);
+        node.acc.addScaledVector(pt.clone().sub(node.pos), k);
+        node.acc.addScaledVector(node.vel, -1.8 * this.muscleTension); // muscle damping
+        // Direct muscle steering toward the target (pose authority):
+        // muscles move the limb, they don't just tug it.
+        node.vel.addScaledVector(pt.clone().sub(node.pos),
+          dt * 6 * (0.2 + 0.8 * this.muscleTension) * this.muscleStrength(node.boneId));
+      }
 
-      // MUSCLES (active-ragdoll pattern): the body protects itself while falling.
+      // MUSCLES (active-ragdoll pattern): the body protects itself.
       if (idx === 0) {
-        // Head protection: neck muscles hold the head on the spine axis,
-        // strength fades as the cervical bone takes damage.
         const chest = this.nodes[1].pos;
         const pelvis = this.nodes[2].pos;
         const axis = chest.clone().sub(pelvis).normalize();
-        const target = chest.clone().addScaledVector(axis, 0.42);
-        const pull = target.sub(node.pos).multiplyScalar(30 * this.muscleStrength('cervical') * (0.25 + 0.75 * this.muscleTension));
-        node.acc.add(pull);
+        const target = chest.clone().addScaledVector(axis, 0.40);
+        node.acc.addScaledVector(target.sub(node.pos),
+          42 * this.muscleStrength('cervical') * (0.25 + 0.75 * this.muscleTension));
       }
       if (idx === 4 || idx === 6) {
-        // Arm reach: while falling fast and close to the ground, hands reach
-        // down to break the fall — weaker as the arm bones take damage.
-        const fallSpeed = (node.prevPos.y - node.pos.y) / Math.max(dt, 0.001);
         const heightAboveGround = node.pos.y - terrainHeightFn(node.pos.x, node.pos.z);
-        if (fallSpeed > 2 && heightAboveGround < 2.4) {
-          node.acc.y -= 22 * this.muscleStrength(node.boneId) * (0.25 + 0.75 * this.muscleTension);
+        if (node.vel.y < -2 && heightAboveGround < 2.4 && this.currentPose === 'none') {
+          node.acc.y -= 20 * this.muscleStrength(node.boneId) * (0.25 + 0.75 * this.muscleTension);
         }
       }
 
-      const vel = node.pos.clone().sub(node.prevPos).multiplyScalar(0.985); // 0.985 air friction
+      node.vel.addScaledVector(node.acc, dt);
+      node.vel.multiplyScalar(Math.max(0, 1 - 0.12 * dt)); // light air drag
       node.prevPos.copy(node.pos);
-      node.pos.add(vel).addScaledVector(node.acc, dt * dt);
+      node.pos.addScaledVector(node.vel, dt);
       node.acc.set(0, 0, 0);
     });
 
-    // 2. Solve Constraints (Distance & Body Stiffness) - 5 iterations for stability
-    for (let iter = 0; iter < 5; iter++) {
+    // 2. Solve: rigid bone lengths + joint-limit ranges + collisions,
+    // iterated together so contact and skeleton agree (no jitter, no
+    // sinking, no stretch). PBD velocity update at the end.
+    const colliders = obstacleColliders as Collider[];
+    const impacts = new Map<number, number>();
+    for (let iter = 0; iter < 8; iter++) {
       this.constraints.forEach(c => {
         const nodeA = this.nodes[c.nodeA];
         const nodeB = this.nodes[c.nodeB];
         const delta = nodeB.pos.clone().sub(nodeA.pos);
         const dist = delta.length();
-        if (dist === 0) return;
-
-        // Target length can shift based on current pose (e.g. cannonball tucks limbs closer)
-        let targetLength = c.restLength;
-        if (this.currentPose === 'cannonball' || this.currentPose === 'tuck' || this.currentPose === 'praying_mantis') {
-          // Tucked / fetal
-          targetLength = c.restLength * 0.65;
-        } else if (this.currentPose === 'spread_eagle' || this.currentPose === 'starfish' || this.currentPose === 'layout' || this.currentPose === 'coffin' || this.currentPose === 'superman' || this.currentPose === 'daffy') {
-          targetLength = c.restLength * 1.15;
+        if (dist < 0.000001) return;
+        let target = c.restLength;
+        if (c.minLength !== undefined && c.maxLength !== undefined) {
+          if (dist >= c.minLength && dist <= c.maxLength) return; // inside joint limit
+          target = THREE.MathUtils.clamp(dist, c.minLength, c.maxLength);
         }
-
-        const diff = (dist - targetLength) / dist;
+        const diff = (dist - target) / dist;
         const totalMass = nodeA.mass + nodeB.mass;
-        // Muscle tone: a link between two healthy bones stays firm; a link
-        // touching a broken bone goes floppy (active-ragdoll muscle pattern).
-        const tone = (0.5 + 0.5 * Math.min(this.muscleStrength(nodeA.boneId), this.muscleStrength(nodeB.boneId))) * (0.35 + 0.65 * this.muscleTension);
-        const factorA = (nodeB.mass / totalMass) * c.stiffness * tone * 0.5;
-        const factorB = (nodeA.mass / totalMass) * c.stiffness * tone * 0.5;
-
-        nodeA.pos.addScaledVector(delta, diff * factorA);
-        nodeB.pos.addScaledVector(delta, -diff * factorB);
+        // Bone links are rigid regardless of muscle tone; broken bones
+        // soften only the soft stabilizers, never the bone length itself.
+        const soft = c.stiffness < 0.9
+          ? (0.45 + 0.55 * Math.min(this.muscleStrength(nodeA.boneId), this.muscleStrength(nodeB.boneId)))
+            * (0.4 + 0.6 * this.muscleTension)
+          : 1;
+        const wA = (nodeB.mass / totalMass) * c.stiffness * soft;
+        const wB = (nodeA.mass / totalMass) * c.stiffness * soft;
+        nodeA.pos.addScaledVector(delta, diff * wA);
+        nodeB.pos.addScaledVector(delta, -diff * wB);
       });
-
-      // 3. Collision with Terrain & Hard Surfaces
-      this.nodes.forEach(node => {
-        const groundY = terrainHeightFn(node.pos.x, node.pos.z);
-        if (node.pos.y - node.radius < groundY) {
-          const impactSpeed = (node.prevPos.y - node.pos.y) / dt;
-          node.pos.y = groundY + node.radius;
-
-          // Friction on contact with ground
-          const vx = (node.pos.x - node.prevPos.x) * 0.75;
-          const vz = (node.pos.z - node.prevPos.z) * 0.75;
-          node.prevPos.x = node.pos.x - vx;
-          node.prevPos.z = node.pos.z - vz;
-
-          // Check Bone Fracture Impulse
-          if (impactSpeed > 7.5) {
-            this.handleBoneImpact(node, impactSpeed);
-          }
-          node.isGrounded = true;
-        } else {
-          node.isGrounded = false;
-        }
-
-        // Collision with Obstacles & Destructibles
-        obstacleColliders.forEach(obs => {
-          if (obs.isBroken) return;
-          const dx = Math.abs(node.pos.x - obs.center.x);
-          const dy = Math.abs(node.pos.y - obs.center.y);
-          const dz = Math.abs(node.pos.z - obs.center.z);
-
-          const hx = obs.size.x / 2;
-          const hy = obs.size.y / 2;
-          const hz = obs.size.z / 2;
-
-          if (dx < hx + node.radius && dy < hy + node.radius && dz < hz + node.radius) {
-            // Impact!
-            const vel = node.pos.clone().sub(node.prevPos).divideScalar(dt);
-            const speed = vel.length();
-
-            // Destructible trigger (shatter glass, collapse scaffolding, blow barrel)
-            if (obs.type === 'destructible' && obs.onBreak) {
-              obs.onBreak();
-              this.scoreMultiplier += 0.5;
-              this.bailScore += 5000;
-            }
-
-            // Bounce impulse
-            node.pos.y = obs.center.y + hy + node.radius + 0.1;
-            node.prevPos.y = node.pos.y + 0.2;
-
-            if (speed > 8) {
-              this.handleBoneImpact(node, speed);
-            }
-          }
-        });
+      this.nodes.forEach((node, idx) => {
+        const imp = this.collideNode(node, terrainHeightFn, colliders);
+        if (imp > 0) impacts.set(idx, Math.max(impacts.get(idx) ?? 0, imp));
       });
     }
+    // PBD velocity update: velocity follows the solved positions, which is
+    // what makes resting contact stable instead of jittery.
+    this.nodes.forEach(node => {
+      node.vel.copy(node.pos).sub(node.prevPos).divideScalar(dt);
+      // Resting contact sleep: grounded slow nodes bleed velocity so the
+      // body settles dead instead of jittering on the floor.
+      if (node.isGrounded && node.vel.lengthSq() < 6.25) {
+        node.vel.multiplyScalar(Math.exp(-7 * dt));
+        if (node.vel.lengthSq() < 0.0025) node.vel.set(0, 0, 0);
+      }
+    });
+    // Bone impacts: once per node per 0.25 s, from true normal speed
+    impacts.forEach((speed, idx) => {
+      if (speed < 7.5) return;
+      const last = this.impactCooldown.get(idx) ?? -1;
+      if (this.simTime - last < 0.25) return;
+      this.impactCooldown.set(idx, this.simTime);
+      this.handleBoneImpact(this.nodes[idx], speed);
+    });
 
     // LEDGE HOLD: a grabbed hand stays pinned to its anchor while the body
     // hangs from it, until the hold timer runs out or the player releases.
@@ -891,12 +1099,13 @@ export class RagdollPhysics {
       const hn = this.nodes[this.ledgeHold.node];
       hn.pos.copy(this.ledgeHold.anchor);
       hn.prevPos.copy(this.ledgeHold.anchor);
+      hn.vel.set(0, 0, 0);
       if (this.ledgeHold.timeLeft <= 0) this.ledgeHold = null;
     }
 
     // Update center position for camera tracking
     this.characterPos.copy(this.nodes[1].pos);
-    const avgVel = this.nodes[1].pos.clone().sub(this.nodes[1].prevPos).divideScalar(dt);
+    const avgVel = this.nodes[1].vel.clone();
     this.characterVel.copy(avgVel);
 
     // Update flight distance & stats
@@ -907,9 +1116,7 @@ export class RagdollPhysics {
     // a lightly-hurt body (<= 2 broken bones) gets up on its own; a wrecked
     // body stays down for the count and the crash-results flow takes over.
     let avgNodeSpeed = 0;
-    this.nodes.forEach(n => {
-      avgNodeSpeed += n.pos.clone().sub(n.prevPos).length() / Math.max(dt, 0.001);
-    });
+    this.nodes.forEach(n => { avgNodeSpeed += n.vel.length(); });
     avgNodeSpeed /= this.nodes.length;
 
     if (this.bailTimer > 1.5 && avgNodeSpeed < 1.1) {
@@ -930,7 +1137,8 @@ export class RagdollPhysics {
   private beginGetUp(terrainHeightFn: (x: number, z: number) => number) {
     this.getUpFrom = this.nodes.map(n => n.pos.clone());
     const pelvis = this.nodes[2].pos;
-    this.getUpAnchor.set(pelvis.x, terrainHeightFn(pelvis.x, pelvis.z), pelvis.z);
+    const g = this.groundHeightAt(pelvis.x, pelvis.z, pelvis.y + 0.55, terrainHeightFn, this.lastColliders);
+    this.getUpAnchor.set(pelvis.x, g === -Infinity ? terrainHeightFn(pelvis.x, pelvis.z) : g, pelvis.z);
     // Face the way the torso is lying (chest -> pelvis horizontal direction)
     const chest = this.nodes[1].pos;
     const dx = pelvis.x - chest.x;
@@ -949,12 +1157,13 @@ export class RagdollPhysics {
     const rotMat = new THREE.Matrix4().makeRotationY(this.getUpHeading);
 
     this.nodes.forEach((n, i) => {
-      const offset = this.getInitialNodeOffset(n.name).clone().applyMatrix4(rotMat);
+      const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMat);
       // Mid-way crouch: compress the standing pose toward the ground halfway
       if (raw < 0.5) offset.y *= 0.45 + raw * 0.6;
       const target = this.getUpAnchor.clone().add(offset);
       n.pos.lerpVectors(this.getUpFrom[i], target, t);
       n.prevPos.copy(n.pos);
+      n.vel.set(0, 0, 0);
       n.acc.set(0, 0, 0);
     });
 
@@ -971,46 +1180,90 @@ export class RagdollPhysics {
     }
   }
 
-  private applyPoseForces(node: RagdollNode) {
-    if (this.currentPose === 'cannonball') {
-      // Pull hands and feet inwards toward pelvis
-      const center = this.nodes[2].pos;
-      const toCenter = center.clone().sub(node.pos).normalize().multiplyScalar(15);
-      node.acc.add(toCenter);
-    } else if (this.currentPose === 'spread_eagle') {
-      // Push limbs out laterally
-      if (node.name.includes('L Hand') || node.name.includes('L Foot')) {
-        node.acc.x -= 20;
-      } else if (node.name.includes('R Hand') || node.name.includes('R Foot')) {
-        node.acc.x += 20;
-      }
-    } else if (this.currentPose === 'torpedo') {
-      // Streamline limbs
-      if (node.name.includes('Hand')) {
-        node.acc.y -= 15;
-      }
-    } else if (this.currentPose === 'judo_kick') {
-      // Front dropkick
-      if (node.name.includes('R Foot')) {
-        node.acc.z -= 35;
-        node.acc.y += 18;
-      }
-    } else if (this.currentPose === 'daffy') {
-      // Legs split front/back along the travel axis
-      if (node.name.includes('L Foot')) node.acc.z += 22;
-      if (node.name.includes('R Foot')) node.acc.z -= 22;
-    } else if (this.currentPose === 'scarecrow') {
-      // Arms out, one knee up
-      if (node.name.includes('L Hand')) node.acc.x -= 16;
-      if (node.name.includes('R Hand')) node.acc.x += 16;
-      if (node.name.includes('R Knee') || node.name.includes('R Foot')) node.acc.y += 14;
-    } else if (this.currentPose === 'back_scratcher') {
-      // One hand reaches behind the head
-      if (node.name.includes('R Hand')) {
-        node.acc.y += 20;
-        node.acc.z += 10;
-      }
+  /**
+   * Hall of Meat pose targets in the torso frame (node index -> world
+   * target). Muscles spring limbs toward these; targets are clamped to
+   * anatomical reach from shoulder/hip so poses read big without ever
+   * stretching a bone. Switching pose mid-fall just retargets springs,
+   * so blending is inherent.
+   */
+  private poseTargetMap(): Map<number, THREE.Vector3> {
+    const out = new Map<number, THREE.Vector3>();
+    if (this.currentPose === 'none') return out;
+    const pelvis = this.nodes[2].pos, chest = this.nodes[1].pos, head = this.nodes[0].pos;
+    const up = chest.clone().sub(pelvis);
+    if (up.lengthSq() < 0.0001) up.set(0, 1, 0); else up.normalize();
+    let side = this.nodes[5].pos.clone().sub(this.nodes[3].pos);
+    side.addScaledVector(up, -side.dot(up));
+    if (side.lengthSq() < 0.001) side.set(1, 0, 0); else side.normalize();
+    const fwd = new THREE.Vector3().crossVectors(up, side).normalize();
+    const at = (su: number, ss: number, sf: number, base: THREE.Vector3 = pelvis) =>
+      base.clone().addScaledVector(up, su).addScaledVector(side, ss).addScaledVector(fwd, sf);
+    // node ids: 4 handL 6 handR 8 footL 10 footR 11 elbowL 12 elbowR 7 kneeL 9 kneeR 0 head
+    const P = (idx: number, v: THREE.Vector3) => out.set(idx, v);
+    switch (this.currentPose) {
+      case 'spread_eagle':
+        P(4, at(0.45, -0.85, 0)); P(6, at(0.45, 0.85, 0));
+        P(11, at(0.35, -0.55, -0.05)); P(12, at(0.35, 0.55, -0.05));
+        P(8, at(-0.85, -0.5, 0)); P(10, at(-0.85, 0.5, 0));
+        P(7, at(-0.45, -0.3, 0.05)); P(9, at(-0.45, 0.3, 0.05)); break;
+      case 'starfish':
+        P(4, at(0.8, -0.8, 0)); P(6, at(0.8, 0.8, 0));
+        P(8, at(-0.85, -0.65, 0)); P(10, at(-0.85, 0.65, 0)); break;
+      case 'cannonball':
+        P(4, this.nodes[7].pos.clone()); P(6, this.nodes[9].pos.clone());
+        P(8, at(-0.3, -0.16, 0.25)); P(10, at(-0.3, 0.16, 0.25));
+        P(0, at(0.35, 0, 0.3, chest)); break;
+      case 'tuck':
+        P(4, this.nodes[8].pos.clone()); P(6, this.nodes[10].pos.clone());
+        P(8, at(-0.25, -0.15, 0.3)); P(10, at(-0.25, 0.15, 0.3)); break;
+      case 'praying_mantis':
+        P(4, at(0.3, -0.1, 0.3, chest)); P(6, at(0.3, 0.1, 0.3, chest));
+        P(11, at(-0.05, -0.4, 0.1, chest)); P(12, at(-0.05, 0.4, 0.1, chest));
+        P(8, at(-0.3, -0.2, 0.3)); P(10, at(-0.3, 0.2, 0.3)); break;
+      case 'torpedo':
+        P(4, at(0.55, -0.08, 0, head)); P(6, at(0.55, 0.08, 0, head));
+        P(8, at(-0.9, -0.09, 0)); P(10, at(-0.9, 0.09, 0)); break;
+      case 'superman':
+        P(4, at(0.4, -0.2, 0.45, head)); P(6, at(0.4, 0.2, 0.45, head));
+        P(8, at(-0.9, -0.1, -0.05)); P(10, at(-0.9, 0.1, -0.05)); break;
+      case 'coffin':
+        P(4, at(0.25, 0.12, 0.25, chest)); P(6, at(0.25, -0.12, 0.25, chest));
+        P(8, at(-0.9, -0.09, 0)); P(10, at(-0.9, 0.09, 0)); break;
+      case 'judo_kick':
+        P(10, at(-0.1, 0.15, 0.85)); P(8, at(-0.7, -0.2, -0.25));
+        P(4, at(0.25, -0.45, 0.2, chest)); P(6, at(0.25, 0.45, 0.2, chest)); break;
+      case 'scarecrow':
+        P(4, at(0.35, -0.8, 0)); P(6, at(0.35, 0.8, 0));
+        P(10, at(-0.3, 0.2, 0.35)); P(8, at(-0.9, -0.15, 0)); break;
+      case 'back_scratcher':
+        P(6, at(0.15, 0.1, -0.3, head)); P(4, at(-0.2, -0.55, 0));
+        P(8, at(-0.9, -0.2, 0)); P(10, at(-0.9, 0.25, 0)); break;
+      case 'daffy':
+        P(8, at(-0.45, -0.1, 0.8)); P(10, at(-0.45, 0.1, -0.8));
+        P(4, at(0.25, -0.75, 0)); P(6, at(0.25, 0.75, 0)); break;
+      case 'layout':
+        P(4, at(0.3, -0.7, -0.25)); P(6, at(0.3, 0.7, -0.25));
+        P(8, at(-0.9, -0.09, -0.05)); P(10, at(-0.9, 0.09, -0.05)); break;
+      case 'flying_squirrel':
+        P(4, at(0.05, -0.85, 0)); P(6, at(0.05, 0.85, 0));
+        P(8, at(-0.85, -0.5, 0)); P(10, at(-0.85, 0.5, 0)); break;
+      case 'meat_hook':
+        P(6, at(0.5, 0.15, 0, head)); P(4, at(-0.3, -0.45, 0));
+        P(10, at(-0.4, 0.2, 0.3)); P(8, at(-0.85, -0.15, 0)); break;
     }
+    // Clamp targets to anatomical reach so muscles never fight the
+    // rigid bone constraints (that fight read as floppy oscillation).
+    const clampReach = (idx: number, anchor: THREE.Vector3, reach: number) => {
+      const t = out.get(idx); if (!t) return;
+      const d = t.clone().sub(anchor);
+      if (d.length() > reach) out.set(idx, anchor.clone().addScaledVector(d.normalize(), reach));
+    };
+    clampReach(4, this.nodes[3].pos, 0.52);
+    clampReach(6, this.nodes[5].pos, 0.52);
+    clampReach(8, pelvis, 0.88);
+    clampReach(10, pelvis, 0.88);
+    return out;
   }
 
   private handleBoneImpact(node: RagdollNode, speed: number) {
@@ -1140,7 +1393,7 @@ export class RagdollPhysics {
       case 'sideflip': {
         this.flipAxis = fwd.clone(); dir = -1;
         // lateral hop into the flip
-        this.nodes.forEach(n => { n.prevPos.addScaledVector(right, -0.09); });
+        this.nodes.forEach(n => { n.vel.addScaledVector(right, 2.2); });
         break;
       }
       case 'cork': this.flipAxis = right.clone().add(fwd).normalize(); dir = -1; break;
