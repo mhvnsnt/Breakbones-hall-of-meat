@@ -1,7 +1,10 @@
 export type VehicleType = 'foot' | 'skateboard' | 'bmx' | 'cart';
 
-/** The three playable modes (+ bikes as a locked future slot). */
-export type GameMode = 'skateboard' | 'foot' | 'vehicle';
+/** The four playable modes. Bikes unlocked 2026-12-12 (boss order: build now, own physics). */
+export type GameMode = 'skateboard' | 'foot' | 'vehicle' | 'bikes';
+
+/** Bike air grabs — one hand off / hand to seat / hand to tire. */
+export type BikeGrabType = 'none' | 'one_hand' | 'seat_grab' | 'tire_grab';
 
 export type RagdollPose =
   | 'none'
