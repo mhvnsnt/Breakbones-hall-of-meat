@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { VehicleType, RagdollPose } from '../types/game';
+import { VehicleType, RagdollPose, GrabType, GameMode } from '../types/game';
 import { 
   Zap, 
   RotateCcw, 
@@ -33,6 +33,14 @@ interface MobileHUDProps {
   isSlowMo: boolean;
   onToggleSlowMo: () => void;
   onMoveInput: (x: number, y: number) => void;
+  grab: GrabType;
+  onSetGrab: (g: GrabType) => void;
+  muscleTension: number;
+  onSetMuscleTension: (t: number) => void;
+  onFlip: (kind: string) => void;
+  onTaunt: () => void;
+  onLedgeGrab: () => void;
+  gameMode: GameMode;
 }
 
 export const MobileHUD: React.FC<MobileHUDProps> = ({
@@ -53,6 +61,14 @@ export const MobileHUD: React.FC<MobileHUDProps> = ({
   isSlowMo,
   onToggleSlowMo,
   onMoveInput,
+  grab,
+  onSetGrab,
+  muscleTension,
+  onSetMuscleTension,
+  onFlip,
+  onTaunt,
+  onLedgeGrab,
+  gameMode,
 }) => {
   const [isSprinting, setIsSprinting] = useState(false);
   const joystickRef = useRef<HTMLDivElement>(null);
@@ -113,12 +129,39 @@ export const MobileHUD: React.FC<MobileHUDProps> = ({
   };
 
   const poses: { id: RagdollPose; label: string; icon: string }[] = [
-    { id: 'cannonball', label: 'Cannonball', icon: '💣' },
     { id: 'spread_eagle', label: 'Spread Eagle', icon: '🦅' },
-    { id: 'torpedo', label: 'Torpedo', icon: '🚀' },
+    { id: 'cannonball', label: 'Cannonball', icon: '💣' },
     { id: 'judo_kick', label: 'Judo Kick', icon: '🥋' },
+    { id: 'torpedo', label: 'Torpedo', icon: '🚀' },
+    { id: 'coffin', label: 'Coffin', icon: '⚰️' },
+    { id: 'superman', label: 'Superman', icon: '🦸' },
+    { id: 'starfish', label: 'Starfish', icon: '⭐' },
+    { id: 'tuck', label: 'Tuck', icon: '🥐' },
+    { id: 'scarecrow', label: 'Scarecrow', icon: '🌾' },
+    { id: 'back_scratcher', label: 'Back Scratcher', icon: '🤚' },
+    { id: 'daffy', label: 'Daffy', icon: '🦆' },
+    { id: 'praying_mantis', label: 'Mantis', icon: '🙏' },
+    { id: 'layout', label: 'Layout', icon: '🌙' },
     { id: 'flying_squirrel', label: 'Squirrel', icon: '🐿️' },
     { id: 'meat_hook', label: 'Meat Hook', icon: '🪝' },
+  ];
+
+  const grabs: { id: GrabType; label: string }[] = [
+    { id: 'indy', label: 'Indy' },
+    { id: 'melon', label: 'Melon' },
+    { id: 'method', label: 'Method' },
+    { id: 'stalefish', label: 'Stalefish' },
+    { id: 'tail_grab', label: 'Tail Grab' },
+    { id: 'nose_grab', label: 'Nose Grab' },
+  ];
+
+  const flips: { kind: string; label: string }[] = [
+    { kind: 'frontflip', label: 'Frontflip' },
+    { kind: 'backflip', label: 'Backflip' },
+    { kind: 'sideflip', label: 'Sideflip' },
+    { kind: 'barrel_roll', label: 'Barrel Roll' },
+    { kind: 'cork', label: 'Cork' },
+    { kind: 'diveroll', label: 'Dive Roll' },
   ];
 
   return (
@@ -192,26 +235,95 @@ export const MobileHUD: React.FC<MobileHUDProps> = ({
         </div>
       </div>
 
-      {/* Mid-Screen: Hall of Meat Airborne Pose Selector (Appears during Bail / Airtime) */}
+      {/* Mid-Screen: Hall of Meat Moves Deck (Appears during Bail / Airtime) */}
       {isBailed && (
-        <div className="pointer-events-auto self-center bg-black/75 backdrop-blur-md border border-rose-500/50 rounded-2xl p-2 flex items-center gap-1.5 max-w-[95vw] overflow-x-auto shadow-2xl animate-in slide-in-from-bottom duration-200">
-          <div className="px-2 text-[10px] font-black uppercase text-rose-400 font-mono flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Poses:
+        <div className="pointer-events-auto self-center flex flex-col items-center gap-1.5 max-w-[97vw]">
+          <div className="bg-black/75 backdrop-blur-md border border-rose-500/50 rounded-2xl p-2 flex items-center gap-1.5 max-w-[97vw] overflow-x-auto shadow-2xl animate-in slide-in-from-bottom duration-200">
+            <div className="px-2 text-[10px] font-black uppercase text-rose-400 font-mono flex items-center gap-1 whitespace-nowrap">
+              <Sparkles className="w-3 h-3" /> Poses:
+            </div>
+            {poses.map(p => (
+              <button
+                key={p.id}
+                onClick={() => onSetPose(currentPose === p.id ? 'none' : p.id)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
+                  currentPose === p.id
+                    ? 'bg-rose-600 text-white shadow-md shadow-rose-900/60 scale-105'
+                    : 'bg-zinc-900/80 text-zinc-300 hover:bg-zinc-800'
+                }`}
+              >
+                <span>{p.icon}</span>
+                <span>{p.label}</span>
+              </button>
+            ))}
           </div>
-          {poses.map(p => (
+          <div className="bg-black/75 backdrop-blur-md border border-cyan-500/40 rounded-2xl p-2 flex items-center gap-1.5 max-w-[97vw] overflow-x-auto shadow-2xl">
+            <div className="px-2 text-[10px] font-black uppercase text-cyan-300 font-mono whitespace-nowrap">Flips:</div>
+            {flips.map(f => (
+              <button
+                key={f.kind}
+                onClick={() => onFlip(f.kind)}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-zinc-900/80 text-zinc-200 hover:bg-zinc-800 transition-all active:scale-95 whitespace-nowrap"
+              >
+                {f.label}
+              </button>
+            ))}
             <button
-              key={p.id}
-              onClick={() => onSetPose(p.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
-                currentPose === p.id
-                  ? 'bg-rose-600 text-white shadow-md shadow-rose-900/60 scale-105'
-                  : 'bg-zinc-900/80 text-zinc-300 hover:bg-zinc-800'
-              }`}
+              onClick={onLedgeGrab}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-black transition-all active:scale-95 whitespace-nowrap"
             >
-              <span>{p.icon}</span>
-              <span>{p.label}</span>
+              🧗 Grab Ledge
             </button>
-          ))}
+            <div className="flex items-center gap-1.5 px-2 whitespace-nowrap">
+              <span className="text-[10px] font-mono uppercase text-zinc-400">Limp</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={muscleTension}
+                onChange={e => onSetMuscleTension(parseFloat(e.target.value))}
+                className="w-24 accent-rose-500"
+              />
+              <span className="text-[10px] font-mono uppercase text-zinc-400">Stiff</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Ground Moves Deck: taunt, gainer, skate grabs */}
+      {!isBailed && (
+        <div className="pointer-events-auto self-center flex items-center gap-1.5 max-w-[97vw] overflow-x-auto">
+          <button
+            onClick={onTaunt}
+            className="px-3 py-2 rounded-xl text-xs font-black bg-amber-500 text-black shadow-lg transition-all active:scale-95 whitespace-nowrap"
+          >
+            🙌 Taunt
+          </button>
+          {gameMode !== 'vehicle' && (
+            <button
+              onClick={() => onFlip('gainer')}
+              className="px-3 py-2 rounded-xl text-xs font-black bg-cyan-600 text-white shadow-lg transition-all active:scale-95 whitespace-nowrap"
+            >
+              🤸 Gainer
+            </button>
+          )}
+          {vehicle === 'skateboard' && (
+            <>
+              <div className="px-1 text-[10px] font-black uppercase text-zinc-300 font-mono whitespace-nowrap">Grabs:</div>
+              {grabs.map(g => (
+                <button
+                  key={g.id}
+                  onClick={() => onSetGrab(grab === g.id ? 'none' : g.id)}
+                  className={`px-2.5 py-2 rounded-xl text-xs font-bold transition-all active:scale-95 whitespace-nowrap ${
+                    grab === g.id ? 'bg-emerald-500 text-black' : 'bg-zinc-900/85 text-zinc-200 hover:bg-zinc-800'
+                  }`}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </>
+          )}
         </div>
       )}
 
