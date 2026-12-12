@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { RagdollPhysics } from '../physics/ragdoll';
 import { StuntWorld, STUNT_SPOTS } from '../game/stuntWorld';
 import { DestructiblesManager } from '../physics/destructibles';
-import { VehicleType, RagdollPose, StuntSpot, Challenge } from '../types/game';
+import { VehicleType, RagdollPose, StuntSpot, Challenge, GrabType } from '../types/game';
+import { CharacterModel, CHARACTERS } from '../character/characterModel';
 import { soundEngine } from '../audio/soundEngine';
 
 interface GameCanvasProps {
@@ -24,6 +25,14 @@ interface GameCanvasProps {
     rotations: number;
   }) => void;
   onBoneImpact: (boneName: string, bill: number) => void;
+  onCrashSettled: () => void;
+  characterId: string;
+  grab: GrabType;
+  tint: string | null;
+  muscleTension: number;
+  flipSignal: { kind: string; n: number };
+  tauntSignal: { n: number };
+  ledgeSignal: { n: number };
   ragdollRef: React.MutableRefObject<RagdollPhysics | null>;
   activeSpot: StuntSpot;
   virtualInput: { x: number; y: number; jump: boolean; sprint: boolean };
@@ -38,10 +47,36 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   onPoseChange,
   onStatsUpdate,
   onBoneImpact,
+  onCrashSettled,
+  characterId,
+  grab,
+  tint,
+  muscleTension,
+  flipSignal,
+  tauntSignal,
+  ledgeSignal,
   ragdollRef,
   activeSpot,
   virtualInput,
 }) => {
+  // Live prop refs: the animation loop is created once, so it must read the
+  // CURRENT props through refs — reading the props directly in the loop kept
+  // the first-render values forever, which made the slow-mo toggle, vehicle
+  // switcher, pose buttons and mobile joystick silently dead.
+  const slowMoRef = useRef(isSlowMo); slowMoRef.current = isSlowMo;
+  const vehicleRef = useRef(vehicle); vehicleRef.current = vehicle;
+  const poseRef = useRef(currentPose); poseRef.current = currentPose;
+  const virtualInputRef = useRef(virtualInput); virtualInputRef.current = virtualInput;
+  const bailedPropRef = useRef(isBailed); bailedPropRef.current = isBailed;
+  const crashSettledRef = useRef(onCrashSettled); crashSettledRef.current = onCrashSettled;
+  const grabRef = useRef(grab); grabRef.current = grab;
+  const flipSignalRef = useRef(flipSignal); flipSignalRef.current = flipSignal;
+  const tauntSignalRef = useRef(tauntSignal); tauntSignalRef.current = tauntSignal;
+  const ledgeSignalRef = useRef(ledgeSignal); ledgeSignalRef.current = ledgeSignal;
+  const tensionRef = useRef(muscleTension); tensionRef.current = muscleTension;
+  const characterRef = useRef<CharacterModel | null>(null);
+  const tintRef = useRef(tint); tintRef.current = tint;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<StuntWorld | null>(null);
   const destructiblesRef = useRef<DestructiblesManager | null>(null);
@@ -49,8 +84,35 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   // Keyboard input state
   const keysRef = useRef<{ [key: string]: boolean }>({});
   const cameraAngleRef = useRef({ theta: 0, phi: 0.35, distance: 7 });
+  const ledgeKeyRef = useRef(false);
   const isPointerDownRef = useRef(false);
   const prevPointerRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const def = CHARACTERS.find(c => c.id === characterId) ?? CHARACTERS[0];
+    if (characterRef.current && characterRef.current.group.parent) {
+      characterRef.current.group.parent.remove(characterRef.current.group);
+    }
+    const model = new CharacterModel();
+    characterRef.current = model;
+    let cancelled = false;
+    model.load(def).then(() => {
+      if (cancelled) return;
+      if (model.ready) {
+        model.setTint(tintRef.current);
+        if (ragdollRef.current) ragdollRef.current.setDummyVisible(false);
+        (window as any).__bb = { driver: model, ragdoll: ragdollRef.current };
+      }
+    });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [characterId]);
+
+  useEffect(() => {
+    if (characterRef.current && characterRef.current.ready) {
+      characterRef.current.setTint(tint);
+    }
+  }, [tint]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -83,6 +145,18 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const ragdoll = new RagdollPhysics();
     ragdollRef.current = ragdoll;
     scene.add(ragdoll.meshGroup);
+
+    // The real character model (loaded by the effect above) joins this scene;
+    // poll briefly because the load is async and may finish after this setup.
+    const attachTimer = setInterval(() => {
+      const m = characterRef.current;
+      if (m && m.ready && !m.group.parent) {
+        scene.add(m.group);
+        ragdoll.setDummyVisible(false);
+        clearInterval(attachTimer);
+      }
+    }, 250);
+    setTimeout(() => clearInterval(attachTimer), 20000);
 
     // Initial Spawn
     const spawnVec = new THREE.Vector3(...activeSpot.spawnPosition);
@@ -143,7 +217,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         onBailChange(false);
       }
 
-      // 1-6 for Mid-Air Poses
+      // 1-0 for Mid-Air Poses
       if (ragdoll.isBailed) {
         if (e.code === 'Digit1') onPoseChange('cannonball');
         if (e.code === 'Digit2') onPoseChange('spread_eagle');
@@ -151,7 +225,20 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         if (e.code === 'Digit4') onPoseChange('judo_kick');
         if (e.code === 'Digit5') onPoseChange('flying_squirrel');
         if (e.code === 'Digit6') onPoseChange('meat_hook');
+        if (e.code === 'Digit7') onPoseChange('coffin');
+        if (e.code === 'Digit8') onPoseChange('superman');
+        if (e.code === 'Digit9') onPoseChange('starfish');
+        if (e.code === 'Digit0') onPoseChange('tuck');
       }
+
+      // Flips & parkour moves
+      if (e.code === 'KeyF') ragdoll.startFlip('frontflip');
+      if (e.code === 'KeyV') ragdoll.startFlip('backflip');
+      if (e.code === 'KeyC') ragdoll.startFlip('barrel_roll');
+      if (e.code === 'KeyX') ragdoll.startFlip('cork');
+      if (e.code === 'KeyG') { if (ragdoll.isBailed) ragdoll.startDiveRoll(); else ragdoll.startGainer(); }
+      if (e.code === 'KeyH') ledgeKeyRef.current = true;
+      if (e.code === 'KeyT' && characterRef.current) characterRef.current.startTaunt();
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
@@ -202,6 +289,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let animId: number;
     let lastTime = performance.now();
     let prevBrokenCount = 0;
+    let prevSlowMoBursts = 0;
+    let slowMoUntil = 0;
+    let resultsFired = false;
+    let lastFlipN = 0;
+    let lastTauntN = 0;
+    let lastLedgeN = 0;
 
     const animate = (time: number) => {
       animId = requestAnimationFrame(animate);
@@ -209,23 +302,55 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const rawDt = (time - lastTime) / 1000;
       lastTime = time;
 
-      // Bullet Time / Slow Mo
-      const dt = isSlowMo ? rawDt * 0.25 : Math.min(rawDt, 0.05);
+      // Bullet Time: manual toggle (0.25x) OR an automatic burst on every
+      // bone break (Hall of Meat style — the big hit hangs in the air).
+      if (ragdoll.slowMoBursts > prevSlowMoBursts) {
+        prevSlowMoBursts = ragdoll.slowMoBursts;
+        slowMoUntil = time + 1100;
+      }
+      const inBurst = time < slowMoUntil;
+      const dtScale = slowMoRef.current ? 0.25 : inBurst ? 0.22 : 1;
+      const dt = Math.min(rawDt, 0.05) * dtScale;
 
       // Collect Input (Keyboard + Mobile Virtual Joystick)
-      let inputX = virtualInput.x;
-      let inputY = virtualInput.y;
-      let jump = virtualInput.jump || keysRef.current['Space'] || false;
-      let sprint = virtualInput.sprint || keysRef.current['ShiftLeft'] || false;
+      const vi = virtualInputRef.current;
+      let inputX = vi.x;
+      let inputY = vi.y;
+      let jump = vi.jump || keysRef.current['Space'] || false;
+      let sprint = vi.sprint || keysRef.current['ShiftLeft'] || false;
 
       if (keysRef.current['KeyA'] || keysRef.current['ArrowLeft']) inputX -= 1;
       if (keysRef.current['KeyD'] || keysRef.current['ArrowRight']) inputX += 1;
       if (keysRef.current['KeyW'] || keysRef.current['ArrowUp']) inputY += 1;
       if (keysRef.current['KeyS'] || keysRef.current['ArrowDown']) inputY -= 1;
+      let inputYaw = 0;
+      if (keysRef.current['KeyQ']) inputYaw += 1;
+      if (keysRef.current['KeyE']) inputYaw -= 1;
 
-      // Sync vehicle & pose props to ragdoll
-      ragdoll.setVehicle(vehicle);
-      ragdoll.setPose(currentPose);
+      // Player muscle-tension (limp <-> stiff) feeds the active ragdoll
+      ragdoll.muscleTension = tensionRef.current;
+
+      // HUD move signals (flips / taunt / ledge grab), fired once per tap
+      if (flipSignalRef.current.n !== lastFlipN) {
+        lastFlipN = flipSignalRef.current.n;
+        const kind = flipSignalRef.current.kind;
+        if (kind === 'gainer') ragdoll.startGainer();
+        else if (kind === 'diveroll') ragdoll.startDiveRoll();
+        else if (kind) ragdoll.startFlip(kind as never);
+      }
+      if (tauntSignalRef.current.n !== lastTauntN) {
+        lastTauntN = tauntSignalRef.current.n;
+        if (characterRef.current) characterRef.current.startTaunt();
+      }
+      if (ledgeSignalRef.current.n !== lastLedgeN || ledgeKeyRef.current) {
+        lastLedgeN = ledgeSignalRef.current.n;
+        ledgeKeyRef.current = false;
+        ragdoll.tryLedgeGrab([...world.colliders, ...destructibles.objects.map(o => o.collider)]);
+      }
+
+      // Sync vehicle & pose props to ragdoll (via live refs — see top)
+      ragdoll.setVehicle(vehicleRef.current);
+      ragdoll.setPose(poseRef.current);
 
       // Combine world colliders and destructible colliders
       const allColliders = [
@@ -236,10 +361,19 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // Update Ragdoll Physics
       ragdoll.update(
         dt,
-        { x: inputX, y: inputY, jump, sprint },
+        { x: inputX, y: inputY, jump, sprint, yaw: inputYaw },
         (x, z) => world.getTerrainHeight(x, z),
         allColliders
       );
+
+      // Drive the real GLB character from the physics body
+      if (characterRef.current && characterRef.current.ready) {
+        if (!characterRef.current.group.parent) {
+          scene.add(characterRef.current.group);
+          ragdoll.setDummyVisible(false);
+        }
+        characterRef.current.drive(ragdoll, poseRef.current, grabRef.current, dt, time / 1000);
+      }
 
       // Update Destructibles & Traffic
       destructibles.update(dt);
@@ -260,8 +394,25 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       }
 
       // Check if ragdoll bailed automatically on hard impact
-      if (ragdoll.isBailed && !isBailed) {
+      if (ragdoll.isBailed && !bailedPropRef.current) {
         onBailChange(true);
+      }
+
+      // Get-up completed by the active-ragdoll layer: back to standing play
+      if (ragdoll.justStoodUp) {
+        ragdoll.justStoodUp = false;
+        resultsFired = false;
+        onBailChange(false);
+      }
+
+      // Crash over and the body is down for the count: open the results /
+      // hospital-bill screen once per bail (retry = Respawn in that screen)
+      if (ragdoll.isDownForCount && !resultsFired) {
+        resultsFired = true;
+        crashSettledRef.current();
+      }
+      if (!ragdoll.isBailed) {
+        resultsFired = false;
       }
 
       // Send telemetry stats up to React HUD
@@ -310,7 +461,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const camY = targetPos.y + dist * Math.cos(phi);
       const camZ = targetPos.z + dist * Math.sin(phi) * Math.cos(theta);
 
-      camera.position.lerp(new THREE.Vector3(camX, Math.max(0.6, camY), camZ), 0.12);
+      const camFloor = world.getTerrainHeight(camX, camZ) + 0.8;
+      camera.position.lerp(new THREE.Vector3(camX, Math.max(0.6, camY, camFloor), camZ), 0.12);
       camera.lookAt(targetPos);
 
       // Render Scene

@@ -12,7 +12,8 @@ import { LocationSelector } from './components/LocationSelector';
 import { ChallengesModal } from './components/ChallengesModal';
 import { RagdollPhysics } from './physics/ragdoll';
 import { STUNT_SPOTS } from './game/stuntWorld';
-import { VehicleType, RagdollPose, StuntSpot, Challenge } from './types/game';
+import { VehicleType, RagdollPose, StuntSpot, Challenge, GameMode, GrabType } from './types/game';
+import { CHARACTERS } from './character/characterModel';
 import { soundEngine } from './audio/soundEngine';
 import { 
   Flame, 
@@ -75,6 +76,36 @@ const INITIAL_CHALLENGES: Challenge[] = [
 
 export default function App() {
   const [vehicle, setVehicle] = useState<VehicleType>('skateboard');
+
+  // Start-screen / mode / character state
+  const [showStart, setShowStart] = useState<boolean>(true);
+  const [gameMode, setGameMode] = useState<GameMode>('skateboard');
+  const [characterId, setCharacterId] = useState<string>('laura');
+  const [grab, setGrab] = useState<GrabType>('none');
+  const [tint, setTint] = useState<string | null>(null);
+  const [muscleTension, setMuscleTension] = useState<number>(0.7);
+  const [flipSignal, setFlipSignal] = useState<{ kind: string; n: number }>({ kind: '', n: 0 });
+  const [tauntSignal, setTauntSignal] = useState<{ n: number }>({ n: 0 });
+  const [ledgeSignal, setLedgeSignal] = useState<{ n: number }>({ n: 0 });
+
+  const fireFlip = (kind: string) => setFlipSignal(prev => ({ kind, n: prev.n + 1 }));
+  const fireTaunt = () => setTauntSignal(prev => ({ n: prev.n + 1 }));
+  const fireLedge = () => setLedgeSignal(prev => ({ n: prev.n + 1 }));
+
+  const selectMode = (m: GameMode) => {
+    setGameMode(m);
+    setVehicle(m === 'skateboard' ? 'skateboard' : m === 'foot' ? 'foot' : 'cart');
+  };
+
+  // Muscle tension keys: - / =
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'Minus') setMuscleTension(t => Math.max(0, +(t - 0.1).toFixed(2)));
+      if (e.code === 'Equal') setMuscleTension(t => Math.min(1, +(t + 0.1).toFixed(2)));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [currentPose, setCurrentPose] = useState<RagdollPose>('none');
   const [isBailed, setIsBailed] = useState<boolean>(false);
   const [isSlowMo, setIsSlowMo] = useState<boolean>(false);
@@ -292,6 +323,14 @@ export default function App() {
         onPoseChange={setCurrentPose}
         onStatsUpdate={setStats}
         onBoneImpact={handleBoneImpact}
+        onCrashSettled={() => setShowXRay(true)}
+        characterId={characterId}
+        grab={grab}
+        tint={tint}
+        muscleTension={muscleTension}
+        flipSignal={flipSignal}
+        tauntSignal={tauntSignal}
+        ledgeSignal={ledgeSignal}
         ragdollRef={ragdollRef}
         activeSpot={activeSpot}
         virtualInput={virtualInput}
@@ -319,6 +358,14 @@ export default function App() {
         isSlowMo={isSlowMo}
         onToggleSlowMo={() => setIsSlowMo(!isSlowMo)}
         onMoveInput={(x, y) => setVirtualInput(prev => ({ ...prev, x, y }))}
+        grab={grab}
+        onSetGrab={setGrab}
+        muscleTension={muscleTension}
+        onSetMuscleTension={setMuscleTension}
+        onFlip={fireFlip}
+        onTaunt={fireTaunt}
+        onLedgeGrab={fireLedge}
+        gameMode={gameMode}
       />
 
       {/* 5. Modals */}
@@ -332,6 +379,10 @@ export default function App() {
           flightDistance={stats.flightDist}
           onClose={() => setShowXRay(false)}
           onRespawn={handleRespawn}
+          onCelebrate={() => {
+            confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
+            fireTaunt();
+          }}
         />
       )}
 
@@ -407,6 +458,120 @@ export default function App() {
             >
               Ready to Break Bones
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* START SCREEN — mode, character, spot (2K creation-suite layout spirit) */}
+      {showStart && (
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-zinc-950/92 backdrop-blur-md text-white select-none">
+          <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+            <div className="text-center space-y-1">
+              <div className="text-3xl md:text-4xl font-black tracking-tight">
+                BREAKBONES <span className="text-rose-500">HALL OF MEAT</span>
+              </div>
+              <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
+                A skate host (Waxline-style) + the Hall of Meat crash layer
+              </div>
+            </div>
+
+            {/* 1. MODE */}
+            <section>
+              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">1 · Pick your mode</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                {(
+                  [
+                    { id: 'skateboard', label: '🛹 Skateboard', sub: 'Ride the spot, grabs + tricks, then BAIL on purpose' },
+                    { id: 'foot', label: '🏃 On Foot', sub: 'Parkour: vaults, flips, dive rolls, big launches' },
+                    { id: 'vehicle', label: '🚗 Vehicle', sub: 'Drive, bail out at speed, windshield ejections' },
+                  ] as { id: GameMode; label: string; sub: string }[]
+                ).map(m => (
+                  <button
+                    key={m.id}
+                    onClick={() => selectMode(m.id)}
+                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
+                      gameMode === m.id ? 'bg-rose-600 border-rose-300' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
+                    }`}
+                  >
+                    <div className="font-black text-sm">{m.label}</div>
+                    <div className="text-[11px] text-zinc-300 mt-1 leading-snug">{m.sub}</div>
+                  </button>
+                ))}
+                <div className="text-left p-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 opacity-50">
+                  <div className="font-black text-sm">🏍️ Bikes</div>
+                  <div className="text-[11px] text-zinc-400 mt-1 leading-snug">BMX / motorbike — coming soon (locked)</div>
+                </div>
+              </div>
+            </section>
+
+            {/* 2. CHARACTER */}
+            <section>
+              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">2 · Pick your meat</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {CHARACTERS.map(c => (
+                  <button
+                    key={c.id}
+                    onClick={() => setCharacterId(c.id)}
+                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
+                      characterId === c.id ? 'bg-cyan-600 border-cyan-300' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
+                    }`}
+                  >
+                    <div className="font-black text-sm">{c.name}</div>
+                    <div className="text-[11px] font-bold text-zinc-200">{c.team}</div>
+                    <div className="text-[11px] text-zinc-400 mt-1">{c.note}</div>
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2 mt-3">
+                <span className="text-[11px] font-mono uppercase text-zinc-400">Outfit tint</span>
+                {[
+                  { label: 'Original', hex: null },
+                  { label: 'Rose', hex: '#e11d48' },
+                  { label: 'Sky', hex: '#38bdf8' },
+                  { label: 'Gold', hex: '#f59e0b' },
+                  { label: 'Violet', hex: '#8b5cf6' },
+                ].map(t => (
+                  <button
+                    key={t.label}
+                    onClick={() => setTint(t.hex)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all active:scale-95 ${
+                      tint === t.hex ? 'bg-white text-black border-white' : 'bg-zinc-900 border-zinc-700 text-zinc-300'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* 3. SPOT */}
+            <section>
+              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">3 · Pick your spot</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                {STUNT_SPOTS.map(spot => (
+                  <button
+                    key={spot.id}
+                    onClick={() => { setActiveSpot(spot); setIsBailed(false); }}
+                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
+                      activeSpot.id === spot.id ? 'bg-amber-500 text-black border-amber-200' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
+                    }`}
+                  >
+                    <div className="font-black text-sm">{spot.name} <span className="text-[10px] font-mono opacity-70">{spot.difficulty} · {spot.heightMeters}m</span></div>
+                    <div className={`text-[11px] mt-0.5 ${activeSpot.id === spot.id ? 'text-zinc-800' : 'text-zinc-400'}`}>{spot.tagline}</div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <button
+              onClick={() => { setShowStart(false); handleRespawn(); }}
+              className="w-full py-4 bg-rose-600 hover:bg-rose-500 rounded-2xl font-black text-lg tracking-widest uppercase shadow-xl shadow-rose-950/60 active:scale-[0.98] transition-all"
+            >
+              Drop In 🤘
+            </button>
+            <div className="text-center text-[11px] text-zinc-500 font-mono pb-4">
+              WASD drive · B bail · 1-0 poses · F/V/C/X flips · Q/E twist · H grab ledge · -/= muscle tension
+            </div>
           </div>
         </div>
       )}

@@ -11,6 +11,7 @@ interface XRayDamageViewerProps {
   flightDistance: number;
   onClose: () => void;
   onRespawn: () => void;
+  onCelebrate?: () => void;
 }
 
 export const XRayDamageViewer: React.FC<XRayDamageViewerProps> = ({
@@ -22,6 +23,7 @@ export const XRayDamageViewer: React.FC<XRayDamageViewerProps> = ({
   flightDistance,
   onClose,
   onRespawn,
+  onCelebrate,
 }) => {
   const [selectedBoneId, setSelectedBoneId] = useState<string | null>(null);
 
@@ -413,6 +415,14 @@ export const XRayDamageViewer: React.FC<XRayDamageViewerProps> = ({
                 <RefreshCw className="w-4 h-4" />
                 Respawn & Drop Again
               </button>
+              {onCelebrate && (
+                <button
+                  onClick={onCelebrate}
+                  className="py-3 px-5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-black font-bold rounded-xl transition-all"
+                >
+                  🎉 Celebrate
+                </button>
+              )}
               <button
                 onClick={onClose}
                 className="py-3 px-5 bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 font-semibold rounded-xl transition-all"

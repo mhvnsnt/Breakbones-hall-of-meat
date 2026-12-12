@@ -54,8 +54,37 @@ export const STUNT_SPOTS: StuntSpot[] = [
   },
 ];
 
+function makeNoiseTexture(base: string, fleck: string, size = 256, flecks = 2600, grid = 0): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = base; ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < flecks; i++) {
+    ctx.fillStyle = fleck;
+    ctx.globalAlpha = 0.05 + Math.random() * 0.16;
+    const w = 1 + Math.random() * 3;
+    ctx.fillRect(Math.random() * size, Math.random() * size, w, w);
+  }
+  ctx.globalAlpha = 1;
+  if (grid > 0) { // expansion-joint lines for concrete slabs
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= grid; i++) {
+      ctx.beginPath(); ctx.moveTo((size / grid) * i, 0); ctx.lineTo((size / grid) * i, size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, (size / grid) * i); ctx.lineTo(size, (size / grid) * i); ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export class StuntWorld {
   public scene: THREE.Scene;
+  private asphaltTex: THREE.CanvasTexture;
+  private concreteTex: THREE.CanvasTexture;
   public colliders: Array<{
     type: 'box' | 'cylinder' | 'ramp' | 'destructible';
     center: THREE.Vector3;
@@ -66,6 +95,11 @@ export class StuntWorld {
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
+    // Procedural CC0-style textures (generated in code — no external assets)
+    this.asphaltTex = makeNoiseTexture('#232a35', '#9fb4c8', 256, 3200);
+    this.asphaltTex.repeat.set(24, 24);
+    this.concreteTex = makeNoiseTexture('#8d99a6', '#e8eef4', 256, 1600, 2);
+    this.concreteTex.repeat.set(6, 6);
     this.setupLighting();
     this.setupAtmosphere();
     this.buildTerrain();
@@ -144,9 +178,10 @@ export class StuntWorld {
     groundGeom.rotateX(-Math.PI / 2);
 
     const groundMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b, // Deep asphalt slate
-      roughness: 0.85,
-      metalness: 0.1,
+      color: 0xb8c4d4, // multiplied by the asphalt texture
+      map: this.asphaltTex,
+      roughness: 0.9,
+      metalness: 0.05,
     });
 
     const ground = new THREE.Mesh(groundGeom, groundMat);
@@ -191,9 +226,10 @@ export class StuntWorld {
     // 55m high curved concrete dam spillway (at x: -60 to -20, z: -40 to 10)
     const damGroup = new THREE.Group();
     const concreteMat = new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      roughness: 0.7,
-      metalness: 0.1,
+      color: 0xd7dee6,
+      map: this.concreteTex,
+      roughness: 0.75,
+      metalness: 0.05,
     });
 
     // The high platform
@@ -301,7 +337,7 @@ export class StuntWorld {
   private buildElToroStairs() {
     // 50-stair set at x: 28, z: 0
     const stairsGroup = new THREE.Group();
-    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 });
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0xd7dee6, map: this.concreteTex, roughness: 0.8 });
     const railMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.9, roughness: 0.2 });
 
     const totalSteps = 24;
@@ -400,6 +436,24 @@ export class StuntWorld {
     pyramid.castShadow = true;
     plazaGroup.add(pyramid);
     this.colliders.push({ type: 'box', center: new THREE.Vector3(0, 0.9, 18), size: new THREE.Vector3(4, 1.8, 4) });
+
+    // Long grind ledge / manual pad (also vaultable on foot)
+    const ledge = new THREE.Mesh(new THREE.BoxGeometry(9, 0.9, 1.4), ledgeMat);
+    ledge.position.set(-6, 0.45, 12);
+    ledge.castShadow = true;
+    ledge.receiveShadow = true;
+    plazaGroup.add(ledge);
+    this.colliders.push({ type: 'box', center: new THREE.Vector3(-6, 0.45, 12), size: new THREE.Vector3(9, 0.9, 1.4) });
+
+    // Traffic cones (visual dressing)
+    const coneMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.6 });
+    const coneGeom = new THREE.ConeGeometry(0.32, 0.75, 10);
+    [[6, 14], [10, 22], [-12, 30], [16, 8], [-20, 6]].forEach(([cx, cz]) => {
+      const cone = new THREE.Mesh(coneGeom, coneMat);
+      cone.position.set(cx, 0.38, cz);
+      cone.castShadow = true;
+      plazaGroup.add(cone);
+    });
 
     // Grindable street benches
     for (let i = 0; i < 3; i++) {

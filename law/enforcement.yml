@@ -1,0 +1,24 @@
+# RIGHT_FIRST_TIME enforcement — drop into .github/workflows/ of any repo.
+# Runs the deliverables verifier on every push and pull request:
+#   (i)  every proof/screenshot/render/video deliverable must carry a
+#        verification record (manifest/checksum entry or sidecar);
+#   (ii) delivery docs changed by the commit may not bury a shortfall
+#        marker without a PARTIAL / SUBSTITUTE first line (law §6).
+# The verifier is law/verify_deliverables.py (stdlib Python, no deps).
+name: right-first-time
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-deliverables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo (full history — the verifier reads HEAD)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run the deliverables verifier
+        run: python3 law/verify_deliverables.py .

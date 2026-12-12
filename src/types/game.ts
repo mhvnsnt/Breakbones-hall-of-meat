@@ -1,13 +1,39 @@
 export type VehicleType = 'foot' | 'skateboard' | 'bmx' | 'cart';
 
-export type RagdollPose = 
+/** The three playable modes (+ bikes as a locked future slot). */
+export type GameMode = 'skateboard' | 'foot' | 'vehicle';
+
+export type RagdollPose =
   | 'none'
   | 'cannonball'
   | 'spread_eagle'
   | 'torpedo'
   | 'judo_kick'
   | 'flying_squirrel'
-  | 'meat_hook';
+  | 'meat_hook'
+  | 'coffin'
+  | 'superman'
+  | 'starfish'
+  | 'tuck'
+  | 'scarecrow'
+  | 'back_scratcher'
+  | 'daffy'
+  | 'praying_mantis'
+  | 'layout';
+
+/** Skate grabs — arm-pose presets while on/near the board. */
+export type GrabType =
+  | 'none'
+  | 'indy'
+  | 'melon'
+  | 'method'
+  | 'stalefish'
+  | 'tail_grab'
+  | 'nose_grab';
+
+export type FlipType = 'frontflip' | 'backflip' | 'sideflip' | 'barrel_roll' | 'cork';
+
+export type VaultType = 'kong' | 'dash' | 'lazy';
 
 export interface BoneState {
   id: string;
