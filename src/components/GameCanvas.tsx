@@ -231,11 +231,21 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         if (e.code === 'Digit0') onPoseChange('tuck');
       }
 
-      // Flips & parkour moves
-      if (e.code === 'KeyF') ragdoll.startFlip('frontflip');
-      if (e.code === 'KeyV') ragdoll.startFlip('backflip');
-      if (e.code === 'KeyC') ragdoll.startFlip('barrel_roll');
-      if (e.code === 'KeyX') ragdoll.startFlip('cork');
+      // Flips & parkour moves. On the bike in the air, flips rotate bike +
+      // rider together (landing alignment decides the crash); bailed, they
+      // rotate the falling body as before.
+      const bikeAir = ragdoll.vehicle === 'bmx' && !ragdoll.isBailed && !ragdoll.bike.grounded;
+      if (e.code === 'KeyF') bikeAir ? ragdoll.startBikeFlip('frontflip') : ragdoll.startFlip('frontflip');
+      if (e.code === 'KeyV') bikeAir ? ragdoll.startBikeFlip('backflip') : ragdoll.startFlip('backflip');
+      if (e.code === 'KeyC') bikeAir ? ragdoll.startBikeFlip('barrel_roll') : ragdoll.startFlip('barrel_roll');
+      if (e.code === 'KeyX') bikeAir ? ragdoll.startBikeFlip('cork') : ragdoll.startFlip('cork');
+      // Bike air grabs (1/2/3 while riding airborne; poses own digits when bailed)
+      if (bikeAir) {
+        if (e.code === 'Digit1') ragdoll.setBikeGrab('one_hand');
+        if (e.code === 'Digit2') ragdoll.setBikeGrab('seat_grab');
+        if (e.code === 'Digit3') ragdoll.setBikeGrab('tire_grab');
+        if (e.code === 'Digit0') ragdoll.setBikeGrab('none');
+      }
       if (e.code === 'KeyG') { if (ragdoll.isBailed) ragdoll.startDiveRoll(); else ragdoll.startGainer(); }
       if (e.code === 'KeyH') ledgeKeyRef.current = true;
       if (e.code === 'KeyT' && characterRef.current) characterRef.current.startTaunt();
@@ -336,6 +346,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         const kind = flipSignalRef.current.kind;
         if (kind === 'gainer') ragdoll.startGainer();
         else if (kind === 'diveroll') ragdoll.startDiveRoll();
+        else if (kind === 'bike_grab_one_hand') ragdoll.setBikeGrab('one_hand');
+        else if (kind === 'bike_grab_seat') ragdoll.setBikeGrab('seat_grab');
+        else if (kind === 'bike_grab_tire') ragdoll.setBikeGrab('tire_grab');
+        else if (kind && ragdoll.vehicle === 'bmx' && !ragdoll.isBailed && !ragdoll.bike.grounded) ragdoll.startBikeFlip(kind as never);
         else if (kind) ragdoll.startFlip(kind as never);
       }
       if (tauntSignalRef.current.n !== lastTauntN) {
