@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BoneState, RagdollPose, ImpactEvent, VehicleType } from '../types/game';
+import { BoneState, RagdollPose, ImpactEvent, VehicleType, FlipType, VaultType } from '../types/game';
 import { soundEngine } from '../audio/soundEngine';
 
 export interface RagdollNode {
@@ -59,6 +59,47 @@ export class RagdollPhysics {
   public bailTimer: number = 0;
   public rotationsCount: number = 0;
   private prevTorsoAngle: number = 0;
+
+  // --- Active-ragdoll layer (pattern adapted from godot-active-ragdoll, MIT) ---
+  // Muscles drive the physical body instead of it going fully limp: muscle
+  // strength fades as a bone takes damage, the head is protected while falling,
+  // arms reach for the ground, and a lightly-hurt body gets up on its own.
+  public isSettled: boolean = false;       // body has come to rest on the ground
+  public isDownForCount: boolean = false;  // settled AND too broken to get up -> results flow
+  public justStoodUp: boolean = false;     // set for one frame when a get-up completes
+  public slowMoBursts: number = 0;         // incremented on every bone break (bullet-time trigger)
+  private settleTimer: number = 0;
+  private getUpTimer: number = -1;         // -1 = not getting up
+  private getUpFrom: THREE.Vector3[] = [];
+  private getUpAnchor: THREE.Vector3 = new THREE.Vector3();
+  private getUpHeading: number = 0;
+
+  // --- Freedom controls (Hall of Meat body control, reimplemented in our own code) ---
+  public muscleTension: number = 0.7;      // 0 = limp, 1 = stiff (player slider / - = keys)
+  public poseHeldTime: number = 0;         // holding a pose through a break feeds the multiplier
+  public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'auto' = 'auto';
+  private flipAxis: THREE.Vector3 | null = null;
+  private flipSpeed: number = 0;
+  private flipRemaining: number = 0;
+  public diveRollArmed: boolean = false;   // dive/breakfall roll: faster get-up threshold
+  public ledgeHold: { node: number; anchor: THREE.Vector3; timeLeft: number } | null = null;
+  // Vault state (standing / parkour)
+  public currentVault: VaultType | null = null;
+  public vaultPhase: number = 0;
+  private vaultTimer: number = -1;
+  private vaultFrom: THREE.Vector3 = new THREE.Vector3();
+  private vaultTo: THREE.Vector3 = new THREE.Vector3();
+  private vaultPeak: number = 0;
+  private vaultCycle: number = 0;
+  // Waxline (MIT) skate push-stroke state
+  private strokeTimer: number = 0;
+
+  /** 1 = fresh muscle, ~0.15 = shattered bone that can barely hold itself. */
+  public muscleStrength(boneId: string): number {
+    const b = this.bones.find(x => x.id === boneId);
+    if (!b) return 1;
+    return 1 - (b.damage / 100) * 0.85;
+  }
 
   // Visual 3D group
   public meshGroup: THREE.Group = new THREE.Group();
@@ -238,16 +279,27 @@ export class RagdollPhysics {
   public triggerBail(launchImpulse?: THREE.Vector3) {
     if (this.isBailed) return;
     this.isBailed = true;
+    this.isSettled = false;
+    this.isDownForCount = false;
+    this.settleTimer = 0;
+    this.getUpTimer = -1;
     this.bailStartPos.copy(this.characterPos);
     this.bailTimer = 0;
     this.scoreMultiplier = 1.0;
     this.rotationsCount = 0;
     this.prevTorsoAngle = 0;
 
+    this.lastBailType = this.vehicle === 'cart' ? 'car_bail' : this.vehicle === 'skateboard' || this.vehicle === 'bmx' ? 'board_bail' : 'foot_launch';
+    this.poseHeldTime = 0;
+    this.flipRemaining = 0;
+    this.ledgeHold = null;
+    this.diveRollArmed = false;
+
     soundEngine.playImpactThud(0.8);
 
     // Transfer standing velocity + impulse to all ragdoll nodes with jitter
     const baseVel = this.characterVel.clone();
+    if (this.vehicle === 'cart') baseVel.y += 4.5; // bail OUT of the car: eject up and out
     if (launchImpulse) {
       baseVel.add(launchImpulse);
     }
@@ -268,6 +320,16 @@ export class RagdollPhysics {
    */
   public resetTo(position: THREE.Vector3, heading: number = 0) {
     this.isBailed = false;
+    this.isSettled = false;
+    this.isDownForCount = false;
+    this.justStoodUp = false;
+    this.settleTimer = 0;
+    this.getUpTimer = -1;
+    this.flipRemaining = 0;
+    this.ledgeHold = null;
+    this.currentVault = null;
+    this.vaultTimer = -1;
+    this.diveRollArmed = false;
     this.currentPose = 'none';
     this.characterPos.copy(position);
     this.characterVel.set(0, 0, 0);
@@ -323,7 +385,7 @@ export class RagdollPhysics {
    */
   public update(
     dt: number,
-    input: { x: number; y: number; jump: boolean; sprint: boolean },
+    input: { x: number; y: number; jump: boolean; sprint: boolean; yaw?: number },
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{
       type: 'box' | 'cylinder' | 'ramp' | 'destructible';
@@ -353,30 +415,121 @@ export class RagdollPhysics {
     obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
   ) {
     const groundY = terrainHeightFn(this.characterPos.x, this.characterPos.z);
+
+    // VAULT (parkour): a timed arc over a low obstacle — position is driven,
+    // the character driver poses hands/legs from currentVault + vaultPhase.
+    if (this.vaultTimer >= 0) {
+      const DUR = 0.55;
+      this.vaultTimer += dt;
+      const t = Math.min(1, this.vaultTimer / DUR);
+      this.vaultPhase = t;
+      const arc = Math.sin(t * Math.PI) * this.vaultPeak;
+      this.characterPos.lerpVectors(this.vaultFrom, this.vaultTo, t);
+      this.characterPos.y = THREE.MathUtils.lerp(this.vaultFrom.y, this.vaultTo.y, t) + arc;
+      if (t >= 1) {
+        this.vaultTimer = -1;
+        this.currentVault = null;
+        this.vaultPhase = 0;
+        this.characterVel.y = 0;
+        this.isGrounded = true;
+      }
+      const rotMatV = new THREE.Matrix4().makeRotationY(this.characterHeading);
+      this.nodes.forEach(n => {
+        const offset = this.getInitialNodeOffset(n.name).clone().applyMatrix4(rotMatV);
+        n.pos.addVectors(this.characterPos, offset);
+        n.prevPos.copy(n.pos);
+      });
+      return;
+    }
+
     const speedMult = this.vehicle === 'cart' ? 2.5 : this.vehicle === 'bmx' ? 2.2 : this.vehicle === 'skateboard' ? 1.8 : 1.0;
     const baseSpeed = (input.sprint ? 14 : 8) * speedMult;
 
-    // Heading rotation from left/right input
+    // Heading rotation from left/right input.
+    // SKATEBOARD uses the Waxline (MIT) carve model: curvature limit
+    // min(1.0, 7.0 / v^2) — the faster you go, the wider the carve.
     if (Math.abs(input.x) > 0.05) {
-      this.characterHeading -= input.x * 2.8 * dt;
+      if (this.vehicle === 'skateboard') {
+        const v = Math.hypot(this.characterVel.x, this.characterVel.z);
+        const curvature = Math.min(1.0, 7.0 / Math.max(1, v * v));
+        this.characterHeading -= input.x * curvature * Math.max(0.6, v) * dt;
+      } else {
+        this.characterHeading -= input.x * 2.8 * dt;
+      }
     }
 
     // Forward/backward drive
     const forward = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
-    const targetVelX = forward.x * input.y * baseSpeed;
-    const targetVelZ = forward.z * input.y * baseSpeed;
 
-    // Smooth acceleration
-    const accel = this.isGrounded ? 12 : 3;
-    this.characterVel.x += (targetVelX - this.characterVel.x) * accel * dt;
-    this.characterVel.z += (targetVelZ - this.characterVel.z) * accel * dt;
+    if (this.vehicle === 'skateboard' && this.isGrounded) {
+      // Waxline (MIT) push-stroke model, from its CLEANROOM numbers:
+      // each stroke adds dv = 1.75 * (1 - v/7.5)^0.6, at most one plant
+      // every ~0.45 s; push top speed 7.5 m/s, pump/sprint top 8.5 m/s.
+      const v = Math.hypot(this.characterVel.x, this.characterVel.z);
+      this.strokeTimer -= dt;
+      if (input.y > 0.05 && this.strokeTimer <= 0 && v < 7.5) {
+        const dv = 1.75 * Math.pow(Math.max(0, 1 - v / 7.5), 0.6) * input.y;
+        this.characterVel.x += forward.x * dv;
+        this.characterVel.z += forward.z * dv;
+        this.strokeTimer = 0.45;
+        soundEngine.playJump('foot'); // soft push tick
+      }
+      if (input.sprint) {
+        const target = 8.5;
+        if (v < target && input.y > 0.05) {
+          this.characterVel.x += forward.x * 3.2 * dt * input.y;
+          this.characterVel.z += forward.z * 3.2 * dt * input.y;
+        }
+      }
+      // Rolling resistance + no reverse drive on a board
+      const drag = Math.max(0, 1 - 0.25 * dt);
+      this.characterVel.x *= drag;
+      this.characterVel.z *= drag;
+      if (input.y < -0.05) { // brake
+        this.characterVel.x *= Math.max(0, 1 - 3 * dt);
+        this.characterVel.z *= Math.max(0, 1 - 3 * dt);
+      }
+    } else {
+      const targetVelX = forward.x * input.y * baseSpeed;
+      const targetVelZ = forward.z * input.y * baseSpeed;
+
+      // Smooth acceleration
+      const accel = this.isGrounded ? 12 : 3;
+      this.characterVel.x += (targetVelX - this.characterVel.x) * accel * dt;
+      this.characterVel.z += (targetVelZ - this.characterVel.z) * accel * dt;
+    }
 
     // Gravity
     this.characterVel.y -= 25 * dt;
 
-    // Jump / Ollie
+    // Vault trigger: jump pressed while running at a low obstacle
+    if (input.jump && this.isGrounded && this.vehicle === 'foot') {
+      const ahead = this.characterPos.clone().addScaledVector(forward, 1.15);
+      for (const obs of obstacleColliders) {
+        const top = obs.center.y + obs.size.y / 2;
+        const base = obs.center.y - obs.size.y / 2;
+        const withinX = Math.abs(ahead.x - obs.center.x) < obs.size.x / 2 + 0.35;
+        const withinZ = Math.abs(ahead.z - obs.center.z) < obs.size.z / 2 + 0.35;
+        if (withinX && withinZ && top - groundY >= 0.45 && top - groundY <= 1.35 && base <= groundY + 0.4) {
+          const depth = Math.max(obs.size.x, obs.size.z);
+          this.vaultFrom.copy(this.characterPos);
+          this.vaultTo.copy(this.characterPos).addScaledVector(forward, depth + 1.6);
+          this.vaultTo.y = terrainHeightFn(this.vaultTo.x, this.vaultTo.z);
+          this.vaultPeak = (top - groundY) + 0.55;
+          const kinds: VaultType[] = ['kong', 'dash', 'lazy'];
+          this.currentVault = input.sprint ? 'dash' : kinds[this.vaultCycle++ % kinds.length];
+          this.vaultTimer = 0;
+          this.vaultPhase = 0;
+          soundEngine.playJump('foot');
+          return;
+        }
+      }
+    }
+
+    // Jump / Ollie — skateboard pop uses the Waxline ollie apex (~0.85 m at
+    // grade 5): v = sqrt(2 * g * h) with this game's g = 25 -> ~6.5.
     if (input.jump && this.isGrounded) {
-      const jumpPower = this.vehicle === 'bmx' ? 14 : this.vehicle === 'skateboard' ? 12 : 9.5;
+      const jumpPower = this.vehicle === 'bmx' ? 14 : this.vehicle === 'skateboard' ? 6.8 : 9.5;
       this.characterVel.y = jumpPower;
       this.isGrounded = false;
       soundEngine.playJump(this.vehicle);
@@ -406,9 +559,20 @@ export class RagdollPhysics {
       const dist = this.characterPos.distanceTo(obs.center);
       if (dist < (obs.size.x + obs.size.z) * 0.35) {
         if (Math.abs(this.characterPos.y - obs.center.y) < obs.size.y) {
-          if (this.characterVel.length() > 4) {
+          const speed = this.characterVel.length();
+          if (speed > 4) {
             if (obs.onBreak) obs.onBreak();
-            this.triggerBail(new THREE.Vector3(0, 6, 0));
+            if (this.vehicle === 'cart' && speed > 11) {
+              // WINDSHIELD EJECTION: hard head-on in the car throws the
+              // driver forward through the windshield into a Hall of Meat run.
+              const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+              this.triggerBail(fwd.multiplyScalar(speed * 0.9).add(new THREE.Vector3(0, 7.5, 0)));
+              this.lastBailType = 'windshield';
+              this.slowMoBursts++; // dramatic bullet-time on the throw
+            } else {
+              this.triggerBail(new THREE.Vector3(0, 6, 0));
+              this.lastBailType = 'auto';
+            }
           }
         }
       }
@@ -425,7 +589,7 @@ export class RagdollPhysics {
 
   private updateRagdollState(
     dt: number,
-    input: { x: number; y: number },
+    input: { x: number; y: number; yaw?: number },
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{
       type: 'box' | 'cylinder' | 'ramp' | 'destructible';
@@ -437,6 +601,34 @@ export class RagdollPhysics {
   ) {
     this.bailTimer += dt;
     this.currentAirTime += dt;
+    if (this.currentPose !== 'none') this.poseHeldTime += dt; else this.poseHeldTime = 0;
+
+    // FLIPS: rotate the whole body around the pelvis on the flip axis.
+    if (this.flipRemaining > 0 && this.flipAxis) {
+      const step = Math.sign(this.flipSpeed) * Math.min(Math.abs(this.flipSpeed) * dt, this.flipRemaining);
+      const center = this.nodes[2].pos;
+      this.nodes.forEach(n => {
+        n.pos.sub(center).applyAxisAngle(this.flipAxis!, step).add(center);
+        n.prevPos.sub(center).applyAxisAngle(this.flipAxis!, step).add(center);
+      });
+      this.flipRemaining -= Math.abs(step);
+    }
+
+    // MID-AIR BODY STEERING (Hall of Meat body control): stick pitches and
+    // rolls the falling body, yaw input twists it — small, constant authority.
+    if (Math.abs(input.y) > 0.05 || Math.abs(input.x) > 0.05 || Math.abs(input.yaw ?? 0) > 0.05) {
+      const center = this.nodes[2].pos;
+      const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+      const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+      const pitch = input.y * 1.6 * dt;
+      const roll = -input.x * 1.6 * dt;
+      const yawA = (input.yaw ?? 0) * 1.8 * dt;
+      this.nodes.forEach(n => {
+        if (Math.abs(pitch) > 0.0001) { n.pos.sub(center).applyAxisAngle(right, pitch).add(center); n.prevPos.sub(center).applyAxisAngle(right, pitch).add(center); }
+        if (Math.abs(roll) > 0.0001) { n.pos.sub(center).applyAxisAngle(fwd, roll).add(center); n.prevPos.sub(center).applyAxisAngle(fwd, roll).add(center); }
+        if (Math.abs(yawA) > 0.0001) { n.pos.sub(center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA).add(center); n.prevPos.sub(center).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawA).add(center); }
+      });
+    }
 
     // Gravity & Air Steering Forces
     const gravity = new THREE.Vector3(0, -22, 0);
@@ -449,13 +641,43 @@ export class RagdollPhysics {
     this.rotationsCount += Math.abs(currentAngle - this.prevTorsoAngle) / (Math.PI * 2);
     this.prevTorsoAngle = currentAngle;
 
+    // GET-UP DRIVE: while getting up, muscles drive the body through the
+    // get-up motion (lying -> hands/knees -> standing) instead of physics.
+    if (this.getUpTimer >= 0) {
+      this.driveGetUp(dt);
+      this.characterPos.copy(this.nodes[1].pos);
+      this.characterVel.set(0, 0, 0);
+      return;
+    }
+
     // 1. Verlet Integration
-    this.nodes.forEach(node => {
+    this.nodes.forEach((node, idx) => {
       node.acc.copy(gravity);
       node.acc.add(steerForce);
 
       // Apply air pose spring tensions
       this.applyPoseForces(node);
+
+      // MUSCLES (active-ragdoll pattern): the body protects itself while falling.
+      if (idx === 0) {
+        // Head protection: neck muscles hold the head on the spine axis,
+        // strength fades as the cervical bone takes damage.
+        const chest = this.nodes[1].pos;
+        const pelvis = this.nodes[2].pos;
+        const axis = chest.clone().sub(pelvis).normalize();
+        const target = chest.clone().addScaledVector(axis, 0.42);
+        const pull = target.sub(node.pos).multiplyScalar(30 * this.muscleStrength('cervical') * (0.25 + 0.75 * this.muscleTension));
+        node.acc.add(pull);
+      }
+      if (idx === 4 || idx === 6) {
+        // Arm reach: while falling fast and close to the ground, hands reach
+        // down to break the fall — weaker as the arm bones take damage.
+        const fallSpeed = (node.prevPos.y - node.pos.y) / Math.max(dt, 0.001);
+        const heightAboveGround = node.pos.y - terrainHeightFn(node.pos.x, node.pos.z);
+        if (fallSpeed > 2 && heightAboveGround < 2.4) {
+          node.acc.y -= 22 * this.muscleStrength(node.boneId) * (0.25 + 0.75 * this.muscleTension);
+        }
+      }
 
       const vel = node.pos.clone().sub(node.prevPos).multiplyScalar(0.985); // 0.985 air friction
       node.prevPos.copy(node.pos);
@@ -474,17 +696,20 @@ export class RagdollPhysics {
 
         // Target length can shift based on current pose (e.g. cannonball tucks limbs closer)
         let targetLength = c.restLength;
-        if (this.currentPose === 'cannonball') {
-          // Tucked
+        if (this.currentPose === 'cannonball' || this.currentPose === 'tuck' || this.currentPose === 'praying_mantis') {
+          // Tucked / fetal
           targetLength = c.restLength * 0.65;
-        } else if (this.currentPose === 'spread_eagle') {
+        } else if (this.currentPose === 'spread_eagle' || this.currentPose === 'starfish' || this.currentPose === 'layout' || this.currentPose === 'coffin' || this.currentPose === 'superman' || this.currentPose === 'daffy') {
           targetLength = c.restLength * 1.15;
         }
 
         const diff = (dist - targetLength) / dist;
         const totalMass = nodeA.mass + nodeB.mass;
-        const factorA = (nodeB.mass / totalMass) * c.stiffness * 0.5;
-        const factorB = (nodeA.mass / totalMass) * c.stiffness * 0.5;
+        // Muscle tone: a link between two healthy bones stays firm; a link
+        // touching a broken bone goes floppy (active-ragdoll muscle pattern).
+        const tone = (0.5 + 0.5 * Math.min(this.muscleStrength(nodeA.boneId), this.muscleStrength(nodeB.boneId))) * (0.35 + 0.65 * this.muscleTension);
+        const factorA = (nodeB.mass / totalMass) * c.stiffness * tone * 0.5;
+        const factorB = (nodeA.mass / totalMass) * c.stiffness * tone * 0.5;
 
         nodeA.pos.addScaledVector(delta, diff * factorA);
         nodeB.pos.addScaledVector(delta, -diff * factorB);
@@ -547,6 +772,16 @@ export class RagdollPhysics {
       });
     }
 
+    // LEDGE HOLD: a grabbed hand stays pinned to its anchor while the body
+    // hangs from it, until the hold timer runs out or the player releases.
+    if (this.ledgeHold) {
+      this.ledgeHold.timeLeft -= dt;
+      const hn = this.nodes[this.ledgeHold.node];
+      hn.pos.copy(this.ledgeHold.anchor);
+      hn.prevPos.copy(this.ledgeHold.anchor);
+      if (this.ledgeHold.timeLeft <= 0) this.ledgeHold = null;
+    }
+
     // Update center position for camera tracking
     this.characterPos.copy(this.nodes[1].pos);
     const avgVel = this.nodes[1].pos.clone().sub(this.nodes[1].prevPos).divideScalar(dt);
@@ -555,6 +790,73 @@ export class RagdollPhysics {
     // Update flight distance & stats
     this.totalFlightDist = this.bailStartPos.distanceTo(this.characterPos);
     this.bailScore += Math.floor(avgVel.length() * 12 * this.scoreMultiplier);
+
+    // SETTLED / GET-UP (active-ragdoll pattern): when the body comes to rest,
+    // a lightly-hurt body (<= 2 broken bones) gets up on its own; a wrecked
+    // body stays down for the count and the crash-results flow takes over.
+    let avgNodeSpeed = 0;
+    this.nodes.forEach(n => {
+      avgNodeSpeed += n.pos.clone().sub(n.prevPos).length() / Math.max(dt, 0.001);
+    });
+    avgNodeSpeed /= this.nodes.length;
+
+    if (this.bailTimer > 1.5 && avgNodeSpeed < 1.1) {
+      this.settleTimer += dt;
+      if (this.settleTimer > 0.8 && !this.isSettled) {
+        this.isSettled = true;
+        if (this.getBrokenCount() <= (this.diveRollArmed ? 3 : 2)) {
+          this.beginGetUp(terrainHeightFn);
+        } else {
+          this.isDownForCount = true;
+        }
+      }
+    } else {
+      this.settleTimer = 0;
+    }
+  }
+
+  private beginGetUp(terrainHeightFn: (x: number, z: number) => number) {
+    this.getUpFrom = this.nodes.map(n => n.pos.clone());
+    const pelvis = this.nodes[2].pos;
+    this.getUpAnchor.set(pelvis.x, terrainHeightFn(pelvis.x, pelvis.z), pelvis.z);
+    // Face the way the torso is lying (chest -> pelvis horizontal direction)
+    const chest = this.nodes[1].pos;
+    const dx = pelvis.x - chest.x;
+    const dz = pelvis.z - chest.z;
+    this.getUpHeading = Math.hypot(dx, dz) > 0.05 ? Math.atan2(dx, dz) + Math.PI : this.characterHeading;
+    this.getUpTimer = 0;
+    soundEngine.playPoseSwoosh();
+  }
+
+  private driveGetUp(dt: number) {
+    const DURATION = 1.5;
+    this.getUpTimer += dt;
+    const raw = Math.min(1, this.getUpTimer / DURATION);
+    // Ease in-out; the first half rises to hands/knees height, second half stands
+    const t = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+    const rotMat = new THREE.Matrix4().makeRotationY(this.getUpHeading);
+
+    this.nodes.forEach((n, i) => {
+      const offset = this.getInitialNodeOffset(n.name).clone().applyMatrix4(rotMat);
+      // Mid-way crouch: compress the standing pose toward the ground halfway
+      if (raw < 0.5) offset.y *= 0.45 + raw * 0.6;
+      const target = this.getUpAnchor.clone().add(offset);
+      n.pos.lerpVectors(this.getUpFrom[i], target, t);
+      n.prevPos.copy(n.pos);
+      n.acc.set(0, 0, 0);
+    });
+
+    if (raw >= 1) {
+      this.getUpTimer = -1;
+      this.isBailed = false;
+      this.isSettled = false;
+      this.isGrounded = true;
+      this.currentPose = 'none';
+      this.characterPos.copy(this.getUpAnchor);
+      this.characterVel.set(0, 0, 0);
+      this.characterHeading = this.getUpHeading;
+      this.justStoodUp = true;
+    }
   }
 
   private applyPoseForces(node: RagdollNode) {
@@ -581,6 +883,21 @@ export class RagdollPhysics {
         node.acc.z -= 35;
         node.acc.y += 18;
       }
+    } else if (this.currentPose === 'daffy') {
+      // Legs split front/back along the travel axis
+      if (node.name.includes('L Foot')) node.acc.z += 22;
+      if (node.name.includes('R Foot')) node.acc.z -= 22;
+    } else if (this.currentPose === 'scarecrow') {
+      // Arms out, one knee up
+      if (node.name.includes('L Hand')) node.acc.x -= 16;
+      if (node.name.includes('R Hand')) node.acc.x += 16;
+      if (node.name.includes('R Knee') || node.name.includes('R Foot')) node.acc.y += 14;
+    } else if (this.currentPose === 'back_scratcher') {
+      // One hand reaches behind the head
+      if (node.name.includes('R Hand')) {
+        node.acc.y += 20;
+        node.acc.z += 10;
+      }
     }
   }
 
@@ -597,10 +914,16 @@ export class RagdollPhysics {
       bone.fractureType = bone.damage > 85 ? 'shattered' : bone.damage > 65 ? 'compound' : 'fracture';
       this.totalHospitalBill += bone.cost;
       this.scoreMultiplier += 0.4;
+      if (this.poseHeldTime > 0.6) {
+        // POSE HELD through the impact: Hall of Meat style bonus.
+        this.scoreMultiplier += 0.3;
+        this.bailScore += 2500;
+      }
       this.bailScore += bone.cost * 1.5;
 
       soundEngine.playBoneSnap(bone.damage > 80 ? 'shatter' : 'heavy');
       soundEngine.playKaChing();
+      this.slowMoBursts++; // GameCanvas turns each break into a bullet-time burst
 
       this.impactEvents.push({
         id: Date.now() + Math.random(),
@@ -661,6 +984,77 @@ export class RagdollPhysics {
       // Vehicle rolls away during bail
       this.vehicleMeshGroup.position.lerp(this.nodes[8].pos, 0.1);
     }
+  }
+
+  /** Start a flip (only while bailed). One full rotation over ~0.85 s. */
+  public startFlip(kind: FlipType) {
+    if (!this.isBailed) return;
+    const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+    const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+    let dir = 1;
+    switch (kind) {
+      case 'frontflip': this.flipAxis = right.clone(); dir = -1; break;
+      case 'backflip': this.flipAxis = right.clone(); dir = 1; break;
+      case 'barrel_roll': this.flipAxis = fwd.clone(); dir = 1; break;
+      case 'sideflip': {
+        this.flipAxis = fwd.clone(); dir = -1;
+        // lateral hop into the flip
+        this.nodes.forEach(n => { n.prevPos.addScaledVector(right, -0.09); });
+        break;
+      }
+      case 'cork': this.flipAxis = right.clone().add(fwd).normalize(); dir = -1; break;
+    }
+    this.flipSpeed = dir * ((Math.PI * 2) / 0.85);
+    this.flipRemaining = Math.PI * 2;
+    soundEngine.playPoseSwoosh();
+  }
+
+  /** Gainer: running backflip — bail + backflip while keeping run speed. */
+  public startGainer() {
+    if (this.isBailed) return;
+    this.triggerBail(new THREE.Vector3(0, 3.5, 0));
+    this.startFlip('backflip');
+  }
+
+  /** Dive roll / breakfall: forward-axis roll that arms a kinder settle. */
+  public startDiveRoll() {
+    if (!this.isBailed) return;
+    this.diveRollArmed = true;
+    this.startFlip('barrel_roll');
+  }
+
+  /** Cheap ledge grab: pin the nearest hand to a collider top it is close to. */
+  public tryLedgeGrab(colliders: Array<{ center: THREE.Vector3; size: THREE.Vector3 }>): boolean {
+    if (!this.isBailed || this.ledgeHold) return false;
+    for (const handIdx of [4, 6]) {
+      const hand = this.nodes[handIdx];
+      for (const obs of colliders) {
+        const top = obs.center.y + obs.size.y / 2;
+        const nearTop = Math.abs(hand.pos.y - top) < 0.75;
+        const withinX = Math.abs(hand.pos.x - obs.center.x) < obs.size.x / 2 + 0.45;
+        const withinZ = Math.abs(hand.pos.z - obs.center.z) < obs.size.z / 2 + 0.45;
+        if (nearTop && withinX && withinZ) {
+          this.ledgeHold = {
+            node: handIdx,
+            anchor: new THREE.Vector3(hand.pos.x, top + 0.06, hand.pos.z),
+            timeLeft: 1.4,
+          };
+          soundEngine.playImpactThud(0.4);
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  public releaseLedge() {
+    this.ledgeHold = null;
+  }
+
+  /** Hide/show the primitive capsule dummy (real GLB character replaces it). */
+  public setDummyVisible(v: boolean) {
+    Object.values(this.boneMeshes).forEach(m => { m.visible = v; });
+    this.jointSpheres.forEach(m => { m.visible = v; });
   }
 
   public getBrokenCount(): number {
