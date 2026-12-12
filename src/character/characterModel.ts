@@ -251,6 +251,42 @@ export class CharacterModel {
       T.get('pelvis')!.y += lift * 0.1;
     }
 
+
+    // BIKES riding pose: hands locked to the grips, feet on the pedals
+    // (crank-driven), pelvis on the seat — standing over the pedals when
+    // hopping / pedaling hard / airborne. Targets come from the bike's
+    // own frame so the body and the bike never disagree.
+    const bikeDesired = new Map<string, THREE.Vector3>();
+    if (rag.vehicle === 'bmx' && !rag.isBailed) {
+      const f = rag.bike.frame(rag.characterPos, rag.characterHeading);
+      const stand = rag.bike.standing;
+      const pelvisT = f.seat.clone()
+        .lerp(f.bb.clone().add(new THREE.Vector3(0, 0.62, 0.02)), stand);
+      pelvisT.y += 0.10;
+      T.set('pelvis', pelvisT);
+      T.set('spine', pelvisT.clone().lerp(chest, 0.45));
+      // Chest/head lean over the bars, more when standing
+      const leanF = 0.18 + stand * 0.14;
+      T.set('chest', pelvisT.clone().addScaledVector(fwd, leanF).add(new THREE.Vector3(0, 0.42, 0)));
+      T.set('head', T.get('chest')!.clone().addScaledVector(fwd, 0.08).add(new THREE.Vector3(0, 0.34, 0)));
+      T.set('neck', T.get('chest')!.clone().lerp(T.get('head')!, 0.55));
+      T.set('upperArmL', T.get('chest')!.clone().addScaledVector(side, -0.2));
+      T.set('upperArmR', T.get('chest')!.clone().addScaledVector(side, 0.2));
+      bikeDesired.set('handL', f.gripL);
+      bikeDesired.set('handR', f.gripR);
+      bikeDesired.set('footL', f.pedalL.clone().add(new THREE.Vector3(0, 0.03, 0)));
+      bikeDesired.set('footR', f.pedalR.clone().add(new THREE.Vector3(0, 0.03, 0)));
+      // Knees track between pelvis and pedals, pushed outboard
+      T.set('shinL', pelvisT.clone().lerp(f.pedalL, 0.55).addScaledVector(side, -0.07).add(new THREE.Vector3(0, 0.05, 0)));
+      T.set('shinR', pelvisT.clone().lerp(f.pedalR, 0.55).addScaledVector(side, 0.07).add(new THREE.Vector3(0, 0.05, 0)));
+      T.set('thighL', pelvisT.clone().lerp(T.get('shinL')!, 0.15));
+      T.set('thighR', pelvisT.clone().lerp(T.get('shinR')!, 0.15));
+      // Air grabs: one hand leaves the bars
+      if (rag.bike.grab === 'one_hand') bikeDesired.set('handR', T.get('head')!.clone().addScaledVector(side, 0.38).add(new THREE.Vector3(0, 0.28, 0)));
+      if (rag.bike.grab === 'seat_grab') bikeDesired.set('handR', f.seat.clone().addScaledVector(side, 0.09).add(new THREE.Vector3(0, 0.06, 0)));
+      if (rag.bike.grab === 'tire_grab') bikeDesired.set('handR', f.rearTire.clone().addScaledVector(side, 0.11).add(new THREE.Vector3(0, 0.14, 0)));
+    }
+
     // Pose shaping (bail poses) — eased targets so mid-fall switches blend
     const desired = new Map<string, THREE.Vector3>();
     if (rag.isBailed && pose !== 'none') {
@@ -332,6 +368,8 @@ export class CharacterModel {
         T.get('pelvis')!.y += Math.abs(Math.sin(this.tauntTimer * 10)) * 0.04;
       }
     }
+
+    bikeDesired.forEach((v, k) => desired.set(k, v));
 
     // Ease shaped targets (this is the pose blending)
     const keyToRole: Record<string, Role> = { handL: 'handL', handR: 'handR', footL: 'footL', footR: 'footR', head: 'head' };
