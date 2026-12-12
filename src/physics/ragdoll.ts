@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { BoneState, RagdollPose, ImpactEvent, VehicleType, FlipType, VaultType } from '../types/game';
+import { BoneState, RagdollPose, ImpactEvent, VehicleType, FlipType, VaultType, BikeGrabType } from '../types/game';
+import { BikeController, buildBikeMesh, BikeMesh } from '../game/bike';
 import { soundEngine } from '../audio/soundEngine';
 
 export interface RagdollNode {
@@ -77,7 +78,12 @@ export class RagdollPhysics {
   // --- Freedom controls (Hall of Meat body control, reimplemented in our own code) ---
   public muscleTension: number = 0.7;      // 0 = limp, 1 = stiff (player slider / - = keys)
   public poseHeldTime: number = 0;         // holding a pose through a break feeds the multiplier
-  public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'auto' = 'auto';
+  public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'bike_bail' | 'auto' = 'auto';
+  // BIKES mode (own two-wheel physics, src/game/bike.ts)
+  public bike: BikeController = new BikeController();
+  private bikeMesh: BikeMesh | null = null;
+  private bikeTumbleVel: THREE.Vector3 = new THREE.Vector3();
+  private bikeTumbleRot: THREE.Vector3 = new THREE.Vector3();
   private flipAxis: THREE.Vector3 | null = null;
   private flipSpeed: number = 0;
   private flipRemaining: number = 0;
@@ -254,18 +260,29 @@ export class RagdollPhysics {
     });
 
     this.vehicleMeshGroup.add(deckMesh);
+
+    // Real bike model (frame tubes, spoked wheels, bars, cranks) — shown
+    // only in BIKES mode; the scaled deck placeholder is retired for bmx.
+    this.bikeMesh = buildBikeMesh();
+    this.bikeMesh.group.visible = false;
+    this.vehicleMeshGroup.add(this.bikeMesh.group);
   }
 
   public setVehicle(type: VehicleType) {
+    const switched = this.vehicle !== type;
     this.vehicle = type;
     this.vehicleMeshGroup.visible = type !== 'foot';
+    if (this.bikeMesh) this.bikeMesh.group.visible = type === 'bmx';
+    if (type === 'bmx' && switched) {
+      this.bike.reset();
+      this.bike.speed = Math.hypot(this.characterVel.x, this.characterVel.z);
+    }
 
-    // Modify vehicle visual appearance if bike/cart
+    // Modify vehicle visual appearance if cart (bike has its own model)
     const deck = this.vehicleMeshGroup.getObjectByName('deck') as THREE.Mesh;
     if (deck) {
-      if (type === 'bmx') {
-        deck.scale.set(1.2, 2.5, 1.4);
-      } else if (type === 'cart') {
+      deck.visible = type !== 'bmx';
+      if (type === 'cart') {
         deck.scale.set(2.0, 3.0, 1.8);
       } else {
         deck.scale.set(1, 1, 1);
@@ -289,7 +306,13 @@ export class RagdollPhysics {
     this.rotationsCount = 0;
     this.prevTorsoAngle = 0;
 
-    this.lastBailType = this.vehicle === 'cart' ? 'car_bail' : this.vehicle === 'skateboard' || this.vehicle === 'bmx' ? 'board_bail' : 'foot_launch';
+    this.lastBailType = this.vehicle === 'cart' ? 'car_bail' : this.vehicle === 'bmx' ? 'bike_bail' : this.vehicle === 'skateboard' ? 'board_bail' : 'foot_launch';
+    if (this.vehicle === 'bmx') {
+      // Rider ejects, bike keeps its momentum and tumbles on its own.
+      this.bikeTumbleVel.copy(this.characterVel).multiplyScalar(0.85);
+      this.bikeTumbleVel.y = Math.max(this.bikeTumbleVel.y, 1.5);
+      this.bikeTumbleRot.set((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 9);
+    }
     this.poseHeldTime = 0;
     this.flipRemaining = 0;
     this.ledgeHold = null;
@@ -331,6 +354,7 @@ export class RagdollPhysics {
     this.vaultTimer = -1;
     this.diveRollArmed = false;
     this.currentPose = 'none';
+    this.bike.reset();
     this.characterPos.copy(position);
     this.characterVel.set(0, 0, 0);
     this.characterHeading = heading;
@@ -442,7 +466,14 @@ export class RagdollPhysics {
       return;
     }
 
-    const speedMult = this.vehicle === 'cart' ? 2.5 : this.vehicle === 'bmx' ? 2.2 : this.vehicle === 'skateboard' ? 1.8 : 1.0;
+    // BIKES: dedicated two-wheel physics (pedal/brake, lean-steer, hop,
+    // air pitch/roll + flips/grabs, landing-alignment crash -> bail).
+    if (this.vehicle === 'bmx') {
+      this.updateBikeState(dt, input, terrainHeightFn, obstacleColliders);
+      return;
+    }
+
+    const speedMult = this.vehicle === 'cart' ? 2.5 : this.vehicle === 'skateboard' ? 1.8 : 1.0;
     const baseSpeed = (input.sprint ? 14 : 8) * speedMult;
 
     // Heading rotation from left/right input.
@@ -585,6 +616,87 @@ export class RagdollPhysics {
       n.pos.addVectors(this.characterPos, offset);
       n.prevPos.copy(n.pos);
     });
+  }
+
+
+  /** BIKES standing/riding state — delegates to BikeController. */
+  private updateBikeState(
+    dt: number,
+    input: { x: number; y: number; jump: boolean; sprint: boolean },
+    terrainHeightFn: (x: number, z: number) => number,
+    obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
+  ) {
+    const headingRef = { value: this.characterHeading };
+    const events = this.bike.update(dt, input, this.characterPos, this.characterVel, headingRef, terrainHeightFn);
+    this.characterHeading = headingRef.value;
+    this.isGrounded = this.bike.grounded;
+    this.currentAirTime = this.bike.airTime;
+
+    for (const ev of events) {
+      if (ev.type === 'hop') soundEngine.playJump('bmx');
+      else if (ev.type === 'land') { if (ev.impact > 6) soundEngine.playImpactThud(0.35); }
+      else if (ev.type === 'crash') {
+        this.triggerBail(ev.impulse);
+        this.lastBailType = 'bike_bail';
+        return;
+      }
+    }
+
+    // Obstacle crash while riding (same contract as other vehicles):
+    // clipping something solid at speed ejects the rider.
+    for (const obs of obstacleColliders) {
+      const dist = this.characterPos.distanceTo(obs.center);
+      if (dist < (obs.size.x + obs.size.z) * 0.35 && Math.abs(this.characterPos.y - obs.center.y) < obs.size.y) {
+        if (Math.abs(this.bike.speed) > 4.5) {
+          if (obs.onBreak) obs.onBreak();
+          const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+          this.triggerBail(fwd.multiplyScalar(this.bike.speed * 0.6).add(new THREE.Vector3(0, 5.5, 0)));
+          this.lastBailType = 'bike_bail';
+          return;
+        }
+      }
+    }
+
+    // Sync ragdoll nodes to the riding pose (hands on grips, feet on
+    // pedals, pelvis on/above the seat) so the dummy fallback, bail
+    // origin and character driver all agree.
+    const f = this.bike.frame(this.characterPos, this.characterHeading);
+    const stand = this.bike.standing;
+    const pelvis = f.seat.clone().lerp(f.bb.clone().add(new THREE.Vector3(0, 0.62, 0.02)), stand);
+    pelvis.y += 0.10;
+    const chest = pelvis.clone().add(new THREE.Vector3(
+      -Math.sin(this.characterHeading) * 0.22, 0.42, -Math.cos(this.characterHeading) * 0.22));
+    const head = chest.clone().add(new THREE.Vector3(
+      -Math.sin(this.characterHeading) * 0.08, 0.34, -Math.cos(this.characterHeading) * 0.08));
+    const targets: { [name: string]: THREE.Vector3 } = {
+      'Head': head, 'Chest': chest, 'Pelvis': pelvis,
+      'L Shoulder': chest.clone().add(new THREE.Vector3(-0.2, 0.02, 0)),
+      'R Shoulder': chest.clone().add(new THREE.Vector3(0.2, 0.02, 0)),
+      'L Hand': f.gripL, 'R Hand': f.gripR,
+      'L Knee': pelvis.clone().lerp(f.pedalL, 0.55).add(new THREE.Vector3(0, 0.06, 0)),
+      'R Knee': pelvis.clone().lerp(f.pedalR, 0.55).add(new THREE.Vector3(0, 0.06, 0)),
+      'L Foot': f.pedalL, 'R Foot': f.pedalR,
+    };
+    if (this.bike.grab === 'one_hand') targets['R Hand'] = head.clone().add(new THREE.Vector3(0.35, 0.25, 0));
+    if (this.bike.grab === 'seat_grab') targets['R Hand'] = f.seat.clone().add(new THREE.Vector3(0.08, 0.05, 0));
+    if (this.bike.grab === 'tire_grab') targets['R Hand'] = f.rearTire.clone().add(new THREE.Vector3(0.1, 0.12, 0));
+    this.nodes.forEach(n => {
+      const t = targets[n.name];
+      if (t) { n.pos.copy(t); n.prevPos.copy(t); }
+    });
+  }
+
+  /** Air flip while riding (rider stays on; landing alignment decides). */
+  public startBikeFlip(kind: FlipType) {
+    if (this.vehicle !== 'bmx' || this.isBailed) return;
+    this.bike.startFlip(kind);
+    soundEngine.playPoseSwoosh();
+  }
+
+  public setBikeGrab(grab: BikeGrabType) {
+    if (this.vehicle !== 'bmx' || this.isBailed || this.bike.grounded) return;
+    this.bike.grab = grab;
+    if (grab !== 'none') soundEngine.playPoseSwoosh();
   }
 
   private updateRagdollState(
@@ -977,7 +1089,36 @@ export class RagdollPhysics {
     });
 
     // 3. Update vehicle position
-    if (!this.isBailed && this.vehicle !== 'foot') {
+    if (this.vehicle === 'bmx' && this.bikeMesh) {
+      const bm = this.bikeMesh;
+      if (!this.isBailed) {
+        const f = this.bike.frame(this.characterPos, this.characterHeading);
+        bm.group.position.copy(this.characterPos);
+        bm.group.quaternion.copy(f.quaternion);
+        bm.frontAssembly.rotation.y = -this.bike.steer;
+        bm.wheelFront.rotation.x = -this.bike.wheelSpin;
+        bm.wheelRear.rotation.x = -this.bike.wheelSpin;
+        bm.crank.rotation.x = -(this.bike.crankAngle + Math.PI / 2);
+      } else {
+        // Rider ejected: bike tumbles away with its own momentum.
+        const dt = 1 / 60;
+        this.bikeTumbleVel.y -= 22 * dt;
+        bm.group.position.addScaledVector(this.bikeTumbleVel, dt);
+        if (bm.group.position.y < 0.3) {
+          bm.group.position.y = 0.3;
+          this.bikeTumbleVel.y = Math.abs(this.bikeTumbleVel.y) * 0.35;
+          this.bikeTumbleVel.x *= 0.82; this.bikeTumbleVel.z *= 0.82;
+          this.bikeTumbleRot.multiplyScalar(0.8);
+        }
+        bm.group.rotation.x += this.bikeTumbleRot.x * dt;
+        bm.group.rotation.y += this.bikeTumbleRot.y * dt;
+        bm.group.rotation.z += this.bikeTumbleRot.z * dt;
+        bm.wheelFront.rotation.x -= dt * 6;
+        bm.wheelRear.rotation.x -= dt * 6;
+      }
+      this.vehicleMeshGroup.position.set(0, 0, 0);
+      this.vehicleMeshGroup.rotation.set(0, 0, 0);
+    } else if (!this.isBailed && this.vehicle !== 'foot') {
       this.vehicleMeshGroup.position.copy(this.characterPos);
       this.vehicleMeshGroup.rotation.y = this.characterHeading;
     } else if (this.isBailed && this.vehicle !== 'foot') {
