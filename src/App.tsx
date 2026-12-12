@@ -6,29 +6,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { GameCanvas } from './components/GameCanvas';
-import { MobileHUD } from './components/MobileHUD';
+import { GameHUD } from './components/GameHUD';
+import { MainMenu } from './components/MainMenu';
+import { HowToPlay } from './components/HowToPlay';
+import { PauseMenu } from './components/PauseMenu';
 import { XRayDamageViewer } from './components/XRayDamageViewer';
 import { LocationSelector } from './components/LocationSelector';
 import { ChallengesModal } from './components/ChallengesModal';
 import { RagdollPhysics } from './physics/ragdoll';
 import { STUNT_SPOTS } from './game/stuntWorld';
 import { VehicleType, RagdollPose, StuntSpot, Challenge, GameMode, GrabType } from './types/game';
-import { CHARACTERS } from './character/characterModel';
 import { soundEngine } from './audio/soundEngine';
-import { 
-  Flame, 
-  MapPin, 
-  Trophy, 
-  Activity, 
-  Volume2, 
-  VolumeX, 
-  Music, 
-  HelpCircle, 
-  Maximize2, 
-  RotateCcw,
-  Sparkles,
-  Zap
-} from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 const INITIAL_CHALLENGES: Challenge[] = [
@@ -94,7 +82,7 @@ export default function App() {
 
   const selectMode = (m: GameMode) => {
     setGameMode(m);
-    setVehicle(m === 'skateboard' ? 'skateboard' : m === 'foot' ? 'foot' : 'cart');
+    setVehicle(m === 'skateboard' ? 'skateboard' : m === 'foot' ? 'foot' : m === 'bikes' ? 'bmx' : 'cart');
   };
 
   // Muscle tension keys: - / =
@@ -117,6 +105,7 @@ export default function App() {
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showChallenges, setShowChallenges] = useState<boolean>(false);
   const [showControlsHelp, setShowControlsHelp] = useState<boolean>(false);
+  const [showPause, setShowPause] = useState<boolean>(false);
 
   // Audio State
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -220,84 +209,9 @@ export default function App() {
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black select-none font-sans text-white">
-      {/* 1. TOP BAR CONTRACT: Exactly 3 Zones */}
-      <header className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 md:px-6 py-2.5 bg-zinc-950/70 backdrop-blur-md border-b border-zinc-800/80">
-        {/* Zone 1: Single text element wordmark */}
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-rose-900/40">
-            BB
-          </div>
-          <span className="text-base md:text-lg font-black tracking-tight text-white whitespace-nowrap">
-            Breakbones: Hall of Meat
-          </span>
-        </div>
-
-        {/* Zone 2: 4-6 clean text navigation links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
-          <button
-            onClick={() => setShowLocations(true)}
-            className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
-          >
-            <MapPin className="w-3.5 h-3.5 text-amber-400" />
-            <span>Drop Zones</span>
-          </button>
-          <button
-            onClick={() => setShowChallenges(true)}
-            className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
-          >
-            <Trophy className="w-3.5 h-3.5 text-rose-400" />
-            <span>Bounties</span>
-          </button>
-          <button
-            onClick={() => setShowXRay(true)}
-            className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
-          >
-            <Activity className="w-3.5 h-3.5 text-emerald-400" />
-            <span>X-Ray Trauma</span>
-          </button>
-          <button
-            onClick={toggleMusic}
-            className={`flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-              isMusicOn ? 'text-amber-400 font-bold' : 'hover:text-white'
-            }`}
-          >
-            <Music className="w-3.5 h-3.5" />
-            <span>{isMusicOn ? 'Groove ON' : 'Music Beat'}</span>
-          </button>
-          <button
-            onClick={() => setShowControlsHelp(true)}
-            className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
-          >
-            <HelpCircle className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Controls</span>
-          </button>
-        </nav>
-
-        {/* Zone 3: 1-2 primary actions */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={toggleSound}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
-            title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
-          >
-            {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-
-          <button
-            onClick={handleBail}
-            className={`px-3 py-1.5 text-xs font-black tracking-wider uppercase rounded-lg transition-all shadow-md whitespace-nowrap ${
-              isBailed
-                ? 'bg-rose-950/80 border border-rose-500 text-rose-300'
-                : 'bg-rose-600 hover:bg-rose-500 text-white'
-            }`}
-          >
-            {isBailed ? 'MEAT ACTIVE' : 'BAIL NOW'}
-          </button>
-        </div>
-      </header>
 
       {/* 2. Floating Damage Popups (Skate 3 Style Bone Crack Notifications) */}
-      <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center gap-1.5">
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex flex-col items-center gap-1.5">
         {floatingDamage.map(item => (
           <div
             key={item.id}
@@ -337,9 +251,11 @@ export default function App() {
       />
 
       {/* 4. Responsive Mobile & Desktop HUD Overlay */}
-      <MobileHUD
+      <GameHUD
         vehicle={vehicle}
-        onSetVehicle={setVehicle}
+        isAirborne={stats.airTime > 0.15}
+        score={stats.score}
+        onPause={() => setShowPause(true)}
         isBailed={isBailed}
         onBail={handleBail}
         currentPose={currentPose}
@@ -408,172 +324,40 @@ export default function App() {
         />
       )}
 
-      {/* Controls Help Modal */}
       {showControlsHelp && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/80 backdrop-blur-md text-white select-none animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg bg-zinc-950/95 border border-zinc-800 rounded-2xl shadow-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h2 className="text-base font-black uppercase text-zinc-100 font-sans">
-                Controls & Stunt Guide
-              </h2>
-              <button
-                onClick={() => setShowControlsHelp(false)}
-                className="text-zinc-400 hover:text-white"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-3 text-xs font-mono">
-              <div className="p-3 bg-zinc-900/60 rounded-xl space-y-1">
-                <div className="font-bold text-amber-400 uppercase">Movement & Riding:</div>
-                <div>• Desktop: WASD / Arrow Keys to steer & drive</div>
-                <div>• Mobile: Drag the Left Virtual Joystick</div>
-                <div>• Space / Jump Button: Ollie, Bunny Hop, or Parkour Leap</div>
-                <div>• Shift / Lightning Button: Sprint / High Speed Nitro</div>
-              </div>
-
-              <div className="p-3 bg-rose-950/40 border border-rose-900/50 rounded-xl space-y-1">
-                <div className="font-bold text-rose-400 uppercase">Hall of Meat Mechanics:</div>
-                <div>• Press 'B' or Tap the Giant Red 'BAIL' Button anytime!</div>
-                <div>• In Bail Mode, press 1-6 or tap Mid-Air Pose buttons:</div>
-                <div className="text-zinc-400 pl-2">
-                  1: Cannonball · 2: Spread Eagle · 3: Torpedo · 4: Judo Kick
-                </div>
-                <div>• Steer with WASD or joystick mid-air to hit cars, glass, or rails</div>
-                <div>• Tap the Hospital Bill button to inspect Mortal Kombat X-Ray damage!</div>
-              </div>
-
-              <div className="p-3 bg-zinc-900/60 rounded-xl space-y-1">
-                <div className="font-bold text-cyan-400 uppercase">Camera & Replay:</div>
-                <div>• Drag canvas with finger / mouse to orbit the camera</div>
-                <div>• Tap Eye icon for Bullet-Time Slow Motion (0.25x speed)</div>
-                <div>• Tap Reset icon or 'R' to immediately respawn at drop point</div>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setShowControlsHelp(false)}
-              className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 font-bold rounded-xl text-xs uppercase"
-            >
-              Ready to Break Bones
-            </button>
-          </div>
-        </div>
+        <HowToPlay onClose={() => setShowControlsHelp(false)} initialMode={gameMode} />
       )}
 
-      {/* START SCREEN — mode, character, spot (2K creation-suite layout spirit) */}
+      {showPause && !showStart && (
+        <PauseMenu
+          onResume={() => setShowPause(false)}
+          onRespawn={() => { setShowPause(false); handleRespawn(); }}
+          onSpots={() => { setShowPause(false); setShowLocations(true); }}
+          onBounties={() => { setShowPause(false); setShowChallenges(true); }}
+          onXRay={() => { setShowPause(false); setShowXRay(true); }}
+          onHowToPlay={() => { setShowPause(false); setShowControlsHelp(true); }}
+          onMainMenu={() => { setShowPause(false); setShowStart(true); }}
+          isMuted={isMuted}
+          onToggleSound={toggleSound}
+          isMusicOn={isMusicOn}
+          onToggleMusic={toggleMusic}
+        />
+      )}
+
       {showStart && (
-        <div className="fixed inset-0 z-40 overflow-y-auto bg-zinc-950/92 backdrop-blur-md text-white select-none">
-          <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
-            <div className="text-center space-y-1">
-              <div className="text-3xl md:text-4xl font-black tracking-tight">
-                BREAKBONES <span className="text-rose-500">HALL OF MEAT</span>
-              </div>
-              <div className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
-                A skate host (Waxline-style) + the Hall of Meat crash layer
-              </div>
-            </div>
-
-            {/* 1. MODE */}
-            <section>
-              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">1 · Pick your mode</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                {(
-                  [
-                    { id: 'skateboard', label: '🛹 Skateboard', sub: 'Ride the spot, grabs + tricks, then BAIL on purpose' },
-                    { id: 'foot', label: '🏃 On Foot', sub: 'Parkour: vaults, flips, dive rolls, big launches' },
-                    { id: 'vehicle', label: '🚗 Vehicle', sub: 'Drive, bail out at speed, windshield ejections' },
-                  ] as { id: GameMode; label: string; sub: string }[]
-                ).map(m => (
-                  <button
-                    key={m.id}
-                    onClick={() => selectMode(m.id)}
-                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
-                      gameMode === m.id ? 'bg-rose-600 border-rose-300' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
-                    }`}
-                  >
-                    <div className="font-black text-sm">{m.label}</div>
-                    <div className="text-[11px] text-zinc-300 mt-1 leading-snug">{m.sub}</div>
-                  </button>
-                ))}
-                <div className="text-left p-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 opacity-50">
-                  <div className="font-black text-sm">🏍️ Bikes</div>
-                  <div className="text-[11px] text-zinc-400 mt-1 leading-snug">BMX / motorbike — coming soon (locked)</div>
-                </div>
-              </div>
-            </section>
-
-            {/* 2. CHARACTER */}
-            <section>
-              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">2 · Pick your meat</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                {CHARACTERS.map(c => (
-                  <button
-                    key={c.id}
-                    onClick={() => setCharacterId(c.id)}
-                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
-                      characterId === c.id ? 'bg-cyan-600 border-cyan-300' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
-                    }`}
-                  >
-                    <div className="font-black text-sm">{c.name}</div>
-                    <div className="text-[11px] font-bold text-zinc-200">{c.team}</div>
-                    <div className="text-[11px] text-zinc-400 mt-1">{c.note}</div>
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-2 mt-3">
-                <span className="text-[11px] font-mono uppercase text-zinc-400">Outfit tint</span>
-                {[
-                  { label: 'Original', hex: null },
-                  { label: 'Rose', hex: '#e11d48' },
-                  { label: 'Sky', hex: '#38bdf8' },
-                  { label: 'Gold', hex: '#f59e0b' },
-                  { label: 'Violet', hex: '#8b5cf6' },
-                ].map(t => (
-                  <button
-                    key={t.label}
-                    onClick={() => setTint(t.hex)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all active:scale-95 ${
-                      tint === t.hex ? 'bg-white text-black border-white' : 'bg-zinc-900 border-zinc-700 text-zinc-300'
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            {/* 3. SPOT */}
-            <section>
-              <h3 className="text-xs font-black uppercase tracking-widest text-amber-400 mb-2">3 · Pick your spot</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {STUNT_SPOTS.map(spot => (
-                  <button
-                    key={spot.id}
-                    onClick={() => { setActiveSpot(spot); setIsBailed(false); }}
-                    className={`text-left p-3 rounded-2xl border transition-all active:scale-95 ${
-                      activeSpot.id === spot.id ? 'bg-amber-500 text-black border-amber-200' : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800'
-                    }`}
-                  >
-                    <div className="font-black text-sm">{spot.name} <span className="text-[10px] font-mono opacity-70">{spot.difficulty} · {spot.heightMeters}m</span></div>
-                    <div className={`text-[11px] mt-0.5 ${activeSpot.id === spot.id ? 'text-zinc-800' : 'text-zinc-400'}`}>{spot.tagline}</div>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <button
-              onClick={() => { setShowStart(false); handleRespawn(); }}
-              className="w-full py-4 bg-rose-600 hover:bg-rose-500 rounded-2xl font-black text-lg tracking-widest uppercase shadow-xl shadow-rose-950/60 active:scale-[0.98] transition-all"
-            >
-              Drop In 🤘
-            </button>
-            <div className="text-center text-[11px] text-zinc-500 font-mono pb-4">
-              WASD drive · B bail · 1-0 poses · F/V/C/X flips · Q/E twist · H grab ledge · -/= muscle tension
-            </div>
-          </div>
-        </div>
+        <MainMenu
+          gameMode={gameMode}
+          onSelectMode={selectMode}
+          characterId={characterId}
+          onSelectCharacter={setCharacterId}
+          tint={tint}
+          onSelectTint={setTint}
+          spots={STUNT_SPOTS}
+          activeSpotId={activeSpot.id}
+          onSelectSpot={(spot) => { setActiveSpot(spot); setIsBailed(false); }}
+          onDropIn={() => { setShowStart(false); handleRespawn(); }}
+          onHowToPlay={() => setShowControlsHelp(true)}
+        />
       )}
     </div>
   );
