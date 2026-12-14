@@ -13,6 +13,12 @@ export interface RagdollNode {
   mass: number;
   radius: number;
   isGrounded: boolean;
+  /** Positional push-out applied by collision this substep. Excluded from
+   *  the PBD velocity update: dividing a deep-penetration push-out (metres)
+   *  by a 1/360 s substep was launching the body at thousands of m/s. */
+  collisionCorrection: THREE.Vector3;
+  /** Last contact normal this substep (zero = no contact). */
+  contactNormal: THREE.Vector3;
 }
 
 export interface RagdollConstraint {
@@ -158,6 +164,7 @@ export class RagdollPhysics {
       name, boneId,
       pos: new THREE.Vector3(x, y, z), prevPos: new THREE.Vector3(x, y, z),
       vel: new THREE.Vector3(), acc: new THREE.Vector3(), mass, radius, isGrounded: false,
+      collisionCorrection: new THREE.Vector3(), contactNormal: new THREE.Vector3(),
     });
     // Proportions matched to the character models (shoulder width, limb
     // lengths) so physics and mesh agree — the old wide/long node spacing
@@ -220,7 +227,7 @@ export class RagdollPhysics {
     this.meshGroup.clear();
 
     const skinMat = new THREE.MeshStandardMaterial({
-      color: 0x27272a,
+      color: 0x38bdf8, // bright stunt suit — the old near-black read as a sliver
       roughness: 0.4,
       metalness: 0.2,
     });
@@ -232,7 +239,7 @@ export class RagdollPhysics {
     });
 
     const helmetMat = new THREE.MeshStandardMaterial({
-      color: 0x09090b,
+      color: 0xfacc15,
       roughness: 0.2,
       metalness: 0.8,
     });
@@ -364,6 +371,8 @@ export class RagdollPhysics {
     if (launchImpulse) {
       baseVel.add(launchImpulse);
     }
+    // Backstop: a bail never starts faster than a terminal-velocity fall.
+    if (baseVel.length() > 60) baseVel.setLength(60);
 
     this.nodes.forEach(node => {
       const spread = new THREE.Vector3(
@@ -586,16 +595,12 @@ export class RagdollPhysics {
     if (node.pos.y - r < gy) {
       const n = this.terrainNormal(node.pos.x, node.pos.z, terrainHeightFn);
       const pen = gy - (node.pos.y - r);
-      node.pos.addScaledVector(n, pen / Math.max(0.35, n.y));
+      const push = pen / Math.max(0.35, n.y);
+      node.pos.addScaledVector(n, push);
+      node.collisionCorrection.addScaledVector(n, push);
+      node.contactNormal.copy(n);
       const vn = node.vel.dot(n);
-      if (vn < 0) {
-        impact = Math.max(impact, -vn);
-        const rest = -vn > 6 ? 0.18 : 0;               // small bounce on hard hits only
-        node.vel.addScaledVector(n, -(1 + rest) * vn);
-        // Ground friction on the tangential velocity
-        const vt = node.vel.clone().addScaledVector(n, -node.vel.dot(n));
-        node.vel.addScaledVector(vt, -0.35);
-      }
+      if (vn < 0) impact = Math.max(impact, -vn);
       node.isGrounded = true;
     }
     // AABB colliders (sphere vs box, closest-point normal)
@@ -623,14 +628,11 @@ export class RagdollPhysics {
         else { n = new THREE.Vector3(0, 0, Math.sign(dz) || 1); pen = pz + r; }
       }
       node.pos.addScaledVector(n, pen);
+      node.collisionCorrection.addScaledVector(n, pen);
+      // Prefer an upward (ground) normal for the velocity response.
+      if (n.y > node.contactNormal.y) node.contactNormal.copy(n);
       const vn = node.vel.dot(n);
-      if (vn < 0) {
-        impact = Math.max(impact, -vn);
-        const rest = -vn > 6 ? 0.15 : 0;
-        node.vel.addScaledVector(n, -(1 + rest) * vn);
-        const vt = node.vel.clone().addScaledVector(n, -node.vel.dot(n));
-        node.vel.addScaledVector(vt, n.y > 0.6 ? -0.35 : -0.12);
-      }
+      if (vn < 0) impact = Math.max(impact, -vn);
       if (n.y > 0.6) node.isGrounded = true;
       if (c.type === 'destructible' && c.onBreak && impact > 3.5) {
         c.onBreak();
@@ -1070,6 +1072,8 @@ export class RagdollPhysics {
       node.acc.copy(gravity);
       node.acc.add(steerForce);
       node.isGrounded = false;
+      node.collisionCorrection.set(0, 0, 0);
+      node.contactNormal.set(0, 0, 0);
 
       // Pose muscles: spring toward the pose target, strength scales with
       // the limp<->stiff slider and the bone's remaining health.
@@ -1077,11 +1081,14 @@ export class RagdollPhysics {
       if (pt) {
         const k = 260 * (0.15 + 0.85 * this.muscleTension) * this.muscleStrength(node.boneId);
         node.acc.addScaledVector(pt.clone().sub(node.pos), k);
-        node.acc.addScaledVector(node.vel, -1.8 * this.muscleTension); // muscle damping
+        // Muscle damping: k=260 springs with only 1.8 damping were badly
+        // underdamped and pumped energy through the constraints/contact,
+        // keeping a landed body sliding. 7.0 settles the pose instead.
+        node.acc.addScaledVector(node.vel, -7.0 * this.muscleTension);
         // Direct muscle steering toward the target (pose authority):
         // muscles move the limb, they don't just tug it.
         node.vel.addScaledVector(pt.clone().sub(node.pos),
-          dt * 6 * (0.2 + 0.8 * this.muscleTension) * this.muscleStrength(node.boneId));
+          dt * 3 * (0.2 + 0.8 * this.muscleTension) * this.muscleStrength(node.boneId));
       }
 
       // MUSCLES (active-ragdoll pattern): the body protects itself.
@@ -1143,9 +1150,30 @@ export class RagdollPhysics {
       });
     }
     // PBD velocity update: velocity follows the solved positions, which is
-    // what makes resting contact stable instead of jittery.
+    // what makes resting contact stable instead of jittery. Collision
+    // push-out is EXCLUDED: a node found deep inside a deck/quarter box
+    // gets pushed out by metres in one 1/360 s substep, and dividing that
+    // teleport by dt launched the body at 10,137 km/h (proven on screen
+    // 2026-12-14). Contact bounce/friction is applied to the velocity
+    // here instead (the old code applied it inside collideNode, where
+    // this update immediately overwrote it).
+    const MAX_NODE_SPEED = 60; // m/s backstop (~216 km/h; a 75 m fall peaks ~55)
     this.nodes.forEach(node => {
-      node.vel.copy(node.pos).sub(node.prevPos).divideScalar(dt);
+      node.vel.copy(node.pos).sub(node.prevPos).sub(node.collisionCorrection).divideScalar(dt);
+      if (node.contactNormal.lengthSq() > 0) {
+        const n = node.contactNormal;
+        const vn = node.vel.dot(n);
+        if (vn < 0) {
+          const rest = -vn > 6 ? 0.18 : 0; // small bounce on hard hits only
+          node.vel.addScaledVector(n, -(1 + rest) * vn);
+        }
+        // Contact friction: tangential velocity bleeds at ~7/s, so a
+        // landed body slides to a stop instead of skating at 35 km/h.
+        const vt = node.vel.clone().addScaledVector(n, -node.vel.dot(n));
+        node.vel.addScaledVector(vt, -(1 - Math.exp(-7 * dt)));
+      }
+      const sp = node.vel.length();
+      if (sp > MAX_NODE_SPEED) node.vel.multiplyScalar(MAX_NODE_SPEED / sp);
       // Resting contact sleep: grounded slow nodes bleed velocity so the
       // body settles dead instead of jittering on the floor.
       if (node.isGrounded && node.vel.lengthSq() < 6.25) {
@@ -1180,7 +1208,9 @@ export class RagdollPhysics {
 
     // Update flight distance & stats
     this.totalFlightDist = this.bailStartPos.distanceTo(this.characterPos);
-    this.bailScore += Math.floor(avgVel.length() * 12 * this.scoreMultiplier);
+    // dt-scaled: this runs per physics substep (~360/s), so the unscaled
+    // form farmed score ~6x faster than the 60 fps rate it was tuned at.
+    this.bailScore += avgVel.length() * 12 * this.scoreMultiplier * dt * 60;
 
     // SETTLED / GET-UP (active-ragdoll pattern): when the body comes to rest,
     // a lightly-hurt body (<= 2 broken bones) gets up on its own; a wrecked
