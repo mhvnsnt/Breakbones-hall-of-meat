@@ -69,3 +69,32 @@ There is no root README and no releases in this repo.
 4. If a design lands, build the first playable slice in player-progression order, branch → PR → merge, and stage it so it opens on his phone.
 5. Resume from the stated next step — never restart, never re-derive finished work.
 6. Land work branch → PR → merge, add-only. Update this HANDOFF.md in the same PR when the state changes. Verify with your own eyes (live playable build) before claiming anything done.
+
+## 2026-12-14 12:20 PM CST — FOR MUSE: which repos to switch to public
+
+Marq's words (12:04 PM CST, Dec 14), verbatim:
+> "Alright, the repos should be getting switched over to public now. What other repos need to be switched to public? Put it in the handoff documents and ping Muse and tell Muse to do it. Muse has access."
+
+Earlier the same day Marq approved his 5 main games going public: Bannon, the BANNON game repo, western-heart, XXXSL and Breakbones.
+
+**Muse, please switch these to public (checked with GitHub at 12:15 PM CST):**
+
+| Repo | What it is | Visibility now |
+|---|---|---|
+| mhvnsnt/Bannon | BANNON | already public |
+| mhvnsnt/Bannon-game | BANNON game repo, holds Top Rope | already public |
+| mhvnsnt/western-heart | Western Heart | already public |
+| mhvnsnt/XXXSL | XXXSL (XXSFL) | already public |
+| mhvnsnt/Breakbones-hall-of-meat | Breakbones | already public |
+| mhvnsnt/Bannon-play | BANNON live build | already public |
+
+All 5 main games and the BANNON live build were already public when checked, so nothing on Marq's approved list is left to switch. If any of them shows private again when you read this, switch it back to public.
+
+**His other private game and show repos, pushed in the last week.** These are not on his approved list yet. Switch them only when Marq says so:
+- mhvnsnt/TRIPPEDD-Animation-Studio (show)
+- mhvnsnt/Mochiichao-Crystal-Version-2d (game)
+- mhvnsnt/Brutal-Fist (game)
+- mhvnsnt/URBAN-MAYHEM- (game)
+- mhvnsnt/physics-playground-pwa (game tool)
+
+**Keep private.** The 5 games point to mhvnsnt/WWE-2k-repo for the 2K26 source files. It holds the retail 2K26 game install files, so it stays private. The same goes for the repos holding other companies' files (the cn-gigaleak-* archives, teardown-*, chimera-roms and similar) and Marq's private records repos.
