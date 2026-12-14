@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GameMode } from '../types/game';
-import { X } from 'lucide-react';
+import { X, Hammer, Bone, Hand, Timer, Sparkles } from 'lucide-react';
 
 /**
  * HOW TO PLAY — Skate style (boss order 2026-12-12).
@@ -98,6 +98,23 @@ export const HowToPlay: React.FC<{ onClose: () => void; initialMode?: GameMode }
               <span className="font-bold text-sm flex-1">{r.ground}</span>
               <span className="text-zinc-500 text-xs font-bold">AIR</span>
               <span className="font-bold text-sm text-zinc-300 w-24 text-right">{r.air}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Bail + build moves — icon rows, same short-line style */}
+        <div className="mt-3 space-y-1.5">
+          {[
+            { icon: <Hammer className="w-4 h-4 text-amber-400" />, chip: 'BUILD', label: 'Place pieces · generate · play-test' },
+            { icon: <Bone className="w-4 h-4 text-rose-400" />, chip: 'MEAT', label: 'Points · Damage · Style · Objects — keep falling, keep combo' },
+            { icon: <Hand className="w-4 h-4 text-emerald-400" />, chip: 'A', label: 'Push off the ground while bailed' },
+            { icon: <Timer className="w-4 h-4 text-sky-400" />, chip: 'LT', label: 'Hold: slow-mo' },
+            { icon: <Sparkles className="w-4 h-4 text-violet-400" />, chip: 'RT', label: 'Gestures while bailed' },
+          ].map((r) => (
+            <div key={r.chip} className="flex items-center gap-3 bg-white/5 rounded-xl px-3 py-2">
+              <span className="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-600 flex items-center justify-center shrink-0">{r.icon}</span>
+              <span className="font-black text-xs tracking-wider w-12 shrink-0">{r.chip}</span>
+              <span className="font-bold text-sm text-zinc-300">{r.label}</span>
             </div>
           ))}
         </div>

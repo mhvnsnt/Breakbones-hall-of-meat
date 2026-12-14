@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, RotateCcw, MapPin, Trophy, Activity, Gamepad2, Home, Volume2, VolumeX, Music } from 'lucide-react';
+import { Play, RotateCcw, MapPin, Trophy, Activity, Gamepad2, Home, Volume2, VolumeX, Music, Hammer } from 'lucide-react';
 
 /** PAUSE — clean icon rows, no text dump (boss order 2026-12-12). */
 interface Props {
@@ -10,6 +10,8 @@ interface Props {
   onXRay: () => void;
   onHowToPlay: () => void;
   onMainMenu: () => void;
+  /** BUILD mode — optional until App wires it; row hides when absent. */
+  onBuild?: () => void;
   isMuted: boolean;
   onToggleSound: () => void;
   isMusicOn: boolean;
@@ -34,6 +36,7 @@ export const PauseMenu: React.FC<Props> = (p) => {
           {row(<MapPin className="w-6 h-6 text-amber-400" />, 'SPOTS', p.onSpots)}
           {row(<Trophy className="w-6 h-6 text-rose-400" />, 'BOUNTIES', p.onBounties)}
           {row(<Activity className="w-6 h-6 text-emerald-400" />, 'X-RAY', p.onXRay)}
+          {p.onBuild && row(<Hammer className="w-6 h-6 text-amber-400" />, 'BUILD', p.onBuild)}
           {row(<Gamepad2 className="w-6 h-6 text-sky-400" />, 'HOW TO PLAY', p.onHowToPlay)}
           {row(<Home className="w-6 h-6" />, 'MAIN MENU', p.onMainMenu)}
         </div>

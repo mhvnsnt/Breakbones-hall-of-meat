@@ -6,6 +6,9 @@ import { DestructiblesManager } from '../physics/destructibles';
 import { VehicleType, RagdollPose, StuntSpot, Challenge, GrabType } from '../types/game';
 import { CharacterModel, CHARACTERS } from '../character/characterModel';
 import { soundEngine } from '../audio/soundEngine';
+import { BuilderWorld } from '../game/builderWorld';
+import { SpotLayout, PieceType, PIECE_SIZE } from '../game/spotData';
+import { MeatScoring, MeatSnapshot } from '../game/meatScoring';
 
 interface GameCanvasProps {
   vehicle: VehicleType;
@@ -23,6 +26,7 @@ interface GameCanvasProps {
     score: number;
     multiplier: number;
     rotations: number;
+    isContact: boolean;
   }) => void;
   onBoneImpact: (boneName: string, bill: number) => void;
   onCrashSettled: () => void;
@@ -36,6 +40,17 @@ interface GameCanvasProps {
   ragdollRef: React.MutableRefObject<RagdollPhysics | null>;
   activeSpot: StuntSpot;
   virtualInput: { x: number; y: number; jump: boolean; sprint: boolean };
+  // Self-building layer (Spawn-style, boss order 2026-12-14)
+  layout: SpotLayout;
+  buildMode: boolean;
+  placing: PieceType | null;
+  selectedId: string | null;
+  onPlacePiece: (x: number, y: number, z: number) => void;
+  onSelectPiece: (id: string | null) => void;
+  onMovePiece: (id: string, x: number, y: number, z: number) => void;
+  onMeat: (snap: MeatSnapshot) => void;
+  gestureSignal: { name: string; n: number };
+  pushOffSignal: { n: number };
 }
 
 export const GameCanvas: React.FC<GameCanvasProps> = ({
@@ -58,6 +73,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   ragdollRef,
   activeSpot,
   virtualInput,
+  layout,
+  buildMode,
+  placing,
+  selectedId,
+  onPlacePiece,
+  onSelectPiece,
+  onMovePiece,
+  onMeat,
+  gestureSignal,
+  pushOffSignal,
 }) => {
   // Live prop refs: the animation loop is created once, so it must read the
   // CURRENT props through refs — reading the props directly in the loop kept
@@ -76,6 +101,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const tensionRef = useRef(muscleTension); tensionRef.current = muscleTension;
   const characterRef = useRef<CharacterModel | null>(null);
   const tintRef = useRef(tint); tintRef.current = tint;
+  const layoutRef = useRef(layout); layoutRef.current = layout;
+  const buildModeRef = useRef(buildMode); buildModeRef.current = buildMode;
+  const placingRef = useRef(placing); placingRef.current = placing;
+  const selectedRef = useRef(selectedId); selectedRef.current = selectedId;
+  const onPlaceRef = useRef(onPlacePiece); onPlaceRef.current = onPlacePiece;
+  const onSelectRef = useRef(onSelectPiece); onSelectRef.current = onSelectPiece;
+  const onMoveRef = useRef(onMovePiece); onMoveRef.current = onMovePiece;
+  const onMeatRef = useRef(onMeat); onMeatRef.current = onMeat;
+  const gestureRef = useRef(gestureSignal); gestureRef.current = gestureSignal;
+  const pushOffRef = useRef(pushOffSignal); pushOffRef.current = pushOffSignal;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<StuntWorld | null>(null);
@@ -138,6 +173,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const world = new StuntWorld(scene);
     worldRef.current = world;
 
+    const builder = new BuilderWorld();
+    scene.add(builder.group);
+    builder.setLayout(layoutRef.current, (x, z) => world.getTerrainHeight(x, z));
+    let builtLayout: SpotLayout = layoutRef.current;
+    const scoring = new MeatScoring();
+    let prevObjectsBroken = 0;
+    const ringsHit = new Set<string>();
+    let wasBailed = false;
+    let launcherCooldown = 0;
+
     const destructibles = new DestructiblesManager();
     destructiblesRef.current = destructibles;
     scene.add(destructibles.group);
@@ -162,7 +207,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const spawnVec = new THREE.Vector3(...activeSpot.spawnPosition);
     ragdoll.resetTo(spawnVec, activeSpot.spawnRotation,
       (x, z) => world.getTerrainHeight(x, z),
-      [...world.colliders, ...destructibles.objects.map(o => o.collider)]);
+      [...world.colliders, ...builder.colliders, ...destructibles.objects.map(o => o.collider)]);
 
     // 3. Particle System for Dust & Debris
     const particleCount = 200;
@@ -217,7 +262,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         const spawn = new THREE.Vector3(...activeSpot.spawnPosition);
         ragdoll.resetTo(spawn, activeSpot.spawnRotation,
           (x, z) => world.getTerrainHeight(x, z),
-          [...world.colliders, ...destructibles.objects.map(o => o.collider)]);
+          [...world.colliders, ...builder.colliders, ...destructibles.objects.map(o => o.collider)]);
         snapCamera = true;
         onBailChange(false);
       }
@@ -265,24 +310,79 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     // 5. Pointer / Touch Orbit Camera Listeners
     const dom = renderer.domElement;
+    // Build-mode pointer state: tap to place, drag a piece to move it
+    // (ghost previews the destination, commit on release), drag empty
+    // space to orbit. Live edits, no reload — the Spawn trick, ours.
+    const raycaster = new THREE.Raycaster();
+    let buildDrag: { id: string; type: PieceType; x: number; y: number; z: number } | null = null;
+    let downAt = { x: 0, y: 0 };
+    let ghostPoint: { x: number; y: number; z: number } | null = null;
+    const groundPoint = (e: PointerEvent) => {
+      const r = dom.getBoundingClientRect();
+      const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camera);
+      const hitId = builder.pick(raycaster);
+      const piece = hitId ? layoutRef.current.pieces.find(pc => pc.id === hitId) : undefined;
+      const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      const pt = new THREE.Vector3();
+      if (!raycaster.ray.intersectPlane(plane, pt)) return null;
+      let y = world.getTerrainHeight(pt.x, pt.z);
+      if (piece && (piece.type === 'platform' || piece.type === 'ledge')) {
+        y = Math.max(y, piece.y + PIECE_SIZE[piece.type].h * piece.scale);
+      }
+      return { x: pt.x, y, z: pt.z, hitId };
+    };
     const onPointerDown = (e: PointerEvent) => {
-      // If clicking directly on canvas (not on HUD)
       isPointerDownRef.current = true;
       prevPointerRef.current = { x: e.clientX, y: e.clientY };
+      downAt = { x: e.clientX, y: e.clientY };
+      if (buildModeRef.current && !placingRef.current) {
+        const g = groundPoint(e);
+        if (g?.hitId) {
+          const piece = layoutRef.current.pieces.find(pc => pc.id === g.hitId);
+          if (piece) {
+            onSelectRef.current(piece.id);
+            buildDrag = { id: piece.id, type: piece.type, x: piece.x, y: piece.y, z: piece.z };
+          }
+        } else {
+          onSelectRef.current(null);
+        }
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (buildModeRef.current && placingRef.current) {
+        const g = groundPoint(e);
+        if (g) { ghostPoint = g; builder.setGhost(placingRef.current, g.x, g.y, g.z, 0); }
+      }
       if (!isPointerDownRef.current) return;
+      if (buildModeRef.current && buildDrag) {
+        const g = groundPoint(e);
+        if (g) {
+          buildDrag.x = g.x; buildDrag.z = g.z;
+          builder.setGhost(buildDrag.type, g.x, buildDrag.y, g.z, 0);
+        }
+        return;
+      }
       const dx = e.clientX - prevPointerRef.current.x;
       const dy = e.clientY - prevPointerRef.current.y;
       prevPointerRef.current = { x: e.clientX, y: e.clientY };
-
       cameraAngleRef.current.theta -= dx * 0.006;
       cameraAngleRef.current.phi = Math.max(0.1, Math.min(Math.PI / 2.1, cameraAngleRef.current.phi + dy * 0.006));
     };
 
-    const onPointerUp = () => {
+    const onPointerUp = (e: PointerEvent) => {
       isPointerDownRef.current = false;
+      if (!buildModeRef.current) return;
+      const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+      if (placingRef.current && moved < 12) {
+        const g = groundPoint(e) ?? ghostPoint;
+        if (g) onPlaceRef.current(g.x, g.y, g.z);
+      } else if (buildDrag && moved >= 6) {
+        onMoveRef.current(buildDrag.id, buildDrag.x, buildDrag.y, buildDrag.z);
+      }
+      buildDrag = null;
+      builder.setGhost(null, 0, 0, 0, 0);
     };
 
     dom.addEventListener('pointerdown', onPointerDown);
@@ -310,6 +410,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let lastFlipN = 0;
     let lastTauntN = 0;
     let lastLedgeN = 0;
+    let lastGestureN = 0;
+    let lastPushOffN = 0;
     let snapCamera = true;
 
     const animate = (time: number) => {
@@ -365,7 +467,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       if (ledgeSignalRef.current.n !== lastLedgeN || ledgeKeyRef.current) {
         lastLedgeN = ledgeSignalRef.current.n;
         ledgeKeyRef.current = false;
-        ragdoll.tryLedgeGrab([...world.colliders, ...destructibles.objects.map(o => o.collider)]);
+        ragdoll.tryLedgeGrab([...world.colliders, ...builder.colliders, ...destructibles.objects.map(o => o.collider)]);
       }
 
       // Sync vehicle & pose props to ragdoll (via live refs — see top)
@@ -375,16 +477,92 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // Combine world colliders and destructible colliders
       const allColliders = [
         ...world.colliders,
+        ...builder.colliders,
         ...destructibles.objects.map(o => o.collider),
       ];
 
-      // Update Ragdoll Physics
-      ragdoll.update(
+      // Self-building layer: live-rebuild pieces when layout changes
+      if (builtLayout !== layoutRef.current) {
+        builtLayout = layoutRef.current;
+        builder.setLayout(builtLayout, (x, z) => world.getTerrainHeight(x, z));
+      }
+      builder.setSelected(buildModeRef.current ? selectedRef.current : null);
+      builder.update(time / 1000);
+      if (!buildModeRef.current && placingRef.current) builder.setGhost(null, 0, 0, 0, 0);
+
+      // Gesture + push-off signals from HUD
+      if (gestureRef.current.n !== lastGestureN) {
+        lastGestureN = gestureRef.current.n;
+        ragdoll.setGesture(gestureRef.current.name);
+        scoring.addGesture(gestureRef.current.name);
+      }
+      if (pushOffRef.current.n !== lastPushOffN) {
+        lastPushOffN = pushOffRef.current.n;
+        const h = ragdoll.characterHeading;
+        const fwd = { x: -Math.sin(h), z: -Math.cos(h) };
+        const right = { x: -fwd.z, z: fwd.x };
+        const dx = fwd.x * vi.y + right.x * vi.x;
+        const dz = fwd.z * vi.y + right.z * vi.x;
+        if (ragdoll.pushOff(dx, dz)) scoring.refreshCombo();
+      }
+
+      // Keep-falling combo holds settle/get-up/results until card closes
+      ragdoll.holdSettle = ragdoll.isBailed && !scoring.snapshot().closed;
+
+      // Update Ragdoll Physics (frozen while building — world edits live)
+      if (!buildModeRef.current) ragdoll.update(
         dt,
         { x: inputX, y: inputY, jump, sprint, yaw: inputYaw },
         (x, z) => world.getTerrainHeight(x, z),
         allColliders
       );
+
+      // Hall of Meat four-bucket card + keep-falling combo feed
+      const objectsBroken = destructibles.objects.filter(o => o.isBroken).length;
+      if (objectsBroken > prevObjectsBroken) {
+        for (let i = prevObjectsBroken; i < objectsBroken; i++) scoring.addObjectBreak('SMASHED IT');
+        prevObjectsBroken = objectsBroken;
+      }
+      if (ragdoll.isBailed && !wasBailed) ringsHit.clear();
+      wasBailed = ragdoll.isBailed;
+      // Target rings: fly through one mid-bail for Objects points
+      if (ragdoll.isBailed) {
+        for (const pc of layoutRef.current.pieces) {
+          if (pc.type !== 'ring' || ringsHit.has(pc.id)) continue;
+          const cy = pc.y + PIECE_SIZE.ring.h * pc.scale * 0.5;
+          const d = Math.hypot(ragdoll.characterPos.x - pc.x, ragdoll.characterPos.y - cy, ragdoll.characterPos.z - pc.z);
+          if (d < 1.6 * pc.scale) { ringsHit.add(pc.id); scoring.addObjectBreak('THROUGH THE RING', 1500); }
+        }
+      }
+      // Launcher pads fire the rider along the piece facing
+      launcherCooldown = Math.max(0, launcherCooldown - dt);
+      if (!ragdoll.isBailed && ragdoll.isGrounded && launcherCooldown <= 0) {
+        for (const pc of layoutRef.current.pieces) {
+          if (pc.type !== 'launcher') continue;
+          if (Math.abs(ragdoll.characterPos.x - pc.x) < 1.6 * pc.scale &&
+              Math.abs(ragdoll.characterPos.z - pc.z) < 1.6 * pc.scale &&
+              Math.abs(ragdoll.characterPos.y - pc.y) < 2.2) {
+            const dir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), pc.rotY);
+            ragdoll.characterVel.addScaledVector(dir, 17);
+            ragdoll.characterVel.y = Math.max(ragdoll.characterVel.y, 11.5);
+            ragdoll.isGrounded = false;
+            launcherCooldown = 1.2;
+            break;
+          }
+        }
+      }
+      const meatSnap = scoring.update(dt, {
+        bailed: ragdoll.isBailed,
+        airborne: ragdoll.isBailed && !ragdoll.contactNow,
+        contact: ragdoll.contactNow,
+        speed: ragdoll.characterVel.length(),
+        bill: ragdoll.totalHospitalBill,
+        brokenCount: ragdoll.getBrokenCount(),
+        pose: ragdoll.currentPose,
+        rotations: ragdoll.rotationsCount,
+        flightDist: ragdoll.totalFlightDist,
+      });
+      onMeatRef.current(meatSnap);
 
       // Drive the real GLB character from the physics body
       if (characterRef.current && characterRef.current.ready) {
@@ -445,6 +623,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         score: ragdoll.bailScore,
         multiplier: ragdoll.scoreMultiplier,
         rotations: ragdoll.rotationsCount,
+        isContact: ragdoll.contactNow,
       });
 
       // Update Particles
@@ -464,6 +643,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       // 8. Smooth Camera Tracking
       const targetPos = ragdoll.characterPos.clone();
+      if (buildModeRef.current) {
+        const pieces = layoutRef.current.pieces;
+        if (pieces.length) {
+          const cx = pieces.reduce((a, pc) => a + pc.x, 0) / pieces.length;
+          const cz = pieces.reduce((a, pc) => a + pc.z, 0) / pieces.length;
+          const cy = Math.max(...pieces.map(pc => pc.y)) * 0.5;
+          targetPos.set(cx, cy + 2, cz);
+        }
+        cameraAngleRef.current.distance = THREE.MathUtils.lerp(cameraAngleRef.current.distance, 34, 0.04);
+      }
       if (ragdoll.isBailed) {
         // Tumble camera - follow torso with high action angle
         targetPos.y += 0.5;
@@ -489,7 +678,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const boomLen = boom.length();
       const boomDir = boom.clone().normalize();
       let allowed = boomLen;
-      for (const c of world.colliders) {
+      for (const c of [...world.colliders, ...builder.colliders]) {
         if (c.isBroken) continue;
         const hx = c.size.x / 2 + 0.25, hy = c.size.y / 2 + 0.25, hz = c.size.z / 2 + 0.25;
         let tmin = 0, tmax = boomLen;
