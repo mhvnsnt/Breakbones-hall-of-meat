@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "buckets": [
+    {
+      "id": "points",
+      "name": "Points",
+      "description": "Raw stunt points: air time, speed, rotations, distance."
+    },
+    {
+      "id": "body_damage",
+      "name": "Body Damage",
+      "description": "Hospital bill from broken bones; the headline number."
+    },
+    {
+      "id": "style",
+      "name": "Style",
+      "description": "Poses, grabs and gestures held through the fall."
+    },
+    {
+      "id": "objects",
+      "name": "Objects",
+      "description": "Smashing through destructible props on the way down."
+    }
+  ],
+  "combo": {
+    "windowSeconds": 5,
+    "description": "Keep falling / keep scoring within the window to keep the combo (and multiplier) alive; it banks when the window lapses or the body settles."
+  },
+  "pose": {
+    "holdSeconds": 0.8,
+    "points": 1500
+  },
+  "gesture": {
+    "points": 750
+  },
+  "multiplier": {
+    "start": 1.0,
+    "boneBreakBonus": 0.4,
+    "poseHeldThroughBreakBonus": 0.3,
+    "poseHeldThroughBreakPoints": 2500,
+    "destructibleSmashBonus": 0.5,
+    "destructibleSmashPoints": 5000,
+    "boneBreakScoreFactor": 1.5,
+    "rules": [
+      "Multiplier starts at 1.0x at bail.",
+      "Each bone broken adds +0.4x.",
+      "Holding a pose through a bone break adds +0.3x and 2500 points.",
+      "Smashing a destructible object adds +0.5x and 5000 points.",
+      "A broken bone scores its hospital cost x1.5 into Points.",
+      "Scoring events inside the 5s combo window keep the multiplier; let it lapse and the combo banks."
+    ]
+  },
+  "damageThresholds": {
+    "bruised": 20,
+    "broken": 50,
+    "scale": "0-100 damage per bone; >=20 bruised, >=50 broken (bill charged once, at the break)"
+  },
+  "bones": [
+    {
+      "id": "skull",
+      "name": "Cranial Skull & Concussion",
+      "category": "head",
+      "cost": 42000,
+      "breakImpulse": 22
+    },
+    {
+      "id": "cervical",
+      "name": "Cervical Neck Vertebrae",
+      "category": "head",
+      "cost": 58000,
+      "breakImpulse": 20
+    },
+    {
+      "id": "ribcage",
+      "name": "Sternum & 6 Broken Ribs",
+      "category": "torso",
+      "cost": 18500,
+      "breakImpulse": 16
+    },
+    {
+      "id": "spine",
+      "name": "Thoracic & Lumbar Spine",
+      "category": "torso",
+      "cost": 75000,
+      "breakImpulse": 24
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvic Ring & Sacrum",
+      "category": "torso",
+      "cost": 38000,
+      "breakImpulse": 21
+    },
+    {
+      "id": "l_clavicle",
+      "name": "Left Clavicle & Humerus",
+      "category": "arms",
+      "cost": 14000,
+      "breakImpulse": 14
+    },
+    {
+      "id": "l_radius",
+      "name": "Left Radius & Wrist (Displaced)",
+      "category": "arms",
+      "cost": 9500,
+      "breakImpulse": 12
+    },
+    {
+      "id": "r_clavicle",
+      "name": "Right Clavicle & Humerus",
+      "category": "arms",
+      "cost": 14000,
+      "breakImpulse": 14
+    },
+    {
+      "id": "r_radius",
+      "name": "Right Radius & Ulna Shatter",
+      "category": "arms",
+      "cost": 9500,
+      "breakImpulse": 12
+    },
+    {
+      "id": "l_femur",
+      "name": "Left Femur (Spiral Fracture)",
+      "category": "legs",
+      "cost": 32000,
+      "breakImpulse": 20
+    },
+    {
+      "id": "l_tibia",
+      "name": "Left Tibia & Compound Fibula",
+      "category": "legs",
+      "cost": 18000,
+      "breakImpulse": 15
+    },
+    {
+      "id": "r_femur",
+      "name": "Right Femur (Compound Fracture)",
+      "category": "legs",
+      "cost": 32000,
+      "breakImpulse": 20
+    },
+    {
+      "id": "r_tibia",
+      "name": "Right Tibia & Ankle Dislocation",
+      "category": "legs",
+      "cost": 18000,
+      "breakImpulse": 15
+    }
+  ]
+}
