@@ -56,26 +56,36 @@ export const BuilderPanel: React.FC<Props> = (p) => {
 
   return (
     <div className="fixed inset-0 z-40 pointer-events-none select-none text-white">
-      {/* Top row: theme generator cards + spot name/count */}
+      {/* Top row: theme generator cards + spot name/count + PLAY.
+          Portrait-fit (2026-12-14 fix): cards flex-shrink instead of fixed
+          width, PLAY/close never clip, name/count moves to a chip under
+          the bar on narrow screens. Card text stacks (glyph / name /
+          BUILD on separate lines) so name and BUILD can never collide. */}
       <div className="absolute top-0 left-0 right-0 pt-[max(0.6rem,env(safe-area-inset-top))] px-3">
         <div className="flex items-start gap-2">
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-1 min-w-0 min-[640px]:flex-none">
             {THEME_CARDS.map((t) => (
               <button key={t.id} onClick={() => p.onGenerate(t.id)}
                 aria-label={`Build ${t.name.toLowerCase()} spot`}
-                className={`pointer-events-auto relative w-[5.4rem] h-16 rounded-2xl overflow-hidden text-left
+                className={`pointer-events-auto relative flex-1 min-w-0 max-w-[6.5rem] min-[640px]:flex-none min-[640px]:w-[5.4rem] h-16 rounded-2xl overflow-hidden text-left
                   bg-gradient-to-br ${t.grad} border-2 active:scale-[0.96] transition shadow-xl
                   ${p.layout.theme === t.id ? 'border-amber-300 shadow-[0_0_18px_rgba(245,158,11,0.5)]' : 'border-white/15'}`}>
-                <t.Icon className="absolute top-1.5 right-1.5 w-5 h-5 text-white/70" />
-                <div className="absolute top-1 left-2 text-base leading-none tracking-widest text-white/90">{t.glyph}</div>
-                <div className="absolute bottom-1.5 left-2 font-black italic text-[13px] leading-none
-                  drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">{t.name}</div>
-                <div className="absolute bottom-1.5 right-2 text-[9px] font-black tracking-widest text-amber-300">BUILD</div>
+                <div className="flex flex-col justify-between h-full px-1.5 min-[480px]:px-2 py-1.5">
+                  <div className="flex items-start justify-between gap-1">
+                    <span className="text-sm leading-none tracking-widest text-white/90 truncate">{t.glyph}</span>
+                    <t.Icon className="w-4 h-4 shrink-0 text-white/70" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-black italic text-[9px] min-[480px]:text-[13px] leading-none tracking-tighter min-[480px]:tracking-tight truncate
+                      drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">{t.name}</div>
+                    <div className="text-[8px] font-black tracking-widest text-amber-300 leading-none mt-1">BUILD</div>
+                  </div>
+                </div>
               </button>
             ))}
           </div>
 
-          <div className="flex-1 min-w-0 pt-1 text-center">
+          <div className="hidden min-[640px]:block flex-1 min-w-0 pt-1 text-center">
             <div className="font-black italic text-lg leading-none truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
               {p.layout.name}
             </div>
@@ -85,14 +95,25 @@ export const BuilderPanel: React.FC<Props> = (p) => {
           </div>
 
           <button onClick={p.onPlay} aria-label="Play this spot"
-            className="pointer-events-auto h-16 px-5 rounded-2xl bg-rose-600 hover:bg-rose-500
-              font-black italic text-xl tracking-wide flex items-center gap-1.5
+            className="pointer-events-auto shrink-0 h-16 px-3 min-[480px]:px-5 rounded-2xl bg-rose-600 hover:bg-rose-500
+              font-black italic text-base min-[480px]:text-xl tracking-wide flex items-center gap-1.5
               shadow-[0_10px_30px_rgba(225,29,72,0.55)] active:scale-[0.96] transition border-2 border-rose-300/60">
             <Play className="w-6 h-6 fill-current" /> PLAY
           </button>
-          <button onClick={p.onClose} aria-label="Close builder" className={`${iconBtn} mt-1`}>
+          <button onClick={p.onClose} aria-label="Close builder" className={`${iconBtn} mt-1 shrink-0`}>
             <X className="w-5 h-5" />
           </button>
+        </div>
+
+        {/* Narrow screens: spot name/count chip under the top bar */}
+        <div className="min-[640px]:hidden mt-2 flex justify-center">
+          <div className="px-3 py-1 rounded-full bg-black/55 backdrop-blur border border-white/15
+            font-black italic text-sm leading-none whitespace-nowrap">
+            {p.layout.name}
+            <span className="text-amber-300 text-[11px] tracking-widest not-italic ml-2">
+              {p.layout.pieces.length} PIECES
+            </span>
+          </div>
         </div>
       </div>
 

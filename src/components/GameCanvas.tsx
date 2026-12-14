@@ -118,7 +118,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
   // Keyboard input state
   const keysRef = useRef<{ [key: string]: boolean }>({});
-  const cameraAngleRef = useRef({ theta: 0, phi: 0.35, distance: 7 });
+  // phi is measured from straight overhead: 0.35 was a near-top-down view
+  // that made the rider a black sliver. Gameplay sits at 1.15 (~24 deg
+  // above horizontal, readable third person); builder overview at 0.78.
+  const cameraAngleRef = useRef({ theta: 0, phi: 1.15, distance: 7.5 });
   const ledgeKeyRef = useRef(false);
   const isPointerDownRef = useRef(false);
   const prevPointerRef = useRef({ x: 0, y: 0 });
@@ -379,7 +382,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const dy = e.clientY - prevPointerRef.current.y;
       prevPointerRef.current = { x: e.clientX, y: e.clientY };
       cameraAngleRef.current.theta -= dx * 0.006;
-      cameraAngleRef.current.phi = Math.max(0.1, Math.min(Math.PI / 2.1, cameraAngleRef.current.phi + dy * 0.006));
+      cameraAngleRef.current.phi = Math.max(0.15, Math.min(1.45, cameraAngleRef.current.phi + dy * 0.006));
     };
 
     const onPointerUp = (e: PointerEvent) => {
@@ -424,6 +427,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let lastGestureN = 0;
     let lastPushOffN = 0;
     let snapCamera = true;
+    let wasBuildMode = buildModeRef.current;
 
     let frameErrorLogged = false;
     const animate = (time: number) => {
@@ -498,6 +502,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       if (builtLayout !== layoutRef.current) {
         builtLayout = layoutRef.current;
         builder.setLayout(builtLayout, (x, z) => world.getTerrainHeight(x, z));
+        // Regenerated spot = new framing; snap instead of lerping the
+        // camera through the world tower (black-void frames en route).
+        if (buildModeRef.current) snapCamera = true;
       }
       builder.setSelected(buildModeRef.current ? selectedRef.current : null);
       builder.update(time / 1000);
@@ -655,24 +662,45 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       particleGeom.attributes.position.needsUpdate = true;
 
       // 8. Smooth Camera Tracking
+      // Mode transitions set the framing angle outright (drag can still
+      // orbit after); distance eases with a frame-rate-independent factor.
+      const cam = cameraAngleRef.current;
+      if (buildModeRef.current !== wasBuildMode) {
+        wasBuildMode = buildModeRef.current;
+        // Set distance outright too: easing from overview 58 to gameplay
+        // 7.5 takes seconds on a slow phone, leaving the rider a speck.
+        // Builder theta is diagonal so the spot line reads across frame
+        // instead of foreshortening behind the world tower.
+        cam.phi = buildModeRef.current ? 0.78 : 1.15;
+        cam.theta = buildModeRef.current ? 0.85 : 0;
+        cam.distance = buildModeRef.current ? 42 : 6.2;
+        snapCamera = true;
+      }
+      const ease = 1 - Math.exp(-3.2 * Math.min(rawDt, 0.05));
       const targetPos = ragdoll.characterPos.clone();
       if (buildModeRef.current) {
+        // Builder overview: frame the whole spot from its bounds, not the
+        // rider. (The old code lerped distance toward 34, then the
+        // unconditional bailed/not-bailed branch below overwrote it toward
+        // 6/7.5 in the same frame — builder camera sat inside the deck.)
         const pieces = layoutRef.current.pieces;
+        let wantDist = 34;
         if (pieces.length) {
-          const cx = pieces.reduce((a, pc) => a + pc.x, 0) / pieces.length;
-          const cz = pieces.reduce((a, pc) => a + pc.z, 0) / pieces.length;
-          const cy = Math.max(...pieces.map(pc => pc.y)) * 0.5;
-          targetPos.set(cx, cy + 2, cz);
+          // Frame the START of the line (spawn, looking down the run):
+          // the spot centroid sits inside the world tower's footprint,
+          // so centroid framing filled the screen with tower, not spot.
+          const spawn = pieces.find(pc => pc.type === 'spawn') ?? pieces[0];
+          targetPos.set(spawn.x, spawn.y + 1.5, spawn.z - 9);
+          wantDist = camera.aspect < 1 ? 44 : 33;
         }
-        cameraAngleRef.current.distance = THREE.MathUtils.lerp(cameraAngleRef.current.distance, 34, 0.04);
-      }
-      if (ragdoll.isBailed) {
+        cam.distance = THREE.MathUtils.lerp(cam.distance, wantDist, ease);
+      } else if (ragdoll.isBailed) {
         // Tumble camera - follow torso with high action angle
         targetPos.y += 0.5;
-        cameraAngleRef.current.distance = THREE.MathUtils.lerp(cameraAngleRef.current.distance, 6, 0.05);
+        cam.distance = THREE.MathUtils.lerp(cam.distance, 6, ease);
       } else {
-        targetPos.y += 1.3;
-        cameraAngleRef.current.distance = THREE.MathUtils.lerp(cameraAngleRef.current.distance, 7.5, 0.05);
+        targetPos.y += 1.1;
+        cam.distance = THREE.MathUtils.lerp(cam.distance, 6.2, ease);
       }
 
       const theta = ragdoll.isBailed ? cameraAngleRef.current.theta : ragdoll.characterHeading + cameraAngleRef.current.theta;
@@ -691,7 +719,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       const boomLen = boom.length();
       const boomDir = boom.clone().normalize();
       let allowed = boomLen;
-      for (const c of [...world.colliders, ...builder.colliders]) {
+      // Builder overview camera intentionally sits outside the spot:
+      // boom collision would drag it back inside/under a deck.
+      const boomColliders: Array<{ isBroken?: boolean; center: THREE.Vector3; size: THREE.Vector3 }> =
+        buildModeRef.current ? [] : [...world.colliders, ...builder.colliders];
+      for (const c of boomColliders) {
         if (c.isBroken) continue;
         const hx = c.size.x / 2 + 0.25, hy = c.size.y / 2 + 0.25, hz = c.size.z / 2 + 0.25;
         let tmin = 0, tmax = boomLen;
