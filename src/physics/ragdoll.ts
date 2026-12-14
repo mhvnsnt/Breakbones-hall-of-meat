@@ -89,6 +89,11 @@ export class RagdollPhysics {
 
   // --- Freedom controls (Hall of Meat body control, reimplemented in our own code) ---
   public muscleTension: number = 0.85;      // 0 = limp, 1 = stiff (player slider / - = keys)
+  // --- Hall of Meat system layer (keep-falling combo / gestures) ---
+  public contactNow: boolean = false;       // any node grounded while bailed (set in updateRagdollState)
+  public holdSettle: boolean = false;       // combo still running: settle/get-up/down checks held, body keeps simulating
+  public currentGesture: string = 'none';   // shaka/horns/wave/point/fist_pump hand targets over the pose
+  private pushOffCooldown: number = 0;
   public poseHeldTime: number = 0;         // holding a pose through a break feeds the multiplier
   public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'bike_bail' | 'auto' = 'auto';
   // BIKES mode (own two-wheel physics, src/game/bike.ts)
@@ -343,6 +348,10 @@ export class RagdollPhysics {
       this.bikeTumbleRot.set((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 9);
     }
     this.poseHeldTime = 0;
+    this.contactNow = false;
+    this.holdSettle = false;
+    this.currentGesture = 'none';
+    this.pushOffCooldown = 0;
     this.flipRemaining = 0;
     this.ledgeHold = null;
     this.diveRollArmed = false;
@@ -385,6 +394,10 @@ export class RagdollPhysics {
     this.vaultTimer = -1;
     this.diveRollArmed = false;
     this.currentPose = 'none';
+    this.contactNow = false;
+    this.holdSettle = false;
+    this.currentGesture = 'none';
+    this.pushOffCooldown = 0;
     this.bike.reset();
     this.characterPos.copy(position);
     // Snap spawn onto the surface actually under it (crane plank, stair
@@ -472,6 +485,61 @@ export class RagdollPhysics {
     if (this.currentPose === pose) return;
     this.currentPose = pose;
     soundEngine.playPoseSwoosh();
+  }
+
+  /** Hall of Meat gesture: hand targets merged over the pose (see
+   *  poseTargetMap). 'none' clears. Scoring lives in game/meatScoring.ts. */
+  public setGesture(name: string) {
+    if (this.currentGesture === name) return;
+    this.currentGesture = name;
+    if (name !== 'none') soundEngine.playPoseSwoosh();
+  }
+
+  /**
+   * PUSH-OFF (Skate keep-falling): while bailed and touching (or just
+   * above) the ground, shove the whole body up and along (dirX, dirZ) so
+   * the fall — and the combo — keeps going. Torso gets the strongest
+   * shove. Small cooldown so it cannot be spammed into flight.
+   * Returns true when the push actually fired.
+   */
+  public pushOff(dirX: number, dirZ: number): boolean {
+    if (!this.isBailed || this.getUpTimer >= 0 || this.pushOffCooldown > 0) return false;
+    let nearGround = this.contactNow;
+    if (!nearGround && this.lastTerrainFn) {
+      nearGround = this.nodes.some(
+        n => n.pos.y - this.lastTerrainFn!(n.pos.x, n.pos.z) < n.radius + 0.45,
+      );
+    }
+    if (!nearGround) return false;
+
+    let dx = dirX, dz = dirZ;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.05) {
+      // No direction given: push along current travel, else facing.
+      const vx = this.characterVel.x, vz = this.characterVel.z;
+      const vl = Math.hypot(vx, vz);
+      if (vl > 0.5) { dx = vx / vl; dz = vz / vl; }
+      else { dx = -Math.sin(this.characterHeading); dz = -Math.cos(this.characterHeading); }
+    } else {
+      dx /= len; dz /= len;
+    }
+
+    const PUSH = 4.6;  // horizontal shove (m/s)
+    const LIFT = 5.6;  // upward shove (m/s)
+    this.nodes.forEach((node, idx) => {
+      const torso = idx === 1 || idx === 2;
+      const scale = torso ? 1.35 : idx === 0 ? 1.15 : 1;
+      node.vel.x += dx * PUSH * scale;
+      node.vel.z += dz * PUSH * scale;
+      node.vel.y = Math.max(node.vel.y, 0) + LIFT * scale;
+      node.isGrounded = false;
+    });
+    this.contactNow = false;
+    this.isSettled = false;
+    this.settleTimer = 0;
+    this.pushOffCooldown = 0.9;
+    soundEngine.playPoseSwoosh();
+    return true;
   }
 
 
@@ -941,6 +1009,7 @@ export class RagdollPhysics {
   ) {
     this.bailTimer += dt;
     this.currentAirTime += dt;
+    if (this.pushOffCooldown > 0) this.pushOffCooldown -= dt;
     if (this.currentPose !== 'none') this.poseHeldTime += dt; else this.poseHeldTime = 0;
 
     // FLIPS: rotate the whole body around the pelvis on the flip axis.
@@ -984,6 +1053,7 @@ export class RagdollPhysics {
     // GET-UP DRIVE: while getting up, muscles drive the body through the
     // get-up motion (lying -> hands/knees -> standing) instead of physics.
     if (this.getUpTimer >= 0) {
+      this.contactNow = true; // hands/knees/feet are on the ground getting up
       this.driveGetUp(dt);
       this.characterPos.copy(this.nodes[1].pos);
       this.characterVel.set(0, 0, 0);
@@ -1025,7 +1095,7 @@ export class RagdollPhysics {
       }
       if (idx === 4 || idx === 6) {
         const heightAboveGround = node.pos.y - terrainHeightFn(node.pos.x, node.pos.z);
-        if (node.vel.y < -2 && heightAboveGround < 2.4 && this.currentPose === 'none') {
+        if (node.vel.y < -2 && heightAboveGround < 2.4 && this.currentPose === 'none' && this.currentGesture === 'none') {
           node.acc.y -= 20 * this.muscleStrength(node.boneId) * (0.25 + 0.75 * this.muscleTension);
         }
       }
@@ -1118,8 +1188,13 @@ export class RagdollPhysics {
     let avgNodeSpeed = 0;
     this.nodes.forEach(n => { avgNodeSpeed += n.vel.length(); });
     avgNodeSpeed /= this.nodes.length;
+    this.contactNow = this.nodes.some(n => n.isGrounded);
 
-    if (this.bailTimer > 1.5 && avgNodeSpeed < 1.1) {
+    // holdSettle: the keep-falling combo is still running, so the body
+    // keeps simulating but settle / get-up / down-for-count are held.
+    if (this.holdSettle) {
+      this.settleTimer = 0;
+    } else if (this.bailTimer > 1.5 && avgNodeSpeed < 1.1) {
       this.settleTimer += dt;
       if (this.settleTimer > 0.8 && !this.isSettled) {
         this.isSettled = true;
@@ -1189,7 +1264,7 @@ export class RagdollPhysics {
    */
   private poseTargetMap(): Map<number, THREE.Vector3> {
     const out = new Map<number, THREE.Vector3>();
-    if (this.currentPose === 'none') return out;
+    if (this.currentPose === 'none' && this.currentGesture === 'none') return out;
     const pelvis = this.nodes[2].pos, chest = this.nodes[1].pos, head = this.nodes[0].pos;
     const up = chest.clone().sub(pelvis);
     if (up.lengthSq() < 0.0001) up.set(0, 1, 0); else up.normalize();
@@ -1251,6 +1326,20 @@ export class RagdollPhysics {
       case 'meat_hook':
         P(6, at(0.5, 0.15, 0, head)); P(4, at(-0.3, -0.45, 0));
         P(10, at(-0.4, 0.2, 0.3)); P(8, at(-0.85, -0.15, 0)); break;
+    }
+    // GESTURES merge over the pose for the hand nodes only (4 = L, 6 = R;
+    // +side is the body's right). One or both hands up/out in torso frame.
+    switch (this.currentGesture) {
+      case 'shaka':      // both hands up and out
+        P(4, at(0.5, -0.55, 0.1, chest)); P(6, at(0.5, 0.55, 0.1, chest)); break;
+      case 'horns':      // both hands high, narrower
+        P(4, at(0.65, -0.3, 0.05, chest)); P(6, at(0.65, 0.3, 0.05, chest)); break;
+      case 'wave':       // right hand high, left hand down/out
+        P(6, at(0.7, 0.35, 0.1, chest)); P(4, at(-0.35, -0.55, 0, chest)); break;
+      case 'point':      // right hand points forward, left trails back
+        P(6, at(0.15, 0.25, 0.65, chest)); P(4, at(-0.2, -0.5, -0.25, chest)); break;
+      case 'fist_pump':  // right fist pumped up by the head, left down
+        P(6, at(0.55, 0.28, 0.2, chest)); P(4, at(-0.4, -0.45, 0.05, chest)); break;
     }
     // Clamp targets to anatomical reach so muscles never fight the
     // rigid bone constraints (that fight read as floppy oscillation).

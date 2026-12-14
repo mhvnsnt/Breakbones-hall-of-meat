@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "name": "Highway Bail",
+  "theme": "highway",
+  "pieces": [
+    {
+      "id": "p1",
+      "type": "spawn",
+      "x": 0,
+      "y": 6,
+      "z": 44,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p2",
+      "type": "platform",
+      "x": 0,
+      "y": 6,
+      "z": 40,
+      "rotY": 0,
+      "scale": 1.5
+    },
+    {
+      "id": "p3",
+      "type": "ramp",
+      "x": 0,
+      "y": 6,
+      "z": 32,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p4",
+      "type": "ring",
+      "x": 0,
+      "y": 10,
+      "z": 24,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p5",
+      "type": "launcher",
+      "x": 0,
+      "y": 0,
+      "z": 14,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p6",
+      "type": "ring",
+      "x": 0,
+      "y": 14,
+      "z": 2,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p7",
+      "type": "crate",
+      "x": -4,
+      "y": 0.5,
+      "z": -6,
+      "rotY": 10,
+      "scale": 1
+    },
+    {
+      "id": "p8",
+      "type": "barrel",
+      "x": 4,
+      "y": 0.5,
+      "z": -6,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p9",
+      "type": "barrel",
+      "x": 0,
+      "y": 0.5,
+      "z": -12,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p10",
+      "type": "wall",
+      "x": -8,
+      "y": 2,
+      "z": -18,
+      "rotY": 90,
+      "scale": 1
+    },
+    {
+      "id": "p11",
+      "type": "wall",
+      "x": 8,
+      "y": 2,
+      "z": -18,
+      "rotY": 90,
+      "scale": 1
+    },
+    {
+      "id": "p12",
+      "type": "ramp",
+      "x": 0,
+      "y": 0,
+      "z": -24,
+      "rotY": 180,
+      "scale": 1.5
+    },
+    {
+      "id": "p13",
+      "type": "ring",
+      "x": 0,
+      "y": 8,
+      "z": -34,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p14",
+      "type": "platform",
+      "x": 0,
+      "y": 4,
+      "z": -42,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p15",
+      "type": "stairs",
+      "x": 6,
+      "y": 0,
+      "z": -48,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p16",
+      "type": "ledge",
+      "x": -6,
+      "y": 1,
+      "z": -48,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p17",
+      "type": "quarter",
+      "x": 0,
+      "y": 0,
+      "z": -56,
+      "rotY": 0,
+      "scale": 1.5
+    }
+  ]
+}

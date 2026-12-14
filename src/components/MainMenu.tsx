@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameMode, StuntSpot } from '../types/game';
 import { CHARACTERS } from '../character/characterModel';
-import { Play, Gamepad2 } from 'lucide-react';
+import { Play, Gamepad2, Hammer } from 'lucide-react';
 
 /**
  * TITLE / MAIN MENU — looks like a game, not a terminal (boss order
@@ -22,6 +22,8 @@ interface Props {
   onSelectSpot: (s: StuntSpot) => void;
   onDropIn: () => void;
   onHowToPlay: () => void;
+  /** BUILD mode — optional until App wires it; card hides when absent. */
+  onBuild?: () => void;
 }
 
 const MODE_CARDS: { id: GameMode; name: string; line: string; img: string; grad: string }[] = [
@@ -132,6 +134,22 @@ export const MainMenu: React.FC<Props> = (p) => (
           shadow-[0_10px_30px_rgba(225,29,72,0.5)] active:scale-[0.98] transition flex items-center justify-center gap-2">
         <Play className="w-7 h-7 fill-current" /> DROP IN
       </button>
+      {p.onBuild && (
+        <button onClick={p.onBuild}
+          className="relative w-full mt-2.5 h-24 rounded-2xl overflow-hidden text-left active:scale-[0.98] transition border-2 border-amber-300/60
+            bg-gradient-to-br from-amber-500/80 via-orange-700/70 to-zinc-950 shadow-[0_10px_30px_rgba(245,158,11,0.35)]">
+          <Hammer className="absolute -right-3 -bottom-4 w-28 h-28 text-white/15 rotate-12" />
+          <div className="absolute bottom-0 left-0 right-0 p-3.5 flex items-end gap-2.5">
+            <span className="w-11 h-11 rounded-xl bg-amber-400 text-black flex items-center justify-center shrink-0">
+              <Hammer className="w-6 h-6" />
+            </span>
+            <span>
+              <span className="block font-black italic text-2xl leading-none drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">BUILD YOUR SPOT</span>
+              <span className="block text-[11px] font-bold text-white/85 mt-1">Place it. Then bail off it.</span>
+            </span>
+          </div>
+        </button>
+      )}
       <button onClick={p.onHowToPlay}
         className="w-full mt-2.5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 font-black text-base active:scale-[0.98] transition flex items-center justify-center gap-2">
         <Gamepad2 className="w-5 h-5" /> HOW TO PLAY

@@ -1,6 +1,7 @@
 import React, { useRef, useState, useCallback } from 'react';
 import { VehicleType, RagdollPose, GrabType, GameMode } from '../types/game';
-import { Pause, Camera, RotateCcw } from 'lucide-react';
+import { Pause, Camera, RotateCcw, Hammer } from 'lucide-react';
+import { MEAT_GESTURES } from '../game/meatScoring';
 
 /**
  * REAL GAME HUD — boss order 2026-12-12 (NO TEXT DUMPS).
@@ -41,6 +42,17 @@ export interface GameHUDProps {
   onLedgeGrab: () => void;
   onPause: () => void;
   gameMode: GameMode;
+  // --- Hall of Meat / build layer (all optional: existing App compiles) ---
+  /** LT becomes HELD slow-mo (down/up) when provided; toggle otherwise. */
+  onSlowMoHold?: (down: boolean) => void;
+  /** Bailed body is touching the ground: A becomes push-off. */
+  isContact?: boolean;
+  /** Push-off action for A while bailed + contact (else A stays flip). */
+  onPushOff?: () => void;
+  /** RT tap while bailed cycles gestures through this (else muscle cycle). */
+  onGesture?: (name: string) => void;
+  /** Hammer BUILD button in the top-center row when provided. */
+  onBuild?: () => void;
 }
 
 const POSES: { id: RagdollPose; name: string }[] = [
@@ -92,6 +104,12 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
     p.onSetGrab(next.id);
     showFlash(next.name);
   };
+  const gestureIdx = useRef(0);
+  const cycleGesture = () => {
+    const name = MEAT_GESTURES[gestureIdx.current++ % MEAT_GESTURES.length];
+    p.onGesture?.(name);
+    showFlash(name.replace('_', ' ').toUpperCase());
+  };
   const flipIdx = useRef(0);
   const cycleFlip = () => {
     const f = FLIPS[flipIdx.current++ % FLIPS.length];
@@ -116,7 +134,9 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
   // A = primary (jump family) · B = bail / get up · X/Y = style (grab/pose/flip/taunt)
   const actions: Record<'A' | 'B' | 'X' | 'Y', { icon: string; run: () => void }> = (() => {
     if (ctx === 'bailed') return {
-      A: { icon: '↻', run: cycleFlip },                 // flip
+      A: p.isContact && p.onPushOff
+        ? { icon: '⤴', run: () => { p.onPushOff?.(); showFlash('PUSH OFF'); } } // push-off
+        : { icon: '↻', run: cycleFlip },               // flip
       B: { icon: '▲', run: p.onRespawn },               // get up / reset
       X: { icon: '◀', run: () => cyclePose(-1) },       // pose prev
       Y: { icon: '▶', run: () => cyclePose(1) },        // pose next
@@ -220,13 +240,17 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
     <div className="absolute inset-0 z-20 select-none overflow-hidden pointer-events-none font-sans">
       {/* LT / RT shoulder pills */}
       <button
-        onPointerDown={press(p.onToggleSlowMo)}
+        onPointerDown={press(() => (p.onSlowMoHold ? p.onSlowMoHold(true) : p.onToggleSlowMo()))}
+        onPointerUp={() => p.onSlowMoHold?.(false)}
+        onPointerLeave={() => p.onSlowMoHold?.(false)}
+        onPointerCancel={() => p.onSlowMoHold?.(false)}
         className={`pointer-events-auto absolute top-3 left-3 px-5 py-2.5 rounded-t-2xl rounded-b-md border-2 font-black text-sm tracking-widest touch-none active:scale-95 transition
           ${p.isSlowMo ? 'bg-cyan-400 border-cyan-200 text-black' : 'bg-zinc-900/70 border-zinc-500/60 text-zinc-100 backdrop-blur-sm'}`}
       >LT</button>
       <button
         onPointerDown={press(() => {
           if (ctx === 'ground') return; // RT hold = sprint, handled below
+          if (ctx === 'bailed' && p.onGesture) { cycleGesture(); return; }
           const next = p.muscleTension >= 0.95 ? 0 : p.muscleTension >= 0.45 ? 1 : 0.5;
           p.onSetMuscleTension(next);
           showFlash(next === 0 ? 'LIMP' : next === 1 ? 'STIFF' : 'LOOSE');
@@ -251,6 +275,12 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
           className="w-10 h-10 rounded-full bg-black/45 border border-white/25 text-white flex items-center justify-center backdrop-blur-sm active:scale-90 touch-none">
           <Camera className="w-5 h-5" />
         </button>
+        {p.onBuild && (
+          <button onPointerDown={press(p.onBuild)} aria-label="Build"
+            className="w-10 h-10 rounded-full bg-amber-500/80 border border-amber-200/70 text-white flex items-center justify-center backdrop-blur-sm active:scale-90 touch-none">
+            <Hammer className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       {/* Score / bill — small, game-styled, top-right under RT */}

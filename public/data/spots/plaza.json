@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "name": "Skate Plaza",
+  "theme": "plaza",
+  "pieces": [
+    {
+      "id": "p1",
+      "type": "spawn",
+      "x": 0,
+      "y": 0,
+      "z": 34,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p2",
+      "type": "ramp",
+      "x": 0,
+      "y": 0,
+      "z": 26,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p3",
+      "type": "ring",
+      "x": 0,
+      "y": 4,
+      "z": 18,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p4",
+      "type": "quarter",
+      "x": 0,
+      "y": 0,
+      "z": 8,
+      "rotY": 0,
+      "scale": 1.5
+    },
+    {
+      "id": "p5",
+      "type": "ledge",
+      "x": -8,
+      "y": 0.5,
+      "z": 14,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p6",
+      "type": "rail",
+      "x": 8,
+      "y": 0.5,
+      "z": 14,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p7",
+      "type": "stairs",
+      "x": -14,
+      "y": 0,
+      "z": 2,
+      "rotY": 90,
+      "scale": 1
+    },
+    {
+      "id": "p8",
+      "type": "platform",
+      "x": -20,
+      "y": 3,
+      "z": 2,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p9",
+      "type": "ramp",
+      "x": -20,
+      "y": 3,
+      "z": -4,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p10",
+      "type": "ring",
+      "x": -20,
+      "y": 6,
+      "z": -12,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p11",
+      "type": "quarter",
+      "x": -20,
+      "y": 0,
+      "z": -20,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p12",
+      "type": "crate",
+      "x": 10,
+      "y": 0.5,
+      "z": -2,
+      "rotY": 30,
+      "scale": 1
+    },
+    {
+      "id": "p13",
+      "type": "barrel",
+      "x": 14,
+      "y": 0.5,
+      "z": -6,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p14",
+      "type": "launcher",
+      "x": 8,
+      "y": 0,
+      "z": -14,
+      "rotY": 180,
+      "scale": 1
+    },
+    {
+      "id": "p15",
+      "type": "ring",
+      "x": 8,
+      "y": 8,
+      "z": -24,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "p16",
+      "type": "platform",
+      "x": 8,
+      "y": 2,
+      "z": -32,
+      "rotY": 0,
+      "scale": 1.5
+    },
+    {
+      "id": "p17",
+      "type": "rail",
+      "x": 2,
+      "y": 2.5,
+      "z": -32,
+      "rotY": 90,
+      "scale": 1
+    },
+    {
+      "id": "p18",
+      "type": "wall",
+      "x": 8,
+      "y": 3,
+      "z": -40,
+      "rotY": 0,
+      "scale": 1
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "poses": [
+    {
+      "id": "spread_eagle",
+      "name": "Spread Eagle",
+      "kind": "bail_pose",
+      "cardinal": true,
+      "stylePoints": 1500
+    },
+    {
+      "id": "cannonball",
+      "name": "Cannonball",
+      "kind": "bail_pose",
+      "cardinal": true,
+      "stylePoints": 1500
+    },
+    {
+      "id": "torpedo",
+      "name": "Torpedo",
+      "kind": "bail_pose",
+      "cardinal": true,
+      "stylePoints": 1500
+    },
+    {
+      "id": "judo_kick",
+      "name": "Judo Kick",
+      "kind": "bail_pose",
+      "cardinal": true,
+      "stylePoints": 1500
+    },
+    {
+      "id": "superman",
+      "name": "Superman",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "coffin",
+      "name": "Coffin",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "starfish",
+      "name": "Starfish",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "tuck",
+      "name": "Tuck",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "scarecrow",
+      "name": "Scarecrow",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "daffy",
+      "name": "Daffy",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "layout",
+      "name": "Layout",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "praying_mantis",
+      "name": "Praying Mantis",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    },
+    {
+      "id": "back_scratcher",
+      "name": "Back Scratcher",
+      "kind": "bail_pose",
+      "cardinal": false,
+      "stylePoints": 1500
+    }
+  ],
+  "grabs": [
+    {
+      "id": "indy",
+      "name": "Indy",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "melon",
+      "name": "Melon",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "method",
+      "name": "Method",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "stalefish",
+      "name": "Stalefish",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "tail_grab",
+      "name": "Tail Grab",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "nose_grab",
+      "name": "Nose Grab",
+      "kind": "skate_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "one_hand",
+      "name": "One Hand",
+      "kind": "bike_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "seat_grab",
+      "name": "Seat Grab",
+      "kind": "bike_grab",
+      "stylePoints": 1000
+    },
+    {
+      "id": "tire_grab",
+      "name": "Tire Grab",
+      "kind": "bike_grab",
+      "stylePoints": 1000
+    }
+  ],
+  "gestures": [
+    {
+      "id": "shaka",
+      "name": "Shaka",
+      "kind": "gesture",
+      "stylePoints": 750
+    },
+    {
+      "id": "horns",
+      "name": "Horns",
+      "kind": "gesture",
+      "stylePoints": 750
+    },
+    {
+      "id": "wave",
+      "name": "Wave",
+      "kind": "gesture",
+      "stylePoints": 750
+    },
+    {
+      "id": "point",
+      "name": "Point",
+      "kind": "gesture",
+      "stylePoints": 750
+    },
+    {
+      "id": "fist_pump",
+      "name": "Fist Pump",
+      "kind": "gesture",
+      "stylePoints": 750
+    }
+  ]
+}
