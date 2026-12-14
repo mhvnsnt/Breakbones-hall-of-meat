@@ -64,7 +64,9 @@ const CHAINS: Role[][] = [
   ['thighR', 'shinR', 'footR'],
 ];
 
-const norm = (n: string) => n.toLowerCase().replace(/^mixamorig:/, '').replace(/[^a-z0-9_]/g, '');
+// GLTFLoader sanitizes names (mixamorig:LeftArm -> mixamorigLeftArm,
+// DEF-teeth.T -> DEF-teethT), so strip the prefix with or without colon.
+const norm = (n: string) => n.toLowerCase().replace(/^mixamorig:?/, '').replace(/[^a-z0-9_]/g, '');
 
 export class CharacterModel {
   public group: THREE.Group = new THREE.Group();
@@ -108,13 +110,84 @@ export class CharacterModel {
       const missing = needed.filter(r => !this.bones.has(r));
       if (missing.length > 0) throw new Error('missing bones: ' + missing.join(','));
 
-      // Scale uniformly so the model's TOTAL height is ~1.75 m. (The old
-      // code scaled the head BONE to 1.75 m, making the whole girl ~1.95 m
-      // with limbs longer than the physics body — one source of stretch.)
+      // HIERARCHY REPAIR (model-integrity audit 2026-12-14 — THE root
+      // cause of messed-up models). Laura's and Karlach's exports parent
+      // most bones FLAT to the armature/root instead of chaining them:
+      // Laura's face, DEF-pelvis, clavicles, breasts, thighs and upper
+      // arms hang off the Armature; Karlach's spine, arms and legs all
+      // hang off a non-deforming 'hip' root. Rotation-only driving then
+      // moves the mapped bones while everything else stays anchored at
+      // spawn — face left behind, hips/shoulders torn, limbs disassembled.
+      // Fix without touching the source file: re-parent with attach(),
+      // which preserves each bone's rest world transform exactly, so
+      // bind pose and skinning are unchanged (counts in == counts out);
+      // only the chain the driver rotates through becomes anatomical.
       this.group.updateMatrixWorld(true);
-      const bbox = new THREE.Box3().setFromObject(gltf.scene);
-      const height = bbox.max.y - bbox.min.y;
-      const s = height > 0.2 ? 1.75 / height : 1;
+      const mapped = new Set(this.bones.values());
+      const ancestors = (b: THREE.Bone): THREE.Object3D[] => {
+        const out: THREE.Object3D[] = []; let p = b.parent;
+        while (p) { out.push(p); p = p.parent; } return out;
+      };
+      // 1) Chain repair: each role bone must descend from the previous
+      //    role in its chain (upperArm from chest/clavicle, calf from
+      //    thigh, hand from foreArm, ...).
+      const clavicle = (side: 'l' | 'r') => byNorm.get('clavicle_' + side);
+      const chainParent: Partial<Record<Role, Role>> = {
+        spine: 'pelvis', chest: 'spine', neck: 'chest', head: 'neck',
+        foreArmL: 'upperArmL', handL: 'foreArmL', foreArmR: 'upperArmR', handR: 'foreArmR',
+        thighL: 'pelvis', shinL: 'thighL', footL: 'shinL',
+        thighR: 'pelvis', shinR: 'thighR', footR: 'shinR',
+      };
+      (Object.keys(chainParent) as Role[]).forEach(role => {
+        const bone = this.bones.get(role);
+        const parentBone = this.bones.get(chainParent[role]!);
+        if (bone && parentBone && !ancestors(bone).includes(parentBone)) {
+          parentBone.attach(bone);
+        }
+      });
+      (['upperArmL', 'upperArmR'] as Role[]).forEach(role => {
+        const bone = this.bones.get(role)!;
+        const chest = this.bones.get('chest')!;
+        if (!ancestors(bone).includes(chest)) {
+          const clav = clavicle(role.endsWith('L') ? 'l' : 'r');
+          (clav ?? chest).attach(bone);
+        }
+      });
+      // 2) Orphan repair: any bone whose chain contains NO mapped bone
+      //    (face, DEF-pelvis, clavicles, breasts...) attaches to the
+      //    mapped bone it belongs to — name overrides first, then
+      //    nearest mapped bone by rest position.
+      this.group.updateMatrixWorld(true);
+      const wpOf = (b: THREE.Object3D) => { const v = new THREE.Vector3(); b.getWorldPosition(v); return v; };
+      const mappedList = [...this.bones.entries()];
+      allBones.forEach(bone => {
+        if (mapped.has(bone)) return;
+        if (ancestors(bone).some(a => mapped.has(a as THREE.Bone))) return;
+        const n = norm(bone.name);
+        let target: THREE.Bone | undefined;
+        if (n.includes('clavicle')) target = this.bones.get('chest');
+        else if (n.includes('pelvis') || n.includes('hip')) target = this.bones.get('pelvis');
+        else if (n.includes('breast') || n.includes('pectoral')) target = this.bones.get('chest');
+        if (!target) {
+          const bp = wpOf(bone);
+          let best = Infinity;
+          mappedList.forEach(([, mb]) => {
+            const d = bp.distanceTo(wpOf(mb));
+            if (d < best) { best = d; target = mb; }
+          });
+        }
+        // Never attach a bone under its own descendant (Karlach's 'hip'
+        // root is pelvis's parent — attaching it to pelvis cycles).
+        if (target && !ancestors(target).includes(bone)) target.attach(bone);
+      });
+      this.group.updateMatrixWorld(true);
+
+      // Scale uniformly by HEAD-BONE height (physics head node sits at
+      // 1.70 m; head bone ~1.62 m on a standing body). Total-height
+      // scaling shrank Karlach by her horns and stretched Laura, so
+      // legs/torso disagreed with the physics body and feet floated.
+      const headY = wpOf(this.bones.get('head')!).y;
+      const s = headY > 0.2 ? 1.62 / headY : 1;
       this.group.scale.setScalar(s);
       this.group.updateMatrixWorld(true);
 
@@ -545,12 +618,9 @@ export class CharacterModel {
 
     // 3) Arms: position shoulder socket, IK elbow (pole: back+down), aim
     const solveArm = (upper: Role, fore: Role, hand: Role, sgn: number) => {
-      const shoulder = T.get(upper)!;
       const upperBone = this.bones.get(upper)!;
-      // Only position the socket if it is not already carried by the torso
-      // (flat rigs parent it to the armature; hierarchical rigs follow chest)
-      const parentRole = [...this.bones.entries()].find(([, b]) => b === upperBone.parent)?.[0];
-      if (!parentRole) setWorldPos(upperBone, shoulder);
+      // Socket is carried by the repaired hierarchy (clavicle/chest) —
+      // never teleported; teleporting tore the clavicle mesh.
       const root = worldPos(upperBone);
       const pole = fwd.clone().multiplyScalar(-1).addScaledVector(up, -0.35).addScaledVector(side, sgn * 0.25);
       // Blend pole toward the physics elbow so tumbles bend naturally
@@ -565,10 +635,8 @@ export class CharacterModel {
 
     // 4) Legs: position hip socket, IK knee (pole: forward), aim, foot flat
     const solveLeg = (thigh: Role, shin: Role, foot: Role, sgn: number) => {
-      const hip = T.get(thigh)!;
       const thighBone = this.bones.get(thigh)!;
-      const parentRole = [...this.bones.entries()].find(([, b]) => b === thighBone.parent)?.[0];
-      if (!parentRole) setWorldPos(thighBone, hip);
+      // Hip socket carried by pelvis through repaired hierarchy.
       const root = worldPos(thighBone);
       const pole = fwd.clone().addScaledVector(side, sgn * 0.12);
       const physKnee = T.get(shin);
