@@ -159,7 +159,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(65, width / height, 0.1, 500);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      // No WebGL (old phone / blocked GPU): menu must still show, never blank.
+      console.error('[Breakbones] WebGL unavailable:', e);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -175,7 +182,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     const builder = new BuilderWorld();
     scene.add(builder.group);
-    builder.setLayout(layoutRef.current, (x, z) => world.getTerrainHeight(x, z));
+    try {
+      builder.setLayout(layoutRef.current, (x, z) => world.getTerrainHeight(x, z));
+    } catch (e) {
+      console.error('[Breakbones] builder layout failed, continuing without it:', e);
+    }
     let builtLayout: SpotLayout = layoutRef.current;
     const scoring = new MeatScoring();
     let prevObjectsBroken = 0;
@@ -414,8 +425,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let lastPushOffN = 0;
     let snapCamera = true;
 
+    let frameErrorLogged = false;
     const animate = (time: number) => {
       animId = requestAnimationFrame(animate);
+      try {
 
       const rawDt = (time - lastTime) / 1000;
       lastTime = time;
@@ -721,6 +734,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       // Render Scene
       renderer.render(scene, camera);
+      } catch (e) {
+        // One bad frame must never blank the game (2026-12-14).
+        if (!frameErrorLogged) { frameErrorLogged = true; console.error('[Breakbones] frame error:', e); }
+      }
     };
 
     animId = requestAnimationFrame(animate);
