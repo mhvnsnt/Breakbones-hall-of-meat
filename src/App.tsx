@@ -19,6 +19,7 @@ import { VehicleType, RagdollPose, StuntSpot, Challenge, GameMode, GrabType } fr
 import { soundEngine } from './audio/soundEngine';
 import { BuilderPanel } from './components/BuilderPanel';
 import { MeatCard } from './components/MeatCard';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import {
   SpotLayout, PieceType, generateSpot, emptyLayout, newPiece,
   saveLayout, loadLayout, exportJSON, importJSON, packLayout, unpackLayout, layoutSpawn,
@@ -138,7 +139,8 @@ export default function App() {
       const fromLink = unpackLayout(new URLSearchParams(window.location.search).get('spot') ?? '');
       if (fromLink) return fromLink;
     } catch { /* fall through */ }
-    return loadLayout() ?? generateSpot('rooftops');
+    try { return loadLayout() ?? generateSpot('rooftops'); }
+    catch { return emptyLayout(); }
   });
   const [buildMode, setBuildMode] = useState<boolean>(false);
   const [placing, setPlacing] = useState<PieceType | null>(null);
@@ -294,7 +296,9 @@ export default function App() {
         ))}
       </div>
 
-      {/* 3. 3D WebGL Three.js Canvas Scene */}
+      {/* 3. 3D WebGL Three.js Canvas Scene — boundary so a canvas crash
+          can never blank the menu (2026-12-14 blank-page fix) */}
+      <ErrorBoundary label="3D VIEW">
       <GameCanvas
         vehicle={vehicle}
         currentPose={currentPose}
@@ -331,10 +335,13 @@ export default function App() {
         gestureSignal={gestureSignal}
         pushOffSignal={pushOffSignal}
       />
+      </ErrorBoundary>
 
       {/* Live Hall of Meat card: bill headline, 4 buckets, combo, X-ray */}
       {!buildMode && meatSnap && ragdollRef.current && (
-        <MeatCard snap={meatSnap} bones={ragdollRef.current.bones} />
+        <ErrorBoundary label="MEAT CARD" compact>
+          <MeatCard snap={meatSnap} bones={ragdollRef.current.bones} />
+        </ErrorBoundary>
       )}
       {shareFlash && (
         <div className="absolute top-[16%] left-1/2 -translate-x-1/2 z-50 pointer-events-none">
@@ -344,6 +351,7 @@ export default function App() {
 
       {/* Builder tray (Spawn-style self-building) */}
       {buildMode && (
+        <ErrorBoundary label="BUILDER" compact>
         <BuilderPanel
           layout={layout}
           placing={placing}
@@ -372,6 +380,7 @@ export default function App() {
           onPlay={playBuiltSpot}
           onClose={() => { setBuildMode(false); setPlacing(null); }}
         />
+        </ErrorBoundary>
       )}
 
       {/* 4. Responsive Mobile & Desktop HUD Overlay */}
@@ -475,6 +484,7 @@ export default function App() {
       )}
 
       {showStart && (
+        <ErrorBoundary label="MENU">
         <MainMenu
           gameMode={gameMode}
           onSelectMode={selectMode}
@@ -489,6 +499,7 @@ export default function App() {
           onBuild={enterBuild}
           onHowToPlay={() => setShowControlsHelp(true)}
         />
+        </ErrorBoundary>
       )}
     </div>
   );
