@@ -12,7 +12,7 @@ Breakbones is a **layer on top of a skate host**: a skate base (riding, spots, s
 |---|---|---|
 | Waxline (skate game, boss's shelf) | MIT | Skate host patterns: push-stroke acceleration, carve model, ollie apex, spot/session flow — reimplemented, credited in BUILD_REPORT.md |
 | godot-active-ragdoll (boss's shelf) | MIT | Active-ragdoll pattern: muscle tension (limp/stiff), knock-downs, get-ups |
-| Boss's own model-wave GLBs | Boss's own exports | Characters: Laura Matsuda (200 joints), Karlach (180), Day of the Dead Baker — full per-bone skeletal driving |
+| Boss's own model-wave GLBs | Boss's own exports | Characters: Laura Matsuda (200 joints), Karlach (180) + creation slot — full per-bone skeletal driving. Baker removed by boss order 2026-12-14, never re-add |
 | Three.js + React 19 + Vite + Tailwind 4 | MIT | Web chassis |
 | NOSHOT Parkour Controller (pulled 2026-12-04) | MIT, assets CC0 | Parkour movement brain: wallrun, slide, air control |
 | Godot Advanced FPS Parkour Controller (pulled 2026-12-04) | MIT | State-machine parkour pattern for controlled → ragdoll → get-up |

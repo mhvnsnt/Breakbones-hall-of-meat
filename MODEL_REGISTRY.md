@@ -20,24 +20,21 @@ bind pose/skinning unchanged — counts in == counts out, nothing removed).
 - Rig: UE-style names but spine/arms/legs parented FLAT to non-deforming `hip` root in source — repaired at load
 - In-game scale 0.898 (head-bone rule; old total-height scale shrank her by the horns) → height 1.894 m, pelvis 0.94 m, feet plant 0.07 m
 
-## Day of the Dead Baker — `public/models/baker.glb`
-- SHA-256: `7f525391143b80995a2c7d5fc0973e39ae831748aa6797414eb00ee20357cb2e`
-- Size 307,752 B · nodes 36 · **joints 25** (22 deforming; non-deforming: HeadTop_End, Toe_End ×2)
-- Meshes 10 · primitives 31 · **shape keys/morphs 0** · textures 0 (materials/vertex color) · materials 9 · animations 0
-- Rest proportions: mesh height 1.634 m; hips y 0.900, chest (Spine2) y 1.170, neck y 1.315, head y 1.390; shoulder joints x ±0.175; thigh 0.385 m, shin 0.396 m, upper arm 0.245 m, forearm 0.210 m
-- Rig: clean Mixamo hierarchy — correct as shipped. **Was not loading at all**: GLTFLoader sanitizes `mixamorig:LeftArm` → `mixamorigLeftArm`, role matcher required the colon → all roles missing → fallback dummy. Fixed in matcher.
-- In-game scale 1.165 → height 1.904 m, pelvis 0.94 m, feet plant 0.07 m
+## Removed
+Day of the Dead Baker was removed from the game entirely by boss order
+2026-12-14 ("never appear in any of my games again") — model file, menu
+picture, and roster entry deleted. Do not re-add.
 
 ## Role mapping (17 roles, verified anatomically per girl)
 pelvis/spine/chest/neck/head, upperArm/foreArm/hand L+R, thigh/shin/foot L+R.
 Left/right verified by measurement: left hand/foot land on physics-left (−x)
-standing and mid-bail for all three; elbow pole back+down, knee pole
+standing and mid-bail for both girls; elbow pole back+down, knee pole
 forward; face bones (eyes/teeth/jaw) follow the head after repair.
 
 ## Proportion proof (headless harness, real driver code, 2026-12-14)
 Segment lengths (upper arm, forearm, thigh, shin ×2, pelvis→spine,
 chest→neck) measured at rest vs driven standing vs driven spread-eagle
-bail, 90 frames each: **max deviation 0.0000 m for all three girls, both
+bail, 90 frames each: **max deviation 0.0000 m for both girls, both
 states.** Pelvis sits at physics 0.94 m, feet plant at 0.07 m, face
 bones track head height in bail (Laura eyes y 3.39 at pelvis 2.60).
 No WebGL renderer on this VM — on-screen screenshots still owed after

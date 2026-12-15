@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameMode, StuntSpot } from '../types/game';
 import { CHARACTERS } from '../character/characterModel';
-import { Play, Gamepad2, Hammer } from 'lucide-react';
+import { Play, Gamepad2, Hammer, UserPlus } from 'lucide-react';
 
 /**
  * TITLE / MAIN MENU — looks like a game, not a terminal (boss order
@@ -36,7 +36,6 @@ const MODE_CARDS: { id: GameMode; name: string; line: string; img: string; grad:
 const CHAR_ART: Record<string, { grad: string; img: string }> = {
   laura: { grad: 'from-cyan-500 to-blue-800', img: 'menu/laura.png' },
   karlach: { grad: 'from-rose-600 to-red-950', img: 'menu/karlach.png' },
-  baker: { grad: 'from-violet-600 to-purple-950', img: 'menu/baker.png' },
 };
 
 const TINTS: { hex: string | null; bg: string }[] = [
@@ -102,6 +101,15 @@ export const MainMenu: React.FC<Props> = (p) => (
             </button>
           );
         })}
+        {/* Creation slot — build your own (boss option, 2026-12-12) */}
+        <div className="relative h-36 md:h-44 rounded-2xl overflow-hidden border-2 border-dashed border-white/25
+          bg-gradient-to-b from-violet-600/60 to-purple-950 flex flex-col items-center justify-center gap-2">
+          <UserPlus className="w-12 h-12 text-white/85" />
+          <div className="text-center">
+            <div className="font-black italic leading-tight">CREATE</div>
+            <div className="text-[11px] font-black tracking-wider text-amber-300">BUILD YOUR OWN</div>
+          </div>
+        </div>
       </div>
 
       {/* Tint swatches — color dots, no words */}

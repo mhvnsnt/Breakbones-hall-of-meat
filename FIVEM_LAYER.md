@@ -45,7 +45,7 @@ doesn't, and the order we build it in. Plain words, complete picture.
   FiveM runs Lua/JavaScript against GTA's engine; the game logic gets
   rewritten against GTA's tools, guided by the shared data. The data is
   the contract, not the code.
-- **The GLB girls as-is.** Laura, Karlach and Baker can't just be dropped
+- **The GLB girls as-is.** Laura and Karlach can't just be dropped
   in as web models. In FiveM they become streamed peds: the model has to
   be converted to GTA's ped format (skeleton, skinning, textures) and
   streamed by the resource, or we start with GTA peds dressed to match
@@ -105,7 +105,7 @@ this repo, copied in at packaging time, never edited in two places.
    pose through a crash for the style bonus.
 5. **All three spots + BUILD spots:** rooftops and highway anchors,
    player-built spot files loading in FiveM.
-6. **The girls:** convert Laura/Karlach/Baker to streamed peds (or
+6. **The girls:** convert Laura/Karlach to streamed peds (or
    dressed GTA peds first if conversion stalls — game playable either
    way, real girls land when converted).
 7. **Multiplayer layer:** shared spots, other players watching bails,
