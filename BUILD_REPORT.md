@@ -29,7 +29,7 @@ The primitive capsule/box dummy is **gone as the visible character**. The game n
 
 - **Laura Matsuda** — `laura_matsuda.glb` (5.8 MB, 200 joints, UE-style bone names) — default character.
 - **Karlach** — `karlach.glb` (22 MB, 180 joints).
-- **Day of the Dead Baker** — `baker.glb` (0.3 MB, 25 joints, Mixamo names).
+- ~~Day of the Dead Baker~~ — removed by boss order 2026-12-14, never re-add.
 
 **Binding level — full per-bone skeletal driving (honest):** a new driver (`src/character/characterModel.ts`) maps 17 roles (pelvis, spine ×3, neck, head, clavicles, upper/lower arms, hands, thighs, calves, feet) onto each rig (UE and Mixamo naming both handled), and every frame positions each bone from the ragdoll's 11 physics nodes + pose targets, parent-first, using bind-pose aim math. The primitive dummy still runs as the invisible physics reference and is hidden the moment a model loads. Verified live two ways: screenshots (standing, tumbling, ejected) and a runtime bone-position dump (pelvis/spine/head world positions sane and proportional standing and mid-bail — no NaNs, no stretching). If a GLB fails to load, the game falls back to the dummy rather than breaking.
 
@@ -68,7 +68,7 @@ Also fixed while wiring: several HUD controls were dead buttons (stale-closure p
 | Breakbones game shell | boss's repo `mhvnsnt/Breakbones-hall-of-meat` | boss's own |
 | Skate host patterns (push/carve/ollie/session) | Waxline, boss's shelf | MIT, © 2026 NotesMosaic |
 | Active-ragdoll muscle/get-up pattern | godot-active-ragdoll, boss's shelf | MIT, © Danil Khmyrov |
-| Characters (Laura, Karlach, Baker GLBs) | boss's own model-wave exports | boss's own |
+| Characters (Laura, Karlach GLBs) | boss's own model-wave exports | boss's own |
 | Pose/flip/scoring mechanics | Skate Hall of Meat / PAIN / Turbo Dismount — **design reference only** | reimplemented, no assets/code taken |
 | Parkour pattern reference | OpenClimber (study shelf) | study only |
 | Textures | procedural, generated in code | original |
