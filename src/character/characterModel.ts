@@ -27,7 +27,6 @@ export interface CharacterDef {
 export const CHARACTERS: CharacterDef[] = [
   { id: 'laura', name: 'Laura Matsuda', team: 'Atlanta Alphas', file: 'models/laura_matsuda.glb', note: '5.6 MB · 200-joint rig · proven in the league game' },
   { id: 'karlach', name: 'Karlach “Mama K”', team: 'HellHounds', file: 'models/karlach.glb', note: '22 MB · 180-joint rig · HellHounds captain' },
-  { id: 'baker', name: 'Day of the Dead Baker', team: 'League Model', file: 'models/baker.glb', note: '0.3 MB · Mixamo rig · light + fast' },
 ];
 
 type Role =
