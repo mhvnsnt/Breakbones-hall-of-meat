@@ -1,0 +1,46 @@
+FAILED page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://mhvnsnt.github.io/Breakbones-hall-of-meat/
+Call log:
+  - navigating to "https://mhvnsnt.github.io/Breakbones-hall-of-meat/", waiting until "load"
+
+ERRORS []
+---
+SPOT-plaza click=true
+DROPIN click=true
+HUDTEXT HOSPITAL BILL | $0 | 4,819 | PTS · 1.0x | POINTS | 4,819 | BODY | 0 | STYLE | 0 | OBJECTS | 0 | KEEP FALLING | 4.5s | SPREAD EAGLE | LT | RT | HOSPITAL BILL | $0 | 4,819 PTS | 18 km/h | Y | ▶ | X | ◀ | B | ▲ | A | ↻
+ERRORS ["CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)"]
+---
+GIRL-karlach click=true
+SPOT-plaza click=true
+DROPIN click=true
+SHOT karlach-skateboard-standing
+SHOT karlach-skateboard-riding
+SHOT karlach-skateboard-bail
+HUDTEXT HOSPITAL BILL | $0 | 5,231 | PTS · 1.0x | POINTS | 5,231 | BODY | 0 | STYLE | 0 | OBJECTS | 0 | KEEP FALLING | 4.5s | SPREAD EAGLE | LT | RT | HOSPITAL BILL | $0 | 5,231 PTS | 15 km/h | Y | ▶ | X | ◀ | B | ▲ | A | ↻
+ERRORS ["CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)"]
+---
+MODE-bikes click=true
+SPOT-plaza click=true
+DROPIN click=true
+SHOT laura-bikes-standing
+SHOT laura-bikes-riding
+SHOT laura-bikes-bail
+HUDTEXT BONE BROKEN | HOSPITAL BILL · 3🦴 | $88,500 | 24,285 | PTS · 1.75x | POINTS | 5,027 | BODY | 8,850 | STYLE | 0 | OBJECTS | 0 | KEEP FALLING | 4.6s | SPREAD EAGLE | LT | RT | HOSPITAL BILL · 3🦴 | $88,500 | 24,285 PTS · 1.8x | 13 km/h | Y | ▶ | X | ◀ | B | ▲ | A | ↻
+ERRORS ["CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)"]
+---
+SPOT-plaza click=true
+DROPIN click=true
+SHOT laura-skateboard-standing
+SHOT laura-skateboard-riding
+SHOT laura-skateboard-bail
+HUDTEXT BONE BROKEN | HOSPITAL BILL · 1🦴 | $18,500 | 8,939 | PTS · 1.25x | POINTS | 5,301 | BODY | 1,850 | STYLE | 0 | OBJECTS | 0 | KEEP FALLING | 4.5s | SPREAD EAGLE | LT | RT | HOSPITAL BILL · 1🦴 | $18,500 | 8,939 PTS · 1.3x | 20 km/h | Y | ▶ | X | ◀ | B | ▲ | A | ↻
+ERRORS ["CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)"]
+---
+GIRL-karlach click=true
+SPOT-plaza click=true
+DROPIN click=true
+SHOT karlach-skateboard-standing
+SHOT karlach-skateboard-riding
+SHOT karlach-skateboard-bail
+HUDTEXT HOSPITAL BILL | $0 | 5,285 | PTS · 1.0x | POINTS | 5,285 | BODY | 0 | STYLE | 0 | OBJECTS | 0 | KEEP FALLING | 4.5s | SPREAD EAGLE | LT | RT | HOSPITAL BILL | $0 | 5,285 PTS | 14 km/h | Y | ▶ | X | ◀ | B | ▲ | A | ↻
+ERRORS ["CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)","CONSOLE: Failed to load resource: the server responded with a status of 404 (File not found)"]
+---
