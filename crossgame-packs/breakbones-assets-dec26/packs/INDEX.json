@@ -1,0 +1,170 @@
+[
+ {
+  "pack": "breakbones-arena-2k26-01.zip",
+  "group": "arena-2k26",
+  "files": 5,
+  "zip_bytes": 4891810,
+  "sha256": "26d0a45054433bace632148f152e849998e4b00062d22b08d7532d94f26866e3"
+ },
+ {
+  "pack": "breakbones-arena-2k26-02.zip",
+  "group": "arena-2k26",
+  "files": 3,
+  "zip_bytes": 5136565,
+  "sha256": "66078acac7705d01454b6f80a9ff1c95cb160eb6438c3112bd4dc77d959d1389"
+ },
+ {
+  "pack": "breakbones-arena-props-01.zip",
+  "group": "arena-props",
+  "files": 23,
+  "zip_bytes": 403938,
+  "sha256": "686a3a79de79e66c4474ca36b027a6a33b11230a8967d37fe91ab3b6ce49919a"
+ },
+ {
+  "pack": "breakbones-arena-2k19-01.zip",
+  "group": "arena-2k19",
+  "files": 1,
+  "zip_bytes": 2316233,
+  "sha256": "ee0d7c6eb036493b9e59b44caebe17b27160e994dc46f5028fea7232c98d2e55"
+ },
+ {
+  "pack": "breakbones-arena-2k19-02.zip",
+  "group": "arena-2k19",
+  "files": 11,
+  "zip_bytes": 3185044,
+  "sha256": "508f24ff48434c56e28197808d7ddec34ec0410677348c7bc00f7b119edda4c4"
+ },
+ {
+  "pack": "breakbones-arena-2k19-03.zip",
+  "group": "arena-2k19",
+  "files": 1,
+  "zip_bytes": 3170186,
+  "sha256": "c892b2d976fd4f6c3e984821a251ad11ecb9fcf44336c500a537423d5f85b3b7"
+ },
+ {
+  "pack": "breakbones-arena-2k19-04.zip",
+  "group": "arena-2k19",
+  "files": 1,
+  "zip_bytes": 1669725,
+  "sha256": "271d605e4c23691c744b4842f287bf66023d27e656bef50a411afa2227c6aa5e"
+ },
+ {
+  "pack": "breakbones-arena-2k19-05.zip",
+  "group": "arena-2k19",
+  "files": 3,
+  "zip_bytes": 3604896,
+  "sha256": "2709f8f995bdf332d3f0da5a00a159fd7c32db77d76c34586286a331c34085c2"
+ },
+ {
+  "pack": "breakbones-firepro-themes-01.zip",
+  "group": "firepro-themes",
+  "files": 6,
+  "zip_bytes": 8948351,
+  "sha256": "dc0a172b478de0fdc15eff967cd8759430d05c0acfe6e64b5e275fe2cd0c8c36"
+ },
+ {
+  "pack": "breakbones-firepro-themes-02.zip",
+  "group": "firepro-themes",
+  "files": 8,
+  "zip_bytes": 8970017,
+  "sha256": "3964ccc4506fe71fc72bb9e58e1d97691433be75a01bffb96db05f87f76c132f"
+ },
+ {
+  "pack": "breakbones-firepro-themes-03.zip",
+  "group": "firepro-themes",
+  "files": 9,
+  "zip_bytes": 8962609,
+  "sha256": "90b74932b87c7cf54523eb9ed70605a7b3c7fa09c1f9d612b2893f25ef65bf16"
+ },
+ {
+  "pack": "breakbones-firepro-themes-04.zip",
+  "group": "firepro-themes",
+  "files": 10,
+  "zip_bytes": 8954605,
+  "sha256": "288b7f3c268b7911264887500814e6eb200952b75e7fd81310f0943a45ebe263"
+ },
+ {
+  "pack": "breakbones-firepro-themes-05.zip",
+  "group": "firepro-themes",
+  "files": 10,
+  "zip_bytes": 8668871,
+  "sha256": "8b2f1e04908b4662cafffc8b4f679894729e84ccb9d4dcbc566006f1c0583345"
+ },
+ {
+  "pack": "breakbones-firepro-themes-06.zip",
+  "group": "firepro-themes",
+  "files": 12,
+  "zip_bytes": 8960078,
+  "sha256": "1bf3c4f5ab2f30dd1304d0ba12980a4ccda58670014377e7ccc676e6617a4dc8"
+ },
+ {
+  "pack": "breakbones-firepro-themes-07.zip",
+  "group": "firepro-themes",
+  "files": 5,
+  "zip_bytes": 3227875,
+  "sha256": "00420bedf2a7599603a21ad70e14e7d027eb4b5a2b54d8c227451007f4a98e5c"
+ },
+ {
+  "pack": "breakbones-hff-physics-01.zip",
+  "group": "hff-physics",
+  "files": 2,
+  "zip_bytes": 45604,
+  "sha256": "fe7915eac46f3317b258d610f1bd4daa389932aac3e06b571347a73d43d702c7"
+ },
+ {
+  "pack": "breakbones-endorphin-tracks-01.zip",
+  "group": "endorphin-tracks",
+  "files": 5,
+  "zip_bytes": 8548269,
+  "sha256": "9631800efb741932a2a0fb991b44b9be59ab47252de83182b8517b00c220c24d"
+ },
+ {
+  "pack": "breakbones-endorphin-tracks-02.zip",
+  "group": "endorphin-tracks",
+  "files": 2,
+  "zip_bytes": 3009380,
+  "sha256": "d7b76acbbc944960d13877b0a6104e7f923deeaab538337da8461ca049be72c1"
+ },
+ {
+  "pack": "breakbones-tekken-throws-01.zip",
+  "group": "tekken-throws",
+  "files": 43,
+  "zip_bytes": 2780493,
+  "sha256": "68426bc8bc510159333070157ece6c15d0b336f25f38d6c7704a353ba9af0484"
+ },
+ {
+  "pack": "breakbones-tekken-throws-02.zip",
+  "group": "tekken-throws",
+  "files": 57,
+  "zip_bytes": 2927932,
+  "sha256": "f1f9197b1492d72ed565bc2c87380dfa8553f480b78c91aa0b952a020a3c931c"
+ },
+ {
+  "pack": "breakbones-tekken-throws-03.zip",
+  "group": "tekken-throws",
+  "files": 85,
+  "zip_bytes": 2984131,
+  "sha256": "07c98c67735ced411f34dc2756f981c56c9d9553ca72671362787cf9ef7ee95b"
+ },
+ {
+  "pack": "breakbones-tekken-throws-04.zip",
+  "group": "tekken-throws",
+  "files": 88,
+  "zip_bytes": 1407171,
+  "sha256": "e90f34815c3767c74ff238fc674cc763554a23f7ec52e46b98264c95d6faa9df"
+ },
+ {
+  "pack": "breakbones-skate-bmx-ragdoll-01.zip",
+  "group": "skate-bmx-ragdoll",
+  "files": 1,
+  "zip_bytes": 5784639,
+  "sha256": "cdcafa319396c5ef356033206bcdc11d0cf2b2ea2dc5c6e4e8059d8e3f694f55"
+ },
+ {
+  "pack": "breakbones-skate-bmx-ragdoll-02.zip",
+  "group": "skate-bmx-ragdoll",
+  "files": 18,
+  "zip_bytes": 2603634,
+  "sha256": "d91c8bc7d18aaab796eef8cd48b878d0817500308d9fc3f05c584078133115c4"
+ }
+]
