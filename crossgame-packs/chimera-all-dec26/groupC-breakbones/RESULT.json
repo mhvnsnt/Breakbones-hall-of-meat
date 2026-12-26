@@ -1,0 +1,642 @@
+{
+ "generated_by": "Muse Fringe",
+ "date": "2026-12-26",
+ "scope": "Breakbones titles, NO SKIP",
+ "searched": [
+  "~/workspace/breakbones-assets-dec26 (tree-*.json: Bannon-game 23993, M-Endorphin 5242, XXXSL-assets 6852, game-reverse-engineering 53970, western-heart 64797 entries incl dirs)",
+  "~/workspace/breakbones-skate-abin-dec26",
+  "~/workspace/breakbones-crossgame-dec26",
+  "~/workspace top-level names",
+  "GitHub mhvnsnt gh api read-only: repo list OK; code search trialsrising=0 gangbeasts=0 toribash=51, then 403 rate limit - HARD STOP, no retries; skaterxl/ridersrepublic/descenders/session/skate3/human-fall-flat code search INCONCLUSIVE"
+ ],
+ "zero_deletions": true,
+ "pushed": false,
+ "titles": [
+  {
+   "title": "Skate 3",
+   "slug": "skate-3",
+   "held_tree_files": 589,
+   "held_tree_bytes": 46695624,
+   "held_by_repo": {
+    "mhvnsnt/M-Endorphin": 589
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/OnBoard.abin",
+     "bytes": 10783864,
+     "blob_sha": "e21c7e61f5293bcdb2a41c07b7c50416fe3a8dc8"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/skater-collections.json",
+     "bytes": 8427246,
+     "blob_sha": "5fb086a83434cc4a8e1094a2ff8c0106fabd988d"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/OffBoard.abin",
+     "bytes": 3982936,
+     "blob_sha": "53b19ab0fdad2630289b5c3384b13113aa6cd93c"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/cac_edit_male.abin",
+     "bytes": 3191520,
+     "blob_sha": "8a61fb032e8d850614cb9965a826a117cacba1a1"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/cac_edit_female.abin",
+     "bytes": 3165904,
+     "blob_sha": "3723ad8570f20371cec9347336f83333e79c8ead"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/PedestrianSkeletonPres.abin",
+     "bytes": 2193472,
+     "blob_sha": "6050ee556275df623f69e4e78e39f828a19f6925"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/sk83_marquee_viewer.abin",
+     "bytes": 1470432,
+     "blob_sha": "9152c98559cc9f08b2b5ea923b694fbfc65a2047"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/phoria-sandbox/assets/skate3/private/stock/data/anim/marquee_viewer.abin",
+     "bytes": 1289472,
+     "blob_sha": "f54d4867bb58989d91605e6f1395364e44b8f122"
+    }
+   ],
+   "local_packs": [
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-skate-bmx-ragdoll-01.zip",
+     "bytes": 5784639,
+     "sha256": "cdcafa319396c5ef356033206bcdc11d0cf2b2ea2dc5c6e4e8059d8e3f694f55"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-skate-bmx-ragdoll-02.zip",
+     "bytes": 2603634,
+     "sha256": "d91c8bc7d18aaab796eef8cd48b878d0817500308d9fc3f05c584078133115c4"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-offboard-decoded-00.zip",
+     "bytes": 9327364,
+     "sha256": "347ef3306dd18b9e171d32d397911a751d37b90578d461dbcc8f72711edad8c1"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-offboard-decoded-01.zip",
+     "bytes": 5335602,
+     "sha256": "17ebf324af82890ca826097587547d4f4a830cc18f3b94539b07366cb4d6749d"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-onboard-decoded-00.zip",
+     "bytes": 4935918,
+     "sha256": "6c7fcaa8bfbd4e55632fd8ec1c7cf17b5317beef1edae1829c2c66f2a2e4a465"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-onboard-decoded-01.zip",
+     "bytes": 6433065,
+     "sha256": "c0f68b1c2a220ce907cffbf6e3d7ded1afac62eaea09301b2064bcd7d47ae3d3"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-onboard-decoded-02.zip",
+     "bytes": 8246076,
+     "sha256": "736584bd3dbdc9acf31facb23f5ef18127045619ef843d5a28d2ac05d18d2744"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-onboard-decoded-03.zip",
+     "bytes": 7583443,
+     "sha256": "a18a5d6c4fa2ca51e7b98d0768e27c670a15faf54d3add381b9307cc312d7c5e"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-onboard-decoded-04.zip",
+     "bytes": 5657104,
+     "sha256": "850cca93bb8286f25a6aee9f557741a0d0bf1361f1d518c45dfd3ec8c7a65e06"
+    },
+    {
+     "source": "~/workspace/breakbones-skate-abin-dec26/packs/breakbones-skate3-skaterbodypres-decoded-00.zip",
+     "bytes": 1893,
+     "sha256": "e91c25eda1c50697af00bfda5b9c734727b83ecec070203070e4285faeb5705f"
+    }
+   ],
+   "local_pack_bytes": 55908738,
+   "missing": "Canonical 36-bone name mapping; board/park meshes+textures, Hall of Meat scoring exact values beyond hom-scoring.json, bail physics constants",
+   "legit_route": "Owner-owned copy extraction only / published VBR spec decoder already held; free/open skate anim (Mixamo Skateboarding.fbx held in Bannon-game) for gaps. No pirated rips.",
+   "chimera_reskin_hall_of_meat": "On/OffBoard clips -> bail/pose bank, reskinned riders, his scoring look",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-skate-3.zip",
+   "pack_bytes": 2856,
+   "pack_sha256": "c4ee2a43bf4571a58df69e70368d76bfdaac671fcf37aeba868ab2a39f213316"
+  },
+  {
+   "title": "Session",
+   "slug": "session",
+   "held_tree_files": 0,
+   "held_tree_bytes": 0,
+   "held_by_repo": {},
+   "examples_exact_paths": [],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Everything: twin-stick board physics, trick/scoring, spots, anims - 0 held in searched trees/top-level",
+   "legit_route": "Buy/own Session (crea-ture/Nacon) then extract own copy, or free/open: Godot/Unity skate controllers on GitHub with permissive licence + Mixamo. Code-search inconclusive (GitHub 403 rate limit).",
+   "chimera_reskin_hall_of_meat": "Twin-stick board control reskinned to Hall of Meat riders",
+   "status": "UNHELD-0",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-session.zip",
+   "pack_bytes": 1277,
+   "pack_sha256": "afd6d8a6cebbf5d45e911f5dfdff3ac9412085ff51017e4c926ac963c22f2c6d"
+  },
+  {
+   "title": "Skater XL",
+   "slug": "skater-xl",
+   "held_tree_files": 0,
+   "held_tree_bytes": 0,
+   "held_by_repo": {},
+   "examples_exact_paths": [],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Everything: physics, maps, anims, scoring - 0 held in searched trees/top-level",
+   "legit_route": "Buy/own Skater XL then extract own copy / use its official mod tools+Steam Workshop maps with author permission; free/open skate controllers otherwise. Code-search inconclusive (403).",
+   "chimera_reskin_hall_of_meat": "Map/spot layout + board physics template, look his",
+   "status": "UNHELD-0",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-skater-xl.zip",
+   "pack_bytes": 1247,
+   "pack_sha256": "9b6e618b058170003ef46b3eb3b86e171cd4da53eac71f9a0f82c4efb09751bd"
+  },
+  {
+   "title": "Riders Republic",
+   "slug": "riders-republic",
+   "held_tree_files": 0,
+   "held_tree_bytes": 0,
+   "held_by_repo": {},
+   "examples_exact_paths": [],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Everything: bike/ski/wingsuit physics, mass-race, terrain - 0 held",
+   "legit_route": "Buy/own Riders Republic (Ubisoft) extract own copy only; free/open terrain/bike physics (Godot vehicle, OpenStreetMap terrain CC-BY-SA) otherwise. Code-search inconclusive (403).",
+   "chimera_reskin_hall_of_meat": "Mass-start downhill stunt races reskinned",
+   "status": "UNHELD-0",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-riders-republic.zip",
+   "pack_bytes": 1237,
+   "pack_sha256": "10fee9f2ed9264e842fe05c2e11885d3b78ce72172961807f23400840f076b83"
+  },
+  {
+   "title": "Descenders",
+   "slug": "descenders",
+   "held_tree_files": 0,
+   "held_tree_bytes": 0,
+   "held_by_repo": {},
+   "examples_exact_paths": [],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Everything: procedural downhill, bike physics, bail/scoring - 0 held",
+   "legit_route": "Buy/own Descenders extract own copy; free/open procedural terrain + Godot bike physics otherwise. Code-search inconclusive (403).",
+   "chimera_reskin_hall_of_meat": "Procedural downhill bail runs, hospital-bill scoring",
+   "status": "UNHELD-0",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-descenders.zip",
+   "pack_bytes": 1149,
+   "pack_sha256": "2fc29e7cf8e7c2dfce6e8002731a37b16baf94ecc4d62e1652f9e75025f31ce7"
+  },
+  {
+   "title": "Trials Rising",
+   "slug": "trials-rising",
+   "held_tree_files": 0,
+   "held_tree_bytes": 0,
+   "held_by_repo": {},
+   "examples_exact_paths": [],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Everything: bike/rider physics, track editor objects, fault/scoring - 0 held (GitHub code search total_count 0)",
+   "legit_route": "Buy/own Trials Rising extract own copy; free/open 2.5D physics-bike templates (Godot/Unity, permissive) otherwise.",
+   "chimera_reskin_hall_of_meat": "Obstacle-course bail tracks, faults->meat score",
+   "status": "UNHELD-0",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-trials-rising.zip",
+   "pack_bytes": 1206,
+   "pack_sha256": "b2d21d7d838d9b6976656c10ecc0f4999d40e365eec2b1e46e93f59856f9a08b"
+  },
+  {
+   "title": "GTA BMX (GTA V/SA BMX)",
+   "slug": "gta-bmx-gta-v-sa-bmx",
+   "held_tree_files": 12,
+   "held_tree_bytes": 82787,
+   "held_by_repo": {
+    "mhvnsnt/XXXSL-assets": 1,
+    "mhvnsnt/game-reverse-engineering": 11
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/XXXSL-assets",
+     "path": "reports/xxxsl-wirenow2-dec21/laneB-ragdoll/bone_probe.txt",
+     "bytes": 31439,
+     "blob_sha": "d6951928b73942f0476f404d7b112e86c6584dfc"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/IKChain.cpp",
+     "bytes": 10195,
+     "blob_sha": "4d3e7a06936eecdb6ef706c64aefe32f48005ffb"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/IKChainManager.cpp",
+     "bytes": 9266,
+     "blob_sha": "09126ec3278b5c4678cef51f0dd80db3f9736e8f"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/BoneNode.cpp",
+     "bytes": 8720,
+     "blob_sha": "db1283d764e8c9cdb30df3b1a6e62913ff4c6084"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Entity/Vehicle/Bmx.cpp",
+     "bytes": 8006,
+     "blob_sha": "35fda4a82719b8f4bd4f8c0f7f5cda39b5734217"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/IKChainManager.h",
+     "bytes": 4226,
+     "blob_sha": "da1378d21b68a5988dffd792782ed80fa150f625"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/IKChain.h",
+     "bytes": 3627,
+     "blob_sha": "8b4f76fa8e5d5904017a6ea15898a399afe5855f"
+    },
+    {
+     "repo": "mhvnsnt/game-reverse-engineering",
+     "path": "decomp-recomp/gta-reversed/source/game_sa/Ragdoll/BoneNode.h",
+     "bytes": 2312,
+     "blob_sha": "840833ea2064841f4571d141302cd934c667b000"
+    }
+   ],
+   "local_packs": [
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-skate-bmx-ragdoll-01.zip",
+     "bytes": 5784639,
+     "sha256": "cdcafa319396c5ef356033206bcdc11d0cf2b2ea2dc5c6e4e8059d8e3f694f55"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-skate-bmx-ragdoll-02.zip",
+     "bytes": 2603634,
+     "sha256": "d91c8bc7d18aaab796eef8cd48b878d0817500308d9fc3f05c584078133115c4"
+    }
+   ],
+   "local_pack_bytes": 8388273,
+   "missing": "GTA V BMX (only SA Bmx.cpp/.h held), BMX mesh/textures, trick anims, Euphoria values",
+   "legit_route": "Owner-owned GTA V/SA extraction only; gta-reversed open source already held for SA logic; free/open BMX models (CC0) for mesh. No pirated rips.",
+   "chimera_reskin_hall_of_meat": "BMX vehicle+bail, reskinned bike/rider, exact SA handling logic",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-gta-bmx-gta-v-sa-bmx.zip",
+   "pack_bytes": 2189,
+   "pack_sha256": "dd358ae4528103c3443ae0abc613add319127f79b5477d8085c689c35c01ad4c"
+  },
+  {
+   "title": "Human Fall Flat",
+   "slug": "human-fall-flat",
+   "held_tree_files": 2,
+   "held_tree_bytes": 137756,
+   "held_by_repo": {
+    "mhvnsnt/Bannon-game": 2
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/data/human-fall-flat/debugshortcuts.json",
+     "bytes": 131494,
+     "blob_sha": "77a13fb8491a6d948ef209e46890cf4f03f04dc8"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/data/human-fall-flat/catalogue.json",
+     "bytes": 6262,
+     "blob_sha": "0c64b2bfe25404e6ac3bc30435fcec0bc4310c50"
+    }
+   ],
+   "local_packs": [
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-hff-physics-01.zip",
+     "bytes": 45604,
+     "sha256": "fe7915eac46f3317b258d610f1bd4daa389932aac3e06b571347a73d43d702c7"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/04-bannon-crossgame-docs/HFF_PHYSICS_CATALOGUE_2026-12-15.md",
+     "bytes": 1599,
+     "sha256": "0e96603daa7a72588ba44dd518ac95b5cc09abbe0f65fbd863941be4dd60c0b5"
+    }
+   ],
+   "local_pack_bytes": 47203,
+   "missing": "Physics VALUES not extracted: masses, joint drives, friction, gravity, torque constants; character/levels. Held is catalogue+debugshortcuts only; 24-part 2.28GB split rar in mhvnsnt/Bannon alt-sources/human-fall-flat/ not reassembled",
+   "legit_route": "Reassemble owner-held archive with 7-Zip, AssetRipper/UnityPy on own copy (route in breakbones-skate-abin-dec26/README.md); free/open grab-physics (Godot softbody/joints) otherwise.",
+   "chimera_reskin_hall_of_meat": "Grab/climb ragdoll, joint-drive values into Breakbones ragdoll",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-human-fall-flat.zip",
+   "pack_bytes": 1997,
+   "pack_sha256": "755303d0738cbd77aae9eb280b1326bb3e2df8ac69ac67f31977d580352f1396"
+  },
+  {
+   "title": "Gang Beasts",
+   "slug": "gang-beasts",
+   "held_tree_files": 5,
+   "held_tree_bytes": 35179,
+   "held_by_repo": {
+    "mhvnsnt/Bannon-game": 3,
+    "mhvnsnt/western-heart": 2
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/western-heart",
+     "path": "docs/research/GANG-BEASTS-PHYSICS-2026-10-23.md",
+     "bytes": 20685,
+     "blob_sha": "24ef76b45a37441de97ebfaba0daa8123d6b1050"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "tools/pilots/gang_beasts_census.py",
+     "bytes": 7031,
+     "blob_sha": "294c3ae8da0eda4bc4b7bea5d92cae118ada0d51"
+    },
+    {
+     "repo": "mhvnsnt/western-heart",
+     "path": "docs/research/pulls/gang-beasts/pull.json",
+     "bytes": 3206,
+     "blob_sha": "2afc81d1661a8ead35a3b78aa57a906a0bae44db"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/data/gang-beasts/held_census.json",
+     "bytes": 2394,
+     "blob_sha": "31433c8d6e6bc92a1c0158021c5fb6a615b8e769"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/data/gang-beasts/census_schema.json",
+     "bytes": 1863,
+     "blob_sha": "7cd0a218853da28e7685188dfb7e379bee23d80d"
+    }
+   ],
+   "local_packs": [],
+   "local_pack_bytes": 0,
+   "missing": "Game material/physics values: held is census schema+held_census+physics research doc+pull.json only, no meshes/anims/values (GitHub code search gangbeasts total_count 0)",
+   "legit_route": "Buy/own Gang Beasts extract own Unity copy (AssetRipper); free/open active-ragdoll (OpenDMS held) otherwise.",
+   "chimera_reskin_hall_of_meat": "Floppy grab-brawl bail mode, reskinned fighters",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-gang-beasts.zip",
+   "pack_bytes": 1803,
+   "pack_sha256": "2edc032bd62f174403f6e78ff4dfe4316bb4d0e1944b3a8f00db7d16abba6467"
+  },
+  {
+   "title": "Toribash",
+   "slug": "toribash",
+   "held_tree_files": 189,
+   "held_tree_bytes": 30271401,
+   "held_by_repo": {
+    "mhvnsnt/Bannon-game": 115,
+    "mhvnsnt/M-Endorphin": 74
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/torille/experiments/archive/baselines_torille.tar.gz",
+     "bytes": 8738980,
+     "blob_sha": "d43de29af7707fbfd63ad9a6a19dbc0cb0cbff33"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "top-rope/assets/bundles/savi-crossgame-dec26/crossgame-toribash-audio-props-01-01.zip",
+     "bytes": 5864193,
+     "blob_sha": "1342e2f24b7ca3e7b39be1a43ee981a97302cac5"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/torille/images/toribash.gif",
+     "bytes": 4176087,
+     "blob_sha": "9962e26739f57f78ebda677939d220b0f5a157a2"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "vendor/torille/experiments/rlkit_sac_experiments/rlkit_for_torille.zip",
+     "bytes": 687439,
+     "blob_sha": "af6a043c9436664945983a25eb5cc60710816aa6"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/audio/toribash/grading.wav",
+     "bytes": 679834,
+     "blob_sha": "0a7bbfbc4ea88d86c285cc4c7b1654de4ed04e80"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/audio/toribash/dq.wav",
+     "bytes": 475784,
+     "blob_sha": "f08cdaaf1f4874e84745510c2310c33373f96382"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/audio/toribash/kiai.wav",
+     "bytes": 426318,
+     "blob_sha": "11178c1ac1acd97879e02844846b5692b4cf7c2c"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "top-rope/assets/bundles/savi-crossgame-dec26/crossgame-toribash-audio-props-01-02.zip",
+     "bytes": 389306,
+     "blob_sha": "56bb628a4b2db1d47312ebc3b9a317eefd1d8691"
+    }
+   ],
+   "local_packs": [
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/01-ragdoll-collision/TORIBASH_SYSTEM.md",
+     "bytes": 8440,
+     "sha256": "c266c9934ff8e6b5971dde294ab947e80756dd2f7d18fdcdad54069af11f7e29"
+    }
+   ],
+   "local_pack_bytes": 8440,
+   "missing": "Full joint-state/replay format + solver values; held is system docs/scripts/audio, not engine",
+   "legit_route": "Toribash is free-to-play (Nabi Studios): own install + documented replay/mod formats, torille scripts held; no ripped assets needed.",
+   "chimera_reskin_hall_of_meat": "Joint-by-joint break scoring = bone-break model, exact state machine",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-toribash.zip",
+   "pack_bytes": 2185,
+   "pack_sha256": "636df857bb88572a3a97976b7502076c1c709ccb983c89523c40feda9664e268"
+  },
+  {
+   "title": "WWE arena material",
+   "slug": "wwe-arena-material",
+   "held_tree_files": 517,
+   "held_tree_bytes": 290150636,
+   "held_by_repo": {
+    "mhvnsnt/Bannon-game": 191,
+    "mhvnsnt/M-Endorphin": 40,
+    "mhvnsnt/XXXSL-assets": 1,
+    "mhvnsnt/game-reverse-engineering": 28,
+    "mhvnsnt/western-heart": 257
+   },
+   "examples_exact_paths": [
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/models/2k26/arena/fleetcenter_new__bakedfile01.glb",
+     "bytes": 31351344,
+     "blob_sha": "973ff530511a805e2003149850b6fc3afa1f61aa"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/models/2k26/arena/arena2k26.glb",
+     "bytes": 14067680,
+     "blob_sha": "c7261fded28329616281133665ccef222cbaa601"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/reference/wwe2k26/glb/arena/barricade_modern_led.glb",
+     "bytes": 10537400,
+     "blob_sha": "3b1e817e237de7c74dfd9f801e11db891ab257eb"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/reference/wwe2k19/glb/arenas/arceilinglight00007.glb",
+     "bytes": 9874120,
+     "blob_sha": "11eb601259eafb50af71f6a7bee6e0859326feaa"
+    },
+    {
+     "repo": "mhvnsnt/M-Endorphin",
+     "path": "docs/dec18/extremes/extremes/m-endorphin-yaw-arena-tired-body.mp4",
+     "bytes": 9470971,
+     "blob_sha": "796ef206d2c5b6f306cf6d78b291c2692ed830bf"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "top-rope/assets/bundles/arena-shell/arena_shell_01.zip",
+     "bytes": 8000162,
+     "blob_sha": "2de1f29c118dcdfcbd8a6fcb51bb2d6a772d2359"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/reference/wwe2k19/glb/arenas/arstadium00029.glb",
+     "bytes": 7894348,
+     "blob_sha": "32d2c293ecbd1b41c1e287487caf2faf64192c43"
+    },
+    {
+     "repo": "mhvnsnt/Bannon-game",
+     "path": "assets/reference/wwe2k19/glb/arenas/arstadium00022.glb",
+     "bytes": 7893124,
+     "blob_sha": "bc2307f0a11e284e1e205db99cad10405c8624a1"
+    }
+   ],
+   "local_packs": [
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k19-01.zip",
+     "bytes": 2316233,
+     "sha256": "ee0d7c6eb036493b9e59b44caebe17b27160e994dc46f5028fea7232c98d2e55"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k19-02.zip",
+     "bytes": 3185044,
+     "sha256": "508f24ff48434c56e28197808d7ddec34ec0410677348c7bc00f7b119edda4c4"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k19-03.zip",
+     "bytes": 3170186,
+     "sha256": "c892b2d976fd4f6c3e984821a251ad11ecb9fcf44336c500a537423d5f85b3b7"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k19-04.zip",
+     "bytes": 1669725,
+     "sha256": "271d605e4c23691c744b4842f287bf66023d27e656bef50a411afa2227c6aa5e"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k19-05.zip",
+     "bytes": 3604896,
+     "sha256": "2709f8f995bdf332d3f0da5a00a159fd7c32db77d76c34586286a331c34085c2"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k26-01.zip",
+     "bytes": 4891810,
+     "sha256": "26d0a45054433bace632148f152e849998e4b00062d22b08d7532d94f26866e3"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-2k26-02.zip",
+     "bytes": 5136565,
+     "sha256": "66078acac7705d01454b6f80a9ff1c95cb160eb6438c3112bd4dc77d959d1389"
+    },
+    {
+     "source": "~/workspace/breakbones-assets-dec26/packs/breakbones-arena-props-01.zip",
+     "bytes": 403938,
+     "sha256": "686a3a79de79e66c4474ca36b027a6a33b11230a8967d37fe91ab3b6ce49919a"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/CAMERA_FIX.md",
+     "bytes": 10172,
+     "sha256": "b3f137e406a2d0692e1fc3b414e401487c91979cd9ab67018de9cbd39bdd8944"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/STREET_LEAGUE_INVENTORY.md",
+     "bytes": 20463,
+     "sha256": "263a6fc3571377e3c81b5696fffbd981dac814f973174869c9bbb5589bb5a247"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/arena-parameters.json",
+     "bytes": 1989,
+     "sha256": "f89eaed6020c35d2b06de7277ba0a2c2b80ecf9418016644576b39860d383d71"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/arena_module.js",
+     "bytes": 1240,
+     "sha256": "102909f6562952a14842fc717632d9a552981918c96e7a1a4ec0f67a6dd8adea"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/arena_physics.py",
+     "bytes": 13724,
+     "sha256": "c963597d3bf4ae34c6e5e5bec0d352b4010786917eb90df71fe7f85cbffdd267"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/beats.json",
+     "bytes": 4086,
+     "sha256": "ffafd79489ebc475e26655756e16428f7ec0b78ff5f04705703eadb8c10acb97"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/camera_system.js",
+     "bytes": 12580,
+     "sha256": "9a412859c1dfdb545cae0172944d6a0e3bd7b03216687440126d0942266e3683"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/climb_guides.json",
+     "bytes": 6200,
+     "sha256": "9bbe4c8bf5049ef1789dc1ad76a33c1a00ed7db6f3bb64c609555201b5632ba0"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/02-arena-camera/mat_physics.js",
+     "bytes": 8252,
+     "sha256": "32836596ac872ea475f92258d06241a6d99549b8e0d9cdefce3edcee9d65ab32"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/04-bannon-crossgame-docs/ARENAS_CROSSGAME.md",
+     "bytes": 11844,
+     "sha256": "e567aafdce284c9efada5efc3b68511a54e076c10aeb9519681bb368ecb43d50"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/04-bannon-crossgame-docs/ARENA_2K19_BATCH1_2026-12-15.md",
+     "bytes": 15308,
+     "sha256": "5e390b748e6226b5d9fd1e5613563805a53a84cf70ab68e031410ac667a0d6bf"
+    },
+    {
+     "source": "~/workspace/breakbones-crossgame-dec26/packs/04-bannon-crossgame-docs/ARENA_2K19_BATCH2_2026-12-15.md",
+     "bytes": 9093,
+     "sha256": "a0dd326f6677652e928bed3a267ee434e4ba3b36962421c09bec764fe9cbd32c"
+    }
+   ],
+   "local_pack_bytes": 24493348,
+   "missing": "Full arena2k26.glb (14MB) + fleetcenter (31MB) not in <10MB packs (stay Bannon-game); crowd/lighting exact, six-sided arena",
+   "legit_route": "Owner-owned WWE 2K26/2K19 extraction already held in Bannon-game; Create-an-Arena parts from own save. No pirated rips.",
+   "chimera_reskin_hall_of_meat": "Arena GLBs as stunt arenas, reskinned branding, his crowd/lighting",
+   "status": "HELD",
+   "pack": "~/workspace/chimera-all-dec26/groupC-breakbones/packs/groupC-wwe-arena-material.zip",
+   "pack_bytes": 3750,
+   "pack_sha256": "1a5261d47cf0b70e4139a5ad912f82c00b4419c547e2ea33afb6d79526f9aff4"
+  }
+ ]
+}

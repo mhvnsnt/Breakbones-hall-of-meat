@@ -1,0 +1,171 @@
+{
+  "group": "groupB-physics-world",
+  "date": "2026-12-26",
+  "sign": "Muse Fringe",
+  "chimera_law": "Owner universe/creative direction stays; commercial files reskinned/rethemed into his world, systems exact, look his, core no drift. Zero deletions, copy-only packs, no pirated rips packed, no credentials.",
+  "method": "Local path-keyword scan of ~/workspace (194,410 files / 126,299,818,643 B scanned; pruned .git/node_modules/__pycache__/self/symlinks; duplicates across clones counted, noted per title) + gh api read-only mhvnsnt repos (211 owner repos listed) + official Unity/Jolt catalogues via gh api. No push.",
+  "titles": [
+    {
+      "id": "endorphin",
+      "title": "Endorphin (incl. M-Endorphin)",
+      "held": "Local path-keyword scan: 1,664 files / 734,093,277 B (duplicates across clones/lanes included). GitHub mhvnsnt/M-Endorphin: 4,781 blobs / 1,365,643,560 B (tree main, not truncated); vendor 3,500, docs 678, .abin 320 / 35,990,992 B, euphoria paths 26. Endorphin Learning Edition 2.7.1 installer + ReEndorphin v2.7.3 held as M-Endorphin release endorphin-installer-2026-12-25 (3 assets / 75,422,712 B, hashes in included doc), not in this <10MB pack.",
+      "examples": [
+        "~/workspace/repo-landing-sweep-dec25/endorphin-installer-dec25.md",
+        "mhvnsnt/M-Endorphin: docs/ENDORPHIN_INSTALLER_DEC25_MANIFEST.json",
+        "mhvnsnt/M-Endorphin: vendor/opendms/src/dms/euphoriaBrain.js",
+        "mhvnsnt/M-Endorphin: vendor/phoria-sandbox/assets/euphoria/ (24 .qsa)"
+      ],
+      "missing": "Full commercial Endorphin/Euphoria SDK + behaviour library source: NOT held (only free Learning Edition installer route + M-Endorphin procedural base). Windows run of installer unproven on Linux VM.",
+      "legitimate_route": "Legitimate: free NaturalMotion Endorphin Learning Edition 2.7.1 (held release) + ReEndorphin MIT; build on M-Endorphin procedural bodies, export to Bannon/Top Rope. No pirated SDK.",
+      "pack": "packs/endorphin.zip",
+      "pack_bytes": 11561,
+      "pack_sha256": "de0b662e22ebf0d3eb735fa7ff4ba099c94a4be0b7f7568ee5217af15647e178",
+      "pack_files": 6
+    },
+    {
+      "id": "gta-v",
+      "title": "GTA V",
+      "held": "Local: 14,252 files / 832,111,108 B path-matched, mostly FiveM stack (fivem-pull-dec20 11,456) + CodeWalker tools (gta5-pull-dec20 2,727). Readable GTA V archives: 0 .rpf / 0 GTA5.exe (Dec 20 audit in included manifest; only 0-byte streaming_surrogate.rpf placeholder).",
+      "examples": [
+        "~/workspace/fivem-pull-dec20/MANIFEST_FIVEM_STACK_DEC20.md",
+        "~/workspace/gta5-pull-dec20/tools/CodeWalker/README.md",
+        "~/workspace/fivem-pull-dec20/stack/ (11 open-source systems, ~58MB)"
+      ],
+      "missing": "GTA V game files/meshes/textures/RAGE/Euphoria binaries/solver values: NOT held locally. Owner owns GTA V (Xbox/Game Pass history) but Xbox XVC is encrypted/not readable.",
+      "legitimate_route": "Legitimate: own PC copy via Steam/Epic/Rockstar (SteamCMD if Steam-owned) -> CodeWalker/rpfd/HikariHopper local-only export, game-derived exports never committed/redistributed; FiveM/Cfx open stack for systems. Reskin systems into owner world, look stays his.",
+      "pack": "packs/gta-v.zip",
+      "pack_bytes": 10667,
+      "pack_sha256": "e2150489bd7bfb9a0f12fcd9fa3f3b10be7806a5c97c86eba4eb7944010ddd69",
+      "pack_files": 6
+    },
+    {
+      "id": "gta-vi",
+      "title": "GTA VI",
+      "held": "Local: 7,982 files / 3,903,158,479 B path-matched (gta6-xbox-readable 2,534; gta6-source-pull 2,191; chimera-save-garage 1,016; Leonida walk packs). Held real data: Leonida layout (40,750 building footprints/heights, road graph, terrain/ground grids, 5,797 places, vehicle spawns, 178-module catalogues) + owner saves/Save Garage. GitHub mhvnsnt/chimera-save-garage 33,269 KB, mhvnsnt/so-real 440,111 KB.",
+      "examples": [
+        "~/workspace/so-real-gta6-help-pack-dec20/README.md",
+        "~/workspace/so-real-gta6-help-pack-dec20/SYSTEMS_REGISTRY.md",
+        "~/workspace/chimera-save-garage/SAVE_INVENTORY_2026-12-16.md"
+      ],
+      "missing": "GTA VI meshes/textures/animation clips/NPC+car models/RAGE engine/Euphoria binaries/solver values: NOT HELD (exact, per included registry). Save cannot contain them.",
+      "legitimate_route": "Legitimate: owner Xbox copy/save route for in-game capture; held layout data + CC0/original PBR + owner cast reskinned into his Leonida; no verified lawful console extraction route established - label any such claim UNVERIFIED.",
+      "pack": "packs/gta-vi.zip",
+      "pack_bytes": 16128,
+      "pack_sha256": "27a83d785191f0c649e8380537ccda4333d355c137ea7c9e8974e89968329929",
+      "pack_files": 6
+    },
+    {
+      "id": "gang-beasts",
+      "title": "Gang Beasts",
+      "held": "Local study material: 16 files / 142,031 B (physics spec, census schema/tool pointers, grip targets). GitHub mhvnsnt/Bannon alt-sources/gang-beasts/Gang.Beasts.v1.27 held archive ~1.3GB / 204 files per Dec 21 census (raw Unity v1.27, not extracted) - NOT packed here: commercial archive, provenance filenames in that folder indicate a pirated source, do not redistribute to Savi.",
+      "examples": [
+        "~/workspace/wh-rigall-dec23/repo/docs/research/GANG-BEASTS-PHYSICS-2026-10-23.md",
+        "~/workspace/bannon-pilots-dec21/assets/data/gang-beasts/held_census.json",
+        "mhvnsnt/physics-playground-pwa: docs/game-pulls/gang-beasts-grip-targets.json"
+      ],
+      "missing": "Extracted physics params/joint+grab values/stage prefabs/rig colliders: NOT held as usable data (all surface values still ESTIMATE/OURS-labelled).",
+      "legitimate_route": "Legitimate: owner Steam copy (per SOURCE doc) -> local-only AssetRipper/UnityPy census with included schema/tool route, values labelled per-file; technique only (active-ragdoll PD joint servos, grip-as-state), jelly deformation never on owner models.",
+      "pack": "packs/gang-beasts.zip",
+      "pack_bytes": 14825,
+      "pack_sha256": "3bd924fa61414547337b732dfda08654e51ebfd3894bb9e25749eef02a6d71e3",
+      "pack_files": 7
+    },
+    {
+      "id": "human-fall-flat",
+      "title": "Human Fall Flat",
+      "held": "Local: 4 files / 275,512 B (catalogue + debugshortcuts, duplicated in 2 lanes). GitHub mhvnsnt/Bannon alt-sources/human-fall-flat: 45 files / 2,280,332,920 B, 24 split-rar parts / 2,279,569,572 B + partial 21 files - NOT packed: commercial archive >10MB, do not redistribute.",
+      "examples": [
+        "~/workspace/top-rope-crossgame-dec26/repo/assets/data/human-fall-flat/catalogue.json",
+        "~/workspace/top-rope-crossgame-dec26/repo/assets/data/human-fall-flat/debugshortcuts.json",
+        "mhvnsnt/Bannon: alt-sources/human-fall-flat/Human.Fall.Flat.v2026.03.08.rar.part000 (99,000,000 B)"
+      ],
+      "missing": "Extracted character prefab physics values (joint drives, grab, limb masses), level prefabs: NOT held as usable data.",
+      "legitimate_route": "Legitimate: own-copy local extraction only (AssetRipper/UnityPy census), parameter reference for active-ragdoll/grab in owner games, reskinned look; no archive redistribution.",
+      "pack": "packs/human-fall-flat.zip",
+      "pack_bytes": 46418,
+      "pack_sha256": "bc460314e79bbc54473a2d9f1c3f3ab15f21ec245313cf31e2bec6cff4413760",
+      "pack_files": 4
+    },
+    {
+      "id": "god-within",
+      "title": "God Within",
+      "held": "Owner's own Bannon mode/campaign (not an external commercial title). Local: 67 files / 21,395,885 B path-matched incl. other-lane hit-lists/duplicates; core held: GodWithinCampaign/StateMachine/ZoneTriggers C++ (6 files in bannon-controls-dec21/src/engine/), Book 7 text 'Off The Top Rope Book 7_ The God Within (Act 3.5 & New Game Plus).txt' 26,137 B, Bastard God Within mode integration canon 3,667 B.",
+      "examples": [
+        "~/workspace/bannon-controls-dec21/src/engine/GodWithinCampaign.cpp",
+        "~/workspace/the-bastard-dec23/canon/GOD-WITHIN-MODE-INTEGRATION.md"
+      ],
+      "missing": "Playable God Within mode/menu schema/content manifest implementation: concept + campaign code held, full integration not built (prerequisite: five Bastard episodes per canon doc).",
+      "legitimate_route": "Owner IP: build inside Bannon/Top Rope, sibling choices God Within / The Bastard, core direction no drift.",
+      "pack": "packs/god-within.zip",
+      "pack_bytes": 12930,
+      "pack_sha256": "cec2e7cb31eedfd94466d3e8a8620f20afbe2ec52af38c3980ffa605435ca338",
+      "pack_files": 9
+    },
+    {
+      "id": "unreal-lyra-gasp",
+      "title": "Unreal Lyra / GASP",
+      "held": "Lyra HELD in GitHub mhvnsnt/Lyra: 9,538 blobs / 2,222,872,660 B (8,606 .uasset, 341 .h, 340 .cpp, Lyra.uproject, 17 .uplugin); mhvnsnt/UnrealEngine 18,157,847 KB. Local: Lyra route docs + animation manifest; UE 5.9.0 Linux zip 44,465,364,459 B at ~/workspace/tools/unreal-download/ (not packed). GASP: NOT held (0 Game Animation Sample assets; only acquisition doc).",
+      "examples": [
+        "mhvnsnt/Lyra: Lyra.uproject",
+        "~/workspace/top-rope-savi-quality/LYRA_ROUTE.md",
+        "~/workspace/top-rope-savi-quality/lyra_animation_manifest.csv",
+        "mhvnsnt/physics-playground-pwa: docs/lifelike-stack/stage1-lyra-gasp/01-gasp-acquisition.md"
+      ],
+      "missing": "GASP 5.8 project (500+ motion-matching animations, Pose Search DB, Chooser, AnimBP): NOT held. UE-Only Content licence: never copy GASP/Lyra content outside Unreal / into web PWA.",
+      "legitimate_route": "Legitimate free: Epic Fab 'Game Animation Sample' (listing in included acquisition doc) -> Launcher (Windows/macOS, owner Epic account) -> Create Project 5.8 -> Migrate animation folders into owner UE project. No credentials used here, no mirror/torrent.",
+      "pack": "packs/unreal-lyra-gasp.zip",
+      "pack_bytes": 19597,
+      "pack_sha256": "065d474631a713647520a49432232d9bc95c5904a90b602cd6df6f2e34b9fe6d",
+      "pack_files": 7
+    },
+    {
+      "id": "unity-sample-physics",
+      "title": "Unity sample physics",
+      "held": "Local true Unity sample files: essentially 0 (path scan 'unity' hits were 'community' false positives; corrected). GitHub mhvnsnt/M_Unity_FreeflowCombat: 2,611 blobs / 565,422,939 B, 52 .cs, physics paths 5 (DOTweenModulePhysics/2D, Physics2DSettings), BasicRigidBodyPush.cs held. Official Unity ECS PhysicsSamples NOT held locally: catalogue fetched via gh api - PhysicsSamples 2,379 blobs, Physics101 etc., total repo 8,423 blobs / 610,699,031 B.",
+      "examples": [
+        "mhvnsnt/M_Unity_FreeflowCombat: DungeonCrawlerTest/Assets/StarterAssets/ThirdPersonController/Scripts/BasicRigidBodyPush.cs",
+        "Unity-Technologies/EntityComponentSystemSamples: PhysicsSamples/ (2,379 blobs)",
+        "Unity-Technologies/EntityComponentSystemSamples: Dots101/Physics101/"
+      ],
+      "missing": "Unity Physics (DOTS) sample projects + Havok Physics for Unity package + CharacterControllerSamples: NOT held locally/in owner repos.",
+      "legitimate_route": "Legitimate free: Unity-Technologies/EntityComponentSystemSamples (Unity Companion License, included) + CharacterControllerSamples via official GitHub/Unity Hub; Gang Beasts/HFF active-ragdoll technique is PhysX ConfigurableJoint PD servos - reskin parameters into owner games. External sample code not bulk-copied into this pack pending parent approval (execution-risk gate on cloned content); catalogue+license+held script included.",
+      "pack": "packs/unity-sample-physics.zip",
+      "pack_bytes": 6535,
+      "pack_sha256": "9652ff42bce18da8b7ec2ccdf8dd53fdc923014b1a52f231ab6fd33ae0e4950a",
+      "pack_files": 6
+    },
+    {
+      "id": "havok",
+      "title": "Havok",
+      "held": "Local: 5 files / 432,375 B. Decoded WWE 2K26 Havok catalogue: havok_170_files_physics.json 181,715 B (170 .hkt files, sdk 20250100, masses/friction/restitution/motion per file, duplicated), havok_files_to_prop.csv 29,878 B, one Default.hkt 28,420 B, HavokClothFix.cs 10,647 B. No Havok SDK/engine held. GitHub filename search user:mhvnsnt havok: 0.",
+      "examples": [
+        "~/workspace/top-rope-savi-quality/havok_170_files_physics.json",
+        "~/workspace/top-rope-crosswalks/havok_files_to_prop.csv",
+        "~/workspace/western-heart-sf6-t8-dec24/pull/sf6-mod-viewer/src/SF6Viewer.App/Editing/HavokClothFix.cs"
+      ],
+      "missing": "Havok Physics/Cloth SDK, headers, solver source, Havok Physics for Unity package: NOT held (proprietary).",
+      "legitimate_route": "Legitimate: Havok/Microsoft licensing + Unity package com.havok.physics via Unity registry under owner Unity account; meanwhile use held decoded 2K26 parameter catalogue as reference values reskinned into owner physics (Jolt/Godot), no SDK redistribution.",
+      "pack": "packs/havok.zip",
+      "pack_bytes": 17568,
+      "pack_sha256": "f9969681992e358e2e16e57efbe78d9b3140fa089ac10db9960e836b2ebb0581",
+      "pack_files": 5
+    },
+    {
+      "id": "jolt",
+      "title": "Jolt",
+      "held": "Local: 51 files / 38,166,985 B path-matched incl. duplicates: vendored jolt-physics.wasm-compat.js 3,231,626 B + LICENSE + VERSION-PIN in Bannon-game clones, Blender libJolt.so 2,574,400 B, Godot physics_jolt_test.gd/.tscn, owner contact-jolt modules. GitHub: physics-playground-pwa lab/core/jolt-loader.js + contact-rig-jolt.js; M-Endorphin jolt proof log + license. Official jrouwe/JoltPhysics catalogue fetched: 1,328 blobs / 39,532,722 B, MIT; shallow clone at work/jolt-src HEAD 8a54060a12d78642feb54be1b75833654cbdff13 - bulk source NOT copied into pack pending parent approval (execution-risk gate on cloned content).",
+      "examples": [
+        "~/workspace/bannon-arena-run-fresh-dec17/repo/assets/vendor/jolt/VERSION-PIN.md",
+        "~/workspace/xxxsl-game/siren_league_game/tests/physics_jolt_test.gd",
+        "mhvnsnt/physics-playground-pwa: lab/core/jolt-loader.js",
+        "jrouwe/JoltPhysics: Jolt/ (571 blobs), Samples/ (312)"
+      ],
+      "missing": "Full Jolt C++ source in owner repo/Savi pack: not yet landed (held wasm build + official catalogue only in this pack).",
+      "legitimate_route": "Legitimate open source MIT: jrouwe/JoltPhysics official repo, pin commit above, vendor Jolt/ + Samples/ into Bannon/Top Rope with LICENSE; Godot 4 Jolt integration already proof-logged in M-Endorphin.",
+      "pack": "packs/jolt.zip",
+      "pack_bytes": 8474,
+      "pack_sha256": "c3a22f328302bae53e245b30b3724d0efdfcf1ac6ad8d5c6f1fba19419098d11",
+      "pack_files": 8
+    }
+  ]
+}
