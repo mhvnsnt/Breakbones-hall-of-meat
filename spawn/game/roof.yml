@@ -1,0 +1,13 @@
+roof:
+  at: [1,0,8.95,4]
+  size: [18,17.9,40]
+  shape/box: true
+  color: [.34,.05,245]
+deck:
+  at: [1,0,0,0]
+  stadium: { kind: 0 }
+hospital:
+  at: [1,0,17,-107.84]
+  size: [52,34,24]
+  shape/box: true
+  color: [.45,.045,245]

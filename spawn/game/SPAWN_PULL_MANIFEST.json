@@ -1,0 +1,163 @@
+{
+ "game": "breakbones-hall-of-meat",
+ "name": "Breakbones: Hall of Meat",
+ "spawn_head": "e3cc1c6a815c6e809d42faf310a800a9c6fa11d2",
+ "copied_utc": "2026-12-26T14:46:00.215239+00:00",
+ "files": [
+  {
+   "path": "AGENTS.md",
+   "bytes": 5191,
+   "sha256": "800ca81e661514cd10fcc1d473f824978864fc8a5395f89025f873f023e2eb27"
+  },
+  {
+   "path": "CLAUDE.md",
+   "bytes": 11,
+   "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  {
+   "path": "anatomy.js",
+   "bytes": 8947,
+   "sha256": "df9cfd3e6abdc603f04bcc1ceda6d2ebbe930cb60f9c17033437aef723da93df"
+  },
+  {
+   "path": "architecture.txt",
+   "bytes": 8186,
+   "sha256": "114894893880fbcf4d90b35a6c6893575d424b71c5d6bb8a456ee220302a1b14"
+  },
+  {
+   "path": "arrival.js",
+   "bytes": 1212,
+   "sha256": "a0ddbee3e143e6a41aeef76dccc0733e3d220e77707b7f92c81d38e258e9f099"
+  },
+  {
+   "path": "city.js",
+   "bytes": 547,
+   "sha256": "802b6c86f0a9913ded9d1a95ee33df430255c43aa9685656cd369228da123be6"
+  },
+  {
+   "path": "contact.js",
+   "bytes": 3441,
+   "sha256": "09a8a6f0e6674fca3d463ebe8488959fd8fb7bb6cf3eb5643c72b71e4dc05d18"
+  },
+  {
+   "path": "crack.js",
+   "bytes": 1560,
+   "sha256": "7ef3682a0bb371d54580bb4b0c439949e06b5a329082f5b2b9d9d904541cb61e"
+  },
+  {
+   "path": "crossgame.md",
+   "bytes": 2344,
+   "sha256": "bee907790ab50667cfa201f8c3cd8644beb12fa9e20a16d352cdc38c8337c514"
+  },
+  {
+   "path": "design.md",
+   "bytes": 3039,
+   "sha256": "9223930686cb88e298a8beed4cf39c4cf7258f5446a0485d3e6b747e6cd09d39"
+  },
+  {
+   "path": "eye.js",
+   "bytes": 115,
+   "sha256": "98cda22de1e8e6fc1e9e54fcd8818e1c27b686acd188aa61d5ac5d188ba9f041"
+  },
+  {
+   "path": "follow.js",
+   "bytes": 2689,
+   "sha256": "7f13dc17207fd18def189fb3f407901c5b0bbe167e7bf25b74823e4a6a748169"
+  },
+  {
+   "path": "fx/effects.js",
+   "bytes": 106,
+   "sha256": "cd667dcb7b611772ca8c6e44167b103c29908a8d017c61058d94a13332eb2e32"
+  },
+  {
+   "path": "gear.js",
+   "bytes": 6788,
+   "sha256": "d4fcc0ab7b036456f66c2a554de1969e0cae9d9b196cd8254b57db1e3082bf1f"
+  },
+  {
+   "path": "geometry/scatter.js",
+   "bytes": 2654,
+   "sha256": "45da97a36b5a3aa5f1dedb500a91051aa758641def1c01012f2276d419c636ca"
+  },
+  {
+   "path": "kit.json",
+   "bytes": 711,
+   "sha256": "c2932acc5bac8c8674da444d40f790fd3b4fb986156fba0765ef41a61bacd35c"
+  },
+  {
+   "path": "land/ground.js",
+   "bytes": 1406,
+   "sha256": "c312a014490868714024a4c614c408cbb351d5b73ce2b3475b9522430bd36459"
+  },
+  {
+   "path": "look.js",
+   "bytes": 6704,
+   "sha256": "2cc7d4a573e2c82decac3c61f5f10f7ec978de74d0afc68efe7b7c66991094de"
+  },
+  {
+   "path": "pack-ledger.json",
+   "bytes": 10275,
+   "sha256": "0ce1b8ae60436836576becf1a39f5f048e12fca0589ecadfdbed5372b008fb13"
+  },
+  {
+   "path": "pad.js",
+   "bytes": 9473,
+   "sha256": "cfa0c084faaa048709671f66cd89d727cb7ce3944a40f648f64ddfdbb05b5de8"
+  },
+  {
+   "path": "poses.js",
+   "bytes": 2577,
+   "sha256": "9191e41ab62cf160ef44a203e003d8107e2a100d946271397b29becb5d10586a"
+  },
+  {
+   "path": "prints.js",
+   "bytes": 3177,
+   "sha256": "4a40e8348b92d55c3a3f7ebe8e6981a0b276eab61864d2946abfc70ce6e5f284"
+  },
+  {
+   "path": "roof.yml",
+   "bytes": 226,
+   "sha256": "dba51112021d945c0420e1fd0b84277f78b6ed16511dec3675ad3f436457c585"
+  },
+  {
+   "path": "stadium.js",
+   "bytes": 2693,
+   "sha256": "4eedba836ac2e8bf784dbc2dfb28fb6ed70185b1c14b5222434eff1e5abd3a0c"
+  },
+  {
+   "path": "sun.yml",
+   "bytes": 99,
+   "sha256": "20d82cc9e5a7bef3be28f15e25f832af51f1f2af8e2b8adc2996a35df3a1d387"
+  },
+  {
+   "path": "tower.js",
+   "bytes": 998,
+   "sha256": "1e83adedb788e7dc8f8bc3a4524a0240750a3745701dff023a6ba7082008414c"
+  },
+  {
+   "path": "transfer.js",
+   "bytes": 1622,
+   "sha256": "19562458d777c5fca42338991d3968cf18956ff9fcc9a5e36d9265a4243ade46"
+  },
+  {
+   "path": "walk.js",
+   "bytes": 8138,
+   "sha256": "d6acf7441f6b9ebdb9461771a1ee400d8ff43f09b05407176ea5fd5750c6198d"
+  },
+  {
+   "path": "world.config.yaml",
+   "bytes": 133,
+   "sha256": "2903ff4ed9985a27d0aa6124ceec10de716dc6b8829707619176d036c8ec570a"
+  },
+  {
+   "path": "world.yml",
+   "bytes": 84,
+   "sha256": "0b1b1058eb230f4a53589fa5573de1064ee81e29790f91029910e1b56b60c4f5"
+  },
+  {
+   "path": "you.yml",
+   "bytes": 138,
+   "sha256": "302d603dce2bfb7f1a86e4c63bc11d58c67860c146ad3deb6273f014d75804ce"
+  }
+ ]
+}

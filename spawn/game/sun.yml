@@ -1,0 +1,4 @@
+sun:
+  light/sun: { intensity: 1.95, angle: .05 }
+  rotation: [-.28,-2.94,0]
+  color: [.94,.068,64]

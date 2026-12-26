@@ -1,0 +1,8 @@
+you:
+  per: player
+  avatar: { wears: [kit.json] }
+  walk: {}
+  at: [1,0,19.05,0]
+  rotation: [0,0,0]
+  size: [.6,1.8,.6]
+  passable: true

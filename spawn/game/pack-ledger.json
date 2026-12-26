@@ -1,0 +1,254 @@
+[
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "anatomical_ragdoll_blueprint.md",
+  "bytes": 7480,
+  "sha256": "e22777836c8db5a5c7bee1bdcc73a8bed7dbe2c517dfb25a3cd843b0ee6baba7",
+  "provenance": "mhvnsnt/M-Endorphin vendor/opendms/docs/anatomical_ragdoll_blueprint.md"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "opendms-ragdoll.js",
+  "bytes": 9970,
+  "sha256": "ead289c1dd6f3d04fe4da0a3c508ad475ef8da62c184f1f8b662064d6010e849",
+  "provenance": "mhvnsnt/M-Endorphin prototype/src/ragdoll.js"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "opendms-physics.js",
+  "bytes": 3078,
+  "sha256": "b6f8c35bdde769061524b278a9acbf9585b679934699ae47c9917a613bf54206",
+  "provenance": "mhvnsnt/M-Endorphin vendor/opendms/src/core/physics.js"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "opendms-physicsJolt.js",
+  "bytes": 3810,
+  "sha256": "f84f22736e429b993274776854e52b974036428cd27642fee314f0bcea9acaa1",
+  "provenance": "mhvnsnt/M-Endorphin vendor/opendms/src/core/physicsJolt.js"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "collision-HOW_THEY_DO_IT.md",
+  "bytes": 5084,
+  "sha256": "28ac7808ddf03ad72c2526872b0f19cb20a43e492470793d96b05bfdda7a0878",
+  "provenance": "mhvnsnt/M-Endorphin docs/phase4/collision/HOW_THEY_DO_IT.md"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "PHYSICS_REPORT.md",
+  "bytes": 10803,
+  "sha256": "c2282f9d101cd732336fc77cc9490783d9c5bd618a38cf8c587e394957d957b9",
+  "provenance": "mhvnsnt/M-Endorphin docs/phase4/physics/PHYSICS_REPORT.md"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "PHYSICS_SOURCES.md",
+  "bytes": 11074,
+  "sha256": "983dc61bbf2f620335dfaa3b8f4b5d077a4b47e0a75090c66254a6f6741b8b0b",
+  "provenance": "mhvnsnt/M-Endorphin docs/phase4/dynamic-design/PHYSICS_SOURCES.md"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "xxxsl-self_collision_v2.gd",
+  "bytes": 10781,
+  "sha256": "1409db19ccc5905a627d0f482606b4b25e51a71c41b3f0e3d048ceba7459caaa",
+  "provenance": "workspace/xxxsl-collision-physics/godot-proof/self_collision_v2.gd"
+ },
+ {
+  "pack": "01-ragdoll-collision",
+  "file": "TORIBASH_SYSTEM.md",
+  "bytes": 8440,
+  "sha256": "c266c9934ff8e6b5971dde294ab947e80756dd2f7d18fdcdad54069af11f7e29",
+  "provenance": "mhvnsnt/M-Endorphin docs/phase2/toribash/TORIBASH_SYSTEM.md (joint-by-joint control/break model)"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "camera_system.js",
+  "bytes": 12580,
+  "sha256": "9a412859c1dfdb545cae0172944d6a0e3bd7b03216687440126d0942266e3683",
+  "provenance": "mhvnsnt/M-Endorphin playable3d/arena/camera_system.js"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "mat_physics.js",
+  "bytes": 8252,
+  "sha256": "32836596ac872ea475f92258d06241a6d99549b8e0d9cdefce3edcee9d65ab32",
+  "provenance": "mhvnsnt/M-Endorphin playable3d/arena/mat_physics.js (surface impact)"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "arena_module.js",
+  "bytes": 1240,
+  "sha256": "102909f6562952a14842fc717632d9a552981918c96e7a1a4ec0f67a6dd8adea",
+  "provenance": "mhvnsnt/M-Endorphin playable3d/arena/arena_module.js"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "arena-parameters.json",
+  "bytes": 1989,
+  "sha256": "f89eaed6020c35d2b06de7277ba0a2c2b80ecf9418016644576b39860d383d71",
+  "provenance": "mhvnsnt/M-Endorphin docs/phase4/arena/parameters.json"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "arena_physics.py",
+  "bytes": 13724,
+  "sha256": "c963597d3bf4ae34c6e5e5bec0d352b4010786917eb90df71fe7f85cbffdd267",
+  "provenance": "mhvnsnt/M-Endorphin docs/dec18/extremes/arena/arena_physics.py"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "beats.json",
+  "bytes": 4086,
+  "sha256": "ffafd79489ebc475e26655756e16428f7ec0b78ff5f04705703eadb8c10acb97",
+  "provenance": "mhvnsnt/M-Endorphin docs/dec18/extremes/arena/beats.json"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "climb_guides.json",
+  "bytes": 6200,
+  "sha256": "9bbe4c8bf5049ef1789dc1ad76a33c1a00ed7db6f3bb64c609555201b5632ba0",
+  "provenance": "mhvnsnt/M-Endorphin docs/dec18/extremes/arena/climb_guides.json (parkour/climb)"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "STREET_LEAGUE_INVENTORY.md",
+  "bytes": 20463,
+  "sha256": "263a6fc3571377e3c81b5696fffbd981dac814f973174869c9bbb5589bb5a247",
+  "provenance": "workspace/xxxsl-camera-streetleague-dec24/STREET_LEAGUE_INVENTORY.md (camera/physics gap audit)"
+ },
+ {
+  "pack": "02-arena-camera",
+  "file": "CAMERA_FIX.md",
+  "bytes": 10172,
+  "sha256": "b3f137e406a2d0692e1fc3b414e401487c91979cd9ab67018de9cbd39bdd8944",
+  "provenance": "workspace/xxxsl-camera-streetleague-dec24/CAMERA_FIX.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "GTA_UFC_INVENTORY.md",
+  "bytes": 14061,
+  "sha256": "19b60e7d59c1a0820c78960c64b8439f9adc5581a6446c24b2ea049fab888631",
+  "provenance": "mhvnsnt/M-Endorphin docs/GTA_UFC_INVENTORY.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "UFC_LAYER.md",
+  "bytes": 30197,
+  "sha256": "1b8dfb14bb53994581af64669331e2c1bc8b4617853a3a019abb4e88c27d4e5a",
+  "provenance": "mhvnsnt/M-Endorphin docs/UFC_LAYER.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "TEKKEN7-MOVES-CENSUS-2026-12-21.md",
+  "bytes": 3838,
+  "sha256": "9df734ee8c24b02e2e3f5c008252a377305d105466b3b64be7835bf6e21fd88f",
+  "provenance": "workspace/western-heart-tekken7-dec21/pack/docs/TEKKEN7-MOVES-CENSUS-2026-12-21.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "tekken7-king-throws-index.json",
+  "bytes": 80033,
+  "sha256": "c8d5040e95b2794ab6c270a96959ddfebb5c5fc737092ed300410a4a5ce63ec9",
+  "provenance": "workspace/western-heart-tekken7-dec21/pack/game/assets/anim/t7/king/throws/index.json (bail/throw pose bank index)"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "WWE2K26-DECODE_2026-12-22.md",
+  "bytes": 4954,
+  "sha256": "c5cd13803c1cb4994207cf096e36d3790e2aa3f1724cb3fe3cecb31f1c697231",
+  "provenance": "workspace/wwe-2k26-decode-work/DECODE_2026-12-22.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "MANIFEST_FIVEM_STACK_DEC20.md",
+  "bytes": 3790,
+  "sha256": "5af2d88217be6e5d3992e76323d606b48303e8e0b5158f02c698f3433f0e56e9",
+  "provenance": "workspace/fivem-pull-dec20/MANIFEST_FIVEM_STACK_DEC20.md (GTA V/FiveM held stack)"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "GTA6-SYSTEMS_REGISTRY.md",
+  "bytes": 5616,
+  "sha256": "3b765779a1d1d408c9eb05b1406acf3a60e2ec00cfa2d63543a7dce41d6828ce",
+  "provenance": "workspace/so-real-gta6-help-pack-dec20/SYSTEMS_REGISTRY.md"
+ },
+ {
+  "pack": "03-source-inventories",
+  "file": "GTA6-SYSTEMS_REGISTRY.json",
+  "bytes": 7329,
+  "sha256": "b8fa0c683f6dc4d4390527f16e21bf50f7fe5436c09aa2d9affdd6c1570b37c4",
+  "provenance": "workspace/so-real-gta6-help-pack-dec20/SYSTEMS_REGISTRY.json"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "ARENAS_CROSSGAME.md",
+  "bytes": 11844,
+  "sha256": "e567aafdce284c9efada5efc3b68511a54e076c10aeb9519681bb368ecb43d50",
+  "provenance": "mhvnsnt/Bannon-game docs/ARENAS_CROSSGAME.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "ARENA_2K19_BATCH1_2026-12-15.md",
+  "bytes": 15308,
+  "sha256": "5e390b748e6226b5d9fd1e5613563805a53a84cf70ab68e031410ac667a0d6bf",
+  "provenance": "mhvnsnt/Bannon-game docs/ARENA_2K19_BATCH1_2026-12-15.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "ARENA_2K19_BATCH2_2026-12-15.md",
+  "bytes": 9093,
+  "sha256": "a0dd326f6677652e928bed3a267ee434e4ba3b36962421c09bec764fe9cbd32c",
+  "provenance": "mhvnsnt/Bannon-game docs/ARENA_2K19_BATCH2_2026-12-15.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "FIREPRO_BATCH_2026-12-15.md",
+  "bytes": 1980,
+  "sha256": "9a415b731bdba3d1b7da35d0acedc89654908d01d891634a9ca1b188f8705134",
+  "provenance": "mhvnsnt/Bannon-game docs/FIREPRO_BATCH_2026-12-15.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "HFF_PHYSICS_CATALOGUE_2026-12-15.md",
+  "bytes": 1599,
+  "sha256": "0e96603daa7a72588ba44dd518ac95b5cc09abbe0f65fbd863941be4dd60c0b5",
+  "provenance": "mhvnsnt/Bannon-game docs/HFF_PHYSICS_CATALOGUE_2026-12-15.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "CROSSGAME_2K26_POSITIONS.md",
+  "bytes": 2277,
+  "sha256": "d1e75e6de0d5edf505ad882a7abcaf99de6efd7dfc60fa43c08caa16ea986170",
+  "provenance": "mhvnsnt/Bannon-game docs/CROSSGAME_2K26_POSITIONS.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "CROSSGAME_AQ.md",
+  "bytes": 8631,
+  "sha256": "b76a3934e5dbdf05cf9d546693939b157f65eadffb1707bfb717b84f279bcba0",
+  "provenance": "mhvnsnt/Bannon-game docs/CROSSGAME_AQ.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "ALT_SOURCES_CATALOGUE_2026-12-15.md",
+  "bytes": 17248,
+  "sha256": "74d75e9ee3dae86633125d8662f4977507eefa1b292cb60c6060372023e4eb2d",
+  "provenance": "mhvnsnt/Bannon-game docs/ALT_SOURCES_CATALOGUE_2026-12-15.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "ENDORPHIN_PULL_OVER_2026-12-18.md",
+  "bytes": 9697,
+  "sha256": "74e4ee2b54d84e71ba426e5951c5951f346bd1f7e42aaaf399ce279eeeb99fa4",
+  "provenance": "mhvnsnt/Bannon-game docs/ENDORPHIN_PULL_OVER_2026-12-18.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ },
+ {
+  "pack": "04-bannon-crossgame-docs",
+  "file": "CHIMERA_MOD_DIRECTION.md",
+  "bytes": 2432,
+  "sha256": "66c898c7535d6ee3e188f3f64ec0f7a2892e0a884df6851e67d73296fac3ef76",
+  "provenance": "mhvnsnt/Bannon-game docs/CHIMERA_MOD_DIRECTION.md (pre-existing cross-game catalogue; corrects Dec26 audit: 2K19/FirePro/HFF held as Bannon-game docs, not 0)"
+ }
+]

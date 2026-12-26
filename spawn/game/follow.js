@@ -1,0 +1,25 @@
+import {obstacles} from './anatomy.js'
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
+on('frame',(now,dt)=>{for(const t of having('walk'))if(t.player===me)for(const e of having('eye')){
+ let w=t.walk,p=t.at,aspect=canvas.width/canvas.height,phone=aspect<1,car=w.mode===3&&w.phase<2,menu=w.screen===0||w.screen===3&&!w.phase&&!w.speed,dive=smooth((-p.z-12)/20),crash=Math.max(smooth((10-p.y)/9),w.phase===3?smooth(w.rest*3):0),land=dive*(1-crash),pitch=.194+.48*land+.39*crash+.2*land*clamp(-w.up/20,0,1),yaw=.21+.21*land+.47*crash,dist=(car?6.1:4.15)+land*1.62-crash*.82+(phone?.43:0),pan=0
+ let cx=p.x,cy=p.y+.27*(1-crash)+crash*.15,cz=p.z,cloud=t.doll?.nodes
+ if(menu){yaw=.72+.13*Math.sin(now*.47);pitch=phone?.18:.24;dist=(car?5.5:3.28)+(phone?1.06:0);pan=phone?0:.31;cy=p.y+(phone?.23:.14)}
+ else {
+ if(cloud){let lo=[99,99,99],hi=[-99,-99,-999];for(let {p:v,r} of cloud)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],v[i]-r);hi[i]=Math.max(hi[i],v[i]+r)}cx=(lo[0]+hi[0])/2;cy=(lo[1]+hi[1])/2;cz=(lo[2]+hi[2])/2}
+ yaw*=1-2*smooth((cx-3.8)/2)
+ // Increase elevation on the approach as well: no intervening prop, rail or roof face.
+ for(let [x,z,r,h] of obstacles)if(h>1&&cy<5){let near=1-smooth((Math.hypot(cx-x,cz-z)-2.4)/2.75);pitch=Math.max(pitch,.57+near*.985)}
+ if(cloud&&cy>16)pitch=Math.max(pitch,1.32*smooth((Math.abs(cx)-5.6)/1.6));
+ if(cz< -16&&cy<19.9&&cz> -23)pitch=Math.max(pitch,1.565*smooth((cz+23)/5));pitch=Math.max(pitch,crash*(.57+.53*smooth((Math.abs(cx)-5.5)/1.9)))
+ }
+ let shake=me.reduceMotion?0:clamp(1-(time.now-(t.shake??-1))/.19,0,1),k=shake*.045*Math.sin(now*105),fov=(phone?1.32:1.01)+Math.min(.11,w.speed*.005)-crash*.045
+ // Bannon 50 degree base / nine degree contact punch, damped recovery.
+ if(!menu&&!phone){let pulse=me.reduceMotion?0:Math.exp(-6*Math.max(0,time.now-(t.shake??-10)));fov=(50-9*pulse)*Math.PI/180+.11*land}
+ if(menu||!t.boom||w.phase===0)t.boom=[pitch,dist];
+ let u=1-Math.exp(-12*dt);t.boom[0]+=(pitch-t.boom[0])*u;t.boom[1]+=(dist-t.boom[1])*u;
+ pitch=Math.max(pitch,t.boom[0]);dist=t.boom[1];
+ let a=Math.sin(yaw),b=Math.cos(yaw),c=Math.cos(pitch),s=Math.sin(pitch),sy=Math.tan(fov*.5)*.77,sx=sy*aspect
+ if(cloud)for(let n of cloud){let x=n.p[0]-cx,y=n.p[1]-cy,z=n.p[2]-cz,v=a*x+b*z,r=n.r+.19;dist=Math.max(dist,c*v+s*y+r+Math.max((Math.abs(x*b-z*a)+r)/sx,(Math.abs(y*c-v*s)+r)/sy))}
+ else if(!menu)dist=Math.max(dist,1.24/sx+1)
+ if(!menu&&Math.abs(cx+a*dist*c)>7.92){pitch=Math.max(pitch,Math.acos(clamp((7.92-Math.abs(cx))/(dist*Math.abs(a)+.001),0,1)));c=Math.cos(pitch);s=Math.sin(pitch)}
+ e.at=[1,cx+a*dist*c,cy+s*dist+k,cz+b*dist*c];e.rotation=[-pitch,yaw+pan,k*.13];e.camera=fov}})
