@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "e3cc1c6a815c6e809d42faf310a800a9c6fa11d2",
- "copied_utc": "2026-12-26T14:46:00.215239+00:00",
+ "spawn_head": "2796fcbecdc4d75b9ceefebc07cf3dc07082d492",
+ "copied_utc": "2026-12-26T15:28:50.842520+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -36,8 +36,8 @@
   },
   {
    "path": "contact.js",
-   "bytes": 3441,
-   "sha256": "09a8a6f0e6674fca3d463ebe8488959fd8fb7bb6cf3eb5643c72b71e4dc05d18"
+   "bytes": 3515,
+   "sha256": "0098436309ebf036e82d76263c7e2150882be65d855d409082fd376944741cb2"
   },
   {
    "path": "crack.js",

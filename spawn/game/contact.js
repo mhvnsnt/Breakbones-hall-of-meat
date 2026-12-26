@@ -7,7 +7,8 @@ fn bbStroke(side: f32, g: Thing) -> vec2f {
 // The last fitting pass is done on the posed surface, including fingers, hair,
 // toes and hanging fabric. Not inferred from just the sizes of the hit spheres.
 export const fitRider=`
-fn bbHalf(p:vec3f,face:vec4f)->vec3f {return p+face.xyz*max(0.,face.w-dot(face.xyz,p));}
+fn bbSoft(d:f32)->f32{return .5*(d+sqrt(d*d+.000625));}
+fn bbHalf(p:vec3f,face:vec4f)->vec3f {return p+face.xyz*bbSoft(face.w-dot(face.xyz,p));}
 // One convex cell for the ENTIRE mesh, never different faces per vertex.
 // Other obstacles are separated by parallel z slabs. The center gap between
 // paired bumpers is bounded from both sides. No dependency on cloth radius.
@@ -37,7 +38,7 @@ fn bbRow(v:vec3f,r:vec3f,z:f32,halfDepth:f32,x:f32,width:f32,h:f32,paired:bool,f
    return result+axis*max(0.,face.w-dot(face.xyz,result))/max(.00001,dot(axis,axis));
   }
  }
- if(r.y>=h || (abs(delta)<width && abs(r.z-z)<halfDepth)){p.y=max(p.y,h+.014);}
+ if(r.y>=h || (abs(delta)<width && abs(r.z-z)<halfDepth)){p.y=h+.014+bbSoft(p.y-h-.014);}
  else if(abs(delta)-width>abs(r.z-z)-halfDepth){let side=select(-1.,1.,delta>0.);p.x=center+side*max(width+.014,(p.x-center)*side);}
  else{let side=select(-1.,1.,r.z>z);p.z=z+side*max(halfDepth+.014,(p.z-z)*side);}
  return p;
@@ -65,7 +66,7 @@ fn avatarAt(at: vec3f, k: Thing, rest: vec3f, worn: f32) -> vec3f {
  if(r.z>= -16. || (r.z> -18.4 && r.y>=19.8)){
   p.y=max(p.y,18.009+.30*max(0.,-10.-p.z));
  }else{p.z=min(p.z,-16.02);}
- p.x=clamp(p.x,-7.978,7.978);p.z=max(p.z,-94.98);p.y=max(p.y,.006);
+ p.x=clamp(p.x,-7.978,7.978);p.z=max(p.z,-94.98);p.y=.006+bbSoft(p.y-.006);
  if(r.y<4.1){
   let i=clamp(round((r.z+57.)/12.),-1.,1.);
   let front=r.z> -67.;
