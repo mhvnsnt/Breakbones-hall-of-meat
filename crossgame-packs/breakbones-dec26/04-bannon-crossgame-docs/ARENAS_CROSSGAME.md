@@ -1,0 +1,86 @@
+# Cross-game arenas — lane AY
+
+82 selectable arenas, 2K26 zones/targeting/IK/rig, quality-upgrade spec per arena. Models 0/82 held — extraction from owner copies owed, routes in registry. All Stars anims 20 slots (AQ) + Backyard 52 (AW), clips 0 held decode owed. — Muse Cape
+
+- Crow's Office (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Foundation (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Limit (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Club 357 (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Club 357: High Stakes (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Babylon (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Dragon House (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Syn Energy Power Plant (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Red Room (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Club Murder (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- 125th Street Station (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Terrordome (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Chopshop (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Hunt's Point Scrapyard (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Hunt's Point Scrapyard: After Hours (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Seventh Heaven (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Seventh Heaven: Club DTP (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Heights (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Pit (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Red Hook Tire Co. (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Gauntlet (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Gauntlet: Intense (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Gun Hill Garage (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Stapleton Athletics (Def Jam FFNY) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Club Luda (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Da Bridge (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Def Jam (Vendetta) (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Grimeyville (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Sanctuary (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- The Bounty Club (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- The Face Club (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- The Junkyard (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- The Warehouse (Def Jam Vendetta) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Terminal Offload (Def Jam Takeover) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Barge (Def Jam Takeover) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Bunker (Def Jam Takeover) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- The Dead End (Def Jam Takeover) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Bar (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Motel Parking Lot (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Junkyard (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Rooftop (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Restaurant (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Storehouse (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Sewer (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Subway Platform (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Green Harbor Street (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Back Alley (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Dock (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Parking Lot (Urban Reign) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Backyard (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Truck Stop (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Slaughterhouse (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Outdoor Parking Lot (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Talk Show Set (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Strip Club (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Mansion (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Shopping Mall (BYW1) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Backyard (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Brewery (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Carnival (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Construction Site (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Junkyard (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Mini Golf (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Office (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Pool (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Restaurant (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- Trailer Park (BYW2) — ring=False zones=fight_floor,raised_platform,ledge_dive,wall_slam,weapon_spawn,crowd_edge,hazard_zone,exit_lane
+- RAW (All Stars) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- SmackDown X (All Stars) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- All Stars Arena — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- WrestleMania (All Stars) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- SummerSlam (All Stars) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- SmackDown Classic (All Stars) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- WrestleMania 23 (All Stars, cancelled) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Daily's Place (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Now Arena (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Dynamite 2023 (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Beach Day (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Beach Evening (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Japan Shrine (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Fright Forever Haunted Forest (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
+- Stadium Stampede (AEW Fight Forever) — ring=True zones=ring,apron,ringside_floor,barricade,announce_table,entrance_ramp,crowd,backstage
