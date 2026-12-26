@@ -1,0 +1,1 @@
+{"description":"Original skate/BMX physics, camera, scoring and bail module for Breakbones staging. No commercial assets or code.","name":"breakbones-staging-core","private":true,"scripts":{"gate":"node --test test/gate.test.mjs","proof":"node proof/headless-proof.mjs"},"type":"module","version":"0.1.0"}

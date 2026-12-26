@@ -1,0 +1,91 @@
+{
+  "proof": "breakbones push-ollie-grind-bail headless simulation",
+  "signed": "Muse Fringe",
+  "visitedStates": [
+    "ground",
+    "air",
+    "grind",
+    "bail",
+    "settled"
+  ],
+  "events": [
+    {
+      "t": 0.016666666666666666,
+      "type": "push",
+      "speed": 3.375
+    },
+    {
+      "t": 0.4833333333333333,
+      "type": "push",
+      "speed": 6.615
+    },
+    {
+      "t": 0.8000000000000008,
+      "type": "trick",
+      "name": "Ollie",
+      "points": 86
+    },
+    {
+      "t": 0.8000000000000008,
+      "type": "ollie",
+      "from": "ground"
+    },
+    {
+      "t": 1.1333333333333342,
+      "type": "trick",
+      "name": "Grind staging-rail",
+      "points": 100
+    },
+    {
+      "t": 1.1333333333333342,
+      "type": "grind-start",
+      "rail": "staging-rail"
+    },
+    {
+      "t": 2.633333333333329,
+      "type": "trick",
+      "name": "Grind Exit Ollie",
+      "points": 123
+    },
+    {
+      "t": 2.633333333333329,
+      "type": "ollie",
+      "from": "grind"
+    },
+    {
+      "t": 3.4166666666666594,
+      "type": "bail",
+      "reason": "landing-roll",
+      "score": 6387
+    },
+    {
+      "t": 4.266666666666657,
+      "type": "settled",
+      "bailScore": 6387
+    }
+  ],
+  "maxSpeed": 7.03,
+  "apex": 1.98,
+  "finalPos": {
+    "x": 22.52,
+    "y": 0,
+    "z": 0
+  },
+  "bankedScore": 0,
+  "bailScore": 6387,
+  "bailBreakdown": {
+    "base": 2151,
+    "multiplier": 2.7,
+    "comboConversion": 579,
+    "total": 6387,
+    "impactSpeed": 12.371,
+    "airTime": 0.8,
+    "rotationDeg": 233,
+    "comboCount": 3
+  },
+  "camera": {
+    "mode": "follow",
+    "fov": 58.4
+  },
+  "pass": true
+}
