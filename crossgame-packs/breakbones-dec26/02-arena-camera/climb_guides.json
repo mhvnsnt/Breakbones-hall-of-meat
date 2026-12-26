@@ -1,0 +1,281 @@
+{
+ "Strong Corner Whip Reaction": {
+  "key": "motion_636_71A6F3D5_single",
+  "source_file": "guides_source_all_part12.js",
+  "source_clips": {
+   "a": "71A6F3D5908F6A18",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 161,
+  "frames60": 321,
+  "duration_s": 5.333,
+  "a_pelvis_y": [
+   0.059,
+   1.254
+  ],
+  "a_foot_y_max": 1.403,
+  "a_hand_y_max": 1.701,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Drag Lean in Corner": {
+  "key": "motion_842_1100CDA2_single",
+  "source_file": "guides_source_all_part12.js",
+  "source_clips": {
+   "a": "1100CDA2215D4BF0",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 66,
+  "frames60": 131,
+  "duration_s": 2.167,
+  "a_pelvis_y": [
+   0.907,
+   1.016
+  ],
+  "a_foot_y_max": 0.155,
+  "a_hand_y_max": 1.797,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Drag Lean on Ropes": {
+  "key": "motion_842_1B679BBC_single",
+  "source_file": "guides_source_all_part12.js",
+  "source_clips": {
+   "a": "1B679BBC5E12CF42",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 254,
+  "frames60": 507,
+  "duration_s": 8.417,
+  "a_pelvis_y": [
+   0.837,
+   1.01
+  ],
+  "a_foot_y_max": 0.234,
+  "a_hand_y_max": 1.635,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Grab Reversal - Rope Stunned": {
+  "key": "motion_135_5CE51589_CF0A6B90",
+  "source_file": "guides_source_all_part2.js",
+  "source_clips": {
+   "a": "5CE51589E7B1D6EF",
+   "d": "CF0A6B90710E7924"
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 149,
+  "frames60": 297,
+  "duration_s": 4.933,
+  "a_pelvis_y": [
+   0.043,
+   2.05
+  ],
+  "a_foot_y_max": 2.747,
+  "a_hand_y_max": 1.812,
+  "has_defender": true,
+  "d_pelvis_y": [
+   0.786,
+   1.097
+  ],
+  "source_joint_error": 0.0
+ },
+ "IYO SKY Rope Climb 2": {
+  "key": "motion_154_ACD3D075_single",
+  "source_file": "guides_source_all_part2.js",
+  "source_clips": {
+   "a": "ACD3D07531176494",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 66,
+  "frames60": 131,
+  "duration_s": 2.15,
+  "a_pelvis_y": [
+   0.59,
+   2.07
+  ],
+  "a_foot_y_max": 1.467,
+  "a_hand_y_max": 1.874,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Five Star Rope Climb": {
+  "key": "motion_155_D5338E86_single",
+  "source_file": "guides_source_all_part2.js",
+  "source_clips": {
+   "a": "D5338E8676862248",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 156,
+  "frames60": 311,
+  "duration_s": 5.167,
+  "a_pelvis_y": [
+   0.877,
+   2.02
+  ],
+  "a_foot_y_max": 1.653,
+  "a_hand_y_max": 1.719,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reposition - Corner Out -> In": {
+  "key": "motion_167_176EDA9C_DCA53CA5",
+  "source_file": "guides_source_all_part2.js",
+  "source_clips": {
+   "a": "176EDA9CBE48EE36",
+   "d": "DCA53CA5BA38AAFD"
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 174,
+  "frames60": 347,
+  "duration_s": 5.75,
+  "a_pelvis_y": [
+   0.924,
+   1.019
+  ],
+  "a_foot_y_max": 0.125,
+  "a_hand_y_max": 1.588,
+  "has_defender": true,
+  "d_pelvis_y": [
+   0.948,
+   1.002
+  ],
+  "source_joint_error": 0.0
+ },
+ "Middle Rope Draped Recovery": {
+  "key": "motion_250_775F47F2_single",
+  "source_file": "guides_source_all_part2.js",
+  "source_clips": {
+   "a": "775F47F29596C8DE",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 105,
+  "frames60": 209,
+  "duration_s": 3.45,
+  "a_pelvis_y": [
+   0.481,
+   0.969
+  ],
+  "a_foot_y_max": 0.302,
+  "a_hand_y_max": 1.358,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reach - Corner Stunned": {
+  "key": "motion_4697_9D7CF6A7_single",
+  "source_file": "guides_source_all_part5.js",
+  "source_clips": {
+   "a": "9D7CF6A7EEAD5C78",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 46,
+  "frames60": 91,
+  "duration_s": 1.5,
+  "a_pelvis_y": [
+   0.854,
+   0.985
+  ],
+  "a_foot_y_max": 0.395,
+  "a_hand_y_max": 1.835,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reach - Grab top rope near corner": {
+  "key": "motion_4763_68011C7C_single",
+  "source_file": "guides_source_all_part6.js",
+  "source_clips": {
+   "a": "68011C7C30BA0CEC",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 89,
+  "frames60": 177,
+  "duration_s": 2.917,
+  "a_pelvis_y": [
+   0.838,
+   1.013
+  ],
+  "a_foot_y_max": 0.265,
+  "a_hand_y_max": 1.562,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reach - Step-Thru from Apron -> RIng": {
+  "key": "motion_4821_82899131_single",
+  "source_file": "guides_source_all_part6.js",
+  "source_clips": {
+   "a": "82899131D75F9A6F",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 79,
+  "frames60": 157,
+  "duration_s": 2.6,
+  "a_pelvis_y": [
+   0.907,
+   1.039
+  ],
+  "a_foot_y_max": 1.014,
+  "a_hand_y_max": 1.416,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reach - Corner - Grab Rope To Left": {
+  "key": "motion_4848_2809AE4E_single",
+  "source_file": "guides_source_all_part6.js",
+  "source_clips": {
+   "a": "2809AE4EA71ADF0E",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 102,
+  "frames60": 203,
+  "duration_s": 3.367,
+  "a_pelvis_y": [
+   0.8,
+   1.05
+  ],
+  "a_foot_y_max": 0.597,
+  "a_hand_y_max": 1.618,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ },
+ "Reach - Grab Top Rope (Corner) with Both Hands": {
+  "key": "motion_4852_DC9580F1_single",
+  "source_file": "guides_source_all_part6.js",
+  "source_clips": {
+   "a": "DC9580F1106F5C69",
+   "d": null
+  },
+  "alignment_mode": "exact_source_fk_root_hierarchy",
+  "frames30": 61,
+  "frames60": 121,
+  "duration_s": 2.0,
+  "a_pelvis_y": [
+   0.848,
+   1.023
+  ],
+  "a_foot_y_max": 0.176,
+  "a_hand_y_max": 1.461,
+  "has_defender": false,
+  "d_pelvis_y": null,
+  "source_joint_error": 0.0
+ }
+}

@@ -1,0 +1,3389 @@
+{
+ "clip_count": 267,
+ "clips": {
+  "common_20": {
+   "anim": "naco_rtukami(DVD)",
+   "bytes": 44001,
+   "file": "common_20.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 55,
+   "moves": [
+    "ThrmvRB2_00F"
+   ],
+   "sha256": "001d8cb0dd46a8ed9cda6bec59ecd6caa94965d4465d602bdb43284954661741"
+  },
+  "common_45": {
+   "anim": "G_Lnuke_n(DVD)",
+   "bytes": 23346,
+   "file": "common_45.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "SideEscL_n"
+   ],
+   "sha256": "51dca0bf66fb26f9b595fd2c2731ad03249ab4b47d6fbcae1dfc51aa3c3a9dc0"
+  },
+  "common_46": {
+   "anim": "G_Lnuke_y(DVD)",
+   "bytes": 23543,
+   "file": "common_46.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "SideEscL_y"
+   ],
+   "sha256": "e8552147049ed66586bd948f4251fa2e4546fdbf4ec65fb4ee1fc45a604bfee9"
+  },
+  "common_47": {
+   "anim": "G_Rnuke_n(DVD)",
+   "bytes": 23290,
+   "file": "common_47.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "SideEscR_n"
+   ],
+   "sha256": "801555034a2d3705a73694c81a6624c82db3621a7bbc893da47d006b1b5f152f"
+  },
+  "common_48": {
+   "anim": "G_Rnuke_y(DVD)",
+   "bytes": 23421,
+   "file": "common_48.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "SideEscR_y"
+   ],
+   "sha256": "2d747c4a32ae1688cf43b9e5c652649b0ca0ba31d479a3d899c24e80ad4c419c"
+  },
+  "common_709": {
+   "anim": "naco_tukami2l(DVD)",
+   "bytes": 32336,
+   "file": "common_709.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "moves": [
+    "ThrmvLB2_00i"
+   ],
+   "sha256": "e3eacef06a063928aee143483b175b02be1720f6e21f40164c6e3a072fc6a8d2"
+  },
+  "common_710": {
+   "anim": "naco_tukami2long(DVD)",
+   "bytes": 44659,
+   "file": "common_710.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 56,
+   "moves": [
+    "ThrmvLB2_00Fi"
+   ],
+   "sha256": "9a76e9c13484bfcf960ff98d87b7f785bb7bf72a22647465ada1d58df4336866"
+  },
+  "common_711": {
+   "anim": "Yco_BcatchS(DVD)",
+   "bytes": 39158,
+   "file": "common_711.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 50,
+   "moves": [
+    "ThrmvBB2_L0i"
+   ],
+   "sha256": "8ac84eb031a5a5a519afe57beb2b9a41a73b9a9ece95f317199b3ce92d4c8ce5"
+  },
+  "hop_rotsm_237_f20_rotsm_551": {
+   "anim": "hadoh02(DVD)>Tco_ntukami(DVD)",
+   "bytes": 47593,
+   "file": "hop_rotsm_237_f20_rotsm_551.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 60,
+   "moves": [
+    "Kg_hadoh02B",
+    "Thrmv_B1_00"
+   ],
+   "sha256": "82123b86ac5aca9cfd2af762954b08835e3cce847072604413c71dc16938e049"
+  },
+  "rotsm_24": {
+   "anim": "Bco_nuke_n(DVD)",
+   "bytes": 23635,
+   "file": "rotsm_24.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "nuke30_n"
+   ],
+   "sha256": "02c13901097875d996353732bdc92db463b28d37427657b0cf0849feb15e2e12"
+  },
+  "rotsm_25": {
+   "anim": "Bco_nuke_y(DVD)",
+   "bytes": 24638,
+   "file": "rotsm_25.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "nuke30_y"
+   ],
+   "sha256": "3585c7a7aef8d9d8fd41bb94790e9dc32853bb1c882c76e935528e4dbbec6a22"
+  },
+  "rotsm_27": {
+   "anim": "Aco_nukea_y(DVD)",
+   "bytes": 29245,
+   "file": "rotsm_27.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 36,
+   "moves": [
+    "nuke36_y"
+   ],
+   "sha256": "fbab9b619b59fab72ea5a34fe8cab88c4d00a70d7072b3d599d61843ad902bd2"
+  },
+  "rotsm_534": {
+   "anim": "msco_rtukami(DVD)",
+   "bytes": 32468,
+   "file": "rotsm_534.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "moves": [
+    "ThrmvRB2_00"
+   ],
+   "sha256": "438c8d9ca239ca7e8b82e92ba2e765c073e95d5897a65fa868aa44843428b027"
+  },
+  "rotsm_539": {
+   "anim": "ytco_mdncatsh(DVD)",
+   "bytes": 41626,
+   "file": "rotsm_539.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 52,
+   "moves": [
+    "ThrmvLOW_00"
+   ],
+   "sha256": "b3a639b3e25f2d422756e4e8b905c9cc824c485f76d8e5707b471e6d0f6e6433"
+  },
+  "rotsm_545": {
+   "anim": "kzkg_wtukami(DVD)",
+   "bytes": 32209,
+   "file": "rotsm_545.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "moves": [
+    "Thrmv_WD_00"
+   ],
+   "sha256": "3a99d012dff67eb45d82b8f0585c951f7df3f53844d2aadd1338642735b6f9f4"
+  },
+  "rotsm_546": {
+   "anim": "nage_sk(DVD)",
+   "bytes": 32333,
+   "file": "rotsm_546.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "moves": [
+    "Thrmv_B0_00"
+   ],
+   "sha256": "2fa67695ea59398b63af1a2ca57ed64d440acab2d28034e4acba96b24c096b25"
+  },
+  "rotsm_551": {
+   "anim": "Tco_ntukami(DVD)",
+   "bytes": 31888,
+   "file": "rotsm_551.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "moves": [
+    "Thrmv_B1_00"
+   ],
+   "sha256": "ba67e95f59b5659b90cd14785ff8d6bd9386ddd9a5fd1bd214b9a0d8de4d8246"
+  },
+  "rotsm_574": {
+   "anim": "nakg_nagexx0a_f(DVD)",
+   "bytes": 100205,
+   "file": "rotsm_574.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_FLnage00_n"
+   ],
+   "sha256": "7bd2071234a3758b46614f5ebfebc3fd123a04f9fcc15afab609af3916f4418a"
+  },
+  "rotsm_575": {
+   "anim": "nakg_nagexx0a_y(DVD)",
+   "bytes": 101132,
+   "file": "rotsm_575.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_FLnage00_y"
+   ],
+   "sha256": "a3da6c21cb9c4b89644cdfb87bf9c73199a73218d2a4fed88a72c1ee489dd6a5"
+  },
+  "rotsm_576": {
+   "anim": "kjkg_swingcan_f(DVD)",
+   "bytes": 54893,
+   "file": "rotsm_576.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_FLnage00_n"
+   ],
+   "sha256": "f1a61e98683d7fc736fce7778d56d1186c16b063a13540b998af570ff4901280"
+  },
+  "rotsm_577": {
+   "anim": "kjkg_swingcan_y(DVD)",
+   "bytes": 54506,
+   "file": "rotsm_577.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_FLnage00_y"
+   ],
+   "sha256": "76f1ffa140c189d068bed41d0488bf05efb461b9183a9fba7e1d9940702f4706"
+  },
+  "rotsm_578": {
+   "anim": "kjkg_brain_f(DVD)",
+   "bytes": 107827,
+   "file": "rotsm_578.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 138,
+   "moves": [
+    "Kg_FRnage00_n"
+   ],
+   "sha256": "6c152608ff1a5aaaac41c22d8374d4b56acc5e2c2900febaae0a060bc8ad4646"
+  },
+  "rotsm_579": {
+   "anim": "kjkg_brain_y(DVD)",
+   "bytes": 104555,
+   "file": "rotsm_579.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 138,
+   "moves": [
+    "Kg_FRnage00_y"
+   ],
+   "sha256": "bbbd5c6b8aae21ec05fac5e6ad143e190a065ed9203d56ae867de6b39316e7ea"
+  },
+  "rotsm_582": {
+   "anim": "sukg_brainnuke_f(DVD)",
+   "bytes": 51750,
+   "file": "rotsm_582.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 65,
+   "moves": [
+    "Esc_FRnage00_n"
+   ],
+   "sha256": "edc047707ab065c1bb1bd4d638f270f0f98d8d8677a75136b40ad836388e2ebd"
+  },
+  "rotsm_583": {
+   "anim": "sukg_brainnuke_y(DVD)",
+   "bytes": 51745,
+   "file": "rotsm_583.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 65,
+   "moves": [
+    "Esc_FRnage00_y"
+   ],
+   "sha256": "fe46d287ce8e5e0ed8d0c615aaba35fd0a4129dbd9fef0b7730eaa6421984c43"
+  },
+  "rotsm_588": {
+   "anim": "nagexx2d_n(DVD)",
+   "bytes": 174523,
+   "file": "rotsm_588.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 226,
+   "moves": [
+    "Kg_Lnage_n"
+   ],
+   "sha256": "4dac8d118f20db1272aa7f6b300df8f88a7ac457e952852d6cc2539931b3ef1e"
+  },
+  "rotsm_589": {
+   "anim": "nagexx2d_y(DVD)",
+   "bytes": 177239,
+   "file": "rotsm_589.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 241,
+   "moves": [
+    "Kg_Lnage_y"
+   ],
+   "sha256": "c0c51aedf6eb0dc9e888698ccc4931d435223dd5a155b30d6ee197ec64e2ae98"
+  },
+  "rotsm_590": {
+   "anim": "V_kgnc_n(DVD)",
+   "bytes": 118977,
+   "file": "rotsm_590.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 160,
+   "moves": [
+    "Kg_Rnage_n"
+   ],
+   "sha256": "9a5094a0c5ec3c5cf5e38c3cf07206668006f3c5c437c78fbae07001c7928f6e"
+  },
+  "rotsm_591": {
+   "anim": "V_kgnc_y(DVD)",
+   "bytes": 118979,
+   "file": "rotsm_591.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 160,
+   "moves": [
+    "Kg_Rnage_y"
+   ],
+   "sha256": "72f4103ddb9ec6b83c9acc3ed90b8e253ebad788946c3781a6ba9abf1f06ca0b"
+  },
+  "rotsm_592": {
+   "anim": "skkg_kebi_b(DVD)",
+   "bytes": 158121,
+   "file": "rotsm_592.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 203,
+   "moves": [
+    "Kg_BLnage_n"
+   ],
+   "sha256": "e7a4a80e84c50571054f2f91c8830450cf082e3a00428bb3b45e3b46d6f7082c"
+  },
+  "rotsm_593": {
+   "anim": "ozkg_kebi_y(DVD)",
+   "bytes": 155173,
+   "file": "rotsm_593.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 202,
+   "moves": [
+    "Kg_BLnage_y"
+   ],
+   "sha256": "ceb5b52daafaeaff2b5c1a6750d437576f3886bced230ded00ea0665b169a472"
+  },
+  "rotsm_594": {
+   "anim": "bk_cob_n(DVD)",
+   "bytes": 183401,
+   "file": "rotsm_594.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 240,
+   "moves": [
+    "Kg_BRnage_n"
+   ],
+   "sha256": "38e76045afd8c48479a79f7a1132833c07906b2c733e33ec7257ec45e3336b67"
+  },
+  "rotsm_595": {
+   "anim": "Pkg_cob_y(DVD)",
+   "bytes": 179553,
+   "file": "rotsm_595.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 239,
+   "moves": [
+    "Kg_BRnage_y"
+   ],
+   "sha256": "694b5c02a948d04d7234a7ce3ba8c7c3056860708c29a25de271bec726216bde"
+  },
+  "rotsm_596": {
+   "anim": "ozkg_nagexx00_b(DVD)",
+   "bytes": 127007,
+   "file": "rotsm_596.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 165,
+   "moves": [
+    "Kg_BCnage_n"
+   ],
+   "sha256": "b10cfe667c8c3f4887e9e757c1afc49817e30eb9c169f64ef1bb57d88c5dbac3"
+  },
+  "rotsm_597": {
+   "anim": "ozkg_nagexx00_y(DVD)",
+   "bytes": 120743,
+   "file": "rotsm_597.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 165,
+   "moves": [
+    "Kg_BCnage_y"
+   ],
+   "sha256": "3d3cd7baf51194d1060a62c63e26c89dd627dc288134f2f07f16f05a46503b27"
+  },
+  "rotsm_598": {
+   "anim": "sukg_gswing_f(DVD)",
+   "bytes": 248335,
+   "file": "rotsm_598.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 323,
+   "moves": [
+    "Kg_gsw_00n"
+   ],
+   "sha256": "62f4fbf5d84eeb17255e0a136b92c7476e1a5f65cc46ce03f76024e62fbfea47"
+  },
+  "rotsm_599": {
+   "anim": "sukg_gswing_y(DVD)",
+   "bytes": 227220,
+   "file": "rotsm_599.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 300,
+   "moves": [
+    "Kg_gsw_00y"
+   ],
+   "sha256": "9bfcee2dd1a94fbd3f861bea8f47d592fde942556631e5926f52a9ea56243ee5"
+  },
+  "rotsm_600": {
+   "anim": "kzkg_gswig_nuke_f(DVD)",
+   "bytes": 86136,
+   "file": "rotsm_600.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 110,
+   "moves": [
+    "Esc_gsw_00n"
+   ],
+   "sha256": "ccff93f66959179f33a07e8bf76029760eff260c3d99ee50a30cb906df127183"
+  },
+  "rotsm_601": {
+   "anim": "kzkg_gswig_nuke_y(DVD)",
+   "bytes": 86371,
+   "file": "rotsm_601.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 110,
+   "moves": [
+    "Esc_gsw_00y"
+   ],
+   "sha256": "da23bd0e654b209d479e3bcf0d86aa06972b29f348bacb8c296b974468ec0b02"
+  },
+  "rotsm_602": {
+   "anim": "V_kjdz_n(DVD)",
+   "bytes": 163681,
+   "file": "rotsm_602.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 213,
+   "moves": [
+    "Kg_tiger_n"
+   ],
+   "sha256": "0d59dcbdc76ebbe8e06219e729a4a0a1cf8553ad8d99e81d01287d9c072fb84d"
+  },
+  "rotsm_603": {
+   "anim": "V_kjdz_y(DVD)",
+   "bytes": 169901,
+   "file": "rotsm_603.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 221,
+   "moves": [
+    "Kg_tiger_y"
+   ],
+   "sha256": "b42e369e9c26982d48e23192c64492d6be11ba12d3b21c250ff7878e5526dbb8"
+  },
+  "rotsm_604": {
+   "anim": "Fkg_t2nuk_n(DVD)",
+   "bytes": 49520,
+   "file": "rotsm_604.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 63,
+   "moves": [
+    "Esc_tiger_n"
+   ],
+   "sha256": "a09766677dd8948a9614cb1f51575b9db58de38a447f926c28b8b9262b8437c2"
+  },
+  "rotsm_605": {
+   "anim": "Fkg_t2nuk_y(DVD)",
+   "bytes": 54926,
+   "file": "rotsm_605.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_tiger_y"
+   ],
+   "sha256": "803eb86f90985df73aeabae84781c8e067d30c542de3a882fcae434b33659167"
+  },
+  "rotsm_606": {
+   "anim": "Fkg_tg2fb_n(DVD)",
+   "bytes": 9226,
+   "file": "rotsm_606.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 10,
+   "moves": [
+    "tigerEX_n"
+   ],
+   "sha256": "db9dd400384406101fc01053c2a2ea49e6e8c6ce7c3c87b62455076d593eb82f"
+  },
+  "rotsm_607": {
+   "anim": "Fkg_tg2fb_y(DVD)",
+   "bytes": 9301,
+   "file": "rotsm_607.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 10,
+   "moves": [
+    "tigerEX_y"
+   ],
+   "sha256": "d16270cb0ae13f2df6119080f5a9a3f08df46fbdfdc8302a1ddea234760e8c10"
+  },
+  "rotsm_608": {
+   "anim": "tiger2_n(DVD)",
+   "bytes": 93131,
+   "file": "rotsm_608.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 120,
+   "moves": [
+    "tiger2_n"
+   ],
+   "sha256": "17a7d62ac795142ad521107c5e1aaa38b784136f01e8a80f119c06fa9a6461d3"
+  },
+  "rotsm_609": {
+   "anim": "tiger2_y(DVD)",
+   "bytes": 70956,
+   "file": "rotsm_609.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "tiger2_y"
+   ],
+   "sha256": "e6ec4a4037a900546f36d788c27cfdc7d68aa4ba79be3013c83dfcf0ba003375"
+  },
+  "rotsm_610": {
+   "anim": "sukg_conbostn_n(DVD)",
+   "bytes": 211412,
+   "file": "rotsm_610.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 274,
+   "moves": [
+    "boston_n"
+   ],
+   "sha256": "338eaba7fcf10adef5072514f6c6fabdc74ed0c04c0c73be486db1a9141f1e4d"
+  },
+  "rotsm_611": {
+   "anim": "sukg_conbostn_y(DVD)",
+   "bytes": 210972,
+   "file": "rotsm_611.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 274,
+   "moves": [
+    "boston_y"
+   ],
+   "sha256": "3ff38f5e9c9a2da6c6299a8134b9cb88e014e73cdf996b447db557f2ead7fa9f"
+  },
+  "rotsm_612": {
+   "anim": "sukg_conbostnnu_n(DVD)",
+   "bytes": 49258,
+   "file": "rotsm_612.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 63,
+   "moves": [
+    "Esc_boston_n"
+   ],
+   "sha256": "f2073c45d3e4cdd6a3e1aa655ce58aaf60aad59277e70c99d05a51e64fb89948"
+  },
+  "rotsm_613": {
+   "anim": "sukg_conbostnnu_y(DVD)",
+   "bytes": 55200,
+   "file": "rotsm_613.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_boston_y"
+   ],
+   "sha256": "3e40a43176c07d4057a587f06aab744e75404f0b54123fcb2320863baf07827d"
+  },
+  "rotsm_614": {
+   "anim": "kjkg_nagexxle_f(DVD)",
+   "bytes": 179039,
+   "file": "rotsm_614.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 244,
+   "moves": [
+    "nagexx1e_n"
+   ],
+   "sha256": "f90fb5303a5c54f9e945d67a48af4e3015db4b09b5f0956ac39b73261454c021"
+  },
+  "rotsm_615": {
+   "anim": "kjkg_nagexxle_y(DVD)",
+   "bytes": 176937,
+   "file": "rotsm_615.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 244,
+   "moves": [
+    "nagexx1e_y"
+   ],
+   "sha256": "05d7f0c9d544f3874b172054602fffd19067db1f9d62779e2fd966220cb7e039"
+  },
+  "rotsm_616": {
+   "anim": "kokg_fneck_n(DVD)",
+   "bytes": 101311,
+   "file": "rotsm_616.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_neck_n"
+   ],
+   "sha256": "e444da75335d8f3a15e8fe524143363c766a9c3350a4beed828f62f94efda863"
+  },
+  "rotsm_617": {
+   "anim": "kokg_fneck_y(DVD)",
+   "bytes": 103877,
+   "file": "rotsm_617.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 140,
+   "moves": [
+    "Kg_neck_y"
+   ],
+   "sha256": "7b887752edc8af7552cd6e8733bf5eca93df3b9b4aae381577eea56ca6fade12"
+  },
+  "rotsm_620": {
+   "anim": "sukg_tpail_f(DVD)",
+   "bytes": 166018,
+   "file": "rotsm_620.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 214,
+   "moves": [
+    "Kg_td_n"
+   ],
+   "sha256": "496f5bda95903ba791e8fdf6551f052cf6fdbec350497134649ea75e4ce55fea"
+  },
+  "rotsm_621": {
+   "anim": "sukg_tpail_y(DVD)",
+   "bytes": 167387,
+   "file": "rotsm_621.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 220,
+   "moves": [
+    "Kg_td_y"
+   ],
+   "sha256": "477e8691f7f5bb39e0c9e424d3981972c46f01e74e3ab7bafccbcede5ef6dc3e"
+  },
+  "rotsm_624": {
+   "anim": "kgss_4leg1_n(DVD)",
+   "bytes": 116734,
+   "file": "rotsm_624.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 150,
+   "moves": [
+    "Kg_leg4_n"
+   ],
+   "sha256": "f1ee011c70c59cdfd6afa71b8010e19960c30f170fff2c76fdfbccb043b92280"
+  },
+  "rotsm_625": {
+   "anim": "kgss_4leg1_y(DVD)",
+   "bytes": 115732,
+   "file": "rotsm_625.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 150,
+   "moves": [
+    "Kg_leg4_y"
+   ],
+   "sha256": "d554ef07876841909ea0ecbd81699e44183237132946dff4b72246dbb56c9143"
+  },
+  "rotsm_632": {
+   "anim": "mokg_downburst_f(DVD)",
+   "bytes": 167109,
+   "file": "rotsm_632.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_Dbuster_n"
+   ],
+   "sha256": "df3c078939cb67f36cdf55a5598b77adf2091ff74bed5cf5172d176dde9fc4b3"
+  },
+  "rotsm_633": {
+   "anim": "mokg_downburst_y(DVD)",
+   "bytes": 160093,
+   "file": "rotsm_633.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_Dbuster_y"
+   ],
+   "sha256": "bde9f353a5ec818680e1fb2a6e959549a7907473c0ea064e7f82081f0cac1bd0"
+  },
+  "rotsm_634": {
+   "anim": "coco_n(DVD)",
+   "bytes": 100815,
+   "file": "rotsm_634.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_coco_n"
+   ],
+   "sha256": "2963a811b67fbea61093b11d2e0272f67c4e74fc94b293458d971f49b4a507cf"
+  },
+  "rotsm_635": {
+   "anim": "coco_y(DVD)",
+   "bytes": 100426,
+   "file": "rotsm_635.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_coco_y"
+   ],
+   "sha256": "edd6484813b164b8f03794eafd56d4401776d7ac5e2871625b34a1dc7d38bd1b"
+  },
+  "rotsm_636": {
+   "anim": "kmkg_rope_f(DVD)",
+   "bytes": 91086,
+   "file": "rotsm_636.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 116,
+   "moves": [
+    "Kg_rope_n"
+   ],
+   "sha256": "9816d4e87ad9d1314e10a329159dbef04c0138cbcee6c0fe3a1d2bb5e6806c1a"
+  },
+  "rotsm_637": {
+   "anim": "kmkg_rope_y(DVD)",
+   "bytes": 97789,
+   "file": "rotsm_637.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 125,
+   "moves": [
+    "Kg_rope_y"
+   ],
+   "sha256": "42525716227b63b2e66ef11335d920a3bc76158f4b248e6da31fe2bcf75e5c03"
+  },
+  "rotsm_638": {
+   "anim": "kmkg_rope_nuke_f(DVD)",
+   "bytes": 51655,
+   "file": "rotsm_638.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 65,
+   "moves": [
+    "Esc_rope_n"
+   ],
+   "sha256": "7274e49542907eeaa19c9c7e1a3de859ecdd2f6cd7438a19712a46936e8437cf"
+  },
+  "rotsm_639": {
+   "anim": "kmkg_rope_nuke_y(DVD)",
+   "bytes": 51630,
+   "file": "rotsm_639.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 65,
+   "moves": [
+    "Esc_rope_y"
+   ],
+   "sha256": "cf8f5b8025edd651ccc7c2b460af7e0dca0b2b30ed45adfa1320cf199abf5762"
+  },
+  "rotsm_654": {
+   "anim": "nokg_bd_f(DVD)",
+   "bytes": 128391,
+   "file": "rotsm_654.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 165,
+   "moves": [
+    "Kg_bd_n"
+   ],
+   "sha256": "0225a92b713334e91f5fe16ee2965eec3899deef28732301bbc1c402faa56dda"
+  },
+  "rotsm_655": {
+   "anim": "nokg_bd_y(DVD)",
+   "bytes": 126969,
+   "file": "rotsm_655.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 165,
+   "moves": [
+    "Kg_bd_y"
+   ],
+   "sha256": "9104cb98d8f9b0c972631cbc8faefc44553c00807d858896f618920e1ec3bd33"
+  },
+  "rotsm_656": {
+   "anim": "mokg_knuckle_f(DVD)",
+   "bytes": 60961,
+   "file": "rotsm_656.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 77,
+   "moves": [
+    "Kg_Knuckle_n"
+   ],
+   "sha256": "b0742ea8ffa0f031782f89098e8fb431ef329a29cd92c47273efa4c476d433d0"
+  },
+  "rotsm_657": {
+   "anim": "mokg_knuckle_y(DVD)",
+   "bytes": 61003,
+   "file": "rotsm_657.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 77,
+   "moves": [
+    "Kg_Knuckle_y"
+   ],
+   "sha256": "09578d9162405bebb08b3fc7e33074f8d73f7368a300ddd0465ec1afcb361d2b"
+  },
+  "rotsm_660": {
+   "anim": "Fco_snuke_n(DVD)",
+   "bytes": 23554,
+   "file": "rotsm_660.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "Kg_CREsc_n"
+   ],
+   "sha256": "2ec35e1898f7cbe2ae9a7f0ba3e7dc32f3503b9ea9d194c18e6864dddcd05583"
+  },
+  "rotsm_661": {
+   "anim": "Fco_snuke_y(DVD)",
+   "bytes": 24640,
+   "file": "rotsm_661.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 30,
+   "moves": [
+    "Kg_CREsc_y"
+   ],
+   "sha256": "36b650be6df01d38f70d2ae66ed11ff967b9362bfc799a246e90d8033473e168"
+  },
+  "rotsm_716": {
+   "anim": "sukg_skydora_n(DVD)",
+   "bytes": 71035,
+   "file": "rotsm_716.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Kg_AirDragon_n"
+   ],
+   "sha256": "06b2ab4b08b0ef574f122513c7b18f12ec8be558ffcbab3e7788eb61b2dfa89c"
+  },
+  "rotsm_717": {
+   "anim": "sukg_skydora_y(DVD)",
+   "bytes": 69837,
+   "file": "rotsm_717.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Kg_AirDragon_y"
+   ],
+   "sha256": "548e1ec7ccb82b1b1514572cba650bc14079a23e555b01313f43bf6e81e19113"
+  },
+  "rotsm_718": {
+   "anim": "sukg_skyhizaj_n(DVD)",
+   "bytes": 120945,
+   "file": "rotsm_718.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 155,
+   "moves": [
+    "Kg_AirHizaj_n"
+   ],
+   "sha256": "b4a692275d7ac1ba9a541054e4d1ac06d7c194e0f34656e73b3bcee7e5be7a49"
+  },
+  "rotsm_719": {
+   "anim": "sukg_skyhizaj_y(DVD)",
+   "bytes": 120164,
+   "file": "rotsm_719.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 155,
+   "moves": [
+    "Kg_AirHizaj_y"
+   ],
+   "sha256": "8cf300fb1d14cd3f96d89a17a727e1aea36baa23d393498c581caf6d484a46ac"
+  },
+  "rotsm_720": {
+   "anim": "sukg_skyrun_f(DVD)",
+   "bytes": 132375,
+   "file": "rotsm_720.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_AirRRbom_n2"
+   ],
+   "sha256": "da3186abd6ec0ef38b7d63996358ea1654fdb268aca34e590d1e5c7b29543354"
+  },
+  "rotsm_721": {
+   "anim": "sukg_skyrun_y(DVD)",
+   "bytes": 130464,
+   "file": "rotsm_721.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_AirRRbom_y"
+   ],
+   "sha256": "e5e15d79cce4686fef1234c1f3cfc3c729f7aa7e4a1007126bd60f043ff11b12"
+  },
+  "rotsm_722": {
+   "anim": "ikkg_skynage_f(DVD)",
+   "bytes": 132432,
+   "file": "rotsm_722.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_AirRollbom_n"
+   ],
+   "sha256": "cb7e560dcda2441f2c5d3c773ba65331f07580e6b9ba82917c062452e64d9e0e"
+  },
+  "rotsm_723": {
+   "anim": "ikkg_skynage_y(DVD)",
+   "bytes": 131383,
+   "file": "rotsm_723.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_AirRollbom_y"
+   ],
+   "sha256": "c7b4a4dece6e32cbf7babf00da7964dfb8b5c08b742621b877524d11d2bf69c6"
+  },
+  "rotsm_724": {
+   "anim": "sukg_skywaki_n(DVD)",
+   "bytes": 97799,
+   "file": "rotsm_724.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 125,
+   "moves": [
+    "Kg_AirWaki_n"
+   ],
+   "sha256": "8aab7269b3c828d5c0c1ddfef12a8ea499e56644e7e7fafc79607240d70c5737"
+  },
+  "rotsm_725": {
+   "anim": "sukg_skywaki_y(DVD)",
+   "bytes": 97267,
+   "file": "rotsm_725.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 125,
+   "moves": [
+    "Kg_AirWaki_y"
+   ],
+   "sha256": "876270717490c72546d4ebf87d2b3c872866a064062799eca8170e2b168f21ef"
+  },
+  "rotsm_726": {
+   "anim": "sukg_skywakifu_n(DVD)",
+   "bytes": 109765,
+   "file": "rotsm_726.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 140,
+   "moves": [
+    "Kg_AirFlap_n"
+   ],
+   "sha256": "830ea503835fa98046dd99022ee2348597bedb82c1a09d530b004a1f980e6370"
+  },
+  "rotsm_727": {
+   "anim": "sukg_skywakifu_y(DVD)",
+   "bytes": 107982,
+   "file": "rotsm_727.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 140,
+   "moves": [
+    "Kg_AirFlap_y"
+   ],
+   "sha256": "84969cc90c43fdf1b140be8891f19582a7ad61c6dd787c611b87183da1cc4d90"
+  },
+  "rotsm_728": {
+   "anim": "sukg_skywakigs_n(DVD)",
+   "bytes": 165423,
+   "file": "rotsm_728.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_AirGsw_n"
+   ],
+   "sha256": "0ed007fe3c78e7feed2a7022b69368062c80c8fed633360a192d52c530887153"
+  },
+  "rotsm_729": {
+   "anim": "sukg_skywakigs_y(DVD)",
+   "bytes": 157742,
+   "file": "rotsm_729.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 207,
+   "moves": [
+    "Kg_AirGsw_y"
+   ],
+   "sha256": "52c3b4d73c828009699f0cf73b925fd90be45b1236662922b821e2a431cf71c6"
+  },
+  "rotsm_730": {
+   "anim": "sukg_skywakigsnu_n(DVD)",
+   "bytes": 56186,
+   "file": "rotsm_730.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_AirCombo_n"
+   ],
+   "sha256": "995257ca29d7eab05cce41e79c08958ef40f219705d6777967b11bce1cce4da4"
+  },
+  "rotsm_731": {
+   "anim": "sukg_skywakigsnu_y(DVD)",
+   "bytes": 55996,
+   "file": "rotsm_731.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_AirCombo_y"
+   ],
+   "sha256": "d49106f30967b298a16605dadbe11c8519d5805c5443f8b7747a49c43d760d11"
+  },
+  "rotsm_741": {
+   "anim": "gyaku_nxt(DVD)",
+   "bytes": 69734,
+   "file": "rotsm_741.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Kg_Wgyak_n"
+   ],
+   "sha256": "59292ac81b6c7c117fbb2cd5e107ec0a10095b26aad5cc633770c009acd69b20"
+  },
+  "rotsm_742": {
+   "anim": "gyaku_yxt(DVD)",
+   "bytes": 69294,
+   "file": "rotsm_742.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Kg_Wgyak_y"
+   ],
+   "sha256": "7a2a84c59b755932581f740dc42f4f1dfc254b1a562a75558e8b04d62243d149"
+  },
+  "rotsm_743": {
+   "anim": "ki_bd2_nxt(DVD)",
+   "bytes": 167703,
+   "file": "rotsm_743.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_Wbd2_n"
+   ],
+   "sha256": "69128d7672faa803e0dadb0c2fa5c643557effc825d3f24176cd73a6ddcebe69"
+  },
+  "rotsm_744": {
+   "anim": "Bkg_bd2_y(DVD)",
+   "bytes": 165676,
+   "file": "rotsm_744.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_Wbd2_y"
+   ],
+   "sha256": "22f290aa9d802c5cd1338016172a459c3195f7c763217ef5a76569d660541c7d"
+  },
+  "rotsm_745": {
+   "anim": "Zkg_PSgm3_nxt(DVD)",
+   "bytes": 183608,
+   "file": "rotsm_745.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 238,
+   "moves": [
+    "Kg_Wgm3_n"
+   ],
+   "sha256": "75d1af7f3f806e97f8d72b28346f4704aacad04f75bca80c7219374b6b2d72fa"
+  },
+  "rotsm_746": {
+   "anim": "Zco_PSgm3_y(DVD)",
+   "bytes": 183078,
+   "file": "rotsm_746.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 237,
+   "moves": [
+    "Kg_Wgm3_y"
+   ],
+   "sha256": "76b4ed7f8de4bc38e06bd292561e85bcbeb0523bdecd0f7c47f63e322fae9570"
+  },
+  "rotsm_747": {
+   "anim": "Zkg_PSpb4_n(DVD)",
+   "bytes": 185065,
+   "file": "rotsm_747.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 240,
+   "moves": [
+    "Kg_Wpb4_n"
+   ],
+   "sha256": "13570eebc937c3dcc8f2f5e5696b8fd5c69b231ead7921efccad8f944f776265"
+  },
+  "rotsm_748": {
+   "anim": "Zco_PSpb4_yxt(DVD)",
+   "bytes": 185304,
+   "file": "rotsm_748.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 240,
+   "moves": [
+    "Kg_Wpb4_y"
+   ],
+   "sha256": "2759ec0da2d86830672e6a96fb8928c6bd3de0cd3eeddd0f57268272e2847cb8"
+  },
+  "rotsm_749": {
+   "anim": "Zkg_PSgs5_n1xt(DVD)",
+   "bytes": 154520,
+   "file": "rotsm_749.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_Wgs5A_n"
+   ],
+   "sha256": "0d72963b05a6e2fecd5ed56d9b00e831f3b57772431c3e1d296d5d83c04eb500"
+  },
+  "rotsm_750": {
+   "anim": "Zco_PSgs5_y1xt(DVD)",
+   "bytes": 151899,
+   "file": "rotsm_750.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_Wgs5A_y"
+   ],
+   "sha256": "ba3cdd000b682d20b2fc507275ad3aed1715fa9aaca240555c7d4d6fec791c53"
+  },
+  "rotsm_751": {
+   "anim": "Zkg_PSgs5_n2xt(DVD)",
+   "bytes": 74924,
+   "file": "rotsm_751.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 96,
+   "moves": [
+    "Kg_Wgs5B_n"
+   ],
+   "sha256": "9d0855430953b75f7e6ee252b1f5cade786905d526349325debe2ef8dc013b13"
+  },
+  "rotsm_752": {
+   "anim": "Zco_PSgs5_y2xt(DVD)",
+   "bytes": 75262,
+   "file": "rotsm_752.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 96,
+   "moves": [
+    "Kg_Wgs5B_y"
+   ],
+   "sha256": "c3473272de6fb1b12f9b6ee617e9ca0037180b3f7bfdd8c335dfc1eb226add61"
+  },
+  "rotsm_753": {
+   "anim": "Zkg_PSoldpbkg_n(DVD)",
+   "bytes": 171448,
+   "file": "rotsm_753.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_Wbus5_n"
+   ],
+   "sha256": "ba70220cf2cf4dec0b62b0223baafb18f3b8c3cd3d3934775b12b6b8554bf7c0"
+  },
+  "rotsm_754": {
+   "anim": "Zkg_PSoldpbkg_y(DVD)",
+   "bytes": 170494,
+   "file": "rotsm_754.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_Wbus5_y"
+   ],
+   "sha256": "1903d5d746008356f9eb30e986e46e03d018fa8ed10bcfa353d9d455aac8086a"
+  },
+  "rotsm_755": {
+   "anim": "F_bd2out2_n(DVD)",
+   "bytes": 38175,
+   "file": "rotsm_755.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 50,
+   "moves": [
+    "Kg_Wbd2_en"
+   ],
+   "sha256": "40adc69ddfaaee5fd97252c5b27969fe20c857f329c3137e2fdc82b4333e2b8b"
+  },
+  "rotsm_756": {
+   "anim": "F_bd2out2_y(DVD)",
+   "bytes": 38279,
+   "file": "rotsm_756.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 50,
+   "moves": [
+    "Kg_Wbd2_ey"
+   ],
+   "sha256": "ea9bf7dfd561116003579fa8c384a50af49e135060bc4d4234433f40601faa71"
+  },
+  "rotsm_757": {
+   "anim": "F_gm3out_n(DVD)",
+   "bytes": 140211,
+   "file": "rotsm_757.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_Wgm3_en"
+   ],
+   "sha256": "ef1692610402d842f1f266180fb7944ac86c89fe49419144ccb70b676ee0342d"
+  },
+  "rotsm_758": {
+   "anim": "F_gm3out2_y(DVD)",
+   "bytes": 157051,
+   "file": "rotsm_758.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kg_Wgm3_ey"
+   ],
+   "sha256": "c51ac9762e8fcad7186a9e4e15c09f67222f731ec1360d88b4cac9ab66567be2"
+  },
+  "rotsm_759": {
+   "anim": "F_gs5out_n(DVD)",
+   "bytes": 60099,
+   "file": "rotsm_759.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 80,
+   "moves": [
+    "Kg_Wgs5_en"
+   ],
+   "sha256": "e4999f1f0e9c638a2ea4a607366a49aa8537351a7befd0f2e4faf860e80d0197"
+  },
+  "rotsm_760": {
+   "anim": "F_gs5out_y(DVD)",
+   "bytes": 59988,
+   "file": "rotsm_760.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 80,
+   "moves": [
+    "Kg_Wgs5_ey"
+   ],
+   "sha256": "8899b3db364d83f9c4da0cad78a7d177aefb0833ba271ba4f507185f3bf4b2ef"
+  },
+  "rotsm_761": {
+   "anim": "V_opkbn_n(DVD)",
+   "bytes": 50856,
+   "file": "rotsm_761.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Kg_Wbus5_en"
+   ],
+   "sha256": "a5cc8acd15d6e750d50200f8b910fe0ea9181c95466d9f1b1a9504ff6a434b74"
+  },
+  "rotsm_762": {
+   "anim": "V_opkbn_y(DVD)",
+   "bytes": 50551,
+   "file": "rotsm_762.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Kg_Wbus5_ey"
+   ],
+   "sha256": "d91873abb650cdae55b49e8a9e658145e7981d3716676af6d28a521f51592e8e"
+  },
+  "rotsm_763": {
+   "anim": "V_kgab_n(DVD)",
+   "bytes": 96861,
+   "file": "rotsm_763.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_com01_n"
+   ],
+   "sha256": "21627c30b2a2020b301e216208782e4999d7c1a19996583295f4fc00ef78511c"
+  },
+  "rotsm_764": {
+   "anim": "V_kgab_y(DVD)",
+   "bytes": 98224,
+   "file": "rotsm_764.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "moves": [
+    "Kg_com01_y"
+   ],
+   "sha256": "48f0aa6bff9c6bcbb5f69c9336667e9447e9fb5aee4a3883b49fe61cdc1f83d6"
+  },
+  "rotsm_765": {
+   "anim": "V_kabs_n(DVD)",
+   "bytes": 146546,
+   "file": "rotsm_765.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 198,
+   "moves": [
+    "Kg_com02_n"
+   ],
+   "sha256": "3237312115754f65b19ea20ab1efa7bbcd06a1168947baa92861d5a706f2afee"
+  },
+  "rotsm_766": {
+   "anim": "V_kabs_y(DVD)",
+   "bytes": 149218,
+   "file": "rotsm_766.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 199,
+   "moves": [
+    "Kg_com02_y"
+   ],
+   "sha256": "0b479642ec2c719e42f6284f41d3231b41518361676115dd353c16296704d118"
+  },
+  "rotsm_767": {
+   "anim": "V_kgko_n(DVD)",
+   "bytes": 143520,
+   "file": "rotsm_767.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_com03_n"
+   ],
+   "sha256": "0962b710a8d21e401ae83b5310ba126c0b9512a1906faceac061a442daa480d5"
+  },
+  "rotsm_768": {
+   "anim": "V_kgko_y(DVD)",
+   "bytes": 143248,
+   "file": "rotsm_768.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_com03_y"
+   ],
+   "sha256": "e20e43bd02bcfcbd70f3d351711c1e9344b3d0b60e55bba0a2f9cd967649b210"
+  },
+  "rotsm_769": {
+   "anim": "V_kgcf_n(DVD)",
+   "bytes": 146431,
+   "file": "rotsm_769.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 194,
+   "moves": [
+    "Kg_com05_n"
+   ],
+   "sha256": "6eba44ffd38904314932eb9dee30340ed1a6e45527e2e99512396c73defb4da6"
+  },
+  "rotsm_770": {
+   "anim": "V_kgcf_y(DVD)",
+   "bytes": 145888,
+   "file": "rotsm_770.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 194,
+   "moves": [
+    "Kg_com05_y"
+   ],
+   "sha256": "b081066043987e2bd2bced6978c4c9418e363e46d81d05f92ae462658bd88a60"
+  },
+  "rotsm_771": {
+   "anim": "V_kgsh_n(DVD)",
+   "bytes": 196630,
+   "file": "rotsm_771.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 254,
+   "moves": [
+    "Kg_com04_n"
+   ],
+   "sha256": "73b25f555995836f55157c060a42afabcee59f95a139fae0286aedd34709374c"
+  },
+  "rotsm_772": {
+   "anim": "V_kgsh_y(DVD)",
+   "bytes": 185247,
+   "file": "rotsm_772.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 254,
+   "moves": [
+    "Kg_com04_y"
+   ],
+   "sha256": "e76e311ea0de17bdcd5b517dff9fb7c0b0cac69c4949f4088dabb4d54e8590ac"
+  },
+  "rotsm_773": {
+   "anim": "V_kgds_n(DVD)",
+   "bytes": 126151,
+   "file": "rotsm_773.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_com06_n"
+   ],
+   "sha256": "6cb135aa09ce5a86e262d61ac0676d9ab42f40ac238eda78e06e8f15708bd64a"
+  },
+  "rotsm_774": {
+   "anim": "V_kgds_y(DVD)",
+   "bytes": 128030,
+   "file": "rotsm_774.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_com06_y"
+   ],
+   "sha256": "987fce6aa02df27905e35da4bc04f2906ea8e8928b44d2212ebd711007e23bb0"
+  },
+  "rotsm_775": {
+   "anim": "V_kgrc1_n(DVD)",
+   "bytes": 184585,
+   "file": "rotsm_775.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 250,
+   "moves": [
+    "Kg_com07_n"
+   ],
+   "sha256": "26c161a5c093585994b4e0c72b5f82283ae40b4aa4a572a21a72c356894da4d5"
+  },
+  "rotsm_776": {
+   "anim": "V_kgrc1_y(DVD)",
+   "bytes": 188964,
+   "file": "rotsm_776.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 250,
+   "moves": [
+    "Kg_com07_y"
+   ],
+   "sha256": "6802fc724b90fc635ff510cac7adf44d1e1c0c3c5cbf2a98abe959aea2a70f3d"
+  },
+  "rotsm_777": {
+   "anim": "V_kgrc2_n(DVD)",
+   "bytes": 162785,
+   "file": "rotsm_777.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 220,
+   "moves": [
+    "Kg_com08_n"
+   ],
+   "sha256": "81b856c8caae2d7f0cc58ca8fb549b4d703b16bae3bd21934f2785dc1a41e995"
+  },
+  "rotsm_778": {
+   "anim": "V_kgrc2_y(DVD)",
+   "bytes": 165804,
+   "file": "rotsm_778.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 220,
+   "moves": [
+    "Kg_com08_y"
+   ],
+   "sha256": "85b55b370aa73f481d7ae1f622c58caf9bc261e173098b0960e488688b2cbbe9"
+  },
+  "rotsm_779": {
+   "anim": "V_abnn_n(DVD)",
+   "bytes": 59717,
+   "file": "rotsm_779.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 77,
+   "moves": [
+    "Kg_comESC1n"
+   ],
+   "sha256": "07b9c6e7d67075eace4a47124da7d255db5df8706840937389f4a59a401dd05d"
+  },
+  "rotsm_780": {
+   "anim": "V_abnn_y(DVD)",
+   "bytes": 57768,
+   "file": "rotsm_780.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 77,
+   "moves": [
+    "Kg_comESC1y"
+   ],
+   "sha256": "80e7e8320badbcf6099f3e90e4995daaa250f750c9a096d13f6609820eb2a121"
+  },
+  "rotsm_781": {
+   "anim": "V_cfnn_n(DVD)",
+   "bytes": 64473,
+   "file": "rotsm_781.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 85,
+   "moves": [
+    "Kg_comESC2n"
+   ],
+   "sha256": "37add199f582df5535597f3816f1b32ef7e92da952646df4b32be55b43a4a447"
+  },
+  "rotsm_782": {
+   "anim": "V_cfnn_y(DVD)",
+   "bytes": 63896,
+   "file": "rotsm_782.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 85,
+   "moves": [
+    "Kg_comESC2y"
+   ],
+   "sha256": "7859493f5e9845b2895bdc3ce31cb23899c32dce00dab759efae2d0ccada164c"
+  },
+  "rotsm_783": {
+   "anim": "V_kgrgz_n(DVD)",
+   "bytes": 178376,
+   "file": "rotsm_783.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 242,
+   "moves": [
+    "Kgnewco_1_n"
+   ],
+   "sha256": "ed907a9411eeef944052e1dcfacbb7b12992801fb2d2d23a614885c1b8c8ba1c"
+  },
+  "rotsm_784": {
+   "anim": "V_kgrgz_y(DVD)",
+   "bytes": 178475,
+   "file": "rotsm_784.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 242,
+   "moves": [
+    "Kgnewco_1_y"
+   ],
+   "sha256": "e7e1ae57c7344b07a68542e7ca75317176e7fcdf069b7cbeabfc904b917f3af7"
+  },
+  "rotsm_785": {
+   "anim": "V_kgrgsz_n(DVD)",
+   "bytes": 169144,
+   "file": "rotsm_785.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 229,
+   "moves": [
+    "KgnewcoL_1Bn"
+   ],
+   "sha256": "612e787945a414c858626fb00ecf1d4a98bd044601a262dd68dddebbd0a6e0dc"
+  },
+  "rotsm_786": {
+   "anim": "V_kgrgsz_y(DVD)",
+   "bytes": 169098,
+   "file": "rotsm_786.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 229,
+   "moves": [
+    "KgnewcoL_1By"
+   ],
+   "sha256": "c80a866841dac4d30887f2f5bee6c774b84a0ba897558a894f8ebf4b0becbfca"
+  },
+  "rotsm_789": {
+   "anim": "Zkg_PSkgcbt_n(DVD)",
+   "bytes": 149707,
+   "file": "rotsm_789.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 202,
+   "moves": [
+    "Kgnewco_2_n"
+   ],
+   "sha256": "cf36a49258c38bca2a21d0cb45489958788081d17f9510949e671045e7fecce2"
+  },
+  "rotsm_790": {
+   "anim": "V_kgcbt_y(DVD)",
+   "bytes": 149604,
+   "file": "rotsm_790.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 202,
+   "moves": [
+    "Kgnewco_2_y"
+   ],
+   "sha256": "df2abc1f136ca39abdffdb8a49873a4cefd7c472df4f6db7d5de09ecf5224cbd"
+  },
+  "rotsm_791": {
+   "anim": "V_kgmdz_n(DVD)",
+   "bytes": 158892,
+   "file": "rotsm_791.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kgnewcok2Bn"
+   ],
+   "sha256": "3e8f5dee991648d42275cf1833b6b3eeecb3d493b5d2ccdae13391c8caabb671"
+  },
+  "rotsm_792": {
+   "anim": "V_kgmdz_y(DVD)",
+   "bytes": 158842,
+   "file": "rotsm_792.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kgnewcok2By"
+   ],
+   "sha256": "7b8f0a251aaf994afc1c91729e454cd068618ae76f58dff7e4549260ab82d959"
+  },
+  "rotsm_793": {
+   "anim": "V_kgcbplz_n(DVD)",
+   "bytes": 137308,
+   "file": "rotsm_793.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kgnewcok3_n"
+   ],
+   "sha256": "9c388e18df3c402f8aa34cad588f8cab08cd5ba177166f80628589211f7a3b1f"
+  },
+  "rotsm_794": {
+   "anim": "V_kgcbplz_y(DVD)",
+   "bytes": 137022,
+   "file": "rotsm_794.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kgnewcok3_y"
+   ],
+   "sha256": "4d0ba032c793c3fba69f3df2fd8ae2b86aa8178d3e89f284a018c34e3ede788d"
+  },
+  "rotsm_795": {
+   "anim": "P_smdb3_n(DVD)",
+   "bytes": 155066,
+   "file": "rotsm_795.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kgnewcok3Bn"
+   ],
+   "sha256": "29aba19b76ebd04be5bbc02df52305ec65b7edf56ec2f21bf17cbf5cb13d6c4e"
+  },
+  "rotsm_796": {
+   "anim": "P_smdb3_y(DVD)",
+   "bytes": 154088,
+   "file": "rotsm_796.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kgnewcok3By"
+   ],
+   "sha256": "be112a94471d60facc69ec4125b7fb8d97ea7ddc9aa7b744155cc6c542270525"
+  },
+  "rotsm_797": {
+   "anim": "V_kgpbglz1_n(DVD)",
+   "bytes": 147362,
+   "file": "rotsm_797.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4_n"
+   ],
+   "sha256": "c8ec9dd2f8ce5e439dda3ccf4aa644e75d2ba168a703fae7d146fbebd294859c"
+  },
+  "rotsm_798": {
+   "anim": "V_kgpbglz1_y(DVD)",
+   "bytes": 146746,
+   "file": "rotsm_798.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4_y"
+   ],
+   "sha256": "966d4c382c740e38d369e843aaab169bbdcebfc1dd2a8a3db1dc5d447719ab97"
+  },
+  "rotsm_799": {
+   "anim": "V_kgpbglz2_n(DVD)",
+   "bytes": 65386,
+   "file": "rotsm_799.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 87,
+   "moves": [
+    "Kgnewcok5_n"
+   ],
+   "sha256": "010885a95e1c1072fcb7825bd361ce9f4c8c96ac23ccab63b135082a604d7199"
+  },
+  "rotsm_800": {
+   "anim": "V_kgpbglz2_y(DVD)",
+   "bytes": 65215,
+   "file": "rotsm_800.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 87,
+   "moves": [
+    "Kgnewcok5_y"
+   ],
+   "sha256": "37b719e589c940a0200aa9392d45cd0b8b49ce2e9b59f440ea8ea295ec5aa1a6"
+  },
+  "rotsm_801": {
+   "anim": "V_kgcmdgz1_n(DVD)",
+   "bytes": 147507,
+   "file": "rotsm_801.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4Bn"
+   ],
+   "sha256": "7be2853c0a90b492b924df0d89e314f37f8d2a05406eaa9e77486e2cfc5964fb"
+  },
+  "rotsm_802": {
+   "anim": "V_kgcmdgz1_y(DVD)",
+   "bytes": 146572,
+   "file": "rotsm_802.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kgnewcok4By"
+   ],
+   "sha256": "2070e95ec04ede6242c8136260d4aa8e861f816bb059a894ec40164015283026"
+  },
+  "rotsm_803": {
+   "anim": "V_kgcmdgz2_n(DVD)",
+   "bytes": 58688,
+   "file": "rotsm_803.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 78,
+   "moves": [
+    "Kgnewcok5Bn"
+   ],
+   "sha256": "775f8ea510832f1f6d673769ddf9052c793c34d5e398dce64547544491ec18d2"
+  },
+  "rotsm_804": {
+   "anim": "V_kgcmdgz2_y(DVD)",
+   "bytes": 58969,
+   "file": "rotsm_804.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 78,
+   "moves": [
+    "Kgnewcok5By"
+   ],
+   "sha256": "a9933ecb2af352aee3797f5635d847f18efbd5779b139a7f01500160099f772f"
+  },
+  "rotsm_805": {
+   "anim": "J_rvpbbus_n(DVD)",
+   "bytes": 165420,
+   "file": "rotsm_805.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kgnewco_6_n"
+   ],
+   "sha256": "bfbaa7b8a6e298ac6e4088c6551920e5219e11b7a7f1b2ee24417c6750ae04cd"
+  },
+  "rotsm_806": {
+   "anim": "J_rvpbkg_y(DVD)",
+   "bytes": 165004,
+   "file": "rotsm_806.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kgnewcok6_y"
+   ],
+   "sha256": "d9ab32b9cdc955522d2e987f86814929118e5fb59b12389770323049097651eb"
+  },
+  "rotsm_807": {
+   "anim": "J_rvdrbkg_n(DVD)",
+   "bytes": 161181,
+   "file": "rotsm_807.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kgnewcok6Bn"
+   ],
+   "sha256": "e389a39e8f4f2e715c36291207c7934040fadde46dcdd3d71a88c100bf9b7178"
+  },
+  "rotsm_808": {
+   "anim": "J_rvdrbkg_y(DVD)",
+   "bytes": 160683,
+   "file": "rotsm_808.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kgnewcok6By"
+   ],
+   "sha256": "cda44f3aa3edc4158a9775e3b5282599f9c9851d8cf3c6e1e18c19a0f5b01a1d"
+  },
+  "rotsm_809": {
+   "anim": "V_cbnm_n(DVD)",
+   "bytes": 38960,
+   "file": "rotsm_809.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc77n"
+   ],
+   "sha256": "d6d7b50f9d6162a3ac5ce0d29e3fb48427417699c9be5e190925425a0b011591"
+  },
+  "rotsm_810": {
+   "anim": "V_cbnm_y(DVD)",
+   "bytes": 39103,
+   "file": "rotsm_810.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc77y"
+   ],
+   "sha256": "d900cb67b1b9e7d8fc6b9f34e5a2c2871b14411b166e443efe3e3527cfd62f97"
+  },
+  "rotsm_811": {
+   "anim": "V_dkbnk_n(DVD)",
+   "bytes": 50632,
+   "file": "rotsm_811.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_2n"
+   ],
+   "sha256": "4afd7a72cfb7c8e674c32583c327ac1cbb80c66931bc5211246bec62ddfc6f01"
+  },
+  "rotsm_812": {
+   "anim": "V_dkbnk_y(DVD)",
+   "bytes": 50624,
+   "file": "rotsm_812.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_2y"
+   ],
+   "sha256": "67271201d3ce72de0fb17f750ac0ce9b57e94c7cd792c56ef3c5864a60f52f6d"
+  },
+  "rotsm_813": {
+   "anim": "V_dkbnm_n(DVD)",
+   "bytes": 50648,
+   "file": "rotsm_813.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc99n"
+   ],
+   "sha256": "e8dfef76056dc1e42520bda3ff81801f81bc84dccc358ab0d395e38ab54b4861"
+  },
+  "rotsm_814": {
+   "anim": "V_dkbnm_y(DVD)",
+   "bytes": 50619,
+   "file": "rotsm_814.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc99y"
+   ],
+   "sha256": "6d19cd0f4eac2ccd2f1507f87d54a7327cd1ccfde6a074899c8685b1d1f6f924"
+  },
+  "rotsm_815": {
+   "anim": "V_dgsnn_n(DVD)",
+   "bytes": 54871,
+   "file": "rotsm_815.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_3n"
+   ],
+   "sha256": "b60bfd9e7a98ee660aaa2b09d4554dbca8de16f7c40b6affee9a1f54a6ef3443"
+  },
+  "rotsm_816": {
+   "anim": "V_dgsnn_y(DVD)",
+   "bytes": 55111,
+   "file": "rotsm_816.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_3y"
+   ],
+   "sha256": "ec4dc1f95587b71825c94f9f7d653361b0dd029a3aea1726d2e29aaf0528d842"
+  },
+  "rotsm_817": {
+   "anim": "V_pkbnn_n(DVD)",
+   "bytes": 50766,
+   "file": "rotsm_817.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_4n"
+   ],
+   "sha256": "d4e76bcfeb2d6ef0683f536ac8a9d05b45c43c45ae19732b947d96164de2271a"
+  },
+  "rotsm_818": {
+   "anim": "V_pkbnn_y(DVD)",
+   "bytes": 50500,
+   "file": "rotsm_818.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_4y"
+   ],
+   "sha256": "80eee4a7a746a7514ea1c2fd83e6dfeac8fea89f28a843bed2da2a53f675dc39"
+  },
+  "rotsm_819": {
+   "anim": "V_pgsnn_n(DVD)",
+   "bytes": 54951,
+   "file": "rotsm_819.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_5n"
+   ],
+   "sha256": "10f9193e6b91630cc1b9c5a065c5e7ab8642d433e8dae298017fad0707604b14"
+  },
+  "rotsm_820": {
+   "anim": "V_pgsnn_y(DVD)",
+   "bytes": 55013,
+   "file": "rotsm_820.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_5y"
+   ],
+   "sha256": "33a15eeac57abb5d75990950ecbbbd1806be05fea6dbebc0b258abca900ac8ff"
+  },
+  "rotsm_821": {
+   "anim": "V_cbnn_n(DVD)",
+   "bytes": 38979,
+   "file": "rotsm_821.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc_Fn"
+   ],
+   "sha256": "e3f469f30f471151e7c4e08c60540dd4f44239b237ef156b2a962100820d8fce"
+  },
+  "rotsm_822": {
+   "anim": "V_cbnn_y(DVD)",
+   "bytes": 39089,
+   "file": "rotsm_822.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 51,
+   "moves": [
+    "KgnewEsc_Fy"
+   ],
+   "sha256": "0c03e48999d26f6924a1d883140079e776c838d1b509ec26f9c1e903c75cf693"
+  },
+  "rotsm_825": {
+   "anim": "V_dgsnm_n(DVD)",
+   "bytes": 54853,
+   "file": "rotsm_825.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Hn"
+   ],
+   "sha256": "aa8edb4e5cf45a879c5c8d024c550008b5db38145d61fe6abbe70f3d7b5e149a"
+  },
+  "rotsm_826": {
+   "anim": "V_dgsnm_y(DVD)",
+   "bytes": 54992,
+   "file": "rotsm_826.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Hy"
+   ],
+   "sha256": "1c9bfdc8c64c187d0770214463648605698900828f62c3e156b1401a61142105"
+  },
+  "rotsm_827": {
+   "anim": "V_pkbnk_n(DVD)",
+   "bytes": 50601,
+   "file": "rotsm_827.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_In"
+   ],
+   "sha256": "da45b3a1c02d60054e0fc6beb0780909fc3f9422e77217a6a4b7cf7297879fa0"
+  },
+  "rotsm_828": {
+   "anim": "V_pkbnk_y(DVD)",
+   "bytes": 50752,
+   "file": "rotsm_828.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "KgnewEsc_Iy"
+   ],
+   "sha256": "7b58e9f1305e6f3f851da9c5a9b87300ff781b035db6805643c2251555671a74"
+  },
+  "rotsm_829": {
+   "anim": "V_pgsnm_n(DVD)",
+   "bytes": 54946,
+   "file": "rotsm_829.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Jn"
+   ],
+   "sha256": "d09ef0ac65e69e7bb212fa67ff2851c8ca456b08e191bc1a959369cd86a41b7b"
+  },
+  "rotsm_830": {
+   "anim": "V_pgsnm_y(DVD)",
+   "bytes": 54871,
+   "file": "rotsm_830.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 73,
+   "moves": [
+    "KgnewEsc_Jy"
+   ],
+   "sha256": "135e2b11ddf4c385120f94f462be72efe1cd214c9f82268428fc2df57770ceaa"
+  },
+  "rotsm_831": {
+   "anim": "V_kbdn_n(DVD)",
+   "bytes": 37387,
+   "file": "rotsm_831.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 49,
+   "moves": [
+    "KgnewEsc_kn"
+   ],
+   "sha256": "c44ecddab220da4fe975eb20f9d72d4581d1479c98dc393f81b3acdf02b8265e"
+  },
+  "rotsm_832": {
+   "anim": "V_kbdn_y(DVD)",
+   "bytes": 37521,
+   "file": "rotsm_832.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 49,
+   "moves": [
+    "KgnewEsc_ky"
+   ],
+   "sha256": "db56d8bb0777dacd2a8bdee2c4c0d90a673ba46ec990c228cd63e081c9744284"
+  },
+  "rotsm_833": {
+   "anim": "V_kgbdc_n(DVD)",
+   "bytes": 150924,
+   "file": "rotsm_833.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 204,
+   "moves": [
+    "Kg_MEX2_1_n"
+   ],
+   "sha256": "53a2155b8bec0318aabd17478ddc01824785d25ef05574f73be1904c9c0fca64"
+  },
+  "rotsm_834": {
+   "anim": "V_kgbdc_y(DVD)",
+   "bytes": 150754,
+   "file": "rotsm_834.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 204,
+   "moves": [
+    "Kg_MEX2_1_y"
+   ],
+   "sha256": "bf63ece40c03d664f32088b2685909fdf47cad0af63df4475907b8f0e5227762"
+  },
+  "rotsm_835": {
+   "anim": "V_kgmdbz_n(DVD)",
+   "bytes": 158338,
+   "file": "rotsm_835.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_MEX232_n"
+   ],
+   "sha256": "d5096d63dad7415c8bd3c275b2bb50d0030faa85d605d738217ddcb983c31511"
+  },
+  "rotsm_836": {
+   "anim": "V_kgmdbz_y(DVD)",
+   "bytes": 159293,
+   "file": "rotsm_836.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_MEX232_y"
+   ],
+   "sha256": "2e6394438cb40572be91703eda744ca39e30f3475e578069ec76227a4915e746"
+  },
+  "rotsm_837": {
+   "anim": "P_smdb2_n(DVD)",
+   "bytes": 155161,
+   "file": "rotsm_837.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kg_MEX233_n"
+   ],
+   "sha256": "af706d84d38aeb5e588021ef684fe25fe5a3b5d994d4b5687fb931804d37bee9"
+  },
+  "rotsm_838": {
+   "anim": "P_smdb2_y(DVD)",
+   "bytes": 154497,
+   "file": "rotsm_838.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kg_MEX233_y"
+   ],
+   "sha256": "26b7ac80969eb0e9668eb2457cdeb169ee9be925cc59452f7c52ec27dad18fbd"
+  },
+  "rotsm_839": {
+   "anim": "J_bddrbkg_n(DVD)",
+   "bytes": 160527,
+   "file": "rotsm_839.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_MEX234_n"
+   ],
+   "sha256": "f34f6597b482b8b0c9c2002722c43ee3f2209239a3e81a00ff22c1bfeabbfb53"
+  },
+  "rotsm_840": {
+   "anim": "J_bddrbkg_y(DVD)",
+   "bytes": 159847,
+   "file": "rotsm_840.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_MEX234_y"
+   ],
+   "sha256": "75ad1d88467b1f7a55cf9a0180232c842809f413d4f54813815a0e02a0b4da03"
+  },
+  "rotsm_841": {
+   "anim": "V_kgbdgz1_n(DVD)",
+   "bytes": 147616,
+   "file": "rotsm_841.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_MEX235_n"
+   ],
+   "sha256": "ba9962195e9463e7edc7cc9a35739bff243039615029e02b02bf453d09bd29ce"
+  },
+  "rotsm_842": {
+   "anim": "V_kgbdgz1_y(DVD)",
+   "bytes": 146278,
+   "file": "rotsm_842.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_MEX235_y"
+   ],
+   "sha256": "34cbb30a91500d6dc5963149396b8dc4a84ca20657a3fd05e00580dbfc601126"
+  },
+  "rotsm_843": {
+   "anim": "V_kgbdgz2_n(DVD)",
+   "bytes": 58776,
+   "file": "rotsm_843.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 78,
+   "moves": [
+    "Kg_MEX236_n"
+   ],
+   "sha256": "c49a443d04444fec67865f6f431ac6601b04f38f16f71ce6df096732ecb78fcf"
+  },
+  "rotsm_844": {
+   "anim": "V_kgbdgz2_y(DVD)",
+   "bytes": 58525,
+   "file": "rotsm_844.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 78,
+   "moves": [
+    "Kg_MEX236_y"
+   ],
+   "sha256": "49a7c4c555ce47447ef1a0d09864577ade675a7139ec41845b4d59c7a8a377bc"
+  },
+  "rotsm_845": {
+   "anim": "V_kgcpbz_n(DVD)",
+   "bytes": 137067,
+   "file": "rotsm_845.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kg_MEX331_n"
+   ],
+   "sha256": "02601d516a0f17012ad4e955b7f6927fdc0fb16b02bb5c91c2ac662d5f117a43"
+  },
+  "rotsm_846": {
+   "anim": "V_kgcpbz_y(DVD)",
+   "bytes": 136962,
+   "file": "rotsm_846.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kg_MEX331_y"
+   ],
+   "sha256": "53cf4664e52b312378b75686ad9a416ee57bd4976d640992faca2a117d1b29d9"
+  },
+  "rotsm_847": {
+   "anim": "J_bdpbkg_n(DVD)",
+   "bytes": 165833,
+   "file": "rotsm_847.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_MEX332_n"
+   ],
+   "sha256": "508a1d5b60a510a3dc295cb07f0eba43a899a56d3a4f143e9dd1a08b493ed120"
+  },
+  "rotsm_848": {
+   "anim": "J_bdpbkg_y(DVD)",
+   "bytes": 165758,
+   "file": "rotsm_848.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_MEX332_y"
+   ],
+   "sha256": "f1e0ad287f472b5d07fefb3d0acac99717b6b2e6f9441fd901f3b01edc6c53c6"
+  },
+  "rotsm_849": {
+   "anim": "V_kgbcpgz1_n(DVD)",
+   "bytes": 147347,
+   "file": "rotsm_849.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_MEX333_n"
+   ],
+   "sha256": "1b092f77aa630485768c4c2c626d30640709a4ba888e76b85328c930ece6906e"
+  },
+  "rotsm_850": {
+   "anim": "V_kgbcpgz1_y(DVD)",
+   "bytes": 146668,
+   "file": "rotsm_850.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 200,
+   "moves": [
+    "Kg_MEX333_y"
+   ],
+   "sha256": "8fcc692dea1b630139047c67898dac22093f50679d78367f1b136a68b4039451"
+  },
+  "rotsm_851": {
+   "anim": "V_kgbcpgz2_n(DVD)",
+   "bytes": 65291,
+   "file": "rotsm_851.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 87,
+   "moves": [
+    "Kg_MEX334_n"
+   ],
+   "sha256": "fe503ec8c8e411ecc8b05312baef3edb5d2b6823001d5233e2215068c9afb419"
+  },
+  "rotsm_852": {
+   "anim": "V_kgbcpgz2_y(DVD)",
+   "bytes": 65179,
+   "file": "rotsm_852.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 87,
+   "moves": [
+    "Kg_MEX334_y"
+   ],
+   "sha256": "5013e557d4343041ae0192fd7792d63c72a80a603de7889b19d497aa9037d0a6"
+  },
+  "rotsm_898": {
+   "anim": "sukg_ncbnage1_n(DVD)",
+   "bytes": 136009,
+   "file": "rotsm_898.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 175,
+   "moves": [
+    "Kg_TTT1a_n"
+   ],
+   "sha256": "39309fa41437a24f3d54d443664ff3066aeacc2555d317fa8fc1b4ea486f983d"
+  },
+  "rotsm_899": {
+   "anim": "sukg_ncbnage1_y(DVD)",
+   "bytes": 135974,
+   "file": "rotsm_899.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 175,
+   "moves": [
+    "Kg_TTT1a_y"
+   ],
+   "sha256": "599262f86913a3e580ca3cdd1b041e0f93e81140f53d4c464e983de04ea6c07b"
+  },
+  "rotsm_902": {
+   "anim": "sukg_ncbnage2_n(DVD)",
+   "bytes": 170776,
+   "file": "rotsm_902.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 220,
+   "moves": [
+    "Kg_TTT2_n"
+   ],
+   "sha256": "fad80eba74c51bfe897833564faff17466aca1e56dcf23c276684fe869779cbe"
+  },
+  "rotsm_903": {
+   "anim": "sukg_ncbnage2_y(DVD)",
+   "bytes": 169426,
+   "file": "rotsm_903.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 220,
+   "moves": [
+    "Kg_TTT2_y"
+   ],
+   "sha256": "f87c7e70129cdea092be45bed526d424d04204a254ff23cfee3a2fbae771a7a2"
+  },
+  "rotsm_904": {
+   "anim": "sukg_ncbnage3_n(DVD)",
+   "bytes": 147935,
+   "file": "rotsm_904.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_TTT3a_n"
+   ],
+   "sha256": "0e582fd62a496bd13ad3660f3f5d4e42539258b8eabfd9c7b459d754cd36bf1b"
+  },
+  "rotsm_905": {
+   "anim": "sukg_ncbnage3_y(DVD)",
+   "bytes": 146855,
+   "file": "rotsm_905.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_TTT3a_y"
+   ],
+   "sha256": "dcda6819fcc7a3a8243e8622b9bbc80176ccdf825b9451dbb74d1eae56b93552"
+  },
+  "rotsm_908": {
+   "anim": "sukg_ncbnage4_n(DVD)",
+   "bytes": 193961,
+   "file": "rotsm_908.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 250,
+   "moves": [
+    "Kg_TTT4a_n"
+   ],
+   "sha256": "9d9097608685b7a8ecfacc4e4ecdff55afa384307f259355ef7df0d1edb981fe"
+  },
+  "rotsm_909": {
+   "anim": "sukg_ncbnage4_y(DVD)",
+   "bytes": 191632,
+   "file": "rotsm_909.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 250,
+   "moves": [
+    "Kg_TTT4a_y"
+   ],
+   "sha256": "7d18634e6bd4fe90b6bc3927184bbf3a81055fffac0b0a0abefafbcab192056e"
+  },
+  "rotsm_912": {
+   "anim": "sukg_ncbsamu_n(DVD)",
+   "bytes": 198143,
+   "file": "rotsm_912.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 255,
+   "moves": [
+    "Kg_TTT4c_n"
+   ],
+   "sha256": "421683837bf33a24de5aa3575c9742dabb619d9fac8227cc3851260e8d578a1a"
+  },
+  "rotsm_913": {
+   "anim": "sukg_ncbsamu_y(DVD)",
+   "bytes": 197751,
+   "file": "rotsm_913.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 255,
+   "moves": [
+    "Kg_TTT4c_y"
+   ],
+   "sha256": "03ec9c6cd482c5584e2e73e29b9f3cf7b405588d436fbf0d908559393af6f09c"
+  },
+  "rotsm_914": {
+   "anim": "sukg_ncbnage5_n(DVD)",
+   "bytes": 132925,
+   "file": "rotsm_914.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_TTT5a_n"
+   ],
+   "sha256": "54509a8c9cb1f8953f885da65830db11f45e5ce0966fe2affa5d35547ccadd1a"
+  },
+  "rotsm_915": {
+   "anim": "sukg_ncbnage5_y(DVD)",
+   "bytes": 131179,
+   "file": "rotsm_915.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 170,
+   "moves": [
+    "Kg_TTT5a_y"
+   ],
+   "sha256": "bfcf9a65131eaf1058fa72ffb144f4aa455f028d287257614df5af230694ebd2"
+  },
+  "rotsm_916": {
+   "anim": "sukg_ncbcano_n(DVD)",
+   "bytes": 155130,
+   "file": "rotsm_916.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 202,
+   "moves": [
+    "Kg_TTT5b_n"
+   ],
+   "sha256": "92bf8eda6efbac526e9b3b2c36be69a64fb6a1daaf34b5fae519ec2b46b1e90d"
+  },
+  "rotsm_917": {
+   "anim": "sukg_ncbcano_y(DVD)",
+   "bytes": 154965,
+   "file": "rotsm_917.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 202,
+   "moves": [
+    "Kg_TTT5b_y"
+   ],
+   "sha256": "80f97e163155736d41308272d42e186966120e03ce9b4d51408119e05eaa84e6"
+  },
+  "rotsm_918": {
+   "anim": "sukg_ncbnage6_n(DVD)",
+   "bytes": 185510,
+   "file": "rotsm_918.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 238,
+   "moves": [
+    "Kg_TTT6a_n"
+   ],
+   "sha256": "fd0e2af44f7b9aeb99a1bfe29149c418511ebac1227b328d27a39ed37c2c6f4d"
+  },
+  "rotsm_919": {
+   "anim": "sukg_ncbnage6_y(DVD)",
+   "bytes": 183299,
+   "file": "rotsm_919.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 238,
+   "moves": [
+    "Kg_TTT6a_y"
+   ],
+   "sha256": "d8ceaaecf20aefb8e2c12d6d8b4e18fc10aa884433d6bc10cf8d4028e4b17ee6"
+  },
+  "rotsm_922": {
+   "anim": "sukg_ncbsol_n(DVD)",
+   "bytes": 222265,
+   "file": "rotsm_922.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 287,
+   "moves": [
+    "Kg_TTT6c_n"
+   ],
+   "sha256": "ce315f6d59e9f2b9fb2a0ea6eab74dbdfb3d2ce1fb2cf60a22c21cd3bdecc572"
+  },
+  "rotsm_923": {
+   "anim": "sukg_ncbsol_y(DVD)",
+   "bytes": 221520,
+   "file": "rotsm_923.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 287,
+   "moves": [
+    "Kg_TTT6c_y"
+   ],
+   "sha256": "96ea548d6e754fc81cccdb4be890d960060b82d1ffb5e6cc6bbe2ed90d3bf095"
+  },
+  "rotsm_924": {
+   "anim": "sukg_ncbnage7_n(DVD)",
+   "bytes": 220733,
+   "file": "rotsm_924.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 284,
+   "moves": [
+    "Kg_TTT7a_n"
+   ],
+   "sha256": "08d5d31b6d62f204211e27c3bc37d4155e47ff21501464140f06e6ade48c0cdd"
+  },
+  "rotsm_925": {
+   "anim": "sukg_ncbnage7_y(DVD)",
+   "bytes": 219031,
+   "file": "rotsm_925.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 284,
+   "moves": [
+    "Kg_TTT7a_y"
+   ],
+   "sha256": "469824a8fa621a8d5e879144a4e0cd122f764108e2d9297e8f93de411df5fcf7"
+  },
+  "rotsm_929": {
+   "anim": "sukg_ncbnage1nu_n(DVD)",
+   "bytes": 47459,
+   "file": "rotsm_929.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 60,
+   "moves": [
+    "Esc_TTT1_n"
+   ],
+   "sha256": "0397f9d09e1e76f653dfcb1a279a49d0b3d4e1a92dbe4fcb7d286a0da19d67a2"
+  },
+  "rotsm_930": {
+   "anim": "sukg_ncbnage1nu_y(DVD)",
+   "bytes": 47432,
+   "file": "rotsm_930.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 60,
+   "moves": [
+    "Esc_TTT1_y"
+   ],
+   "sha256": "fd245b699b2f72014c2f540d4daf88d527d368b5cb6075af847ccf68428f8671"
+  },
+  "rotsm_931": {
+   "anim": "sukg_ncbnage3nu_n(DVD)",
+   "bytes": 54600,
+   "file": "rotsm_931.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_TTT3_n"
+   ],
+   "sha256": "38cf5351f9842d2e8b8e310b7469d0cdff04408adb72e493046ee0ef011920fe"
+  },
+  "rotsm_932": {
+   "anim": "sukg_ncbnage3nu_y(DVD)",
+   "bytes": 55238,
+   "file": "rotsm_932.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_TTT3_y"
+   ],
+   "sha256": "57d90ddfec1dbbc912d3ebfe071059ad75c977c20af7309da3236274f96f14e2"
+  },
+  "rotsm_933": {
+   "anim": "sukg_ncbnage4nu_n(DVD)",
+   "bytes": 69961,
+   "file": "rotsm_933.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Esc_TTT4_n"
+   ],
+   "sha256": "8e2137dbc0e0f8e5a8c61653c1f62a5d66c7f287777624dce7b3368797d7d5c8"
+  },
+  "rotsm_934": {
+   "anim": "sukg_ncbnage4nu_y(DVD)",
+   "bytes": 71199,
+   "file": "rotsm_934.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "moves": [
+    "Esc_TTT4_y"
+   ],
+   "sha256": "d0a0b8b326cb4f108a0d94481af8411eabf7b3202612c703de92b803c335d564"
+  },
+  "rotsm_935": {
+   "anim": "sukg_ncbsamunu_n(DVD)",
+   "bytes": 59105,
+   "file": "rotsm_935.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 75,
+   "moves": [
+    "Esc_TTT4c_n"
+   ],
+   "sha256": "299dd4123e790c48d624d9680d79b23ca9106c12be94c207e77e6200b2a8239f"
+  },
+  "rotsm_936": {
+   "anim": "sukg_ncbsamunu_y(DVD)",
+   "bytes": 59651,
+   "file": "rotsm_936.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 75,
+   "moves": [
+    "Esc_TTT4c_y"
+   ],
+   "sha256": "1f3327b37c2ecea59ffb87a5905bca821a8b6e14a9f559166502ca57a21bcc78"
+  },
+  "rotsm_937": {
+   "anim": "sukg_ncbnage6nu_n(DVD)",
+   "bytes": 55176,
+   "file": "rotsm_937.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_TTT6_n"
+   ],
+   "sha256": "c933b72b94949a53cfe3af4536c09b68a383e8ddb3ad1fe8e659455ea6d6b4c9"
+  },
+  "rotsm_938": {
+   "anim": "sukg_ncbnage6nu_y(DVD)",
+   "bytes": 55639,
+   "file": "rotsm_938.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 70,
+   "moves": [
+    "Esc_TTT6_y"
+   ],
+   "sha256": "f07787547f5f0c13248891d7549bad984c7e7a2931f0df347d71b997d8da60bb"
+  },
+  "rotsm_939": {
+   "anim": "sukg_ncbsolnu_n(DVD)",
+   "bytes": 55660,
+   "file": "rotsm_939.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_TTT6c_n"
+   ],
+   "sha256": "c291ee777f5045379f6abeed5ab9eafaab6e4f94a8f3a3bcbcead33c6449238b"
+  },
+  "rotsm_940": {
+   "anim": "sukg_ncbsolnu_y(DVD)",
+   "bytes": 56447,
+   "file": "rotsm_940.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_TTT6c_y"
+   ],
+   "sha256": "144c70a394c592ffa992a4161de42fa9f089727474bf620fdf4f0ae4e91ac8bb"
+  },
+  "rotsm_941": {
+   "anim": "sukg_ncbnage7nu_n(DVD)",
+   "bytes": 66440,
+   "file": "rotsm_941.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 85,
+   "moves": [
+    "Esc_TTT7_n"
+   ],
+   "sha256": "41f4c1bb62ecfa8f12838a87427433c78ee2677d14b50286813fef663238fad6"
+  },
+  "rotsm_942": {
+   "anim": "sukg_ncbnage7nu_y(DVD)",
+   "bytes": 67026,
+   "file": "rotsm_942.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 85,
+   "moves": [
+    "Esc_TTT7_y"
+   ],
+   "sha256": "b2f66bf52b1e172c4067f8f191e59c4d404aeadb80a29dc07495a25931448b11"
+  },
+  "rotsm_943": {
+   "anim": "sukg_amanagec2_n(DVD)",
+   "bytes": 120762,
+   "file": "rotsm_943.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 157,
+   "moves": [
+    "Kg_StSH2_n"
+   ],
+   "sha256": "c4284962c9ab7e68fe414aaba3c2dab0504adf38ce8f0e72a6d7294d6779ee4d"
+  },
+  "rotsm_944": {
+   "anim": "sukg_amanagec2_y(DVD)",
+   "bytes": 119786,
+   "file": "rotsm_944.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 157,
+   "moves": [
+    "Kg_StSH2_y"
+   ],
+   "sha256": "89e64f8fc20fcb0e3165fa623c4d6cefcbc67c1c36f33e7e70d5b6ba8467e44f"
+  },
+  "rotsm_945": {
+   "anim": "sukg_amanagec3_n(DVD)",
+   "bytes": 147368,
+   "file": "rotsm_945.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_StSH3_n"
+   ],
+   "sha256": "f3f119cd29e71a4014870a8d6dde079af74488c90cffe15bd7aff9cd07a6369b"
+  },
+  "rotsm_946": {
+   "anim": "sukg_amanagec3_y(DVD)",
+   "bytes": 146930,
+   "file": "rotsm_946.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 190,
+   "moves": [
+    "Kg_StSH3_y"
+   ],
+   "sha256": "3661d7ad8dfbc352f568c7579134e66512008f81e2086bd79322543f88a24304"
+  },
+  "rotsm_947": {
+   "anim": "sukg_amanagec4_n(DVD)",
+   "bytes": 158217,
+   "file": "rotsm_947.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 205,
+   "moves": [
+    "Kg_StSH4_n"
+   ],
+   "sha256": "6aa9ccc7d24709dc971a376d0cf2d5d742dea77ddf097c4e52126efeb9cbf5e7"
+  },
+  "rotsm_948": {
+   "anim": "sukg_amanagec4_y(DVD)",
+   "bytes": 159125,
+   "file": "rotsm_948.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 205,
+   "moves": [
+    "Kg_StSH4_y"
+   ],
+   "sha256": "d66448f43c4245f7e38b0768d3d88e4626e93f5f20be9c061734f9c7c3b52f8d"
+  },
+  "rotsm_949": {
+   "anim": "sukg_amanagec5_n(DVD)",
+   "bytes": 151466,
+   "file": "rotsm_949.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 196,
+   "moves": [
+    "Kg_StSH5_n"
+   ],
+   "sha256": "fd0b434c5b53b1e5c82ef970c7694014c0f1ff7776bdc7d9dc8a9b64d0e46aa8"
+  },
+  "rotsm_950": {
+   "anim": "sukg_amanagec5_y(DVD)",
+   "bytes": 151822,
+   "file": "rotsm_950.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 196,
+   "moves": [
+    "Kg_StSH5_y"
+   ],
+   "sha256": "50dddf82538f2771ba08a532a01d7ea15aa293ca35854c27959b50c951c3bfec"
+  },
+  "rotsm_951": {
+   "anim": "sukg_amanagec2nu_n(DVD)",
+   "bytes": 43528,
+   "file": "rotsm_951.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 55,
+   "moves": [
+    "Esc_StSH2_n"
+   ],
+   "sha256": "9c607bfe4643ebf0d42e9c2a6e7003d1db15b888b7779f9881bcc0cb2d1a96f0"
+  },
+  "rotsm_952": {
+   "anim": "sukg_amanagec2nu_y(DVD)",
+   "bytes": 43695,
+   "file": "rotsm_952.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 55,
+   "moves": [
+    "Esc_StSH2_y"
+   ],
+   "sha256": "e7cad783e0570e93ee877980b919d8a602ca72ee8f8707f296028f12c0c925f4"
+  },
+  "rotsm_953": {
+   "anim": "sukg_amanagec3nu_n(DVD)",
+   "bytes": 43488,
+   "file": "rotsm_953.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 55,
+   "moves": [
+    "Esc_StSH3_n"
+   ],
+   "sha256": "2d5062c02c7c8021b7720549f2f03ab60a4e0b07722c64074059a4b7ebe446c3"
+  },
+  "rotsm_954": {
+   "anim": "sukg_amanagec3nu_y(DVD)",
+   "bytes": 43850,
+   "file": "rotsm_954.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 55,
+   "moves": [
+    "Esc_StSH3_y"
+   ],
+   "sha256": "ea0d62ff27f91b5fc8fa59027d3d5ba627d76ca30140ca1d8b2290891578b840"
+  },
+  "rotsm_955": {
+   "anim": "sukg_amanagec4nu_n(DVD)",
+   "bytes": 52636,
+   "file": "rotsm_955.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_StSH4_n"
+   ],
+   "sha256": "fde6397e2fc1499c6e2273af10707df1c3a55c2baeb63d485c48bb151e0e7ab5"
+  },
+  "rotsm_956": {
+   "anim": "sukg_amanagec4nu_y(DVD)",
+   "bytes": 51907,
+   "file": "rotsm_956.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_StSH4_y"
+   ],
+   "sha256": "591a414934c8c7f40682477fdbf5dc46705e7cc1c5f528633d754e900d133306"
+  },
+  "rotsm_957": {
+   "anim": "sukg_amanagec5nu_n(DVD)",
+   "bytes": 51637,
+   "file": "rotsm_957.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_StSH5_n"
+   ],
+   "sha256": "f2f4c15e19536f42c5fd8157158801d90af343020b1364be4197601a2543f65e"
+  },
+  "rotsm_958": {
+   "anim": "sukg_amanagec5nu_y(DVD)",
+   "bytes": 52352,
+   "file": "rotsm_958.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_StSH5_y"
+   ],
+   "sha256": "d231882ea4d0424cb658622feec3d5ea40c5d12895a2566cde71f935852c58f3"
+  },
+  "rotsm_959": {
+   "anim": "sukg_ncbman_n(DVD)",
+   "bytes": 166423,
+   "file": "rotsm_959.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_TTTMHD_n"
+   ],
+   "sha256": "d40f7183913454d7b1f2161c05b97deb31d25089c20ab606712b3677f7fb3151"
+  },
+  "rotsm_960": {
+   "anim": "sukg_ncbman_y(DVD)",
+   "bytes": 158435,
+   "file": "rotsm_960.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 215,
+   "moves": [
+    "Kg_TTTMHD_y"
+   ],
+   "sha256": "b70ee32e1592979832857df26eebcb3e2bbb520ca5af2fadfb14f9a8caa9dd6d"
+  },
+  "rotsm_961": {
+   "anim": "sukg_ncbdoc_n(DVD)",
+   "bytes": 163027,
+   "file": "rotsm_961.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kg_MHDtoDOC_n"
+   ],
+   "sha256": "24472db0e56968ea653ef566759d776b93132d3bb31a1bb53f375b07c0a0e697"
+  },
+  "rotsm_962": {
+   "anim": "sukg_ncbdoc_y(DVD)",
+   "bytes": 156801,
+   "file": "rotsm_962.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 210,
+   "moves": [
+    "Kg_MHDtoDOC_y"
+   ],
+   "sha256": "a01585bd0d29ef8d6bca56a2990d3d0493f2791cc2b604570e179eb1f3c861b7"
+  },
+  "rotsm_963": {
+   "anim": "sukg_ncbdocmb_n(DVD)",
+   "bytes": 167669,
+   "file": "rotsm_963.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_DOCtoBUS_n"
+   ],
+   "sha256": "990830eeaa6c2dc3728fff0a5e27e0b0043bc3a7f772688347a5333ffda07dd2"
+  },
+  "rotsm_964": {
+   "anim": "sukg_ncbdocmb_y(DVD)",
+   "bytes": 162299,
+   "file": "rotsm_964.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 218,
+   "moves": [
+    "Kg_DOCtoBUS_y"
+   ],
+   "sha256": "d94272c3331d8023a8670160cc2132c1a8e4b6524d71a9eedf20447b943829bb"
+  },
+  "rotsm_965": {
+   "anim": "sukg_ncbdocgs_n(DVD)",
+   "bytes": 197159,
+   "file": "rotsm_965.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 256,
+   "moves": [
+    "Kg_DOCtoGSW_n"
+   ],
+   "sha256": "fc3f3c0e333c2ff83c033730177dc64fdaae78701dd27a855b22f630009d6d89"
+  },
+  "rotsm_966": {
+   "anim": "sukg_ncbdocgs_y(DVD)",
+   "bytes": 175923,
+   "file": "rotsm_966.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 233,
+   "moves": [
+    "Kg_DOCtoGSW_y"
+   ],
+   "sha256": "74701fb269c0e0547fe6bb49cd96f16869ee5299005e67cb6543a5cb8bb59890"
+  },
+  "rotsm_967": {
+   "anim": "sukg_ncbpaw_n(DVD)",
+   "bytes": 142013,
+   "file": "rotsm_967.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kg_TTTPWB_n"
+   ],
+   "sha256": "b287a6354802a77613ebf659968cf26b8d32765a5c1b244ff4bde1e1ad5d7b86"
+  },
+  "rotsm_968": {
+   "anim": "sukg_ncbpaw_y(DVD)",
+   "bytes": 140696,
+   "file": "rotsm_968.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 185,
+   "moves": [
+    "Kg_TTTPWB_y"
+   ],
+   "sha256": "b542bfc0e8d8502d061c928a9c3b47e726b2f2cb1e5eec0473c29c7b9c41e8e0"
+  },
+  "rotsm_969": {
+   "anim": "sukg_ncbpawmb_n(DVD)",
+   "bytes": 173284,
+   "file": "rotsm_969.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_PWBtoBUS_n"
+   ],
+   "sha256": "ddc913e14f46248da9cfbc033224e125310972489dcae2a3d160f3f25f086fff"
+  },
+  "rotsm_970": {
+   "anim": "sukg_ncbpawmb_y(DVD)",
+   "bytes": 168280,
+   "file": "rotsm_970.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 225,
+   "moves": [
+    "Kg_PWBtoBUS_y"
+   ],
+   "sha256": "14a70926e5d9fb8549a9f3abfe4da1fcc4cc8ab7d24bb6e347d648b805438cdc"
+  },
+  "rotsm_971": {
+   "anim": "sukg_ncbpawgs_n(DVD)",
+   "bytes": 196875,
+   "file": "rotsm_971.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 256,
+   "moves": [
+    "Kg_PWBtoGSW_n"
+   ],
+   "sha256": "5f4391d753577d494ac3f3ff6f94994d8cedb5a92f20740f79ff978131029842"
+  },
+  "rotsm_972": {
+   "anim": "sukg_ncbpawgs_y(DVD)",
+   "bytes": 175534,
+   "file": "rotsm_972.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 233,
+   "moves": [
+    "Kg_PWBtoGSW_y"
+   ],
+   "sha256": "e470f45e68dd8432cda8026f14f6038281273f8c851c3857873195d099cb1e9c"
+  },
+  "rotsm_973": {
+   "anim": "sukg_ncbdocgsnu_n(DVD)",
+   "bytes": 56244,
+   "file": "rotsm_973.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_DOCtoGSW_n"
+   ],
+   "sha256": "1210a29c7c7c91764b9d3512bc766a8d7fbfb3b49fc2ce87ae99a1082e4d39cc"
+  },
+  "rotsm_974": {
+   "anim": "sukg_ncbdocgsnu_y(DVD)",
+   "bytes": 56101,
+   "file": "rotsm_974.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_DOCtoGSW_y"
+   ],
+   "sha256": "3ef6a89760b40487d153554f5a26c9c2b8a47828d1ecb677abc909ce67bae463"
+  },
+  "rotsm_975": {
+   "anim": "sukg_ncbpawmbnu_n(DVD)",
+   "bytes": 52518,
+   "file": "rotsm_975.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_PWBtoBUS_n"
+   ],
+   "sha256": "13494398499f59525165d195a463c88b2a44b2fcc4dbf94ea0aa763c2c904db1"
+  },
+  "rotsm_976": {
+   "anim": "sukg_ncbpawmbnu_y(DVD)",
+   "bytes": 53020,
+   "file": "rotsm_976.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 67,
+   "moves": [
+    "Esc_PWBtoBUS_y"
+   ],
+   "sha256": "27ee37e2ee3b4643d332221343d4629cd925045b6e2a2db3959d2b70f3e36e4f"
+  },
+  "rotsm_977": {
+   "anim": "sukg_ncbpawgsnu_n(DVD)",
+   "bytes": 56166,
+   "file": "rotsm_977.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_PWBtoGSW_n"
+   ],
+   "sha256": "86ac0903a0533d55eebc44c0f766e888fc40491e93363e9697d325bfe0ef47db"
+  },
+  "rotsm_978": {
+   "anim": "sukg_ncbpawgsnu_y(DVD)",
+   "bytes": 56042,
+   "file": "rotsm_978.json",
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 71,
+   "moves": [
+    "Esc_PWBtoGSW_y"
+   ],
+   "sha256": "ede0e1db325b9861062addcf6aceff71ac3cd3374d90a0433b44abcb475a88f9"
+  }
+ },
+ "fighter": "pantera",
+ "format": "wh-t7-throw-clips/1",
+ "graph_sha256": "5f58b79388072e57b809514bcfd074612dbbe0d4a200fc996ab53a3179e03c3c",
+ "legacy_entries": {
+  "common_709": {
+   "anim": "naco_tukami2l(DVD)",
+   "bank": "common.arc (private GRE repo)",
+   "bytes": 32336,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "graph_move": 1785,
+   "graph_name": "ThrmvLB2_00",
+   "input": "1+3",
+   "role": "thrower",
+   "sha256": "e3eacef06a063928aee143483b175b02be1720f6e21f40164c6e3a072fc6a8d2",
+   "shard": 1,
+   "shard_file": "clips.01.json",
+   "situation": "thrower",
+   "t7_source_sha256": "b345560984dd8d87ba7d8896f2ab7a0f7d13d0ff4bcd710d3e164bb9d3c9f623"
+  },
+  "rotsm_534": {
+   "anim": "msco_rtukami(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 32468,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 40,
+   "graph_move": 1787,
+   "graph_name": "ThrmvRB2_00",
+   "input": "2+4",
+   "role": "thrower",
+   "sha256": "438c8d9ca239ca7e8b82e92ba2e765c073e95d5897a65fa868aa44843428b027",
+   "shard": 1,
+   "shard_file": "clips.01.json",
+   "situation": "thrower",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_574": {
+   "anim": "nakg_nagexx0a_f(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 100205,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 130,
+   "graph_move": 2125,
+   "graph_name": "Kg_FLnage00_n",
+   "input": "1+3",
+   "role": "victim",
+   "sha256": "7bd2071234a3758b46614f5ebfebc3fd123a04f9fcc15afab609af3916f4418a",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "front",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_578": {
+   "anim": "kjkg_brain_f(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 107827,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 138,
+   "graph_move": 2129,
+   "graph_name": "Kg_FRnage00_n",
+   "input": "2+4",
+   "role": "victim",
+   "sha256": "6c152608ff1a5aaaac41c22d8374d4b56acc5e2c2900febaae0a060bc8ad4646",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "front",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_588": {
+   "anim": "nagexx2d_n(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 174523,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 226,
+   "graph_move": 2135,
+   "graph_name": "Kg_Lnage_n",
+   "input": "1+3",
+   "role": "victim",
+   "sha256": "4dac8d118f20db1272aa7f6b300df8f88a7ac457e952852d6cc2539931b3ef1e",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "left",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_590": {
+   "anim": "V_kgnc_n(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 118977,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 160,
+   "graph_move": 2137,
+   "graph_name": "Kg_Rnage_n",
+   "input": "2+4",
+   "role": "victim",
+   "sha256": "9a5094a0c5ec3c5cf5e38c3cf07206668006f3c5c437c78fbae07001c7928f6e",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "right",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_592": {
+   "anim": "skkg_kebi_b(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 158121,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 203,
+   "graph_move": 2139,
+   "graph_name": "Kg_BLnage_n",
+   "input": "1+3",
+   "role": "victim",
+   "sha256": "e7a4a80e84c50571054f2f91c8830450cf082e3a00428bb3b45e3b46d6f7082c",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "back",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_594": {
+   "anim": "bk_cob_n(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 183401,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 240,
+   "graph_move": 2141,
+   "graph_name": "Kg_BRnage_n",
+   "input": "2+4",
+   "role": "victim",
+   "sha256": "38e76045afd8c48479a79f7a1132833c07906b2c733e33ec7257ec45e3336b67",
+   "shard": 3,
+   "shard_file": "clips.03.json",
+   "situation": "back",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_716": {
+   "anim": "sukg_skydora_n(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 71035,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 90,
+   "graph_move": 2274,
+   "graph_name": "Kg_AirDragon_n",
+   "input": "2+4",
+   "role": "victim",
+   "sha256": "06b2ab4b08b0ef574f122513c7b18f12ec8be558ffcbab3e7788eb61b2dfa89c",
+   "shard": 4,
+   "shard_file": "clips.04.json",
+   "situation": "air",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  },
+  "rotsm_718": {
+   "anim": "sukg_skyhizaj_n(DVD)",
+   "bank": "kinrotsm.arc (private GRE repo)",
+   "bytes": 120945,
+   "format": "wh-anim/1",
+   "fps": 60,
+   "frames": 155,
+   "graph_move": 2276,
+   "graph_name": "Kg_AirHizaj_n",
+   "input": "1+3",
+   "role": "victim",
+   "sha256": "b4a692275d7ac1ba9a541054e4d1ac06d7c194e0f34656e73b3bcee7e5be7a49",
+   "shard": 4,
+   "shard_file": "clips.04.json",
+   "situation": "air",
+   "t7_source_sha256": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992"
+  }
+ },
+ "regenerated": "2026-12-21 from pairs.json clips (267) - previous index listed only 10 clips; every previous entry is preserved below in legacy_entries",
+ "source_bank": "game/assets/anim/t7/king/graph-clips/",
+ "source_graph": "game/assets/anim/t7/king/graph.json",
+ "total_bytes": 29572335
+}

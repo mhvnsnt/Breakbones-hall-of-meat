@@ -1,0 +1,140 @@
+{
+ "gate": "per-beat metrics; source_joint_error 0 = 60Hz upsample exact at source frames",
+ "held": {
+  "rope_heights_m": {
+   "bottom": 0.4531,
+   "middle": 0.9031,
+   "top": 1.3531
+  },
+  "capsule_r_m": 0.099,
+  "capsule_restitution": 0.3984,
+  "mat_travel_m": 0.08,
+  "mat_friction": 1.75,
+  "post_x_m": 2.118
+ },
+ "estimates": "rope T0/EA/zeta/eta, mat/apron/pad k/zeta, post k: labelled [EST] in arena_physics.py; no 2K tension/stiffness held",
+ "beats": {
+  "middle_rope_climb": {
+   "source_guide": "Five Star Rope Climb",
+   "segment_frames30": [
+    16,
+    88
+   ],
+   "note": "source-exact slice, foot in middle-rope band; corner-side u=0.18 [EST position]",
+   "rope_height_m": 0.9031,
+   "foot_y_range_m": [
+    0.094,
+    1.142
+   ],
+   "rope_deflection_full_weight_m": 0.188,
+   "rope_deflection_shared_m": 0.128,
+   "rebound_if_released_m_s": 1.09,
+   "source_joint_error": 0.0
+  },
+  "middle_rope_draped_recovery": {
+   "source_guide": "Middle Rope Draped Recovery",
+   "frames30": 105,
+   "rope_height_m": 0.9031,
+   "a_pelvis_y": [
+    0.481,
+    0.969
+   ],
+   "rope_deflection_lean_m": 0.18,
+   "source_joint_error": 0.0
+  },
+  "top_rope_turnbuckle_climb": {
+   "source_guide": "Five Star Rope Climb",
+   "frames30": 156,
+   "rope_height_m": 1.3531,
+   "a_pelvis_y_max_m": 2.02,
+   "a_foot_y_max_m": 1.653,
+   "rope_deflection_perch_m": 0.123,
+   "rebound_if_released_m_s": 0.89,
+   "post_deflection_at_peak_force_m": 0.0004,
+   "source_joint_error": 0.0
+  },
+  "iyo_rope_climb": {
+   "source_guide": "IYO SKY Rope Climb 2",
+   "frames30": 66,
+   "a_pelvis_y": [
+    0.59,
+    2.07
+   ],
+   "a_foot_y_max_m": 1.467,
+   "source_joint_error": 0.0
+  },
+  "grab_top_rope_corner": {
+   "source_guide": "Reach - Grab Top Rope (Corner) with Both Hands",
+   "frames30": 61,
+   "rope_height_m": 1.3531,
+   "a_hand_y_max_m": 1.461,
+   "source_joint_error": 0.0
+  },
+  "rope_lean_rebound_springboard": {
+   "source_guide": "Drag Lean on Ropes",
+   "frames30": 254,
+   "defender_pelvis_speed_p90_m_s": 0.69,
+   "lean_effective_mass_kg": 49.5,
+   "lean_v_in_m_s": 0.8,
+   "rope_deflection_peak_m": 0.272,
+   "rope_deflection_static_lean_m": 0.18,
+   "rebound_velocity_m_s": 0.67,
+   "contact_time_s": 0.392,
+   "peak_rope_force_N": 704,
+   "springboard": {
+    "note": "physics-only: no springboard-named guide held in searched names; 80 kg load on middle/top rope u=0.35",
+    "rope_deflection_peak_m": 0.447,
+    "rebound_velocity_m_s": 1.39,
+    "energy_stored_J": 320.4,
+    "contact_time_s": 0.362
+   },
+   "source_joint_error": 0.0
+  },
+  "mat_depression_german": {
+   "source_npz": "m-endorphin-variant-dec18/created_50984.npz",
+   "blend_frame": 151,
+   "landing_frame": 154,
+   "effective_mass_kg": 70,
+   "defender_pelvis_impact_v_m_s": 4.35,
+   "mat_depression_peak_m": 0.091,
+   "mat_travel_held_m": 0.08,
+   "mat_bottomed_out": true,
+   "mat_peak_force_N": 9610,
+   "mat_peak_decel_g": 14.0,
+   "mat_static_depression_m": 0.009,
+   "apron_same_landing_depression_m": 0.047,
+   "apron_peak_decel_g": 28.9,
+   "source_joint_error": 0.0,
+   "note": "created-variant guide as stored; mat k/zeta [EST], travel HELD"
+  },
+  "mat_depression_brainbuster": {
+   "source_npz": "m-endorphin-variant-dec18/created_50870.npz",
+   "blend_frame": 286,
+   "landing_frame": 286,
+   "effective_mass_kg": 30,
+   "defender_pelvis_impact_v_m_s": 6.79,
+   "mat_depression_peak_m": 0.09,
+   "mat_travel_held_m": 0.08,
+   "mat_bottomed_out": true,
+   "mat_peak_force_N": 9308,
+   "mat_peak_decel_g": 31.6,
+   "mat_static_depression_m": 0.004,
+   "apron_same_landing_depression_m": 0.047,
+   "apron_peak_decel_g": 67.8,
+   "source_joint_error": 0.0,
+   "note": "created-variant guide as stored; mat k/zeta [EST], travel HELD"
+  },
+  "turnbuckle_pad_compression": {
+   "source_guide": "Drag Lean in Corner",
+   "frames30": 66,
+   "defender_chest_speed_p90_m_s": 1.6,
+   "effective_mass_kg": 28,
+   "pad_compression_peak_m": 0.041,
+   "pad_thickness_est_m": 0.12,
+   "pad_bottomed_out": false,
+   "pad_peak_force_N": 661,
+   "post_deflection_m": 0.0003,
+   "source_joint_error": 0.0
+  }
+ }
+}

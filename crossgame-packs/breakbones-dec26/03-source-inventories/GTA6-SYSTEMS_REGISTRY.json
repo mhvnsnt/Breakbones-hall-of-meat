@@ -1,0 +1,151 @@
+{
+ "pack": "so-real-gta6-help-pack-dec20",
+ "date": "2026-12-20",
+ "held_truth": "Leonida layout/footprints/road graph/ground grid/catalogues/saves held; GTA meshes/textures/cars/NPCs/animations/RAGE NOT held",
+ "entries": [
+  {
+   "id": "leonida-layout",
+   "system": "Leonida layout: 40,750 building footprints+roof heights, road graph+heights, terrain grid, coastline",
+   "source": "Held Save Garage source ui/map/world.bin.gz (owner material)",
+   "license": "Owner-held; Save Garage source GPL-3.0 (NotHGM/save-garage); game-derived data, do not redistribute as GTA assets",
+   "where": "~/workspace/chimera-save-garage/save-garage-src/ui/map/ ; decode ~/workspace/so-real-leonida/work/decode.py",
+   "how_to_wire": "Decode, crop around hero point, extrude footprints base->roof, merged mesh, metre-UV facade PBR",
+   "status": "held-proven"
+  },
+  {
+   "id": "ground-grid",
+   "system": "Walkable ground/navmesh grid 8m (ground.bin.gz SGGR v2 1552x2237) + road-surface ground controller",
+   "source": "Held Save Garage ui/map/ground.bin.gz",
+   "license": "Owner-held, as above",
+   "where": "so-real-leonida-v3 REPORT.md; so-real-leonida-v4/work/scene.py surface_z()",
+   "how_to_wire": "surface=max(grid bilinear, nearest road segment interp +0.02); clamp soles/wheels every frame",
+   "status": "held-proven"
+  },
+  {
+   "id": "places-catalogue",
+   "system": "Places 5,797 pts/76 cats + vehicle spawn points",
+   "source": "places.json / places-vehicles.json, GTAVIMap data (jeanropke)",
+   "license": "Reuse per terms in file header, subject to game rights; keep attribution",
+   "where": "~/workspace/chimera-save-garage/save-garage-src/ui/map/",
+   "how_to_wire": "Spawn peds/POI/parked cars at real x/y/z; nearest-N within radius",
+   "status": "held-proven"
+  },
+  {
+   "id": "engine-catalogues",
+   "system": "Vehicle/garage/wardrobe/hairstyle/tattoo/body-slider/weapon/gang/encounter catalogues (178 modules)",
+   "source": "Held Save Garage engine catalogues",
+   "license": "Owner-held catalogue data, not meshes",
+   "where": "INVENTORY.md (so-real-leonida)",
+   "how_to_wire": "Prop/wardrobe/spawn selection data only; never claim meshes held",
+   "status": "held"
+  },
+  {
+   "id": "godot-leonida-crop",
+   "system": "Godot Leonida world: 1,891 buildings, 822 road segs, wet dual-scale ground/roads, AO contact, clouds, god rays, fog/glow, bay water",
+   "source": "god-molecule-leonida-upgrade-dec20b (our stack on held layout)",
+   "license": "Our code; textures CC0/original as named",
+   "where": "~/workspace/god-molecule-leonida-upgrade-dec20b/godot/ (main.gd, data/leonida.json, assets/)",
+   "how_to_wire": "Copy project, swap hero crop data, keep gate metrics.py before/after",
+   "status": "held-proven"
+  },
+  {
+   "id": "blender-leonida-v4",
+   "system": "Blender Leonida live street: traffic lanes, signals, ped loops, ground clamp",
+   "source": "so-real-leonida-v4/work/scene.py on held layout",
+   "license": "Our code; Pond held cast",
+   "where": "~/workspace/so-real-leonida-v4/ (REPORT.md, work/scene.py, landing/reports)",
+   "how_to_wire": "Reuse traffic/ped/ground-controller logic; port loops to Godot runtime",
+   "status": "held-proven"
+  },
+  {
+   "id": "polyhaven-cc0",
+   "system": "PBR textures/HDRI: aerial_grass_rock, asphalt_03, brown_mud_03, industrial_sunset_puresky (HDRI tested, rejected as sky)",
+   "source": "Poly Haven official API",
+   "license": "CC0 1.0",
+   "where": "dec20b pulls/pull_manifest.json (sha256) + godot/assets/",
+   "how_to_wire": "Pull via API, hash into manifest, dual-scale anti-tile shader, wet puddle mask rough->0.04",
+   "status": "held-proven"
+  },
+  {
+   "id": "facade-pbr-original",
+   "system": "Facade/storefront/concrete PBR sets (a/b/c diff/emis/nor/rough)",
+   "source": "Original D2 pack material",
+   "license": "Ours",
+   "where": "dec20b godot/assets/",
+   "how_to_wire": "Metre-UV merged quads, storefront band 4m within 300m, tint variation",
+   "status": "held"
+  },
+  {
+   "id": "traffic-system",
+   "system": "Traffic: lanes +-2.6m, 7.5-8.5 m/s, following gap, brake lights, signals 12s cycle, ped braking",
+   "source": "so-real-leonida-v4 (our stack, real road graph)",
+   "license": "Ours",
+   "where": "so-real-leonida-v4/work/scene.py + REPORT.md",
+   "how_to_wire": "Drive any lawful car model on graph segments; junction turning = next",
+   "status": "held-proven"
+  },
+  {
+   "id": "weather-sky-candidate",
+   "system": "TCA Weather System Godot4: volumetric clouds, Rayleigh+Mie sky, precipitation, wetness, water",
+   "source": "github.com/kS222138/TCA_Weather_System",
+   "license": "MIT (verify on clone)",
+   "where": "Registry: god-molecule-ep1/upgrade-dec20/SYSTEMS_PULL_REGISTRY.md",
+   "how_to_wire": "Clone, license-check, test scene vs dec20b grade gate before adopting",
+   "status": "candidate-unverified"
+  },
+  {
+   "id": "terrain-atmosphere-candidate",
+   "system": "Regolith Godot 4.7: DEM cube-sphere terrain, physical atmosphere, rain, clouds, lightning",
+   "source": "github.com/PhialsBasement/regolith",
+   "license": "MPL-2.0 (verify on clone)",
+   "where": "SYSTEMS_PULL_REGISTRY.md",
+   "how_to_wire": "Evaluate for Keys/terrain height; keep Leonida layout exact",
+   "status": "candidate-unverified"
+  },
+  {
+   "id": "heightmap-tools-candidate",
+   "system": "unrealheightmap (real elevation heightmaps); heightmap-level-generator (erosion/rivers/mountains, CC0 textures)",
+   "source": "github.com/manticorp/unrealheightmap; m-w-marker.github.io/heightmap-level-generator",
+   "license": "MIT (verify on clone)",
+   "where": "SYSTEMS_PULL_REGISTRY.md",
+   "how_to_wire": "Mountains far background only, never covering hero; DEM not fake plates",
+   "status": "candidate-unverified"
+  },
+  {
+   "id": "birds-boids-candidate",
+   "system": "Godot Boids / Shmupo GodotBoids 3D multimesh flocking",
+   "source": "godotengine.org asset 3284; Shmupo GodotBoids",
+   "license": "MIT (verify on clone)",
+   "where": "SYSTEMS_PULL_REGISTRY.md",
+   "how_to_wire": "MultiMesh flocks in sky layers, cull by radius",
+   "status": "candidate-unverified"
+  },
+  {
+   "id": "cc0-cars-facades-next",
+   "system": "CC0 car models, facade/storefront photo sets, palm frond cards",
+   "source": "Poly Haven / CC0 libraries (free only)",
+   "license": "CC0 (verify per asset)",
+   "where": "Not yet pulled; dec20b still-short list items 1,3,7",
+   "how_to_wire": "Pull+hash+register, replace boxy cars/crossed-quad palms, keep traffic logic",
+   "status": "next"
+  },
+  {
+   "id": "gta-meshes-textures-rage",
+   "system": "GTA VI meshes, textures, car/NPC models, animation clips, RAGE/Euphoria",
+   "source": "Console game files only",
+   "license": "Rockstar rights; NOT held",
+   "where": "Nowhere in workspace/repo",
+   "how_to_wire": "Do not claim/fake/commit. Own-copy community route unverified until terms+proof registered",
+   "status": "not-held"
+  },
+  {
+   "id": "mod-community-route",
+   "system": "Modding-community decoded/extracted GTA material for own-copy use",
+   "source": "Community sources, none verified/held Dec 20",
+   "license": "Terms vary; own-copy basis required; no repo redistribution",
+   "where": "No verified instance in workspace",
+   "how_to_wire": "Register source/terms/hash/own-copy basis BEFORE use; label unverified until proven",
+   "status": "unverified"
+  }
+ ]
+}
