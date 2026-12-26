@@ -53,6 +53,9 @@ export interface GameHUDProps {
   onGesture?: (name: string) => void;
   /** Hammer BUILD button in the top-center row when provided. */
   onBuild?: () => void;
+  // Wave 2 (Muse Fringe): live mode/trick/balance/charge + vehicle pills
+  wave2Hud?: any;
+  onSelectVehicle?: (v: VehicleType) => void;
 }
 
 const POSES: { id: RagdollPose; name: string }[] = [
@@ -169,6 +172,18 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
         A: { icon: '⤴', run: p.onJump },                // bunny hop
         B: { icon: '✸', run: p.onBail },
         X: { icon: '🙌', run: p.onTaunt },               // grabs are air-only
+        Y: { icon: '🙌', run: p.onTaunt },
+      };
+      case 'pogo': return {
+        A: { icon: '⤴', run: p.onJump },                // charge bounce (hold)
+        B: { icon: '✸', run: p.onBail },
+        X: { icon: '🙌', run: p.onTaunt },
+        Y: { icon: '🙌', run: p.onTaunt },
+      };
+      case 'unicycle': return {
+        A: { icon: '⤴', run: p.onJump },                // hop
+        B: { icon: '✸', run: p.onBail },
+        X: { icon: '🙌', run: p.onTaunt },
         Y: { icon: '🙌', run: p.onTaunt },
       };
       case 'foot': return {
@@ -299,6 +314,46 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
           {Math.round(p.speed * 3.6)} km/h
         </div>
       </div>
+
+      {/* Wave 2 strip: mode, trick/combo, balance + charge meters */}
+      {p.wave2Hud && (
+        <div className="absolute top-16 left-3 pointer-events-none">
+          <div className="text-[10px] font-black tracking-[0.2em] text-cyan-300 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+            {p.wave2Hud.label} · CAM {String(p.wave2Hud.cameraMode).toUpperCase()}
+          </div>
+          {p.wave2Hud.trick && (
+            <div className="text-lg font-black italic text-white drop-shadow-[0_2px_0_rgba(225,29,72,0.9)] uppercase leading-none">
+              {p.wave2Hud.trick}
+              {p.wave2Hud.comboPoints > 0 && <span className="text-amber-300 text-sm"> +{p.wave2Hud.comboPoints}</span>}
+            </div>
+          )}
+          <div className="mt-1 w-28 h-1.5 rounded bg-white/20 overflow-hidden">
+            <div className="h-full bg-emerald-400 transition-all"
+              style={{ width: `${Math.round((p.wave2Hud.compression ?? 0) * 100)}%` }} />
+          </div>
+          <div className="mt-1 relative w-28 h-1.5 rounded bg-white/20">
+            <div className="absolute top-[-2px] w-2 h-2.5 rounded bg-rose-400"
+              style={{ left: `${Math.round(50 + Math.max(-1, Math.min(1, p.wave2Hud.balance ?? 0)) * 46)}%` }} />
+            <div className="absolute left-1/2 top-0 w-px h-full bg-white/60" />
+          </div>
+        </div>
+      )}
+      {/* Wave 2 vehicle pills: switch ride without leaving the game */}
+      {p.onSelectVehicle && (
+        <div className="absolute left-3 top-[42%] flex flex-col gap-1.5 pointer-events-auto">
+          {([
+            ['skateboard', '🛹'], ['foot', '🏃'], ['bmx', '🚲'],
+            ['pogo', '🌀'], ['unicycle', '🎪'], ['cart', '🚗'],
+          ] as [VehicleType, string][]).map(([v, icon]) => (
+            <button key={v} aria-label={v}
+              onPointerDown={press(() => p.onSelectVehicle?.(v))}
+              className={`w-10 h-10 rounded-full border-2 text-base flex items-center justify-center backdrop-blur-sm active:scale-90 touch-none
+                ${p.vehicle === v ? 'bg-rose-600/90 border-rose-200' : 'bg-black/45 border-white/25'}`}>
+              {icon}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Trick / pose flash — center, brief, like a real game popup */}
       {flash && (

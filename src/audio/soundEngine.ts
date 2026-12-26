@@ -3,6 +3,8 @@
  * Synthesizes bone crunches, flesh impacts, wind whooshes, board wheels, glass shatters, and energetic basslines.
  */
 
+import { soundRoute, soundEventAllowed } from '../chimera-wave2/breakbones-wave2.mjs';
+
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -12,6 +14,11 @@ class SoundEngine {
   private windGain: GainNode | null = null;
   private rollNode: AudioBufferSourceNode | null = null;
   private rollGain: GainNode | null = null;
+  // Wave 2 per-vehicle routing (Muse Fringe): motor synth exists ONLY for
+  // car/cart; skateboard gets wheel/pavement + pop, never a motor.
+  private motorOsc: OscillatorNode | null = null;
+  private motorGain: GainNode | null = null;
+  private lastRouteVehicle: string = '';
   private isMuted: boolean = false;
   private isMusicPlaying: boolean = false;
   private musicInterval: number | null = null;
@@ -98,26 +105,85 @@ class SoundEngine {
     this.rollGain.connect(this.sfxGain);
     rollSource.start(0);
     this.rollNode = rollSource;
+
+    // Car motor synth (saw + lowpass). Gain stays 0 unless the Wave 2
+    // route for the current vehicle allows motor (car/cart only).
+    const motorOsc = this.ctx.createOscillator();
+    motorOsc.type = 'sawtooth';
+    motorOsc.frequency.value = 55;
+    const motorFilter = this.ctx.createBiquadFilter();
+    motorFilter.type = 'lowpass'; motorFilter.frequency.value = 420;
+    this.motorGain = this.ctx.createGain();
+    this.motorGain.gain.value = 0;
+    motorOsc.connect(motorFilter); motorFilter.connect(this.motorGain);
+    this.motorGain.connect(this.sfxGain);
+    motorOsc.start(0);
+    this.motorOsc = motorOsc;
+  }
+
+  /** Wave 2: apply the per-vehicle sound route to continuous channels. */
+  public applySoundRoute(vehicle: string, speed: number, grounded: boolean, bailed: boolean) {
+    if (!this.ctx || this.isMuted) return;
+    const route = soundRoute(vehicle, { speed, grounded, bailed });
+    const now = this.ctx.currentTime;
+    this.lastRouteVehicle = vehicle;
+    if (this.windGain) this.windGain.gain.setTargetAtTime(route.wind * 0.55, now, 0.08);
+    if (this.rollGain) {
+      // Pavement/tire/chain/footstep/unicycle all ride the filtered-noise
+      // loop at route level; the route decides which vehicle may use it.
+      const roll = Math.max(route.wheelPavement, route.tire, route.chain * 0.7,
+        route.footstep * 0.5, route.unicycleWheel);
+      this.rollGain.gain.setTargetAtTime(roll * 0.32, now, 0.05);
+    }
+    if (this.motorGain && this.motorOsc) {
+      this.motorGain.gain.setTargetAtTime(route.motor * 0.16, now, 0.06);
+      this.motorOsc.frequency.setTargetAtTime(50 + speed * 6.5, now, 0.08);
+    }
+    return route;
+  }
+
+  /** Wave 2 one-shots, gated by the route law (pop=skate, boing=pogo...). */
+  public playWave2Event(event: string, vehicle: string) {
+    if (!soundEventAllowed(vehicle, event)) return false;
+    this.resume();
+    if (!this.ctx || !this.sfxGain || this.isMuted) return false;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    if (event === 'pop') { // skateboard deck pop: short wood snap
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.07);
+      gain.gain.setValueAtTime(0.65, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    } else if (event === 'springBoing') { // pogo spring
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+      gain.gain.setValueAtTime(0.45, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    } else if (event === 'chainClick' || event === 'pushTick') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(event === 'chainClick' ? 1900 : 700, now);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    } else if (event === 'motorRev') { // car only, route-gated above
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(60, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.35);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+    } else {
+      return false;
+    }
+    osc.connect(gain); gain.connect(this.sfxGain);
+    osc.start(now); osc.stop(now + 0.45);
+    return true;
   }
 
   public setSpeedSounds(speed: number, inAir: boolean, vehicle: string) {
-    if (!this.ctx || this.isMuted) return;
-    const now = this.ctx.currentTime;
-
-    // Wind volume proportional to speed and height
-    if (this.windGain) {
-      const windTarget = inAir ? Math.min(0.65, (speed / 30) * 0.6) : Math.min(0.25, (speed / 40) * 0.25);
-      this.windGain.gain.setTargetAtTime(windTarget, now, 0.08);
-    }
-
-    // Skateboard/BMX rolling rumble on ground
-    if (this.rollGain) {
-      const isRollingVehicle = vehicle === 'skateboard' || vehicle === 'cart' || vehicle === 'bmx';
-      const rollTarget = (!inAir && isRollingVehicle && speed > 1) 
-        ? Math.min(0.35, (speed / 25) * 0.3) 
-        : 0;
-      this.rollGain.gain.setTargetAtTime(rollTarget, now, 0.05);
-    }
+    // Wave 2: continuous sound is decided by the per-vehicle route law.
+    this.applySoundRoute(vehicle, speed, !inAir, false);
   }
 
   /**
@@ -271,6 +337,9 @@ class SoundEngine {
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
+    if (vehicle === 'pogo') { this.playWave2Event('springBoing', vehicle); return; }
+    if (vehicle === 'unicycle' || vehicle === 'bmx') { this.playWave2Event('chainClick', vehicle); }
+    if (vehicle === 'cart' || vehicle === 'car') { this.playWave2Event('motorRev', vehicle); return; }
     if (vehicle === 'skateboard') {
       // Crisp deck snap
       osc.type = 'triangle';

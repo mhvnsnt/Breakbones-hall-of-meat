@@ -9,6 +9,7 @@ import { soundEngine } from '../audio/soundEngine';
 import { BuilderWorld } from '../game/builderWorld';
 import { SpotLayout, PieceType, PIECE_SIZE } from '../game/spotData';
 import { MeatScoring, MeatSnapshot } from '../game/meatScoring';
+import { createWave2Session, stepWave2Session } from '../chimera-wave2/breakbones-wave2.mjs';
 
 interface GameCanvasProps {
   vehicle: VehicleType;
@@ -51,6 +52,9 @@ interface GameCanvasProps {
   onMeat: (snap: MeatSnapshot) => void;
   gestureSignal: { name: string; n: number };
   pushOffSignal: { n: number };
+  // Wave 2 wiring (Muse Fringe)
+  onWave2Hud?: (hud: any) => void;
+  onVehicleChange?: (v: VehicleType) => void;
 }
 
 export const GameCanvas: React.FC<GameCanvasProps> = ({
@@ -83,6 +87,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   onMeat,
   gestureSignal,
   pushOffSignal,
+  onWave2Hud,
+  onVehicleChange,
 }) => {
   // Live prop refs: the animation loop is created once, so it must read the
   // CURRENT props through refs — reading the props directly in the loop kept
@@ -111,6 +117,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const onMeatRef = useRef(onMeat); onMeatRef.current = onMeat;
   const gestureRef = useRef(gestureSignal); gestureRef.current = gestureSignal;
   const pushOffRef = useRef(pushOffSignal); pushOffRef.current = pushOffSignal;
+  const onWave2HudRef = useRef(onWave2Hud); onWave2HudRef.current = onWave2Hud;
+  const onVehicleChangeRef = useRef(onVehicleChange); onVehicleChangeRef.current = onVehicleChange;
+  const trickQueueRef = useRef<string>('');
 
   const containerRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<StuntWorld | null>(null);
@@ -192,6 +201,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     }
     let builtLayout: SpotLayout = layoutRef.current;
     const scoring = new MeatScoring();
+    const wave2 = createWave2Session(); // Wave 2 loop/HUD/camera wiring
     let prevObjectsBroken = 0;
     const ringsHit = new Set<string>();
     let wasBailed = false;
@@ -313,6 +323,16 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       if (e.code === 'KeyG') { if (ragdoll.isBailed) ragdoll.startDiveRoll(); else ragdoll.startGainer(); }
       if (e.code === 'KeyH') ledgeKeyRef.current = true;
       if (e.code === 'KeyT' && characterRef.current) characterRef.current.startTaunt();
+      // Wave 2: J/K/L skate tricks, O skateboard, P pogo, U unicycle,
+      // Y parkour foot, N camera mode (Wave 1 camera cycle).
+      if (e.code === 'KeyJ') trickQueueRef.current = 'kickflip';
+      if (e.code === 'KeyK') trickQueueRef.current = 'heelflip';
+      if (e.code === 'KeyL') trickQueueRef.current = 'shoveit';
+      if (e.code === 'KeyO') onVehicleChangeRef.current?.('skateboard');
+      if (e.code === 'KeyP') onVehicleChangeRef.current?.('pogo');
+      if (e.code === 'KeyU') onVehicleChangeRef.current?.('unicycle');
+      if (e.code === 'KeyY') onVehicleChangeRef.current?.('foot');
+      if (e.code === 'KeyN') trickQueueRef.current = '__camera__';
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
@@ -530,9 +550,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       ragdoll.holdSettle = ragdoll.isBailed && !scoring.snapshot().closed;
 
       // Update Ragdoll Physics (frozen while building — world edits live)
+      const queuedTrick = trickQueueRef.current;
+      trickQueueRef.current = '';
       if (!buildModeRef.current) ragdoll.update(
         dt,
-        { x: inputX, y: inputY, jump, sprint, yaw: inputYaw },
+        { x: inputX, y: inputY, jump, sprint, yaw: inputYaw,
+          trick: queuedTrick && queuedTrick !== '__camera__' ? queuedTrick : undefined },
         (x, z) => world.getTerrainHeight(x, z),
         allColliders
       );
@@ -599,6 +622,30 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // Sound Engine continuous ambient cues
       const currentSpeed = ragdoll.characterVel.length();
       soundEngine.setSpeedSounds(currentSpeed, !ragdoll.isGrounded, ragdoll.vehicle);
+      // Wave 2 session: Wave 1 camera (bail-cam/speed FOV) + sound route
+      // law + HUD snapshot, fed from the live ragdoll every frame.
+      wave2.skate = ragdoll.wave2Skate;
+      const w2 = stepWave2Session(wave2, Math.max(dt, 0.0001), {
+        vehicle: ragdoll.vehicle,
+        pos: ragdoll.characterPos, vel: ragdoll.characterVel,
+        heading: ragdoll.characterHeading,
+        grounded: ragdoll.isGrounded, bailed: ragdoll.isBailed,
+        speed: currentSpeed, trick: ragdoll.wave2Trick,
+        balance: ragdoll.vehicle === 'unicycle' ? ragdoll.unicycle.balance
+          : ragdoll.vehicle === 'pogo' ? ragdoll.pogo.lean : 0,
+        compression: ragdoll.vehicle === 'pogo' ? ragdoll.pogo.compression
+          : ragdoll.wave2Skate.charge,
+      }, { cycleCamera: queuedTrick === '__camera__' });
+      soundEngine.applySoundRoute(ragdoll.vehicle, currentSpeed, ragdoll.isGrounded, ragdoll.isBailed);
+      onWave2HudRef.current?.(w2.hud);
+      if (Math.abs(camera.fov - w2.camera.fov) > 0.05) {
+        camera.fov += (w2.camera.fov - camera.fov) * 0.12;
+        camera.updateProjectionMatrix();
+      }
+      // Bail-cam: Wave 1 orbit widens the boom while bailed.
+      if (ragdoll.isBailed && !buildModeRef.current) {
+        cameraAngleRef.current.theta += dt * 0.35;
+      }
 
       // Check for new bone fractures
       const brokenCount = ragdoll.getBrokenCount();

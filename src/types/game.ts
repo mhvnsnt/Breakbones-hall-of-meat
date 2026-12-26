@@ -1,7 +1,7 @@
-export type VehicleType = 'foot' | 'skateboard' | 'bmx' | 'cart';
+export type VehicleType = 'foot' | 'skateboard' | 'bmx' | 'cart' | 'pogo' | 'unicycle'; // Wave 2: pogo + unicycle modes (Muse Fringe)
 
 /** The four playable modes. Bikes unlocked 2026-12-12 (boss order: build now, own physics). */
-export type GameMode = 'skateboard' | 'foot' | 'vehicle' | 'bikes';
+export type GameMode = 'skateboard' | 'foot' | 'vehicle' | 'bikes' | 'pogo' | 'unicycle';
 
 /** Bike air grabs — one hand off / hand to seat / hand to tire. */
 export type BikeGrabType = 'none' | 'one_hand' | 'seat_grab' | 'tire_grab';

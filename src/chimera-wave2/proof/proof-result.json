@@ -1,0 +1,95 @@
+{
+  "skate": {
+    "pushSpeed": 6.58,
+    "popVy": 10,
+    "trick": "Kickflip",
+    "banked": 675
+  },
+  "pogo": {
+    "bounces": 11,
+    "apex": 1.39,
+    "travelled": 65.1
+  },
+  "unicycle": {
+    "bailed": false,
+    "speed": 9.5,
+    "travelled": 65.1
+  },
+  "flail": {
+    "gravityAtTerminal": -10.14,
+    "drag": 0.49,
+    "intensity": 1.04,
+    "hitKickX": 89.1
+  },
+  "parkour": {
+    "hardFall": "bail",
+    "rollSave": "roll",
+    "noRoll": "bail"
+  },
+  "sound": {
+    "skateboard": {
+      "allowed": [
+        "wheelPavement",
+        "pop",
+        "wind"
+      ],
+      "motor": 0
+    },
+    "bmx": {
+      "allowed": [
+        "tire",
+        "chain",
+        "wind"
+      ],
+      "motor": 0
+    },
+    "foot": {
+      "allowed": [
+        "footstep",
+        "wind"
+      ],
+      "motor": 0
+    },
+    "pogo": {
+      "allowed": [
+        "spring",
+        "wind"
+      ],
+      "motor": 0
+    },
+    "unicycle": {
+      "allowed": [
+        "unicycleWheel",
+        "wind"
+      ],
+      "motor": 0
+    },
+    "cart": {
+      "allowed": [
+        "motor",
+        "tire",
+        "wind"
+      ],
+      "motor": 0.61
+    }
+  },
+  "session": {
+    "hud": {
+      "vehicle": "skateboard",
+      "label": "SKATEBOARD",
+      "cameraMode": "follow",
+      "fov": 67,
+      "trick": "",
+      "combo": [],
+      "comboPoints": 0,
+      "banked": 0,
+      "ollieCharge": 0,
+      "balance": 0,
+      "compression": 0,
+      "sound": "wheelPavement+pop+wind",
+      "motorAllowed": false
+    },
+    "cameraFov": 66.8,
+    "cameraMode": "follow"
+  }
+}

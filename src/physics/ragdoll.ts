@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { BoneState, RagdollPose, ImpactEvent, VehicleType, FlipType, VaultType, BikeGrabType } from '../types/game';
 import { BikeController, buildBikeMesh, BikeMesh } from '../game/bike';
 import { soundEngine } from '../audio/soundEngine';
+import { createSkate, stepSkate, createFlail, stepFlail, registerHit,
+  createPogo, stepPogo, createUnicycle, stepUnicycle,
+  evaluateParkourLanding, parkourWallKick } from '../chimera-wave2/breakbones-wave2.mjs';
 
 export interface RagdollNode {
   name: string;
@@ -101,7 +104,7 @@ export class RagdollPhysics {
   public currentGesture: string = 'none';   // shaka/horns/wave/point/fist_pump hand targets over the pose
   private pushOffCooldown: number = 0;
   public poseHeldTime: number = 0;         // holding a pose through a break feeds the multiplier
-  public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'bike_bail' | 'auto' = 'auto';
+  public lastBailType: 'board_bail' | 'foot_launch' | 'car_bail' | 'windshield' | 'bike_bail' | 'pogo_bail' | 'unicycle_bail' | 'parkour_bail' | 'auto' = 'auto';
   // BIKES mode (own two-wheel physics, src/game/bike.ts)
   public bike: BikeController = new BikeController();
   private bikeMesh: BikeMesh | null = null;
@@ -122,6 +125,16 @@ export class RagdollPhysics {
   private vaultCycle: number = 0;
   // Waxline (MIT) skate push-stroke state
   private strokeTimer: number = 0;
+  // Wave 2 (Muse Fringe): skate controls, flail/hit-reaction, pogo, unicycle
+  public wave2Skate: any = createSkate();
+  public wave2Flail: any = createFlail();
+  public pogo: any = createPogo();
+  public unicycle: any = createUnicycle();
+  public wave2Trick: string = '';
+  private pogoMesh: THREE.Group | null = null;
+  private unicycleMesh: THREE.Group | null = null;
+  private prevJumpHeld: boolean = false;
+  private wasAirborneSkate: boolean = false;
   private impactCooldown = new Map<number, number>(); // node idx -> time
   private simTime: number = 0;
   private lastColliders: Collider[] = [];
@@ -307,6 +320,59 @@ export class RagdollPhysics {
     this.bikeMesh = buildBikeMesh();
     this.bikeMesh.group.visible = false;
     this.vehicleMeshGroup.add(this.bikeMesh.group);
+
+    // Wave 2 pogo stick: shaft, spring coil, foot pegs, handlebar, tip.
+    const pogo = new THREE.Group(); pogo.name = 'pogo';
+    const steel = new THREE.MeshStandardMaterial({ color: 0xb8c0cc, roughness: 0.35, metalness: 0.7 });
+    const accent = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.5 });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 10), steel);
+    shaft.position.y = 0.55; pogo.add(shaft);
+    const coilPts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 60; i++) {
+      const a = (i / 60) * Math.PI * 10;
+      coilPts.push(new THREE.Vector3(Math.cos(a) * 0.07, 0.08 + (i / 60) * 0.34, Math.sin(a) * 0.07));
+    }
+    const coil = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 90, 0.014, 6), accent);
+    coil.name = 'pogoSpring'; pogo.add(coil);
+    const peg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.035, 0.12), accent);
+    peg.position.y = 0.46; pogo.add(peg);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.52, 8), steel);
+    bar.rotation.z = Math.PI / 2; bar.position.y = 1.08; pogo.add(bar);
+    const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.09, 10),
+      new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 }));
+    tip.position.y = 0.045; pogo.add(tip);
+    pogo.visible = false; this.pogoMesh = pogo; this.vehicleMeshGroup.add(pogo);
+
+    // Wave 2 unicycle: tire, rim, spokes, fork, seat, cranks/pedals.
+    const uni = new THREE.Group(); uni.name = 'unicycle';
+    const wheel = new THREE.Group(); wheel.name = 'uniWheel'; wheel.position.y = 0.34;
+    const tire = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.045, 10, 28),
+      new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 }));
+    wheel.add(tire);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.30, 0.015, 8, 28), steel);
+    wheel.add(rim);
+    for (let i = 0; i < 8; i++) {
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.60, 5), steel);
+      spoke.rotation.z = (i / 8) * Math.PI; wheel.add(spoke);
+    }
+    uni.add(wheel);
+    for (const sx of [-0.07, 0.07]) {
+      const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.62, 8), accent);
+      fork.position.set(sx, 0.62, 0); uni.add(fork);
+    }
+    const seatPost = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 8), steel);
+    seatPost.position.y = 1.02; uni.add(seatPost);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.30), accent);
+    seat.position.y = 1.19; uni.add(seat);
+    const crank = new THREE.Group(); crank.name = 'uniCrank'; crank.position.y = 0.34;
+    for (const sx of [-0.13, 0.13]) {
+      const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.10),
+        new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.8 }));
+      pedal.position.set(sx, sx < 0 ? 0.17 : -0.17, 0); crank.add(pedal);
+    }
+    uni.add(crank);
+    uni.visible = false; this.unicycleMesh = uni; this.vehicleMeshGroup.add(uni);
   }
 
   public setVehicle(type: VehicleType) {
@@ -314,6 +380,17 @@ export class RagdollPhysics {
     this.vehicle = type;
     this.vehicleMeshGroup.visible = type !== 'foot';
     if (this.bikeMesh) this.bikeMesh.group.visible = type === 'bmx';
+    if (this.pogoMesh) this.pogoMesh.visible = type === 'pogo';
+    if (this.unicycleMesh) this.unicycleMesh.visible = type === 'unicycle';
+    if ((type === 'pogo' || type === 'unicycle') && switched) {
+      const st = type === 'pogo' ? this.pogo : this.unicycle;
+      st.pos = { x: this.characterPos.x, y: this.characterPos.y, z: this.characterPos.z };
+      st.vel = { x: this.characterVel.x, y: 0, z: this.characterVel.z };
+      st.heading = this.characterHeading;
+      if (type === 'unicycle') { st.speed = Math.hypot(this.characterVel.x, this.characterVel.z); st.balance = 0.12; st.balanceVel = 0; }
+      if (type === 'pogo') { st.grounded = this.isGrounded; st.bounces = 0; st.lean = 0; }
+      soundEngine.playWave2Event(type === 'pogo' ? 'springBoing' : 'chainClick', type);
+    }
     if (type === 'bmx' && switched) {
       this.bike.reset();
       this.bike.speed = Math.hypot(this.characterVel.x, this.characterVel.z);
@@ -322,7 +399,7 @@ export class RagdollPhysics {
     // Modify vehicle visual appearance if cart (bike has its own model)
     const deck = this.vehicleMeshGroup.getObjectByName('deck') as THREE.Mesh;
     if (deck) {
-      deck.visible = type !== 'bmx';
+      deck.visible = type === 'skateboard' || type === 'cart';
       if (type === 'cart') {
         deck.scale.set(2.0, 3.0, 1.8);
       } else {
@@ -347,7 +424,7 @@ export class RagdollPhysics {
     this.rotationsCount = 0;
     this.prevTorsoAngle = 0;
 
-    this.lastBailType = this.vehicle === 'cart' ? 'car_bail' : this.vehicle === 'bmx' ? 'bike_bail' : this.vehicle === 'skateboard' ? 'board_bail' : 'foot_launch';
+    this.lastBailType = this.vehicle === 'cart' ? 'car_bail' : this.vehicle === 'bmx' ? 'bike_bail' : this.vehicle === 'skateboard' ? 'board_bail' : this.vehicle === 'pogo' ? 'pogo_bail' : this.vehicle === 'unicycle' ? 'unicycle_bail' : 'foot_launch';
     if (this.vehicle === 'bmx') {
       // Rider ejects, bike keeps its momentum and tumbles on its own.
       this.bikeTumbleVel.copy(this.characterVel).multiplyScalar(0.85);
@@ -408,6 +485,12 @@ export class RagdollPhysics {
     this.currentGesture = 'none';
     this.pushOffCooldown = 0;
     this.bike.reset();
+    this.wave2Skate = createSkate();
+    this.wave2Flail = createFlail();
+    this.wave2Trick = '';
+    this.pogo = createPogo(); this.unicycle = createUnicycle();
+    this.pogo.pos = { x: position.x, y: position.y, z: position.z }; this.pogo.heading = heading;
+    this.unicycle.pos = { x: position.x, y: position.y, z: position.z }; this.unicycle.heading = heading;
     this.characterPos.copy(position);
     // Snap spawn onto the surface actually under it (crane plank, stair
     // platform, plaza apron) instead of dropping through it on frame one.
@@ -468,6 +551,26 @@ export class RagdollPhysics {
       if (name === 'L Knee') o.set(-0.10, 0.52, -0.22);
       if (name === 'R Knee') o.set(0.10, 0.52, 0.22);
       if (name === 'Pelvis') o.y = 0.90;
+    } else if (this.vehicle === 'pogo') {
+      if (name === 'L Foot') o.set(-0.16, 0.50, 0);
+      if (name === 'R Foot') o.set(0.16, 0.50, 0);
+      if (name === 'L Knee') o.set(-0.18, 0.78, -0.08);
+      if (name === 'R Knee') o.set(0.18, 0.78, -0.08);
+      if (name === 'Pelvis') o.y = 1.08;
+      if (name === 'Chest') o.y = 1.46;
+      if (name === 'Head') o.y = 1.82;
+      if (name === 'L Hand') o.set(-0.24, 1.10, 0);
+      if (name === 'R Hand') o.set(0.24, 1.10, 0);
+    } else if (this.vehicle === 'unicycle') {
+      if (name === 'Pelvis') o.y = 1.24;
+      if (name === 'Chest') o.y = 1.62;
+      if (name === 'Head') o.y = 1.98;
+      if (name === 'L Foot') o.set(-0.15, 0.52, 0.10);
+      if (name === 'R Foot') o.set(0.15, 0.18, -0.10);
+      if (name === 'L Knee') o.set(-0.20, 0.92, -0.14);
+      if (name === 'R Knee') o.set(0.20, 0.78, -0.10);
+      if (name === 'L Hand') o.set(-0.55, 1.45, 0);
+      if (name === 'R Hand') o.set(0.55, 1.45, 0);
     } else if (this.vehicle === 'cart') {
       // Seated in the cart: pelvis low, knees up, feet forward inside
       if (name === 'Pelvis') o.set(0, 0.55, 0.15);
@@ -651,7 +754,7 @@ export class RagdollPhysics {
    */
   public update(
     dt: number,
-    input: { x: number; y: number; jump: boolean; sprint: boolean; yaw?: number },
+    input: { x: number; y: number; jump: boolean; sprint: boolean; yaw?: number; trick?: string },
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{
       type: 'box' | 'cylinder' | 'ramp' | 'destructible';
@@ -680,7 +783,7 @@ export class RagdollPhysics {
 
   private updateStandingState(
     dt: number,
-    input: { x: number; y: number; jump: boolean; sprint: boolean },
+    input: { x: number; y: number; jump: boolean; sprint: boolean; trick?: string },
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
   ) {
@@ -721,6 +824,11 @@ export class RagdollPhysics {
       this.updateBikeState(dt, input, terrainHeightFn, obstacleColliders);
       return;
     }
+    // Wave 2 modes: pogo spring bounce / unicycle balance (own physics).
+    if (this.vehicle === 'pogo' || this.vehicle === 'unicycle') {
+      this.updateWave2VehicleState(dt, input, terrainHeightFn, obstacleColliders);
+      return;
+    }
 
     const speedMult = this.vehicle === 'cart' ? 2.5 : this.vehicle === 'skateboard' ? 1.8 : 1.0;
     const baseSpeed = (input.sprint ? 14 : 8) * speedMult;
@@ -746,14 +854,32 @@ export class RagdollPhysics {
       // each stroke adds dv = 1.75 * (1 - v/7.5)^0.6, at most one plant
       // every ~0.45 s; push top speed 7.5 m/s, pump/sprint top 8.5 m/s.
       const v = Math.hypot(this.characterVel.x, this.characterVel.z);
-      this.strokeTimer -= dt;
-      if (input.y > 0.05 && this.strokeTimer <= 0 && v < 7.5) {
-        const dv = 1.75 * Math.pow(Math.max(0, 1 - v / 7.5), 0.6) * input.y;
-        this.characterVel.x += forward.x * dv;
-        this.characterVel.z += forward.z * dv;
-        this.strokeTimer = 0.45;
-        soundEngine.playJump('foot'); // soft push tick
+      // Wave 2 Skate-style controls: push strokes, hold-to-charge ollie,
+      // kick tricks (J/K/L), combo banked on landing. Events drive physics.
+      const landedNow = this.wasAirborneSkate && this.isGrounded;
+      this.wasAirborneSkate = !this.isGrounded;
+      const skateEvents: any[] = stepSkate(this.wave2Skate, dt, {
+        push: input.y > 0.05, chargeHeld: input.jump, grounded: this.isGrounded,
+        speed: v, kick: input.trick, landed: landedNow,
+      });
+      for (const ev of skateEvents) {
+        if (ev.type === 'push' && v < 8.5) {
+          this.characterVel.x += forward.x * ev.dv * Math.max(0.2, input.y);
+          this.characterVel.z += forward.z * ev.dv * Math.max(0.2, input.y);
+          soundEngine.playWave2Event('pushTick', 'skateboard');
+        } else if (ev.type === 'pop') {
+          this.characterVel.y = ev.vy;
+          this.isGrounded = false;
+          soundEngine.playWave2Event('pop', 'skateboard'); // deck pop, never motor
+        } else if (ev.type === 'trick') {
+          this.wave2Trick = ev.name;
+          this.bailScore += ev.points;
+        } else if (ev.type === 'land') {
+          this.bailScore += ev.banked;
+          soundEngine.playImpactThud(0.3);
+        }
       }
+      if (this.wave2Skate.trick) this.wave2Trick = this.wave2Skate.trick;
       if (input.sprint) {
         const target = 8.5;
         if (v < target && input.y > 0.05) {
@@ -778,6 +904,32 @@ export class RagdollPhysics {
       this.characterVel.x += (targetVelX - this.characterVel.x) * accel * dt;
       this.characterVel.z += (targetVelZ - this.characterVel.z) * accel * dt;
     }
+
+    // Wave 2 air tricks on the board (kickflip/heelflip/shove-it mid-air)
+    if (this.vehicle === 'skateboard' && !this.isGrounded && input.trick) {
+      const evs: any[] = stepSkate(this.wave2Skate, dt, { grounded: false, kick: input.trick });
+      for (const ev of evs) if (ev.type === 'trick') { this.wave2Trick = ev.name; this.bailScore += ev.points; }
+    }
+    // Wave 2 parkour wall-kick: airborne jump near a wall kicks off it.
+    if (this.vehicle === 'foot' && !this.isGrounded && input.jump && !this.prevJumpHeld
+        && this.currentAirTime > 0.15) {
+      const ahead = this.characterPos.clone().addScaledVector(forward, 1.0);
+      let wallDist = Infinity;
+      for (const obs of obstacleColliders) {
+        const top = obs.center.y + obs.size.y / 2;
+        if (top - this.characterPos.y <= 0.62) continue;
+        if (Math.abs(ahead.x - obs.center.x) < obs.size.x / 2 + 0.35
+            && Math.abs(ahead.z - obs.center.z) < obs.size.z / 2 + 0.35) wallDist = 0.8;
+      }
+      const kick: any = (parkourWallKick as any)({ airborne: true, jumpPressed: true, wallDist, heading: this.characterHeading });
+      if (kick) {
+        this.characterVel.x = kick.impulse.x; this.characterVel.z = kick.impulse.z;
+        this.characterVel.y = kick.impulse.y;
+        this.wave2Trick = kick.name; this.bailScore += kick.points;
+        soundEngine.playWave2Event('pushTick', 'foot');
+      }
+    }
+    this.prevJumpHeld = input.jump;
 
     // Gravity
     this.characterVel.y -= 25 * dt;
@@ -808,8 +960,8 @@ export class RagdollPhysics {
 
     // Jump / Ollie — skateboard pop uses the Waxline ollie apex (~0.85 m at
     // grade 5): v = sqrt(2 * g * h) with this game's g = 25 -> ~6.5.
-    if (input.jump && this.isGrounded) {
-      const jumpPower = this.vehicle === 'bmx' ? 14 : this.vehicle === 'skateboard' ? 6.8 : 9.5;
+    if (input.jump && this.isGrounded && this.vehicle !== 'skateboard') {
+      const jumpPower = (this.vehicle as string) === 'bmx' ? 14 : 9.5; // skateboard pop handled by Wave 2 controls
       this.characterVel.y = jumpPower;
       this.isGrounded = false;
       soundEngine.playJump(this.vehicle);
@@ -843,6 +995,24 @@ export class RagdollPhysics {
     if (this.characterPos.y <= floorY) {
       const fallSpeed = -this.characterVel.y;
       this.characterPos.y = floorY;
+      // Wave 2 parkour bail law on foot: roll save window or eat it.
+      if (this.vehicle === 'foot' && fallSpeed > 8.5) {
+        const verdict = evaluateParkourLanding({
+          fallSpeed, speed: Math.hypot(this.characterVel.x, this.characterVel.z),
+          roll: input.sprint, sprint: input.sprint,
+        });
+        if (verdict.action === 'bail') {
+          this.triggerBail(new THREE.Vector3(0, 2.5, 0));
+          this.lastBailType = 'parkour_bail';
+          return;
+        }
+        if (verdict.action === 'roll') {
+          this.wave2Trick = 'Breakfall Roll';
+          this.characterVel.x += forward.x * 3.5;
+          this.characterVel.z += forward.z * 3.5;
+          soundEngine.playImpactThud(0.45);
+        }
+      }
       if (fallSpeed > 16) { this.triggerBail(); return; }
       // Slope: kill velocity into the slope, keep tangential (ride ramps)
       const n = this.terrainNormal(this.characterPos.x, this.characterPos.z, terrainHeightFn);
@@ -908,10 +1078,76 @@ export class RagdollPhysics {
     });
   }
 
+  /** Wave 2 pogo/unicycle riding state — delegates to wave2 steppers. */
+  private updateWave2VehicleState(
+    dt: number,
+    input: { x: number; y: number; jump: boolean; sprint: boolean; trick?: string },
+    terrainHeightFn: (x: number, z: number) => number,
+    obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
+  ) {
+    const colliders = obstacleColliders as Collider[];
+    const groundAt = (x: number, z: number) => {
+      const g = this.groundHeightAt(x, z, this.characterPos.y + 0.62, terrainHeightFn, colliders);
+      return g === -Infinity ? terrainHeightFn(x, z) : g;
+    };
+    const st = this.vehicle === 'pogo' ? this.pogo : this.unicycle;
+    // Resync if teleported (respawn/spot change) instead of simulating across the map.
+    if (Math.hypot(st.pos.x - this.characterPos.x, st.pos.z - this.characterPos.z) > 6) {
+      st.pos = { x: this.characterPos.x, y: this.characterPos.y, z: this.characterPos.z };
+      st.heading = this.characterHeading;
+    }
+    const groundY = groundAt(st.pos.x, st.pos.z);
+    const events = this.vehicle === 'pogo'
+      ? stepPogo(st, dt, { steer: input.x, forward: input.y, chargeHeld: input.jump }, { groundY })
+      : stepUnicycle(st, dt, { steer: input.x, forward: input.y, jump: input.jump }, { groundY });
+    this.characterPos.set(st.pos.x, Math.max(st.pos.y, groundAt(st.pos.x, st.pos.z)), st.pos.z);
+    this.characterVel.set(st.vel.x, st.vel.y, st.vel.z);
+    this.characterHeading = st.heading;
+    this.isGrounded = st.grounded;
+    this.currentAirTime = st.grounded ? 0 : this.currentAirTime + dt;
+    this.wave2Trick = this.vehicle === 'pogo'
+      ? (st.grounded ? 'Spring Loaded' : 'Pogo Air')
+      : (Math.abs(st.balance) > 0.55 ? 'Wobbling!' : 'Balanced');
+    for (const ev of events) {
+      if (ev.type === 'springBoing') soundEngine.playWave2Event('springBoing', 'pogo');
+      else if (ev.type === 'hop') soundEngine.playWave2Event('chainClick', 'unicycle');
+      else if (ev.type === 'land') soundEngine.playImpactThud(0.3);
+      else if (ev.type === 'bail') {
+        this.triggerBail(new THREE.Vector3(st.vel.x * 0.4, 4.5, st.vel.z * 0.4));
+        this.lastBailType = this.vehicle === 'pogo' ? 'pogo_bail' : 'unicycle_bail';
+        return;
+      }
+    }
+    // Solid-obstacle crash at speed ejects the rider (same law as bike).
+    const speed = Math.hypot(st.vel.x, st.vel.z);
+    for (const obs of colliders) {
+      if (obs.isBroken || obs.type === 'ramp') continue;
+      const top = obs.center.y + obs.size.y / 2;
+      if (top - this.characterPos.y <= 0.62) continue;
+      const within = Math.abs(this.characterPos.x - obs.center.x) < obs.size.x / 2 + 0.3
+        && Math.abs(this.characterPos.z - obs.center.z) < obs.size.z / 2 + 0.3
+        && this.characterPos.y < top && this.characterPos.y + 1.2 > obs.center.y - obs.size.y / 2;
+      if (within && speed > 4.5) {
+        if (obs.onBreak) obs.onBreak();
+        const fwd = new THREE.Vector3(-Math.sin(this.characterHeading), 0, -Math.cos(this.characterHeading));
+        this.triggerBail(fwd.multiplyScalar(speed * 0.6).add(new THREE.Vector3(0, 5.5, 0)));
+        this.lastBailType = this.vehicle === 'pogo' ? 'pogo_bail' : 'unicycle_bail';
+        return;
+      }
+    }
+    const rotMat = new THREE.Matrix4().makeRotationY(this.characterHeading);
+    this.nodes.forEach(n => {
+      const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMat);
+      n.pos.addVectors(this.characterPos, offset);
+      n.prevPos.copy(n.pos);
+      n.vel.copy(this.characterVel);
+    });
+  }
+
   /** BIKES standing/riding state — delegates to BikeController. */
   private updateBikeState(
     dt: number,
-    input: { x: number; y: number; jump: boolean; sprint: boolean },
+    input: { x: number; y: number; jump: boolean; sprint: boolean; trick?: string },
     terrainHeightFn: (x: number, z: number) => number,
     obstacleColliders: Array<{ type: string; center: THREE.Vector3; size: THREE.Vector3; onBreak?: () => void }>
   ) {
@@ -1041,8 +1277,14 @@ export class RagdollPhysics {
       });
     }
 
+    // Wave 2 flail/hit-reaction/gravity: terminal-softened gravity,
+    // speed-driven limb windmill damped by muscle tension, hit reactions.
+    const flailOut = stepFlail(this.wave2Flail, dt, {
+      bailed: true, vy: this.nodes[1].vel.y,
+      speed: this.nodes[1].vel.length(), muscle: this.muscleTension,
+    });
     // Gravity & Air Steering Forces
-    const gravity = new THREE.Vector3(0, -22, 0);
+    const gravity = new THREE.Vector3(0, flailOut.gravity, 0);
     const steerForce = new THREE.Vector3(-input.x * 12, 0, -input.y * 12);
 
     // Track rotations around torso
@@ -1107,8 +1349,10 @@ export class RagdollPhysics {
         }
       }
 
+      const fl = flailOut.limbAccel[idx];
+      if (fl) node.acc.add(new THREE.Vector3(fl.x, fl.y, fl.z));
       node.vel.addScaledVector(node.acc, dt);
-      node.vel.multiplyScalar(Math.max(0, 1 - 0.12 * dt)); // light air drag
+      node.vel.multiplyScalar(Math.max(0, 1 - flailOut.drag * dt)); // Wave 2 air drag
       node.prevPos.copy(node.pos);
       node.pos.addScaledVector(node.vel, dt);
       node.acc.set(0, 0, 0);
@@ -1386,6 +1630,9 @@ export class RagdollPhysics {
   }
 
   private handleBoneImpact(node: RagdollNode, speed: number) {
+    // Wave 2 hit reaction: struck limb recoils along its velocity.
+    registerHit(this.wave2Flail, this.nodes.indexOf(node), speed,
+      { x: -node.vel.x, y: Math.abs(node.vel.y) * 0.5 + 2, z: -node.vel.z });
     const bone = this.bones.find(b => b.id === node.boneId);
     if (!bone) return;
 
@@ -1493,6 +1740,26 @@ export class RagdollPhysics {
     } else if (!this.isBailed && this.vehicle !== 'foot') {
       this.vehicleMeshGroup.position.copy(this.characterPos);
       this.vehicleMeshGroup.rotation.y = this.characterHeading;
+      // Wave 2 vehicle animation: board flip/spin, pogo spring compression
+      // + lean, unicycle wheel/crank spin + balance tilt.
+      const deck = this.vehicleMeshGroup.getObjectByName('deck');
+      if (deck && this.vehicle === 'skateboard') {
+        deck.rotation.z = this.wave2Skate.boardFlip;
+        deck.rotation.y = this.wave2Skate.boardSpin;
+      }
+      if (this.pogoMesh && this.vehicle === 'pogo') {
+        const spring = this.pogoMesh.getObjectByName('pogoSpring');
+        if (spring) spring.scale.y = 1 - this.pogo.compression * 0.45;
+        this.pogoMesh.rotation.z = this.pogo.lean * 0.35;
+        this.pogoMesh.position.y = this.pogo.grounded ? -this.pogo.compression * 0.12 : 0;
+      }
+      if (this.unicycleMesh && this.vehicle === 'unicycle') {
+        const wheel = this.unicycleMesh.getObjectByName('uniWheel');
+        if (wheel) wheel.rotation.x = -this.unicycle.wheelSpin;
+        const crank = this.unicycleMesh.getObjectByName('uniCrank');
+        if (crank) crank.rotation.x = -this.unicycle.pedal;
+        this.unicycleMesh.rotation.z = this.unicycle.balance * 0.8;
+      }
     } else if (this.isBailed && this.vehicle !== 'foot') {
       // Vehicle rolls away during bail
       this.vehicleMeshGroup.position.lerp(this.nodes[8].pos, 0.1);

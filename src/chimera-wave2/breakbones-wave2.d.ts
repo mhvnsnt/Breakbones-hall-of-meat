@@ -1,0 +1,22 @@
+// Types for breakbones-wave2.mjs (original, Muse Fringe).
+export const TUNING: any;
+export const WAVE2_VEHICLES: readonly string[];
+export const VEHICLE_LABEL: Record<string, string>;
+export const SKATE_TRICKS: Record<string, { name: string; points: number; flipAxis: string; turns: number }>;
+export function isMotorVehicle(v: string): boolean;
+export function soundRoute(vehicle: string, opts?: { speed?: number; grounded?: boolean; bailed?: boolean }): any;
+export function soundEventAllowed(vehicle: string, event: string): boolean;
+export function createFlail(): any;
+export function registerHit(flail: any, nodeIndex: number, impactSpeed: number, dir?: { x: number; y: number; z: number }): number;
+export function stepFlail(flail: any, dt: number, opts?: any): { gravity: number; drag: number; intensity: number; limbAccel: { x: number; y: number; z: number }[] };
+export function createSkate(): any;
+export function stepSkate(sk: any, dt: number, input?: any): any[];
+export function createPogo(): any;
+export function stepPogo(p: any, dt: number, input?: any, env?: any): any[];
+export function createUnicycle(): any;
+export function stepUnicycle(u: any, dt: number, input?: any, env?: any): any[];
+export function evaluateParkourLanding(opts?: any): { action: string; reason: string; severity: number };
+export function parkourWallKick(opts?: any): { impulse: { x: number; y: number; z: number }; name: string; points: number } | null;
+export function createWave2Session(): any;
+export function stepWave2Session(s: any, dt: number, snap: any, input?: any): { hud: any; camera: any; sound: any };
+export function cycleCamera(cam: any): string;

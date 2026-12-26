@@ -13,18 +13,20 @@ const MODES: { id: GameMode; label: string }[] = [
   { id: 'foot', label: '🏃 Parkour' },
   { id: 'bikes', label: '🚲 Bikes' },
   { id: 'vehicle', label: '🚗 Vehicle' },
+  { id: 'pogo', label: '🌀 Pogo' },
+  { id: 'unicycle', label: '🎪 Unicycle' },
 ];
 
 type Row = { btn: string; color: string; ground: string; air: string };
 const ROWS: Record<GameMode, Row[]> = {
   skateboard: [
-    { btn: 'A', color: 'bg-emerald-600', ground: 'Ollie', air: 'Flip' },
+    { btn: 'A', color: 'bg-emerald-600', ground: 'Hold/release: charged ollie · W push', air: 'J/K/L kickflip/heelflip/shove-it' },
     { btn: 'B', color: 'bg-rose-600', ground: 'BAIL!', air: 'BAIL!' },
     { btn: 'X', color: 'bg-sky-600', ground: 'Grab', air: 'Grab' },
     { btn: 'Y', color: 'bg-amber-500', ground: 'Taunt', air: 'Pose' },
   ],
   foot: [
-    { btn: 'A', color: 'bg-emerald-600', ground: 'Jump / Vault', air: 'Flip' },
+    { btn: 'A', color: 'bg-emerald-600', ground: 'Jump / Vault · sprint-land = breakfall roll', air: 'Wall-kick near walls · Flip' },
     { btn: 'B', color: 'bg-rose-600', ground: 'BAIL!', air: 'BAIL!' },
     { btn: 'X', color: 'bg-sky-600', ground: 'Gainer', air: 'Grab Ledge' },
     { btn: 'Y', color: 'bg-amber-500', ground: 'Taunt', air: 'Pose' },
@@ -40,6 +42,18 @@ const ROWS: Record<GameMode, Row[]> = {
     { btn: 'B', color: 'bg-rose-600', ground: 'BAIL!', air: 'BAIL!' },
     { btn: 'X', color: 'bg-sky-600', ground: 'Horn / Taunt', air: 'Pose' },
     { btn: 'Y', color: 'bg-amber-500', ground: 'X-Ray', air: 'Pose' },
+  ],
+  pogo: [
+    { btn: 'A', color: 'bg-emerald-600', ground: 'Hold: charge bounce', air: 'Lean / steer' },
+    { btn: 'B', color: 'bg-rose-600', ground: 'BAIL!', air: 'BAIL!' },
+    { btn: 'X', color: 'bg-sky-600', ground: 'Taunt', air: 'Pose' },
+    { btn: 'Y', color: 'bg-amber-500', ground: 'Taunt', air: 'Pose' },
+  ],
+  unicycle: [
+    { btn: 'A', color: 'bg-emerald-600', ground: 'Hop', air: 'Balance!' },
+    { btn: 'B', color: 'bg-rose-600', ground: 'BAIL!', air: 'BAIL!' },
+    { btn: 'X', color: 'bg-sky-600', ground: 'Taunt', air: 'Pose' },
+    { btn: 'Y', color: 'bg-amber-500', ground: 'Taunt', air: 'Pose' },
   ],
 };
 
@@ -122,7 +136,7 @@ export const HowToPlay: React.FC<{ onClose: () => void; initialMode?: GameMode }
         <p className="mt-4 text-center text-sm font-bold text-zinc-300">
           Bail big. Hold a pose through the crash. <span className="text-emerald-400">Bigger bill = bigger score.</span>
         </p>
-        <p className="mt-1 text-center text-[11px] text-zinc-500 font-bold">Keyboard: WASD move · Space jump · B bail · 1–0 poses</p>
+        <p className="mt-1 text-center text-[11px] text-zinc-500 font-bold">Keyboard: WASD move · hold Space charge ollie · J/K/L tricks · O skate P pogo U unicycle Y parkour · N camera · B bail · 1–0 poses</p>
       </div>
     </div>
   );

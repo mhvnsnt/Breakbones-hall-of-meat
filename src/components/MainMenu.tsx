@@ -31,6 +31,8 @@ const MODE_CARDS: { id: GameMode; name: string; line: string; img: string; grad:
   { id: 'foot', name: 'PARKOUR', line: 'Vaults, flips, big launches.', img: 'menu/parkour.png', grad: 'from-emerald-600/70' },
   { id: 'bikes', name: 'BIKES', line: 'Hop it. Flip it. Eat it.', img: 'menu/bikes.png', grad: 'from-amber-600/70' },
   { id: 'vehicle', name: 'VEHICLE', line: 'Bail out at speed.', img: 'menu/vehicle.png', grad: 'from-rose-600/70' },
+  { id: 'pogo', name: 'POGO', line: 'Spring loaded. Lean wrong, eat it.', img: 'menu/parkour.png', grad: 'from-amber-600/70' },
+  { id: 'unicycle', name: 'UNICYCLE', line: 'One wheel. Constant correction.', img: 'menu/bikes.png', grad: 'from-violet-600/70' },
 ];
 
 const CHAR_ART: Record<string, { grad: string; img: string }> = {
@@ -62,7 +64,7 @@ export const MainMenu: React.FC<Props> = (p) => (
       </div>
 
       {/* Mode picture cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-7">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 mt-7">
         {MODE_CARDS.map((m) => (
           <button key={m.id} onClick={() => p.onSelectMode(m.id)}
             className={`relative h-32 md:h-40 rounded-2xl overflow-hidden text-left active:scale-[0.97] transition border-2

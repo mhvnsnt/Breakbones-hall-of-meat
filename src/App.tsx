@@ -90,7 +90,15 @@ export default function App() {
 
   const selectMode = (m: GameMode) => {
     setGameMode(m);
-    setVehicle(m === 'skateboard' ? 'skateboard' : m === 'foot' ? 'foot' : m === 'bikes' ? 'bmx' : 'cart');
+    setVehicle(m === 'skateboard' ? 'skateboard' : m === 'foot' ? 'foot'
+      : m === 'bikes' ? 'bmx' : m === 'pogo' ? 'pogo' : m === 'unicycle' ? 'unicycle' : 'cart');
+  };
+  // Wave 2: live HUD snapshot + in-game vehicle switch (keys/HUD pills)
+  const [wave2Hud, setWave2Hud] = useState<any>(null);
+  const selectVehicle = (v: VehicleType) => {
+    setVehicle(v);
+    setGameMode(v === 'skateboard' ? 'skateboard' : v === 'foot' ? 'foot'
+      : v === 'bmx' ? 'bikes' : v === 'pogo' ? 'pogo' : v === 'unicycle' ? 'unicycle' : 'vehicle');
   };
 
   // Muscle tension keys: - / =
@@ -334,6 +342,8 @@ export default function App() {
         onMeat={setMeatSnap}
         gestureSignal={gestureSignal}
         pushOffSignal={pushOffSignal}
+        onWave2Hud={setWave2Hud}
+        onVehicleChange={selectVehicle}
       />
       </ErrorBoundary>
 
@@ -420,6 +430,8 @@ export default function App() {
         onPushOff={() => setPushOffSignal(prev => ({ n: prev.n + 1 }))}
         onGesture={name => setGestureSignal(prev => ({ name, n: prev.n + 1 }))}
         onBuild={enterBuild}
+        wave2Hud={wave2Hud}
+        onSelectVehicle={selectVehicle}
       />}
 
       {/* 5. Modals */}
