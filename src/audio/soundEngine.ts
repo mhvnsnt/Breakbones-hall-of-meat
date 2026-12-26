@@ -181,6 +181,55 @@ class SoundEngine {
     return true;
   }
 
+  /** Wave 3 near-miss whoosh: filtered noise sweep, level from routing.
+   *  Vehicle-neutral — can never become a motor on any vehicle. */
+  public playNearMiss(level: number) {
+    this.resume();
+    if (!this.ctx || !this.sfxGain || this.isMuted) return false;
+    const now = this.ctx.currentTime;
+    const dur = 0.28;
+    const buffer = this.ctx.createBuffer(1, this.ctx.sampleRate * dur, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = this.ctx.createBufferSource(); src.buffer = buffer;
+    const filter = this.ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 2.2;
+    filter.frequency.setValueAtTime(500, now);
+    filter.frequency.exponentialRampToValueAtTime(2400, now + dur * 0.45);
+    filter.frequency.exponentialRampToValueAtTime(600, now + dur);
+    const gain = this.ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12 + level * 0.4, now + dur * 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(filter); filter.connect(gain); gain.connect(this.sfxGain);
+    src.start(now); src.stop(now + dur);
+    return true;
+  }
+
+  /** Wave 3 prop rig one-shots: chair/cage metal clatter, pin deck clack. */
+  public playPropEvent(event: string) {
+    this.resume();
+    if (!this.ctx || !this.sfxGain || this.isMuted) return false;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    if (event.startsWith('pin') || event === 'strike') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(event === 'strike' ? 880 : 620, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.09);
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    } else { // chair / cage: metallic clang
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(event.includes('Break') || event === 'cageDoor' ? 340 : 520, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    }
+    osc.connect(gain); gain.connect(this.sfxGain);
+    osc.start(now); osc.stop(now + 0.3);
+    return true;
+  }
+
   public setSpeedSounds(speed: number, inAir: boolean, vehicle: string) {
     // Wave 2: continuous sound is decided by the per-vehicle route law.
     this.applySoundRoute(vehicle, speed, !inAir, false);

@@ -5,6 +5,8 @@ import { soundEngine } from '../audio/soundEngine';
 import { createSkate, stepSkate, createFlail, stepFlail, registerHit,
   createPogo, stepPogo, createUnicycle, stepUnicycle,
   evaluateParkourLanding, parkourWallKick } from '../chimera-wave2/breakbones-wave2.mjs';
+import { MODE_TUNING, createLooseGear, stepLooseGear, boxTriangles,
+  pogoAnimPose, unicycleAnimPose } from '../chimera-wave3/breakbones-wave3.mjs';
 
 export interface RagdollNode {
   name: string;
@@ -131,6 +133,10 @@ export class RagdollPhysics {
   public pogo: any = createPogo();
   public unicycle: any = createUnicycle();
   public wave2Trick: string = '';
+  // Wave 3 (Muse Fringe): cloth/loose-gear strip + bespoke pogo/unicycle pose
+  public looseGear: any = createLooseGear(7, 0.11, 0.035);
+  public gearContacts: number = 0;
+  private gearMesh: THREE.Points | null = null;
   private pogoMesh: THREE.Group | null = null;
   private unicycleMesh: THREE.Group | null = null;
   private prevJumpHeld: boolean = false;
@@ -778,6 +784,57 @@ export class RagdollPhysics {
         this.updateRagdollState(h, input, terrainHeightFn, obstacleColliders);
       }
     }
+    this.stepWave3Gear(total, terrainHeightFn, obstacleColliders as Collider[]);
+    this.updateMeshTransforms();
+  }
+
+  /** Wave 3 cloth/loose gear: verlet strip pinned at the pelvis, colliding
+   *  with floor + collider triangles at radius+thickness clearance. */
+  private stepWave3Gear(dt: number, terrainHeightFn: (x: number, z: number) => number,
+                        colliders: Collider[]) {
+    const pelvis = this.nodes[2]?.pos ?? this.characterPos;
+    const anchor = { x: pelvis.x, y: pelvis.y + 0.05, z: pelvis.z };
+    // Only nearby colliders become triangles (cloth never hits far geometry).
+    const tris: any[] = [];
+    for (const c of colliders) {
+      if (c.isBroken || c.type === 'ramp') continue;
+      if (Math.abs(c.center.x - pelvis.x) > c.size.x / 2 + 1.2) continue;
+      if (Math.abs(c.center.z - pelvis.z) > c.size.z / 2 + 1.2) continue;
+      if (Math.abs(c.center.y - pelvis.y) > c.size.y / 2 + 1.2) continue;
+      tris.push(...boxTriangles(c.center, c.size));
+      if (tris.length > 240) break;
+    }
+    const out = stepLooseGear(this.looseGear, Math.min(dt, 1 / 30), [anchor], {
+      floorY: terrainHeightFn(pelvis.x, pelvis.z), triangles: tris,
+      wind: { x: -this.characterVel.x * 2.2, y: 0, z: -this.characterVel.z * 2.2 },
+    });
+    this.gearContacts = out.contacts;
+    if (!this.gearMesh) {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(7 * 3), 3));
+      this.gearMesh = new THREE.Points(geom, new THREE.PointsMaterial({
+        color: 0x27272a, size: 0.07, sizeAttenuation: true }));
+      this.meshGroup.add(this.gearMesh);
+    }
+    const arr = (this.gearMesh.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
+    this.looseGear.particles.forEach((pt: any, i: number) => {
+      arr[i * 3] = pt.pos.x; arr[i * 3 + 1] = pt.pos.y; arr[i * 3 + 2] = pt.pos.z;
+    });
+    this.gearMesh.geometry.attributes.position.needsUpdate = true;
+  }
+
+  /** Wave 3 theater: pose the body at a recorded frame (playback/scrub). */
+  public applyReplayFrame(frame: { pos: {x:number;y:number;z:number};
+      vel: {x:number;y:number;z:number}; heading: number; bailed: boolean }) {
+    this.characterPos.set(frame.pos.x, frame.pos.y, frame.pos.z);
+    this.characterVel.set(frame.vel.x, frame.vel.y, frame.vel.z);
+    this.characterHeading = frame.heading;
+    const rotMat = new THREE.Matrix4().makeRotationY(frame.heading);
+    this.nodes.forEach(n => {
+      const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMat);
+      n.pos.addVectors(this.characterPos, offset);
+      n.prevPos.copy(n.pos); n.vel.copy(this.characterVel);
+    });
     this.updateMeshTransforms();
   }
 
@@ -830,7 +887,7 @@ export class RagdollPhysics {
       return;
     }
 
-    const speedMult = this.vehicle === 'cart' ? 2.5 : this.vehicle === 'skateboard' ? 1.8 : 1.0;
+    const speedMult = (MODE_TUNING as any)[this.vehicle]?.speedMult ?? 1.0; // Wave 3 tuning table
     const baseSpeed = (input.sprint ? 14 : 8) * speedMult;
 
     // Heading rotation from left/right input.
@@ -961,7 +1018,7 @@ export class RagdollPhysics {
     // Jump / Ollie — skateboard pop uses the Waxline ollie apex (~0.85 m at
     // grade 5): v = sqrt(2 * g * h) with this game's g = 25 -> ~6.5.
     if (input.jump && this.isGrounded && this.vehicle !== 'skateboard') {
-      const jumpPower = (this.vehicle as string) === 'bmx' ? 14 : 9.5; // skateboard pop handled by Wave 2 controls
+      const jumpPower = (MODE_TUNING as any)[this.vehicle]?.jumpPower || 9.5; // Wave 3 tuning; skate pop = Wave 2
       this.characterVel.y = jumpPower;
       this.isGrounded = false;
       soundEngine.playJump(this.vehicle);
@@ -1135,9 +1192,25 @@ export class RagdollPhysics {
         return;
       }
     }
+    // Wave 3 bespoke animation: pogo feet-on-pegs/hands-on-bar crouch-stretch,
+    // unicycle feet glued to exact pedal contact + balance windmill arms.
+    const pose: any = this.vehicle === 'pogo'
+      ? pogoAnimPose(st, this.simTime) : unicycleAnimPose(st, this.simTime);
+    const targets: { [name: string]: any } = {
+      'Head': pose.head, 'Chest': pose.chest, 'Pelvis': pose.pelvis,
+      'L Hand': pose.handL, 'R Hand': pose.handR,
+      'L Knee': pose.kneeL, 'R Knee': pose.kneeR,
+      'L Foot': pose.footL, 'R Foot': pose.footR,
+      'L Shoulder': { x: -0.24, y: pose.chest.y + 0.06, z: pose.chest.z },
+      'R Shoulder': { x: 0.24, y: pose.chest.y + 0.06, z: pose.chest.z },
+      'L Elbow': { x: -0.34, y: (pose.chest.y + pose.handL.y) / 2, z: pose.handL.z * 0.5 },
+      'R Elbow': { x: 0.34, y: (pose.chest.y + pose.handR.y) / 2, z: pose.handR.z * 0.5 },
+    };
     const rotMat = new THREE.Matrix4().makeRotationY(this.characterHeading);
     this.nodes.forEach(n => {
-      const offset = this.getStandingNodeOffset(n.name).applyMatrix4(rotMat);
+      const t = targets[n.name];
+      const offset = (t ? new THREE.Vector3(t.x, t.y, t.z)
+        : this.getStandingNodeOffset(n.name)).applyMatrix4(rotMat);
       n.pos.addVectors(this.characterPos, offset);
       n.prevPos.copy(n.pos);
       n.vel.copy(this.characterVel);
@@ -1748,17 +1821,18 @@ export class RagdollPhysics {
         deck.rotation.y = this.wave2Skate.boardSpin;
       }
       if (this.pogoMesh && this.vehicle === 'pogo') {
+        const pp: any = pogoAnimPose(this.pogo, this.simTime);
         const spring = this.pogoMesh.getObjectByName('pogoSpring');
-        if (spring) spring.scale.y = 1 - this.pogo.compression * 0.45;
-        this.pogoMesh.rotation.z = this.pogo.lean * 0.35;
-        this.pogoMesh.position.y = this.pogo.grounded ? -this.pogo.compression * 0.12 : 0;
+        if (spring) spring.scale.y = pp.springScaleY;
+        this.pogoMesh.rotation.z = pp.tilt;
+        this.pogoMesh.position.y = pp.shaftDrop;
       }
       if (this.unicycleMesh && this.vehicle === 'unicycle') {
         const wheel = this.unicycleMesh.getObjectByName('uniWheel');
         if (wheel) wheel.rotation.x = -this.unicycle.wheelSpin;
         const crank = this.unicycleMesh.getObjectByName('uniCrank');
         if (crank) crank.rotation.x = -this.unicycle.pedal;
-        this.unicycleMesh.rotation.z = this.unicycle.balance * 0.8;
+        this.unicycleMesh.rotation.z = (unicycleAnimPose(this.unicycle, this.simTime) as any).tilt;
       }
     } else if (this.isBailed && this.vehicle !== 'foot') {
       // Vehicle rolls away during bail

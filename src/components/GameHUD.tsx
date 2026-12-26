@@ -331,6 +331,12 @@ export const GameHUD: React.FC<GameHUDProps> = (p) => {
             <div className="h-full bg-emerald-400 transition-all"
               style={{ width: `${Math.round((p.wave2Hud.compression ?? 0) * 100)}%` }} />
           </div>
+          {p.wave2Hud.nearMiss && (
+            <div className="text-sm font-black italic text-amber-300 uppercase">{p.wave2Hud.nearMiss}</div>
+          )}
+          {p.wave2Hud.theater && (
+            <div className="text-[10px] font-bold tracking-wider text-fuchsia-300">{p.wave2Hud.theater}</div>
+          )}
           <div className="mt-1 relative w-28 h-1.5 rounded bg-white/20">
             <div className="absolute top-[-2px] w-2 h-2.5 rounded bg-rose-400"
               style={{ left: `${Math.round(50 + Math.max(-1, Math.min(1, p.wave2Hud.balance ?? 0)) * 46)}%` }} />

@@ -1,0 +1,1 @@
+{"name":"breakbones-wave3","private":true,"type":"module","version":"0.1.0","description":"Original Wave 3 chair/cage/pin rigs + tuning for Breakbones. No commercial assets or code.","scripts":{"gate":"node --test test/gate.test.mjs","proof":"node proof/headless-proof.mjs"}}

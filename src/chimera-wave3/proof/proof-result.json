@@ -1,0 +1,133 @@
+{
+  "wave": 3,
+  "signed": "Muse Fringe",
+  "sixMode": {
+    "results": {
+      "skateboard": {
+        "ok": true,
+        "pushed": 6,
+        "popped": 2,
+        "tricked": 1,
+        "banked": 675
+      },
+      "bmx": {
+        "ok": true,
+        "speed": 12.720654843295366,
+        "dist": 57.732682365203786
+      },
+      "cart": {
+        "ok": true,
+        "speed": 19.124158948246656,
+        "dist": 82.61908709338367
+      },
+      "foot": {
+        "ok": true,
+        "clean": true,
+        "roll": true,
+        "bail": true
+      },
+      "pogo": {
+        "ok": true,
+        "bounces": 8,
+        "maxY": 1.3883333333333345
+      },
+      "unicycle": {
+        "ok": true,
+        "speed": 9.5,
+        "maxContactErr": 0
+      }
+    },
+    "sound": {
+      "skateboard": {
+        "motor": 0,
+        "allowed": [
+          "wheelPavement",
+          "pop",
+          "wind"
+        ]
+      },
+      "bmx": {
+        "motor": 0,
+        "allowed": [
+          "tire",
+          "chain",
+          "wind"
+        ]
+      },
+      "foot": {
+        "motor": 0,
+        "allowed": [
+          "footstep",
+          "wind"
+        ]
+      },
+      "pogo": {
+        "motor": 0,
+        "allowed": [
+          "spring",
+          "wind"
+        ]
+      },
+      "unicycle": {
+        "motor": 0,
+        "allowed": [
+          "unicycleWheel",
+          "wind"
+        ]
+      },
+      "cart": {
+        "motor": 0.6785714285714286,
+        "allowed": [
+          "motor",
+          "tire",
+          "wind"
+        ]
+      }
+    },
+    "soundOk": true,
+    "ok": true
+  },
+  "arena": {
+    "arenas": 8,
+    "uniqueSignatures": 8,
+    "minPairDistance": 46.87602326334004
+  },
+  "chair": {
+    "broken": true,
+    "fold": 1,
+    "topple": 1.35,
+    "score": 1200
+  },
+  "cage": {
+    "latchBroken": true,
+    "door": 0.001,
+    "score": 1800
+  },
+  "pins": {
+    "down": 10,
+    "score": 6000
+  },
+  "looseGear": {
+    "contacts": 2,
+    "tip": {
+      "x": 0.18495382745086308,
+      "y": 0.3377463141998378,
+      "z": -0.0005476917941646585
+    }
+  },
+  "theater": {
+    "frames": 120,
+    "duration": 5.95,
+    "playX": 3.84,
+    "scrubX": 14.64
+  },
+  "nearMiss": {
+    "fired": true,
+    "level": 0.439,
+    "route": [
+      "wheelPavement",
+      "pop",
+      "wind"
+    ]
+  }
+}

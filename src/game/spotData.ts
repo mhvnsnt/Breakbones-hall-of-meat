@@ -236,7 +236,7 @@ function genPlaza(b: SpotBuilder): void {
     const kind = b.pick(['rail', 'ledge', 'ramp', 'rail', 'ledge'] as const);
     const dx = b.side() * b.r(1.2, 2.6);
     b.add(kind, dx, 0, z, 0, b.r(0.95, 1.2));
-    if (b.rnd() < 0.6) b.add(b.pick(['crate', 'barrel'] as const), -dx * 1.6, 0, z + b.r(-2, 2), b.r(-0.4, 0.4));
+    if (b.r(0, 1) < 0.6) b.add(b.pick(['crate', 'barrel'] as const), -dx * 1.6, 0, z + b.r(-2, 2), b.r(-0.4, 0.4));
     if (i === 2) {
       // Mid-plaza deck: stairs UP (rotY = PI flips the descent), ramp off.
       b.add('stairs', 0, 0, z - 6.3, Math.PI, 1.45); // top step meets the deck edge

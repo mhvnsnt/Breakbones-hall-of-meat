@@ -10,6 +10,9 @@ import { BuilderWorld } from '../game/builderWorld';
 import { SpotLayout, PieceType, PIECE_SIZE } from '../game/spotData';
 import { MeatScoring, MeatSnapshot } from '../game/meatScoring';
 import { createWave2Session, stepWave2Session } from '../chimera-wave2/breakbones-wave2.mjs';
+import { createTheater, theaterRecord, theaterPlay, theaterPause, theaterStep,
+  theaterScrub, theaterDuration, createNearMiss, stepNearMiss, aabbClearance }
+  from '../chimera-wave3/breakbones-wave3.mjs';
 
 interface GameCanvasProps {
   vehicle: VehicleType;
@@ -208,7 +211,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let launcherCooldown = 0;
 
     const destructibles = new DestructiblesManager();
+    destructibles.setArena(activeSpot.id); // Wave 3 arena-distinct chair/cage/pins
     destructiblesRef.current = destructibles;
+    const theater = createTheater(3600); // Wave 3 replay recorder/player
+    const nearMiss = createNearMiss();   // Wave 3 near-miss routing state
+    let nearMissFlash = 0;
     scene.add(destructibles.group);
 
     const ragdoll = new RagdollPhysics();
@@ -333,6 +340,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       if (e.code === 'KeyU') onVehicleChangeRef.current?.('unicycle');
       if (e.code === 'KeyY') onVehicleChangeRef.current?.('foot');
       if (e.code === 'KeyN') trickQueueRef.current = '__camera__';
+      // Wave 3 theater: M replay toggle, ,/. scrub while replaying
+      if (e.code === 'KeyM') trickQueueRef.current = '__theater__';
+      if (e.code === 'Comma') trickQueueRef.current = '__scrub_back__';
+      if (e.code === 'Period') trickQueueRef.current = '__scrub_fwd__';
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
@@ -552,13 +563,46 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       // Update Ragdoll Physics (frozen while building — world edits live)
       const queuedTrick = trickQueueRef.current;
       trickQueueRef.current = '';
-      if (!buildModeRef.current) ragdoll.update(
+      // Wave 3 theater controls (M toggle, ,/. scrub)
+      if (queuedTrick === '__theater__') {
+        if (theater.playing) theaterPause(theater);
+        else { theater.playhead = 0; theaterPlay(theater); }
+      }
+      if (theater.playing && queuedTrick === '__scrub_back__')
+        theaterScrub(theater, theater.playhead - 1);
+      if (theater.playing && queuedTrick === '__scrub_fwd__')
+        theaterScrub(theater, theater.playhead + 1);
+      if (theater.playing) {
+        // Playback drives the body; live physics paused until M exits.
+        const frame = theaterStep(theater, Math.min(rawDt, 0.05));
+        if (frame) ragdoll.applyReplayFrame(frame);
+      } else if (!buildModeRef.current) ragdoll.update(
         dt,
         { x: inputX, y: inputY, jump, sprint, yaw: inputYaw,
-          trick: queuedTrick && queuedTrick !== '__camera__' ? queuedTrick : undefined },
+          trick: queuedTrick && !queuedTrick.startsWith('__') ? queuedTrick : undefined },
         (x, z) => world.getTerrainHeight(x, z),
         allColliders
       );
+      // Wave 3 theater recording (live play only, 20 Hz snapshots)
+      if (!theater.playing && !buildModeRef.current) theaterRecord(theater, dt, {
+        pos: ragdoll.characterPos, vel: ragdoll.characterVel,
+        heading: ragdoll.characterHeading, vehicle: ragdoll.vehicle,
+        bailed: ragdoll.isBailed, pose: poseRef.current,
+      });
+      // Wave 3 near-miss: closest collider clearance at speed -> whoosh
+      nearMissFlash = Math.max(0, nearMissFlash - dt);
+      if (!theater.playing && !ragdoll.isBailed) {
+        let clearance = Infinity;
+        for (const c of allColliders) {
+          if ((c as any).isBroken) continue;
+          const d = aabbClearance(ragdoll.characterPos, c.center, c.size);
+          if (d < clearance) clearance = d;
+        }
+        const nm = (stepNearMiss as any)(nearMiss, dt, { vehicle: ragdoll.vehicle,
+          speed: ragdoll.characterVel.length(), clearance,
+          contact: ragdoll.contactNow, bailed: ragdoll.isBailed });
+        if (nm.fired) { soundEngine.playNearMiss(nm.level); nearMissFlash = 0.9; }
+      }
 
       // Hall of Meat four-bucket card + keep-falling combo feed
       const objectsBroken = destructibles.objects.filter(o => o.isBroken).length;
@@ -637,7 +681,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           : ragdoll.wave2Skate.charge,
       }, { cycleCamera: queuedTrick === '__camera__' });
       soundEngine.applySoundRoute(ragdoll.vehicle, currentSpeed, ragdoll.isGrounded, ragdoll.isBailed);
-      onWave2HudRef.current?.(w2.hud);
+      onWave2HudRef.current?.({ ...w2.hud,
+        // Wave 3 HUD fields: theater, near-miss, arena, loose-gear contacts
+        theater: theater.playing
+          ? `REPLAY ${theater.playhead.toFixed(1)}/${theaterDuration(theater).toFixed(1)}s (,/. scrub, M exit)`
+          : theater.frames.length > 20 ? 'M = theater replay' : '',
+        nearMiss: nearMissFlash > 0 ? 'NEAR MISS!' : '',
+        arena: activeSpot.name, gearContacts: ragdoll.gearContacts,
+      });
       if (Math.abs(camera.fov - w2.camera.fov) > 0.05) {
         camera.fov += (w2.camera.fov - camera.fov) * 0.12;
         camera.updateProjectionMatrix();
