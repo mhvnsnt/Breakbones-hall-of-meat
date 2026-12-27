@@ -1,0 +1,12 @@
+== src/chimera-wave1/breakbones-core
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+== src/chimera-wave2
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+== src/chimera-wave3
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0

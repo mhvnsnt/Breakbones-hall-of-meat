@@ -263,7 +263,14 @@ export class CharacterModel {
       // Shadows on the real model
       gltf.scene.traverse(o => {
         const m = o as THREE.Mesh;
-        if (m.isMesh || (m as unknown as THREE.SkinnedMesh).isSkinnedMesh) { m.castShadow = true; m.receiveShadow = false; }
+        if (m.isMesh || (m as unknown as THREE.SkinnedMesh).isSkinnedMesh) {
+          m.castShadow = true; m.receiveShadow = false;
+          // Eye-check Dec 26 (Muse Fringe): skinned meshes sit at the group
+          // origin while bones carry the body metres away, so the default
+          // bounding-sphere cull hid the WHOLE rider (board/unicycle rode
+          // alone). Skinned character meshes must never frustum-cull.
+          m.frustumCulled = false;
+        }
       });
 
       this.ready = true;

@@ -122,6 +122,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const pushOffRef = useRef(pushOffSignal); pushOffRef.current = pushOffSignal;
   const onWave2HudRef = useRef(onWave2Hud); onWave2HudRef.current = onWave2Hud;
   const onVehicleChangeRef = useRef(onVehicleChange); onVehicleChangeRef.current = onVehicleChange;
+  // Eye-check Dec 26 (Muse Fringe): activeSpot was an effect dependency, so
+  // picking a spot tore down and rebuilt the ENTIRE scene/renderer/ragdoll
+  // (multi-second hitch, drop-in respawn raced the rebuild and could land
+  // back at the crane). Live ref like every other prop; arena props swap
+  // in-loop, App respawns at the picked spot.
+  const activeSpotRef = useRef(activeSpot); activeSpotRef.current = activeSpot;
   const trickQueueRef = useRef<string>('');
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -211,7 +217,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let launcherCooldown = 0;
 
     const destructibles = new DestructiblesManager();
-    destructibles.setArena(activeSpot.id); // Wave 3 arena-distinct chair/cage/pins
+    let arenaId = activeSpotRef.current.id;
+    destructibles.setArena(arenaId); // Wave 3 arena-distinct chair/cage/pins
     destructiblesRef.current = destructibles;
     const theater = createTheater(3600); // Wave 3 replay recorder/player
     const nearMiss = createNearMiss();   // Wave 3 near-miss routing state
@@ -235,8 +242,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     setTimeout(() => clearInterval(attachTimer), 20000);
 
     // Initial Spawn
-    const spawnVec = new THREE.Vector3(...activeSpot.spawnPosition);
-    ragdoll.resetTo(spawnVec, activeSpot.spawnRotation,
+    const spawnVec = new THREE.Vector3(...activeSpotRef.current.spawnPosition);
+    ragdoll.resetTo(spawnVec, activeSpotRef.current.spawnRotation,
       (x, z) => world.getTerrainHeight(x, z),
       [...world.colliders, ...builder.colliders, ...destructibles.objects.map(o => o.collider)]);
 
@@ -290,8 +297,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       // 'KeyR' to Respawn
       if (e.code === 'KeyR') {
-        const spawn = new THREE.Vector3(...activeSpot.spawnPosition);
-        ragdoll.resetTo(spawn, activeSpot.spawnRotation,
+        const spawn = new THREE.Vector3(...activeSpotRef.current.spawnPosition);
+        ragdoll.resetTo(spawn, activeSpotRef.current.spawnRotation,
           (x, z) => world.getTerrainHeight(x, z),
           [...world.colliders, ...builder.colliders, ...destructibles.objects.map(o => o.collider)]);
         snapCamera = true;
@@ -461,6 +468,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     let wasBuildMode = buildModeRef.current;
 
     let frameErrorLogged = false;
+    // Eye-check Dec 26 (Muse Fringe): HUD React state was set every frame
+    // (meat card + wave2 HUD + stats), re-rendering the whole App tree at
+    // render rate and starving physics on weak GPUs. 10 Hz is plenty for
+    // numbers; physics/render stay per-frame.
+    let lastHudAt = 0;
     const animate = (time: number) => {
       animId = requestAnimationFrame(animate);
       try {
@@ -649,7 +661,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         rotations: ragdoll.rotationsCount,
         flightDist: ragdoll.totalFlightDist,
       });
-      onMeatRef.current(meatSnap);
+      const hudDue = time - lastHudAt > 100;
+      if (hudDue) { lastHudAt = time; onMeatRef.current(meatSnap); }
 
       // Drive the real GLB character from the physics body
       if (characterRef.current && characterRef.current.ready) {
@@ -660,6 +673,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         characterRef.current.drive(ragdoll, poseRef.current, grabRef.current, dt, time / 1000);
       }
 
+      // Spot picked in menu: swap chair/cage/pin placements to that arena
+      if (arenaId !== activeSpotRef.current.id) {
+        arenaId = activeSpotRef.current.id;
+        destructibles.setArena(arenaId);
+      }
       // Update Destructibles & Traffic
       destructibles.update(dt);
 
@@ -681,13 +699,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           : ragdoll.wave2Skate.charge,
       }, { cycleCamera: queuedTrick === '__camera__' });
       soundEngine.applySoundRoute(ragdoll.vehicle, currentSpeed, ragdoll.isGrounded, ragdoll.isBailed);
-      onWave2HudRef.current?.({ ...w2.hud,
+      if (hudDue) onWave2HudRef.current?.({ ...w2.hud,
         // Wave 3 HUD fields: theater, near-miss, arena, loose-gear contacts
         theater: theater.playing
           ? `REPLAY ${theater.playhead.toFixed(1)}/${theaterDuration(theater).toFixed(1)}s (,/. scrub, M exit)`
           : theater.frames.length > 20 ? 'M = theater replay' : '',
         nearMiss: nearMissFlash > 0 ? 'NEAR MISS!' : '',
-        arena: activeSpot.name, gearContacts: ragdoll.gearContacts,
+        arena: activeSpotRef.current.name, gearContacts: ragdoll.gearContacts,
       });
       if (Math.abs(camera.fov - w2.camera.fov) > 0.05) {
         camera.fov += (w2.camera.fov - camera.fov) * 0.12;
@@ -731,8 +749,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         resultsFired = false;
       }
 
-      // Send telemetry stats up to React HUD
-      onStatsUpdate({
+      // Send telemetry stats up to React HUD (10 Hz, see lastHudAt)
+      if (hudDue) onStatsUpdate({
         speed: currentSpeed,
         airTime: ragdoll.currentAirTime,
         flightDist: ragdoll.totalFlightDist,
@@ -882,7 +900,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       window.removeEventListener('resize', handleResize);
       renderer.dispose();
     };
-  }, [activeSpot]);
+  }, []); // once: props read live via refs (see activeSpotRef)
 
   return (
     <div

@@ -1,0 +1,9 @@
+skateboard {"motor":0,"wheelPavement":0.75,"unicycleWheel":0,"wind":0.353,"allowed":["wheelPavement","pop","wind"],"pop":true,"motorRev":false,"springBoing":false,"whoosh":true}
+pogo {"motor":0,"wheelPavement":0,"unicycleWheel":0,"wind":0.353,"allowed":["spring","wind"],"pop":false,"motorRev":false,"springBoing":true,"whoosh":true}
+unicycle {"motor":0,"wheelPavement":0,"unicycleWheel":0.667,"wind":0.353,"allowed":["unicycleWheel","wind"],"pop":false,"motorRev":false,"springBoing":false,"whoosh":true}
+bmx {"motor":0,"wheelPavement":0,"unicycleWheel":0,"wind":0.353,"allowed":["tire","chain","wind"],"pop":false,"motorRev":false,"springBoing":false,"whoosh":true}
+foot {"motor":0,"wheelPavement":0,"unicycleWheel":0,"wind":0.353,"allowed":["footstep","wind"],"pop":false,"motorRev":false,"springBoing":false,"whoosh":true}
+cart {"motor":0.6785714285714286,"wheelPavement":0,"unicycleWheel":0,"wind":0.353,"allowed":["motor","tire","wind"],"pop":false,"motorRev":true,"springBoing":false,"whoosh":true}
+near-miss skate fast+close {"fired":true,"level":0.39498432601880873,"event":"nearMissWhoosh","route":["wheelPavement","pop","wind"]}
+near-miss skate contact {"fired":false,"level":0,"event":null}
+near-miss skate slow {"fired":false,"level":0,"event":null}
