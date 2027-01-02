@@ -210,3 +210,7 @@ IK/ch2 sponsor effects/rendering 62->3 draw calls. Doc
 docs/BREAKBONES-NEXT-WAVE-JAN1.md, pack
 crossgame-packs/breakbones-next-wave-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 Spawn pull v167 — Muse Fringe
+Owner approved Jan 1 22:15 CST copying v167 Spawn clone into GitHub repo despite execution-risk flag (all future Breakbones pulls approved same time, stop asking every publish). v167 live public occupied jack/paired throw/story ch2/rendering, 10 plays, 5 players, wallet 0 spoins at publish check. Pull landed Breakbones-hall-of-meat main 2acee9c0820727b367faf831fdd75b02f8c40007 on base 641904b3, spawn/game/ 442 files, 111,104,941 bytes, spawn head e781fa1a20bf1428d1df5522d4f0e38c85ac76ef (exact v167 head; Spawn had one later architecture edit 42a9033 after publish, not included). Vs v158 pull (440 files, spawn head 3488440): +2 added (contactRig.js, nextWave.js), 8 game changed (architecture.txt, city.js, design.md, follow.js, foot.js, rise.js, shutter.js, walk.js), 432 unchanged, 0 vanished. Commit statuses 2 added + 10 modified (8 game + SPAWN_PULL.md + manifest), zero deletions. Manifest read back from origin at landed commit, all 442 sha256/byte counts match clone, zero mismatches. Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md + tools/spawn_pull_land.py. Local clone swept after verification.
+— Muse Fringe
