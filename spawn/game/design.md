@@ -49,3 +49,6 @@ Dec 26: loose gear no longer culled at the radius threshold. My pick: 5.8s life,
 2027-01-02 • custom leads only, 20 slots. #13 teaches in the stunt yard. Per-slot debt, choices, practice knockback tree; no ranked boosts.
 
 2027-01-02 • Eight imported trees, earned points, chapter one. O freezes local run, save camera preset and request Moment. Ground recovery opposes shoulders and pelvis.
+
+Jan 2 2027 • Z from title or receipt: on-foot sandbox. My pick: pack 1.6 m/s walk, 3.4 jog, 5.6 run, 7.8 sprint. Miss on reach spends balance, stagger leaves guard open. F roadster, Q side or B roof. Free movement doesn't farm scored bills. Existing launch controls remain.
+F / Pad Y enters, exits, rolls out while moving; Q side launch, B over roll bar. Shift jog into run or add X to sprint. Z at receipt resumes on foot. Measured reach vs target, hinge and boundary drives contact feedback. Story training uses same reach logic.

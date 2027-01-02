@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "82f0acc9aa809376a14a49f34a08fc51837d6a24",
- "copied_utc": "2027-01-02T02:32:36.665567+00:00",
+ "spawn_head": "34884400603ddd7ed70050376f6620dfe33d2b92",
+ "copied_utc": "2027-01-02T03:12:55.829496+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -146,8 +146,8 @@
   },
   {
    "path": "design.md",
-   "bytes": 12439,
-   "sha256": "8c740eb4b99ce2664133fabe37f23a246bf152c1c8b69dc922e153db913f1764"
+   "bytes": 12974,
+   "sha256": "726b136e236b54454c982349b1beb431fa936f360ecc4c1a29152956768ffa7a"
   },
   {
    "path": "director.js",
@@ -181,8 +181,13 @@
   },
   {
    "path": "follow.js",
-   "bytes": 4291,
-   "sha256": "8cf4b897670372382d86edcd39b067ffbfae78dd5cee67fc844388f3963fcad7"
+   "bytes": 4548,
+   "sha256": "96d36681e618b811b3434ce6e67e51585a4ba5e1d82bf120ee5fdc2419b71cc4"
+  },
+  {
+   "path": "foot.js",
+   "bytes": 11358,
+   "sha256": "816e2174e4a4c3e0768819da9f55a0128c75426cfb000570517a0ed35a8ff164"
   },
   {
    "path": "fx/effects.js",
@@ -196,8 +201,8 @@
   },
   {
    "path": "gear.js",
-   "bytes": 13092,
-   "sha256": "0ae31f1fc0158269940c991ee56ebe9bd213c69d160d416f13d115c665688d2d"
+   "bytes": 13131,
+   "sha256": "3368aaf7a90905ffa5ba8fcf37e75f2e805583c414b63071ad35ad627f3ba875"
   },
   {
    "path": "geometry/scatter.js",
@@ -243,6 +248,11 @@
    "path": "league.js",
    "bytes": 8251,
    "sha256": "b8843cba7933d8156128204c80a9ffc7ee5f4ed32d1025788b0a8ea1c5b0fb4b"
+  },
+  {
+   "path": "locomotion.js",
+   "bytes": 5991,
+   "sha256": "592393c30230c44177a35719c71292bef5dd3f3a289f2837bf1ce15c8e40fb4f"
   },
   {
    "path": "look.js",
@@ -391,8 +401,8 @@
   },
   {
    "path": "rise.js",
-   "bytes": 5194,
-   "sha256": "f4214363ce18f8bd3591461ec881e5819fa6945ecac734962f2ef62d33b602c2"
+   "bytes": 5414,
+   "sha256": "fb5d1a68f570505d5d78ebcf4e9a44dae23ad08cf8f628e0f6ca7127d1446818"
   },
   {
    "path": "roof.yml",
@@ -2176,8 +2186,8 @@
   },
   {
    "path": "walk.js",
-   "bytes": 21624,
-   "sha256": "cdc17a523aa32d35fe0616264dff175ba0e35e1010fcfe7f292d3fed2699bb7c"
+   "bytes": 21816,
+   "sha256": "6c5249e0a4bf7f3e8dd34c5220aa06b5c043f8f3278489cf816dc172a5c8289a"
   },
   {
    "path": "world.config.yaml",

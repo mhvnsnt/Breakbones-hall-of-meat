@@ -1,7 +1,7 @@
 import {stroke} from './contact.js'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={art:'u8',sticker:'u16',rover:'bool',crush:'f32',broken:'bool',squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
+export const schema={hinged:'bool',art:'u8',sticker:'u16',rover:'bool',crush:'f32',broken:'bool',squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
 export const bounds=5
 import {textures as prints} from './prints.js'
 export const textures={mars:prints.mars}
@@ -107,7 +107,7 @@ export function mesh(m,l,t){build(m,g=>{
  box(ink,0,.926,-.738,.972,.129,.23,.048);box(ink,0,.614,1.96,1.827,.324,.134,.037);box(rubber,0,.489,-1.979,1.768,.23,.097,.032)
  box(ink,0,.245,-1.921,2.079,.082,.47,.036);box(acid,0,.231,-2.139,2.047,.025,.045);box(ink,0,1.327,1.708,2.134,.082,.345,.031);box(teal,0,1.36,1.68,2.15,.027,.065)
  for(let s of both){
- box(red,.702*s,.613,0,.466,.549,1.752,.083);box(teal,.92*s,.45,0,.101,.079,1.51);box(ink,.97*s,.294,0,.165,.104,1.96)
+ if(s>0||!t.gear.hinged){box(red,.702*s,.613,0,.466,.549,1.752,.083);box(teal,.92*s,.45,0,.101,.079,1.51);}box(ink,.97*s,.294,0,.165,.104,1.96)
  box(acid,.609*s,.89,0,.124,.024,1.456);box(ink,.72*s,.948,-.47,.22,.129,.157,.04);box(teal,.72*s,.955,-.388,.17,.085,.024)
  pipe(ink,[.378*s,.846,.448],[.332*s,1.42,.433],.052);pipe(ink,[.332*s,1.42,.433],[0,1.42,.433],.052);pipe(teal,[.331*s,1.39,.431],[.548*s,.928,1.278],.037)
  for(let z of [-1.248,1.248]){
