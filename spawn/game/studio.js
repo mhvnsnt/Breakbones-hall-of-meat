@@ -10,7 +10,7 @@ import {showRig} from './scope.js'
 import {sound} from 'lib/sound'
 import {themes} from './tour.js'
 let tab=-1,pick=0,tune=0,take=0,list=[],preview,old=-1
-export function panel(w,t){stands(pick);if(w.course!==pick)w.course=pick;listen(t,preview,old);if(w.consoleKey.pressed&&[0,1,2].includes(w.screen)){if(tab===1)tab=-1;else{tab=1;t.debugLevel=w.level}}let [x,y,W,H]=canvas.safeArea,n=0,s=Math.min(W/350,H/340,1.35),cx=x+W/2,cy=y+H/2
+export function panel(w,t){let line=t.visit?t.visit-1:t.inStory?Math.min(6,t.retake?t.replayIndex??1:(t.bio?.chapter||1)-1):pick;stands(line);if(w.course!==line)w.course=line;listen(t,preview,old);if(w.consoleKey.pressed&&[0,1,2].includes(w.screen)){if(tab===1)tab=-1;else{tab=1;t.debugLevel=w.level}}let [x,y,W,H]=canvas.safeArea,n=0,s=Math.min(W/350,H/340,1.35),cx=x+W/2,cy=y+H/2
  function tile(a,b,u,v,text,button=false,color='#161724',size=13){let e=list[n++]??=box('',true);e.style=`position:absolute;z-index:${100+n};left:${cx+a*s}px;top:${cy+b*s}px;width:${u*s}px;height:${v*s}px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre;background:${color};color:${color==='#efff39'?'black':'white'};font:bold ${s*size}px Arial;${button?'&:hover{filter:brightness(1.3)}':'pointer-events:none'}`;e.text=text;return button&&e.press.pressed}
  if(tab>=0&&W<550){W-=55;cx=x+W/2;s=Math.min(s,W/350)}
  if(w.screen!==0&&tab!==1)tab=-1;t.consoleFocus=tab===1;if(tab<0)t.debugLevel=w.level

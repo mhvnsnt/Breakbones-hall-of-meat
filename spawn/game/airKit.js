@@ -1,3 +1,6 @@
+import {poseSector} from './partials.js'
+import {compass} from './thumb.js'
+import {holdRail} from "./contactRig.js"
 import {stripHud} from './pad.js'
 import {motion,play,stop,pose} from 'lib/motion'
 import {PERSON} from 'lib/avatar/motion'
@@ -104,16 +107,16 @@ export function kit(t,dt){let w=t.walk,s=t.street,h=t.airKit??={id:-1,age:0,scor
  for(let j=0;j<13;j++){let i=h.page*13+j;if(!rows[i])continue;let list=h.pick>=8?u.pad:u.slots[u.bank],slot=h.pick%8;if(btn(rows[i].name,5+j%2*23,41+Math.floor(j/2)*7,22,6,h.preview===i).pressed){h.preview=i;if(!list.includes(i)&&(h.pick<8||isTaunt(i))){list[slot]=i;save();cue('tap')}}}}
  for(let j=0;j<8;j++){let i=u.slots[u.bank][j],b=h.open?btn(keys[j]+'  '+rows[i].name,4+j%4*12,20+Math.floor(j/4)*6,11,5,h.pick===j):btn(keys[j],19+j*4,28,3.7,5,id===i),key=w['num'+keys[j]]
  if(h.open){if(key.pressed||b.pressed){h.pick=j;h.preview=i}continue}
- if((air||ground&&isTaunt(i))&&(u.hold?key.held||b.held:key.pressed||b.pressed))id=u.hold?i:id===i?-1:i
+ if(key.pressed)h["early"+j]=time.now+.22;if(air&&key.held&&u.bank===7&&(key.pressed||time.now<h["early"+j]||h.age<.12||id<0))id=i;else if((air||ground&&isTaunt(i))&&(u.hold?key.held||b.held:key.pressed||b.pressed))id=u.hold?i:id===i?-1:i
  else if(u.hold&&id===i&&!key.held&&!b.held)id=-1
  }
  }
  let stick=w.flick;stick.locked=false
  let x=stick.turn,y=stick.tilt;stick.turn=stick.tilt=0
  let forced=air&&t.touch13?.slot!=null?u.slots[u.bank][t.touch13.slot]:-1
- if(air&&!pointer.dx&&!pointer.dy&&Math.hypot(x,y)>.002)forced=u.slots[u.bank][(Math.round(Math.atan2(-x,y)*4/Math.PI)+8)%8]
+ h.direction=air&&!pointer.dx&&!pointer.dy?poseSector(-x*16,-y*16,h.direction):null;if(h.direction)forced=u.slots[u.bank][compass.indexOf(h.direction)]
  for(let j=0;j<4;j++){if(h.open&&btn(['↑','→','↓','←'][j]+' '+rows[u.pad[j]].name,51+j*12,81,12,6,h.pick===8+j).pressed){h.pick=8+j;h.preview=u.pad[j]}if((ground||air)&&(t.touch13?.cheer===j||w['cheer'+j].held))forced=u.pad[j]}
- if(forced>=0)id=forced;else if(h.forced)id=-1;h.forced=forced>=0
+ if(air&&u.bank===7&&w.num1.held)forced=u.slots[7][0];if(forced>=0&&forced!==h.pending){h.pending=forced;h.since=time.now}if(forced<0)h.pending=-1;else if(time.now-h.since<.055)forced=h.forced?h.id:-1;if(forced>=0)id=forced;else if(h.forced)id=-1;h.forced=forced>=0
  if(ground&&!isTaunt(id)||air&&id>=152&&!rows[id].m.contexts.includes('air'))id=-1
  if(h.open){stripHud();let i=h.preview??u.slots[u.bank][0];btn('PAGE '+(h.page+1)+' / 15',13,33,28,6);btn(rows[i].name+'   /   '+(isTaunt(i)?'TAUNT':'AIR'),55,72,39,6,true);if(!h.model)h.model=spawn({at:[1,0,0,0],rotation:[0,0,0],avatar:{person:me.person,wears:['kit.json']},size:[.6,1.8,.6],passable:true});if(h.show!==i){if(h.show!=null)stop(h.model,clips[h.show],.18);play(h.model,clips[i],{fade:.18});h.show=i}}
  else if(h.model){destroy(h.model);h.model=null;h.show=null}
@@ -134,5 +137,5 @@ export function kit(t,dt){let w=t.walk,s=t.street,h=t.airKit??={id:-1,age:0,scor
  if(air)h.score=Math.min(1500,h.score+dt*(rows[id].m?.stylePerSec|| (strike?210:125)))
  btn(rows[id].name+'   '+(h.response||'')+'   /   STYLE '+Math.floor(h.score),52,28,35,5)
  }else if(live)btn('1–8   '+(h.free&&air?h.free:ground?'SHOW / HYPE FOR TAUNTS':'AIR POSES')+'   •   / KIT AT PAUSE',52,28,35,5)
- if(t.mobile?.touch&&live)for(let o of ui)o.style="display:none";return !!h.open
+ holdRail(t,h,id,dt);if(t.mobile?.touch&&live)for(let o of ui)o.style="display:none";return !!h.open
 }

@@ -49,7 +49,7 @@ fn bbRow(v:vec3f,r:vec3f,z:f32,halfDepth:f32,x:f32,width:f32,h:f32,paired:bool,f
 }
 fn avatarAt(at: vec3f, k: Thing, rest: vec3f, worn: f32) -> vec3f {
  var p=avatarBreathes(at,k,rest);
- if(walk_level(k)<.5){return p;}
+ if(walk_level(k)<.5 || abs(at_x(k))>7.3 || at_z(k)>12.){return p;}
  if((walk_mode(k)==2. || (walk_mode(k)>=4. && walk_mode(k)<6.)) && walk_phase(k)<1.5 && rest.y<.36){
   let g=walk_ride(k);
   if(has(g)){

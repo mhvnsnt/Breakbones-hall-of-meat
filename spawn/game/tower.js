@@ -20,11 +20,13 @@ export const textures={pane:{source:a}},shader=`var<storage,read> skyBlocks:arra
  let slot=(u32(tower_n(k))*24u+blockNumber)*2u;
  let ctr=skyBlocks[slot].xyz; let dim=skyBlocks[slot+1u].xyz;
  c.at=ctr+dim*v.at;
- if(distance(camera.at,ctr)>500.0){c.at=ctr;}
+ let d=distance(camera.at,ctr);let to=ctr-camera.at;
+ let farFade=smoothstep(60.,140.*max(.55,camera.detail),d);
+ if(d>500. || dot(to,camera.forward)< -length(dim)*.85){c.at=ctr;return c;} if(abs(v.at.x)>.495 || abs(v.at.z)>.495){c.at=mix(c.at,ctr+dim*clamp(v.at,vec3f(-.486),vec3f(.486)),farFade);}
  `,fragment:`
  let eyeRay=normalize(c.at-camera.at);let glaze=reflect(eyeRay,c.normal);
  let glass=smoothstep(.042,.16,s.color.b);let office=smoothstep(.16,.4,s.color.r-s.color.b);
- if(camera.detail>.45){s.color=mix(s.color,s.color*.65+environment(glaze)*.22,glass);}s.emissive+=office*vec3f(1.6,.63,.19);s.roughness=.28;
+ if(camera.detail>.45 && distance(camera.at,c.at)<165.){s.color=mix(s.color,s.color*.65+environment(glaze)*.22,glass);}s.emissive+=office*vec3f(1.6,.63,.19);s.roughness=.28;
  `}).replace("fn vertex(v: VertexInput, k: Thing)","fn vertex(v: VertexInput, k: Thing, blockNumber:u32)")
 export function mesh(m,l,t){build(m,g=>{
  let n=t.tower.n;if(t.tower.tier===3)return

@@ -1,10 +1,10 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={tier:'u8',kind:'u8',digit:'u8'},local=true,shader=material({}, {},0)
+export const schema={tier:'u8',kind:'u8',digit:'u8',toe:'bool'},local=true,shader=material({}, {},0)
 export function mesh(m,l,t){build(m,g=>{let {tier:a,kind:k,digit:i}=t.trauma,skin='#bd7556',dark='#532937',bone='#ffe0aa',cloth='#27304a';let ball=(c,x,y,z,r)=>g.color(c).sphere([x,y,z],r,12),line=(c,p,q,r)=>g.color(c).cylinder(p,q,r,r*.73,9)
-if(k===4){ball(cloth,0,0,0,[.075,.19,.08]);ball('#f83e22',0,.16,0,[.076,.034,.082]);return}
-if(k===3){let x=(i-2)*.021,h=.06+(.025-Math.abs(i-2)*.009);line(skin,[x,0,0],[x,-h*.6,0],.012);line(skin,[x,-h*.6,0],[x+(a>=4?.035:0),-h,.018],.01);if(a)ball(dark,x,-h*.6,0,.013);return}
+if(k===4){if(i===1){ball(skin,0,0,0,[.108,.136,.112]);ball(cloth,0,.082,0,[.12,.072,.124]);return}if(i===2)ball(cloth,0,-.18,.06,[.078,.064,.135]);ball(cloth,0,0,0,[.075,.19,.08]);ball('#f83e22',0,.16,0,[.076,.034,.082]);return}
+if(k===3){let x=(i-2)*.027,h=(t.trauma.toe?.041:.076)+(.025-Math.abs(i-2)*.009);line(skin,[x,0,0],[x,-h*.6,0],.012);if(a===7)return;if(a>=5)line("#fff7d1",[x,-h*.56,0],[x+.012,-h*.3,.05],.009);line(skin,[x,-h*.6,0],[x+(a>=4?.035:0),-h,.018],.01);if(a)ball(a>=5?"#c62e35":dark,x,-h*.6,0,.013);return}
 if(k===5){for(let j=-2;j<=2;j++)line(j%2?'#ddaa77':cloth,[j*.012,0,0],[j*.011+.02,.06-j*j*.006,.008],.006);return}
-if(a===7){ball(dark,0,0,0,[.072,.033,.079]);return}
+if(a===7){ball(dark,0,0,0,[.083,.044,.083]);g.color(skin).torus([0,-.019,0],[0,1,0],.07,.013,16);return}
 let r=k===1?.118:.069
-for(let side of [-1,1]){g.save().rotate(0,side<0?Math.PI:0,0);ball('#724052',0,0,r*.92,[.048,.039,.016]);ball(dark,.012,.005,r,[.032,.021,.012]);if(a>=3)ball('#ac5952',-.021,.023,r,[.035,.021,.02]);if(a>=2){for(let j=-1;j<2;j++){let y=j*.013;line('#441929',[-.032,y-.018,r+.012],[.035,y+.018,r+.014],.006);line('#d55842',[-.031,y-.012,r+.012],[.034,y+.023,r+.014],.003)}}if(k===1&&a>=4){g.color('#ad654c').torus([0,0,r+.01],[0,0,1],.034,.01,14);ball('#432e39',0,0,r+.014,[.029,.028,.005])}else if(a>=5){line(bone,[0,0,r],[.046,.073,r+.074],.018);line(bone,[.02,.05,r+.04],[.012,.08,r+.063],.009)}g.restore()}})}
+for(let side of [-1,1]){g.save().rotate(0,side<0?Math.PI:0,0);g.color(a>2?'#a96757':'#804051').parametric((u,v)=>{let x=(u-.5)*.14,y=(v-.5)*.12,f=Math.exp(-850*(x*x+y*y)),tear=a>=2?.015*Math.exp(-16000*(y-.36*x)**2):0;return [x,y,r-.017+f*((k===1&&a>=4?-.025:a>=3?.056:.029)-tear)]},l===1?18:9,l===1?16:8);ball(dark,.012,.005,r,[.032,.021,.012]);if(a>=3)ball('#ac5952',-.021,.023,r,[.035,.021,.02]);if(a>=2){for(let j=-1;j<2;j++){let y=j*.013;line('#441929',[-.032,y-.018,r+.012],[.035,y+.018,r+.014],.006);line('#d55842',[-.031,y-.012,r+.012],[.034,y+.023,r+.014],.003)}}if(k===1&&a>=4){g.color('#ad654c').torus([0,0,r+.01],[0,0,1],.034,.01,14);ball('#432e39',0,0,r+.014,[.029,.028,.005])}else if(a>=5){line(bone,[0,0,r],[.046,.073,r+.074],.018);line(bone,[.02,.05,r+.04],[.012,.08,r+.063],.009)}g.restore()}})}

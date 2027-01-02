@@ -1,3 +1,4 @@
+import {X as gx,Z as gz,cell,surface,road} from './grid.js'
 import {atlas} from './atlas.js'
 import {colors} from './borough.js'
 import {box} from 'lib/boxes/fit'
@@ -7,8 +8,8 @@ const names=['PIT ROW','TIDAL DOME','THE FOUNDRY'],tasks=['Hop out of the pit �
 let used=0
 function button(x,y,w,h,title,color='#14142bea',lit=false,size=15){let b=ui[used++]??=box('',true);b.text=title;b.style=`position:absolute;left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:linear-gradient(124deg,${color},${color} 79%,#ffffff16);color:${lit?'#11152b':'white'};font:italic 950 clamp(10px,${size/11}vw,22px) Arial;white-space:pre-line;text-align:center;display:grid;place-items:center;border-radius:10px;box-shadow:0 5px 12px #12112c44;border-left:5px solid ${lit?'#fff':'#f85'};z-index:7400;&:hover{filter:brightness(1.25);transform:translateY(-2px)}`;return b.press.pressed}
 export function clearCity(){used=0;for(let b of ui)b.style='display:none'}
-export function city(t,s){let w=t.walk;if(!s.blocks){s.blocks=Array.from({length:8},(_,id)=>id).map((_,id)=>spawn({borough:{id},at:[1,0,18,24+24*id],passable:true}));s.pick=0;s.kit=0;s.tab=0;s.track=0;s.aid=true}
- let p=t.at,key=t.book?.i||0,all=JSON.parse(w.districts||'{}'),a=all[key]??={level:0,points:0},i=s.track,z=24+24*i,d=Math.hypot(p.x,z-p.z),c=colors[i];if(w.pause.pressed||w.mapBtn.pressed)s.menu=!s.menu
+export function city(t,s){let w=t.walk;if(!s.blocks){s.blocks=Array.from({length:8},(_,id)=>id).map((_,id)=>spawn({borough:{id},at:[1,gx(id+1),18,gz(id+1)],passable:true}));s.blocks.push(spawn({bridges:true,at:[1,0,18,0],passable:true}));s.pick=0;s.kit=0;s.tab=0;s.track=0;s.aid=true}
+ let p=t.at,key=t.book?.i||0,all=JSON.parse(w.districts||'{}'),a=all[key]??={level:0,points:0},i=s.track,z=gz(i+1),d=Math.hypot(p.x-gx(i+1),z-p.z),c=colors[i];if(w.pause.pressed||w.mapBtn.pressed)s.menu=!s.menu
  if(!s.menu&&button(2,2,18,6,'◈  CITY   /   P'))s.menu=true
  atlas(t,s,a,()=>w.districts=JSON.stringify(all),button);if(s.menu){let k=s.pick;button(3,11,32,10,'13   /   CITY TOUR',colors[k],true,21);['◈    MISSIONS','✦    KIT ROOM','⚙    OPTIONS','↳    RESUME'].forEach((v,j)=>{if(button(3,23+9*j,32,8,v,j===s.tab?colors[k]:undefined,j===s.tab)){if(j===3)s.menu=false;else s.tab=j}})
  if(!s.tab){for(let j=0;j<3;j++)if(button(3,62+j*9,32,8,(a.level>j?'✓ ':a.level<j?'🔒 ':'◆ ')+names[j],colors[j],true))s.pick=j
@@ -21,6 +22,6 @@ export function city(t,s){let w=t.walk;if(!s.blocks){s.blocks=Array.from({length
  s.power=a.power||0;if(!s.finish&&!s.job&&d<2.1&&a.level>=i){s.job=true;cue('target')}
  if(s.job&&(!i&&s.y>1||i===1&&Math.hypot(s.x,s.z)>6||i===2&&d<2.2&&s.drive)){s.job=false;let first=a.level===i;if(first){a.level++;a.points++;w.wallet+=(i+1)*2500;w.districts=JSON.stringify(all)}s.win=time.now+4;s.reward=(first?'+$'+(i+1)*2500+'   /   +1 TRAINING POINT':'REPLAY CLEAR')+'   •   '+names[i];cue('win');page.moment(names[i]+' • street tour',6,4);s.track=Math.min(2,a.level);if(i===2)s.finish=true}
  if(s.finish)s.job=false
- if(s.ik&&s.jacking)button(55,19,36,9,`WRIST ${s.ik.handMedianMm} / ${s.ik.handWorstMm} mm\nANKLE ${s.ik.footWorstMm} • SLIP ${s.ik.slideMm} mm`);if(s.aid&&(!s.receipt||s.receipt<time.now))button(2,11,35,10,s.win>time.now?s.reward:s.finish?'★   CITY TOUR COMPLETE':s.job?tasks[i]:names[i]+'   /   '+Math.round(d)+' M   '+(p.z<z?'↓ S  SOUTH':'↑ W  NORTH')+'\n'+(i===2?'BRING THE ROADSTER':'REACH THE NEON RING'),c,true,13)
+ if(t.airKit?.lock&&t.airKit.gate)button(54,68,39,7,'IK SOLVE   /   MED '+t.airKit.gate.median.toFixed(1)+'   MAX '+t.airKit.gate.worst.toFixed(1)+' mm');if(s.ik&&s.jacking)button(55,19,36,9,`WRIST ${s.ik.handMedianMm} / ${s.ik.handWorstMm} mm\nANKLE ${s.ik.footWorstMm} • SLIP ${s.ik.slideMm} mm`);if(s.aid&&(!s.receipt||s.receipt<time.now))button(2,11,35,10,s.win>time.now?s.reward:s.finish?'★   CITY TOUR COMPLETE':s.job?tasks[i]:names[i]+'   /   '+Math.round(d)+' M   '+(p.z<z?'↓ S  SOUTH':'↑ W  NORTH')+'\n'+(i===2?'BRING THE ROADSTER':'REACH THE NEON RING'),c,true,13)
  let score=(s.throwCost||0),combo=1+(a.level*.1);if(score||s.job||s.win>time.now)button(55,11,36,6,'$'+score+' INJURY   × '+combo.toFixed(1)+' TOUR   = '+Math.round(score*combo)+' STYLE')
  return false}

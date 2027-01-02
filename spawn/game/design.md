@@ -73,3 +73,10 @@ Touch wave: safe-area action cluster, quick ring, Trauma Row practice rack. Rank
 2027-01-02 • v199 touch revision. Fixed thumb arc; tap last or swipe four, stick poses. Walk-up rack, plane left ahead and heli right behind. Gas climbs, release descends, deploy ≥60m. Pack fire windows and pressure tiers: one survived street ranking incl landing, limb line and prosthesis; Totaled counter only. My tuning: crash base severity × $120k, 22 m/s climb, 1.3s tap taunt.
 2027-01-02 owner override: head-off now retains ranked invoice, not Totaled. My trigger: upper critical tier 45 to <55; no extra fee. Shredded always Totaled, no submission.
 2027-01-02 Injury map reads the medical chart; no second set of charges. Parent impacts proxy for jaw and digits. Repair in garage, gore in pause.
+
+2027-01-02: Preserve total, split digit charges from radius/tibia using impact speed and normal. Map survey follows visits. Plane approach gear down low sink; flight and chapter destinations share the city. Grip uses deck anchor. Shredded still Totaled; head-off still ranked.
+
+2027-01-02 • partials pack: compass 0.12 / 6 degrees, plane stall 28 m/s, G gear, city centers on 48 m grid, pack digit thresholds within existing prices. Damage moves posed vertices after garment fitting. Solver readings aren't mesh measurements.
+
+Jan 2 • after v224: retained compact streets (48/300), local radar 64/400 same ratio. Gates deflect, venue objects cached across visits. Chapters 3–7 separate driving, lateral, board photo, orbit, distance goals with bill thresholds, saved separately and practice replay. Landing gear up causes fire, 8m return badge. #13 contact gloves.
+Stadium • reuse one grandstand mesh across tours, keep independent decks, chapter gateways and targets. Idle venue shells outside both playable spaces.

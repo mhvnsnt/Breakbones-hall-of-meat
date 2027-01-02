@@ -11,7 +11,7 @@ export function mesh(m,l,t){build(m,g=>{
  const kind=t.stadium.kind,i=t.stadium.tour,R=['#fb3824','#117eff','#e99212','#bb4fff','#ffbb09','#04b89e','#ff387d','#09defa'][i],Y=[yellow,'#8bfdff','#fff5bd','#f5a4ff','#fff','#aaff41','#ffe778','#ff46ab'][i],T=i?R:teal
  if(kind===0){for(let side of [-1,1])for(let j=0;j<=i;j++){let x=side*(11+j*.48),h=4+Math.sin(i+j)*2;box(x,18+h/2,-15+j*1.7,.35,h,.35,R);box(x,18+h,-15+j*1.7,.47,.4,.47,Y)}
  for(let k=0;k<3+i;k++){let z=-11+k*2;box(0,27+i*.38,z,22,.23,.24,K);for(let j=-4;j<=4;j++){g.save().emissive(j%2?R:Y,1.8);box(j*2.3,26.85+i*.38,z,1.9,.11,.28,j%2?R:Y);g.restore()}}}
- function box(x,y,z,w,h,d,c,b=0){g.color(c).box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],b)}
+ function box(x,y,z,w,h,d,c,b=0){g.color(c).box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],b>=.04?b:0)}
  function sign(n,x,y,z,w,h,r=0){g.save().translate(x,y,z).rotate(0,r,0).color('#fff').texture(n).quad([-w/2,h/2,0,0,0],[w/2,h/2,0,1,0],[w/2,-h/2,0,1,1],[-w/2,-h/2,0,0,1]).restore()}
  function top(n,x,w,a,y,z,h,u=0,v=1){g.save().color('#fff').texture(n).quad([x-w/2,y,a,0,u],[x+w/2,y,a,1,u],[x+w/2,h,z,1,v],[x-w/2,h,z,0,v]).restore()}
  if(kind===0){

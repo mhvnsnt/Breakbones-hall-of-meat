@@ -8,6 +8,6 @@ for(let i=0;i<4;i++)for(let j=0;j<9;j++)for(let s of [-1,1]){
 
 
 // Three permanent GPU batches; hardware clips per instance. No residency churn on camera turns.
-let ready=false
+let misses=0,ready=false
 export function step(){if(!ready){ready=true;for(let n=0;n<3;n++)active.push(spawn({tower:{n,tier:0},at:[1,0,0,0],color:[.77,.058,254],passable:true}))}
- let e=mainCamera;if(e)e.skyAudit=[active.length*24,72-active.length*24]}
+ let e=mainCamera;if(e){let count=0;for(let b of having("tower"))count+=24;if(count===72)e.skyReady=true;else if(e.skyReady)misses++;e.skyAudit=[count,misses]}}

@@ -1,3 +1,5 @@
+import {poseSector} from './partials.js'
+export const compass=['up','upRight','right','downRight','down','downLeft','left','upLeft']
 import {box} from 'lib/boxes/fit'
 import {craft,banner} from './sortie.js'
 import {resolveMount,stickAction,tauntInput} from './mobileMount.js'
@@ -15,11 +17,11 @@ if(s&&b('menu','MENU',X-1.23*d,Y-2.29*d).pressed)h.home=true
 if(s&&!car&&!f){if(b('fight','HIT',X-2.45*d,Y).pressed)m.fight=!m.fight;if(m.fight)for(let i=0;i<4;i++)if(b('act'+i,['FIST','BOARD','KICK','GRAB'][i],X-d*2.55,Y-d*(1.1+i*1.06)).pressed){h.hit=i+1;m.fight=false}}
 let A=x+d*1.5,B=y+H*(W>H?.495:.42),T=b('taunt','TAUNT',A,B);if(T.held){m.timer=(m.timer||0)+dt;if(m.timer>=.22){let dx=pointer.x-A,dy=pointer.y-B;m.dir=Math.hypot(dx,dy)>18?Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0:null;for(let i=0;i<4;i++)b('rad'+i,(i===m.dir?'★ ':'')+'↑→↓←'[i],A+[0,1,0,-1][i]*d,B+[-1,0,1,0][i]*d,.87)}}else if(m.timer){let z=tauntInput({holdMs:m.timer*1000,swipe:['up','right','down','left'][m.dir],lastTaunt:m.last??0});if(z.fire!=null){m.last=z.via==='tap-last'?z.fire:m.dir;m.until=time.now+1.3}m.timer=0;m.dir=null}
 if(m.until>time.now)h.cheer=m.last
-if(air){let a=w.move.right,b=w.move.forward,z=stickAction('airborne',Math.atan2(b,a)*57.3,Math.hypot(a,b));if(z.action==='pose')h.slot=['up','up-right','right','down-right','down','down-left','left','up-left'].indexOf(z.slot);if(h.bail){m.until=0;h.slot=h.cheer=null}}
+if(air){let a=w.move.right,b=w.move.forward,z=stickAction('airborne',Math.atan2(b,a)*57.3,Math.hypot(a,b));m.direction=poseSector(a,-b,m.direction);if(m.direction)h.slot=compass.indexOf(m.direction);if(h.bail){m.until=0;h.slot=h.cheer=null}}
 if(!s&&pointer.down&&pointer.x>canvas.width*.38)m.yaw=(m.yaw||0)-pointer.dx*.005
 if(!s)return
 if(w.prosthesis){if(!s.limb){s.limb=craft(4,0,0);s.rack.push(s.limb)}s.limb.at=[1,t.at.x+.19,t.at.y-.58,t.at.z]}
-if(!f&&!car&&!s.down&&!s.trans){if((h.mount||w.fps.pressed)&&!ride&&nearest?.o.hangar){let c=nearest.o;s.flight={just:true,name:nearest.name,c,rot:c===s.heli?s.rot:null,speed:0,dy:0,yaw:0,cost:0};h.mount=false;return}
+if(!f&&!car&&!s.down&&!s.trans){if((h.mount||w.triangle.pressed||w.fps.pressed)&&!ride&&nearest?.o.hangar){let c=nearest.o;s.flight={just:true,name:nearest.name,c,rot:c===s.heli?s.rot:null,speed:0,dy:0,yaw:0,cost:0};h.mount=false;return}
 if(h.mount&&ride){s.riding=null;h.mount=false}else if(h.mount&&nearest?.o.gear?.kind!==3){s.riding=nearest?.o;h.mount=false}
 if(h.bail){s.riding=null;w.phase=2;w.up=6;s.flight={name:'DIVE',air:true,speed:4,cost:0};h.bail=false}}
 if(s.riding){s.riding.at=[1,t.at.x,t.at.y-.92,t.at.z];s.riding.rotation.y=t.rotation.y;s.riding.gear.spin+=dt*10}}
