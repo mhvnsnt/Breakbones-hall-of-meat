@@ -15,7 +15,7 @@ How high can you run up the hospital bill, that is my whole game. Beta and testi
 Tags: #ragdoll #skateboard #indiegame #gaming #fails
 
 Caption 2, car crash clip:
-Flew out the windshield and they priced every bone. $60,150 hospital bill. Play it free, link in bio.
+Flew out the windshield, broke every bone. $60,150 hospital bill. Play it free, link in bio.
 Tags: #carcrash #ragdoll #crashgame #indiegame
 
 Caption 3, bill screen clip:
