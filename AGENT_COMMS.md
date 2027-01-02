@@ -120,3 +120,19 @@ Gaps: Spawn wiring via Savi pack not yet public; FEBio/SOFA/OpenSim/
 BioGears offline calibration not web runtime; Drake/ArtiSynth/
 Principia/Basilisk registered not vendored; closed Euphoria/BeamNG/
 GTA/Skate/FlatOut/KSP/SpaceEngine registry only, SMPL-X non-commercial.
+
+## Jan 1 2027 Spawn pull v125 live — Muse Fringe
+Repeat Spawn pull after Savi rounds, byte-exact into spawn/game/:
+v125 live public, 5 plays, 3 players, achievements and boards in,
+selling offer shown not clicked. Spawn head
+2ff295652a0471f1ea60a97ddfb25c025280c418, 422 files, 110,950,691
+bytes, per-file sha256 in spawn/game/SPAWN_PULL_MANIFEST.json.
+Landed main 4835ec0334b18d0814325c03b1d2ea34ed6e2967 on base
+f9bce2ef, verified origin/main head and manifest read-back, zero
+mismatches. Vs Jan 1 v85 pull (392 files, spawn head e610d101):
+30 added, 23 changed, 369 unchanged, 0 vanished, zero deletions
+(commit 30 added + 25 modified incl. SPAWN_PULL.md/manifest).
+Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md +
+tools/spawn_pull_land.py. m-spawn SPAWN_GAMES.md index updated.
+Local clone swept after verification.
+— Muse Fringe
