@@ -1,12 +1,16 @@
+import {courses} from './routes.js'
+import {cloth} from './fabric.js'
+import {props} from './field.js'
 // One crank for shoe, pedal, pin and arm. Positive X = rider's right.
 export const stroke=`
 fn bbStroke(side: f32, g: Thing) -> vec2f {
- let a=gear_crank(g);
- return .14*side*vec2f(sin(a),cos(a));
+ let a=select(gear_pedalR(g),gear_pedalL(g),side>0.);
+ if(gear_sprint(g)==0.){return .14*side*vec2f(sin(gear_crank(g)),cos(gear_crank(g)));}
+ return .14*vec2f(sin(a),cos(a));
 }`
 // The last fitting pass is done on the posed surface, including fingers, hair,
 // toes and hanging fabric. Not inferred from just the sizes of the hit spheres.
-export const fitRider=`
+export const fitRider=cloth+`
 fn bbSoft(d:f32)->f32{return .5*(d+sqrt(d*d+.000625));}
 fn bbHalf(p:vec3f,face:vec4f)->vec3f {return p+face.xyz*bbSoft(face.w-dot(face.xyz,p));}
 // One convex cell for the ENTIRE mesh, never different faces per vertex.
@@ -46,11 +50,13 @@ fn bbRow(v:vec3f,r:vec3f,z:f32,halfDepth:f32,x:f32,width:f32,h:f32,paired:bool,f
 fn avatarAt(at: vec3f, k: Thing, rest: vec3f, worn: f32) -> vec3f {
  var p=avatarBreathes(at,k,rest);
  if(walk_level(k)<.5){return p;}
- if(walk_mode(k)==2. && walk_phase(k)<1.5 && rest.y<.36){
+ if((walk_mode(k)==2. || walk_mode(k)>=4.) && walk_phase(k)<1.5 && rest.y<.36){
   let g=walk_ride(k);
   if(has(g)){
    let side=select(-1.,1.,rest.x<0.);
-   let pedal=vec3f(.161*side,vec2f(.3795,.04)+bbStroke(side,g));
+   var pedal=vec3f(.161*side,vec2f(.3795,.04)+bbStroke(side,g));
+   if(walk_mode(k)==5.){let a=gear_crank(g);pedal=vec3f(.176*side,vec2f(.414,0.)-.137*side*vec2f(sin(a),cos(a)));}
+   if(walk_mode(k)==4.){pedal=vec3f(.14*side,.431,-.09);}
    // Flat bottom tread; blend the fixed shoe progressively into the bent shin.
    let foot=vec3f(.107*sign(rest.x)-rest.x,max(0.,rest.y+.007),.065-rest.z)*1.059;
    let sole=vec3f(at_x(g),at_y(g),at_z(g))+rotate(pedal+foot,g);
@@ -68,10 +74,9 @@ fn avatarAt(at: vec3f, k: Thing, rest: vec3f, worn: f32) -> vec3f {
  }else{p.z=min(p.z,-16.02);}
  p.x=clamp(p.x,-7.978,7.978);p.z=max(p.z,-94.98);p.y=.006+bbSoft(p.y-.006);
  if(r.y<4.1){
-  let i=clamp(round((r.z+57.)/12.),-1.,1.);
-  let front=r.z> -67.;
-  p=bbRow(p,r,-57.+12.*i,3.,-5.*i,2.,.2,false,walk_padFace(k));
-  p=bbRow(p,r,select(-79.,-55.,front),1.,select(2.8,5.,front),1.,1.6,true,walk_guard(k));
+  ${courses.map((row,index)=>`if(walk_course(k)==${index}.){${row.map(([x,z,a,h,b],j)=>`if(abs(r.z-(${z}.))<${b+2.36} && abs(r.x-(${x}.))<${a+2.36}){p=bbRow(p,r,${z}.,${b}.,${x}.,${a}.,${h},false,walk_${j<3?'padFace':'guard'}(k));}`).join('')}}`.replaceAll('2.8.','2.8')).join('\n')}
+  p=guardCloth(p,r);
+  p.z=max(p.z,-94.98);
  }
  return p;
 }`

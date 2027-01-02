@@ -4,7 +4,7 @@ roof:
   shape/box: true
   color: [.34,.05,245]
 deck:
-  at: [1,0,0,0]
+  at: [2,0,0,0]
   stadium: { kind: 0 }
 hospital:
   at: [1,0,17,-107.84]

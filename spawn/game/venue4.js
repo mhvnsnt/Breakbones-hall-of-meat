@@ -1,0 +1,1 @@
+export const local=true,schema='bool',model='cdn/value.3400612bf84f2ad5f4034c48baa111caba444c5ffae005c0b41152760de357cf.glb'

@@ -1,3 +1,4 @@
+import {lens} from './director.js'
 import {obstacles} from './anatomy.js'
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
 on('frame',(now,dt)=>{for(const t of having('walk'))if(t.player===me)for(const e of having('eye')){
@@ -8,7 +9,14 @@ on('frame',(now,dt)=>{for(const t of having('walk'))if(t.player===me)for(const e
  if(cloud){let lo=[99,99,99],hi=[-99,-99,-999];for(let {p:v,r} of cloud)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],v[i]-r);hi[i]=Math.max(hi[i],v[i]+r)}cx=(lo[0]+hi[0])/2;cy=(lo[1]+hi[1])/2;cz=(lo[2]+hi[2])/2}
  yaw*=1-2*smooth((cx-3.8)/2)
  // Increase elevation on the approach as well: no intervening prop, rail or roof face.
- for(let [x,z,r,h] of obstacles)if(h>1&&cy<5){let near=1-smooth((Math.hypot(cx-x,cz-z)-2.4)/2.75);pitch=Math.max(pitch,.57+near*.985)}
+ for(let [x,z,r,h] of obstacles)if(h>.05&&cy<5){let near=1-smooth((Math.hypot(cx-x,cz-z)-2.4)/2.75);pitch=Math.max(pitch,.57+near*.985)}
+ // Sight corridor: test the swept boom against each expanded obstacle.
+ if(cloud)for(let [x,z,r,h,d] of obstacles){
+  if(cy>h+2.3)continue
+  let dx=Math.sin(yaw)*Math.cos(pitch),dz=Math.cos(yaw)*Math.cos(pitch),dy=Math.sin(pitch)
+  for(let j=0;j<=20;j++){let u=dist*j/20;if(cy+dy*u>h+1.42)break
+   if(Math.abs(cx+dx*u-x)<r+1.45&&Math.abs(cz+dz*u-z)<d+1.45){pitch=Math.max(pitch,1.565);break}}
+ }
  if(cloud&&cy>16)pitch=Math.max(pitch,1.32*smooth((Math.abs(cx)-5.6)/1.6));
  if(cz< -16&&cy<19.9&&cz> -23)pitch=Math.max(pitch,1.565*smooth((cz+23)/5));pitch=Math.max(pitch,crash*(.57+.53*smooth((Math.abs(cx)-5.5)/1.9)))
  }
@@ -22,4 +30,11 @@ on('frame',(now,dt)=>{for(const t of having('walk'))if(t.player===me)for(const e
  if(cloud)for(let n of cloud){let x=n.p[0]-cx,y=n.p[1]-cy,z=n.p[2]-cz,v=a*x+b*z,r=n.r+.19;dist=Math.max(dist,c*v+s*y+r+Math.max((Math.abs(x*b-z*a)+r)/sx,(Math.abs(y*c-v*s)+r)/sy))}
  else if(!menu)dist=Math.max(dist,1.24/sx+1)
  if(!menu&&Math.abs(cx+a*dist*c)>7.92){pitch=Math.max(pitch,Math.acos(clamp((7.92-Math.abs(cx))/(dist*Math.abs(a)+.001),0,1)));c=Math.cos(pitch);s=Math.sin(pitch)}
- e.at=[1,cx+a*dist*c,cy+s*dist+k,cz+b*dist*c];e.rotation=[-pitch,yaw+pan,k*.13];e.camera=fov}})
+ // Recheck after wall correction. Avoid looking through the launch fascia.
+ if(!menu&&cz< -16&&cz+b*dist*c> -16.12&&cy<20.9){pitch=1.5707;c=Math.cos(pitch);s=Math.sin(pitch)}
+ if(cloud)for(let n of cloud){let x=n.p[0]-cx,y=n.p[1]-cy,z=n.p[2]-cz,v=a*x+b*z,r=n.r+.25;dist=Math.max(dist,c*v+s*y+r+Math.max((Math.abs(x*b-z*a)+r)/sx,(Math.abs(y*c-v*s)+r)/sy))}
+ if(!menu&&Math.abs(cx+a*dist*c)>7.96){pitch=1.5707;c=Math.cos(pitch);s=Math.sin(pitch);dist=Math.max(dist,1.8/Math.min(sx,sy)+1.3)}
+ if(cloud&&cy<4&&obstacles.some(([x,z,w,h,d])=>cy<h+1.4&&Math.abs(cx-x)<w+2&&Math.abs(cz-z)<d+2)){
+ pitch=1.5707;c=Math.cos(pitch);s=Math.sin(pitch);dist=Math.max(dist,1.54/Math.min(sx,sy)+1.4)}
+ if(cloud)for(let n of cloud){let x=n.p[0]-cx,y=n.p[1]-cy,z=n.p[2]-cz,v=a*x+b*z,r=n.r+.29;dist=Math.max(dist,c*v+s*y+r+Math.max((Math.abs(x*b-z*a)+r)/sx,(Math.abs(y*c-v*s)+r)/sy))}
+ e.at=[1,cx+a*dist*c,cy+s*dist+k,cz+b*dist*c];e.rotation=[-pitch,yaw+pan,k*.13];e.camera=fov;lens(t,e)}})

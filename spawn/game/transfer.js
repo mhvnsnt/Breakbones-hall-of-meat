@@ -1,7 +1,8 @@
+import {rebound} from './ringside.js'
 // Dec 26 owner pack. Adapted to the existing constraint solver, not a Jolt runtime.
 // OpenDMS physicsJolt material pairs; Cross uses mat_physics landingRestitution.
-const tarmac=[2,.1],steel=[.8,.6],rubber=[2.5,.85],mat=[1.8,.25],concrete=[1.4,0]
-export function response(surface){return surface==='Cross'?mat:surface==='Bumper'?rubber:surface==='Wall'?steel:surface==='Hospital'?concrete:tarmac}
+const tarmac=[2,.1],steel=[.8,.6],rubber=[2.5,.85],mat=[1.75,.25],concrete=[1.4,0]
+export function response(surface){return surface==='Rail'?rebound:surface==='Ramp'?[1.4,.2]:surface==='Cross'?mat:surface==='Bumper'?rubber:surface==='Wall'?steel:surface==='Hospital'?concrete:tarmac}
 // Anatomical blueprint flexion caps converted to distances by cosine rule.
 export function folded(leg){let [a,b,angle]=leg?[.415,.45,2.15]:[.26,.255,2.25];return Math.sqrt(a*a+b*b+2*a*b*Math.cos(angle))}
 // Throw bank timing only. Original bail motions. rotsm_576 / 608 / 716 / 600

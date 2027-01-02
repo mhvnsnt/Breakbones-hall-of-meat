@@ -1,0 +1,6 @@
+tour:
+  bowl: true
+  at: [2,0,0,-66]
+  size: [193,67,162]
+  rotation: [0,3.14159265,0]
+  passable: true

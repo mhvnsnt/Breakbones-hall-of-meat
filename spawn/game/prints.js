@@ -11,7 +11,7 @@ function paint(w,h,bg,fn){
  return {source:a}
 }
 function title(name,bg,fg){return paint(1024,192,bg,(b,t)=>{t(name,43,149,908,112,fg);b(10,12,990,6,fg);b(10,174,990,6,fg)})}
-export const textures={
+const inks={
  bb:title('BREAKBONES',R,W),hall:title('HALL OF MEAT',K,Y),med:title('+   EMERGENCY   +',W,R),
  face:paint(512,512,K,(b,t,p)=>{b(0,0,512,45,Y);b(0,467,512,45,Y);for(let i=-1;i<8;i++)for(let y of [0,467]){let x=i*80;p([[x,y],[x+34,y],[x+64,y+45],[x+30,y+45]],K)}
  for(let i=0;i<9;i++)b(20,66+i*46,472,5,'#314251');p([[256,64],[443,256],[256,448],[69,256]],Y);t('!',199,367,86,218,K)}),
@@ -26,6 +26,11 @@ export const textures={
  for(let x of [387,1107])for(let j=0;j<4;j++)t('0'+(j+1),x,1360-j*190,95,78,W)
  for(let i=0;i<26;i++)for(let j=0;j<2;j++)b(222+i*42,1400+j*42,42,42,(i+j)%2?W:K)
  t('BREAKBONES',350,1830,786,168,W)
+ // Repeated curved tyre lines, heel scrapes, distinct from the paint beneath.
+ for(let i=0;i<34;i++){let x=420+rand()*680,y=200+rand()*1750,d=rand()*300-150;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+d*.25,y-237,x+d,y-406);c.lineWidth=rand()*6+1;c.strokeStyle=i%3?'#080f1e36':'#c8e0ef23';c.stroke()}
+ for(let j=0;j<14500;j++){let x=rand()*1536,y=rand()*2048;b(x,y,rand()*3,rand()*8,j%3?'#1623344a':'#bfe0ff33')}
+ for(let i=0;i<12;i++)for(let j=4;j<16;j++)for(let u of [8,120])for(let v of [8,120]){let x=i*128+u,y=j*128+v;b(x-2,y-2,6,7,'#090f19');b(x-1,y-1,4,4,'#758490');b(x,y,2,2,K)}
+ for(let x of [230,1186]){b(x,1030,120,293,K);for(let j=0;j<10;j++)b(x+7,1042+j*27,105,11,'#526370');t('13',x+7,1015,85,55,Y)}
  for(let i=0;i<300;i++)b(300+rand()*900,rand()*2048,2+rand()*14,rand()*360,'#10102312')
  }),
  fans:paint(1024,256,'transparent',(b,t,p,c)=>{
@@ -35,4 +40,7 @@ export const textures={
  b(x-28,y+25,56,106,f);b(x-23,y+114,46,52,K);b(x-19,y-14,38,38,i%2?'#b87e66':'#ecc29d');b(x-22,y-22,44,20,f);b(x-21,y,42,11,K);b(x-18,y,22,5,T);b(x-26,y+17,52,14,K);b(x-4,y-30,12,11,W)
  }
  })
+}
+
+export const textures={...inks,deck:{...inks.deck,surface:'tarmac',meters:2.2},meshFence:paint(256,256,'transparent',(b,t,p,c)=>{for(let d of [-1,1])for(let k=-8;k<=16;k++){c.strokeStyle='#304159';c.lineWidth=2.4;c.beginPath();c.moveTo(k*32,0);c.lineTo(k*32+d*256,256);c.stroke()}})
 }

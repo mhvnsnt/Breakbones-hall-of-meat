@@ -38,3 +38,14 @@ Per-file use; reference means accounted for only, NOT loaded into play. No forei
 - ALT_SOURCES_CATALOGUE_2026-12-15.md — reference
 - ENDORPHIN_PULL_OVER_2026-12-18.md — reference
 - CHIMERA_MOD_DIRECTION.md — reference
+
+Dec 26 follow-up, supersedes the seven-file baseline above. Eight further gameplay adaptations, not foreign runtime imports:
+- opendms-physics.js default pair on ramp
+- PHYSICS_REPORT.md particle sum, receipt in kJ, original 75 kg normalization
+- TORIBASH_SYSTEM.md hold/relax concept, temporary paired wrist and ankle braces
+- arena_module.js ropeLineM adapted as safety strip half-span
+- arena-parameters.json rope diameter for luminous center stripes
+- arena_physics.py friction and restitution on strips, mat friction
+- beats.json heights and activation radius
+- climb_guides.json Strong Corner Whip Reaction max pelvis height as release gate
+15 adapted / 21 unused for play. No packaged models/audio/animation clips. No movement data inferred from file counts or hashes.

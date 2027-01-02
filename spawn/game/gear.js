@@ -1,17 +1,26 @@
 import {stroke} from './contact.js'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={kind:'u8',crank:'f32'}
+export const schema={squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
 export const bounds=5
 export const shader=stroke+material({}, {},0,{vertex:`
- if(v.color.a < .98){
+ if(gear_kind(k)==4.){
+ c.at+=rotate(vec3f(0.,gear_squash(k)*clamp(1.-v.at.y/.38,0.,1.),0.),k);
+ }else if(v.color.a>.965 && v.color.a<.995){
+ let hub=select(vec2f(.054,.368*sign(v.at.z)),vec2f(.31,.548*sign(v.at.z)),gear_kind(k)==2.);
+ let d=v.at.yz-select(hub,vec2f(.393,0.),gear_kind(k)==5.);let a=gear_spin(k);let sn=sin(a);let cs=cos(a);
+ c.at+=rotate(vec3f(0.,d.x*(cs-1.)+d.y*sn,d.y*(cs-1.)-d.x*sn),k);c.color.a=1.;
+ }else if(v.color.a < .965){
  let a=gear_crank(k); let sn=sin(a); let cs=cos(a);
+ if(gear_kind(k)==5.){let h=-sign(v.at.x)*.137;c.at+=rotate(vec3f(0.,h*sn,h*(cs-1.)),k);}else{
  let dp=v.at.yz-vec2f(.354,.04);
  let shift=select(bbStroke(sign(v.at.x),k)-vec2f(0.,sign(v.at.x)*.14), vec2f(dp.x*(cs-1.)+dp.y*sn,dp.y*(cs-1.)-dp.x*sn),v.color.a>.75);
- c.at+=rotate(vec3f(0.,shift),k);c.color.a=1.;
+ c.at+=rotate(vec3f(0.,shift),k);}c.color.a=1.;
  }`,fragment:`
  let stipple=fract(52.982*fract(dot(c.local.xz+vec2f(.45,.32)*c.local.y,vec2f(106.71,58.32))));
  s.color*=.94+.12*stipple;
+ if(c.local.y>.159 && c.local.y<.162 && abs(c.local.x)<.156){s.color*=.65+.72*stipple;s.roughness=.88;}
+ 
 `})
 const rubber='#13141c',ink='#202333',teal='#06c1bc',red='#ff4229',acid='#eeff30',ivory='#fff2d1',silver='#bccdd6',gold='#ed993d'
 export function mesh(m,l,t){build(m,g=>{
@@ -21,6 +30,28 @@ export function mesh(m,l,t){build(m,g=>{
  function pipe(c,a,b,r,n=10){paint(c,.29,c===silver?.78:.34);g.cylinder(a,b,r,r,n)}
  function ring(c,x,y,z,r,w,n=32){paint(c,c===rubber?.84:.35);g.torus([x,y,z],[1,0,0],r,w,n)}
  function hub(c,x,y,z,r,w,n=24){pipe(c,[x-w/2,y,z],[x+w/2,y,z],r,n)}
+ if(k===5){
+ g.save();g.opacity(.98);for(let j=0;j<56;j++){g.save().translate(0,.393,0).rotate(j*tau/56,0,0);box(j%14?"#302f39":acid,0,.391,0,.049,.005,.021,.002);g.restore()}g.restore();
+ ring(rubber,0,.393,0,.353,.04,48);ring(red,0,.393,0,.315,.022,48);hub(silver,0,.393,0,.064,.232)
+ for(let s of both){pipe(ink,[s*.091,.393,0],[s*.07,.846,0],.028);pipe(acid,[s*.079,.72,0],[s*.07,.85,0],.033)
+ for(let j=0;j<12;j++){let a=tau*(j+(s+1)*.25)/12;g.save();g.opacity(.98);pipe(j%4?silver:acid,[s*.06,.393,0],[0,.393+.31*Math.sin(a),.31*Math.cos(a)],.005);g.restore()}
+ g.save();g.opacity(.98);pipe(silver,[s*.128,.393,0],[s*.128,.393,-s*.137],.02);g.opacity(.6);box(acid,.176*s,.393,-s*.137,.124,.03,.135);for(let j=-2;j<=2;j++)box(ink,.176*s,.411,-s*.137+j*.026,.11,.006,.011,.002);g.restore()}
+ pipe(silver,[0,.8,0],[0,1,0],.043);box(red,0,.971,0,.168,.063,.342,.028);box(ink,0,1.014,0,.174,.069,.35,.029)
+ return
+ }
+ if(k===4){
+ // twin yoke, enamel shock body and exposed compression spring
+ const rod=(c,y,h,r)=>pipe(c,[0,y,-.155],[0,y+h,-.155],r,16)
+ rod(rubber,0,.09,.063);rod(acid,.071,.025,.065);rod(silver,.09,.39,.032)
+ let coil=[];for(let i=0;i<=128;i++){let a=i*tau/16;coil.push([.062*Math.sin(a),.108+i*.002,-.155+.062*Math.cos(a)])}
+ paint(red);g.tube(coil,.013,7);rod(ink,.355,.082,.091);rod(acid,.39,.022,.093)
+ for(let s of both){box(ink,.14*s,.398,-.09,.198,.05,.23);for(let j=-2;j<=2;j++)box(acid,.14*s,.425,-.09+j*.042,.17,.011,.019,.003)
+ pipe(red,[s*.051,.41,-.155],[s*.071,1.41,-.284],.029);hub(rubber,s*.225,1.406,-.284,.041,.202);hub(acid,s*.325,1.406,-.284,.048,.026)
+ for(let j=0;j<6;j++)hub(ink,s*(.158+.027*j),1.406,-.284,.044,.012)}
+ hub(silver,0,1.406,-.284,.028,.54);box(ink,0,.91,-.221,.191,.51,.125,.025)
+ for(let j=-2;j<=2;j++){g.save();g.translate(0,.91+.084*j,-.221);g.rotate(0,0,-.39);box(j===0?red:acid,0,0,0,.158,.043,.138);g.restore()}
+ return
+ }
  function light(c,a,b,r){paint(c).emissive(c,3);g.cylinder(a,b,r,r,12)}
  if(!k){
  // Laminate layers and raised kicks
@@ -29,7 +60,10 @@ export function mesh(m,l,t){build(m,g=>{
  for(let [z,y,x] of [[0,0,.158],[.37,0,.157],[.48,.041,.154],[.556,.072,.125],[.593,.087,.073],[.604,.091,.035]]){
  let row=[[x,.16],[x,.147],[x,.132],[-x,.132],[-x,.147],[-x,.16]].map(([u,v])=>[u,v+y,z*s]);if(last)for(let i=0;i<6;i++){let j=(i+1)%6;paint([acid,gold,red,gold,acid,z>.56?teal:ink][i],.76);g.quad(last[i],row[i],row[j],last[j])}last=row
  }paint(acid);g.quad(last[0],last[2],last[3],last[5]);
- let z=s*.368;box(s===1?acid:teal,0,.161,z*.82,.308,.003,.029,0);box(silver,0,.114,z,.11,.04,.104);hub(silver,0,.054,z,.021,.285)
+ let z=s*.368;
+ for(let d of both){pipe(silver,[0,.105,z],[d*.115,.054,z],.014);hub(gold,.179*d,.054,z,.012,.012,8);g.opacity(.98);for(let j=0;j<4;j++){let a=j*tau/4;hub(ink,d*.171,.054+.045*Math.sin(a),z+.045*Math.cos(a),.005,.004,6)}g.opacity(1)}
+ pipe(ink,[0,.056,z],[0,.106,z],.023);pipe(gold,[0,.073,z],[0,.093,z],.029);
+ box(s===1?acid:teal,0,.161,z*.82,.308,.003,.029,0);box(silver,0,.114,z,.11,.04,.104);hub(silver,0,.054,z,.021,.285)
  for(let d of both){hub(acid,.136*d,.054,z,.054,.068);hub(teal,.17*d,.054,z,.036,.006);hub(ink,.175*d,.054,z,.019,.01);for(let r of both)pipe(silver,[d*.048,.157,z+r*.026],[d*.048,.163,z+r*.026],.007)}
  }
  for(let i=-2;i<=2;i++){g.save();g.translate(0,.129,i*.069);g.rotate(0,.4,0);box(i===0?ink:ivory,0,0,0,.28,.005,.035,0);g.restore()}
@@ -37,7 +71,9 @@ export function mesh(m,l,t){build(m,g=>{
  if(k===2){
  let B=[0,.354,.04],H=[0,.824,-.426],S=[0,.77,.219]
  for(let s of both){let z=s*.548;ring(rubber,0,.31,z,.269,.041);ring(teal,0,.31,z,.226,.015);hub(ink,0,.31,z,.052,.127);hub(silver,0,.31,z,.022,.356);hub(acid,0,.31,z,.031,.333)
+ g.opacity(.98);for(let j=0;j<44;j++){let a=j*tau/44;g.save().translate(0,.31,z).rotate(a,0,0);box(j%7?'#292834':acid,0,.303,0,.058,.012,.018,.003);g.restore()}
  for(let d of both){ring(ivory,d*.036,.31,z,.257,.003);for(let j=0;j<10;j++){let a=(j+(d+1)*.25)*tau/10;pipe(silver,[d*.051,.31+.042*Math.sin(a+.9),z+.042*Math.cos(a+.9)],[0,.31+.228*Math.sin(a),z+.228*Math.cos(a)],.0034,5)}}
+ g.opacity(1);for(let j=0;j<12;j++)pipe('#434153',[s*(.249+.01*j),1.107,-.426],[s*(.252+.01*j),1.107,-.426],.031)
  let rear=[s*.071,.31,.548];pipe(red,S,rear,.018);pipe(red,B,rear,.021);pipe(ink,[s*.07,.31,-.548],[s*.045,.716,-.467],.026)
  paint(teal);g.tube([[0,.925,-.442],[s*.109,.925,-.442],[s*.179,1.103,-.437],[s*.216,1.107,-.434],[s*.387,1.107,-.415]],.019,10)
  pipe(ink,[s*.234,1.107,-.433],[s*.391,1.107,-.415],.029);pipe(acid,[s*.37,1.107,-.419],[s*.395,1.107,-.415],.033)
@@ -46,6 +82,8 @@ export function mesh(m,l,t){build(m,g=>{
  pipe(red,S,B,.028);pipe(red,S,H,.031);pipe(red,B,[0,.714,-.464],.038);pipe(acid,[0,.689,-.471],[0,.87,-.412],.042);pipe(ink,H,[0,.93,-.401],.028);box(silver,0,.923,-.419,.089,.057,.096)
  pipe(acid,[0,1.027,-.44],[0,1.027,-.44+0.001],.019);pipe(ink,[-.162,1.037,-.44],[.162,1.037,-.44],.014);box(acid,0,1.038,-.44,.216,.063,.061,.015)
  pipe(silver,S,[0,.889,.236],.024);box(ink,0,.899,.201,.181,.074,.303,.035);box(teal,0,.876,.237,.182,.024,.218)
+ for(let d of both)for(let j=0;j<25;j++){let u=j/24;hub(j%2?gold:silver,.081,.354-.044*u+d*(.097-.051*u),.04+.508*u,.008,.018,7)}
+ for(let i=0;i<6;i++){let a=i*tau/6;pipe(ink,[.081,.354,.04],[.081,.354+.088*Math.sin(a),.04+.088*Math.cos(a)],.011)}
  hub(ink,0,.354,.04,.057,.208);ring(acid,.081,.354,.04,.094,.013);for(let d of both)pipe(silver,[.081,.354+.097*d,.04],[.081,.31+.046*d,.548],.007)
  }
  if(k===3){
