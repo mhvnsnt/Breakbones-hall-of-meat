@@ -82,4 +82,10 @@ const approved = evaluateAchievements({ ejection: 'windshield', vehicleSpeedMps:
 for (const id of ['flatout','mirrors-edge','hall-of-meat','moon-landing','crash-test-dummy'])
   ok(approved.some((a) => a.id === id && a.ownerVerdict === 'APPROVED'), `owner approved ${id}`);
 
+const approved2 = [...evaluateAchievements({ ride: 'skateboard', comboEvents: 4 }), ...evaluateAchievements({ crumple: 0.458, wipeout: true, gravity: 'zero', bailed: true, hitByVehicle: true, traffic: true, bill: 100000 }, { careerBill: 100000 })];
+for (const id of ['tony-hawk','beamng','wipeout','zero-gravity','traffic','big-bill'])
+  ok(approved2.some((a) => a.id === id && a.ownerVerdict === 'APPROVED'), `owner approved2 ${id}`);
+ok(ACHIEVEMENTS.find(([id]) => id === 'big-bill')[1] === 'Big Bill', 'Big Bill name exact');
+ok(!evaluateAchievements({ bill: 99999 }).some((a) => a.id === 'big-bill'), 'big bill needs 100k');
+
 console.log(`PASS competitive gate ${n} checks, boards=${sb.boardIds().length}, runTotal=${run.total}, megaTotal=${bigger.total}`);
