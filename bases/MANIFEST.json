@@ -1216,8 +1216,30 @@
    "bytes_kept": 550355,
    "files_excluded": 10,
    "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "characters-env",
+   "name": "mpfb2-cc0-assets",
+   "upstream": "https://github.com/makehumancommunity/mpfb2",
+   "head": "3527e72fdb70c4f2669ba8456e906bcc01eea982",
+   "license_spdx": "CC0-1.0",
+   "vendored_path": "bases/characters-env/mpfb2-cc0",
+   "files_kept": 5,
+   "bytes_kept": 1847854,
+   "prune_rule": "CC0 assets only; MPFB GPL code not vendored; ambientCG Color/Roughness/NormalGL only"
+  },
+  {
+   "group": "characters-env",
+   "name": "ambientcg-pbr",
+   "upstream": "https://ambientcg.com",
+   "head": "Asphalt010+Concrete034 1K-JPG Jan1-2027",
+   "license_spdx": "CC0-1.0",
+   "vendored_path": "bases/characters-env/ambientcg",
+   "files_kept": 6,
+   "bytes_kept": 5254879,
+   "prune_rule": "CC0 assets only; MPFB GPL code not vendored; ambientCG Color/Roughness/NormalGL only"
   }
  ],
- "total_files": 18129,
- "total_bytes": 197996828
+ "total_files": 18140,
+ "total_bytes": 205099561
 }

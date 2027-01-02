@@ -1,0 +1,12 @@
+import { CHARACTERS, SLOTS, DEFAULT_LOADOUT, ENV_MATERIALS, validateLoadout, registryCounts } from "../customization.mjs";
+let n = 0; const ok = (c, m) => { n++; if (!c) { console.error("FAIL", m); process.exit(1); } };
+ok(CHARACTERS.length === 3, "3 characters");
+ok(CHARACTERS[0].id === "spawn-rider-13", "13 rider first");
+ok(CHARACTERS.every(c => c.saved && c.neverDelete), "all saved never delete");
+ok(SLOTS.includes("outfit") && SLOTS.includes("jersey") && SLOTS.includes("deck") && SLOTS.includes("paintJob"), "core slots");
+ok(validateLoadout().ok, "default loadout valid");
+ok(!validateLoadout({ character: "day-of-the-dead-baker" }).ok, "removed blocked");
+ok(!validateLoadout({ character: "laura", bogus: 1 }).ok, "bad slot blocked");
+ok(ENV_MATERIALS.length === 2 && ENV_MATERIALS.every(m => m.license === "CC0-1.0"), "env CC0");
+const c = registryCounts(); ok(c.glb === 2 && c.spawnAvatars === 1 && c.allSaved, "counts");
+console.log("PASS", n, "checks", JSON.stringify(c));

@@ -136,3 +136,16 @@ Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md +
 tools/spawn_pull_land.py. m-spawn SPAWN_GAMES.md index updated.
 Local clone swept after verification.
 — Muse Fringe
+
+## Jan 1 2027 characters/clothing audit + env bases — Muse Fringe
+Owner 20:07 CST 13 jersey/characters saved/customization/environment
+GTA6-level look. Audit: 3 characters saved (Spawn Rider #13 kit.json
++ you.yml, Laura Matsuda GLB, Karlach GLB), clothing saved never
+delete, registry docs/CHARACTERS-CLOTHING-REGISTRY-JAN1.md.
+Bases pulled CC0: MPFB2/MakeHuman assets base.obj+rigs (GPL code
+not vendored), ambientCG Asphalt010+Concrete034 PBR 1K.
+Kenney City Kit CC0 registry route, Quaternius skipped pending
+owner Breakbones call (XXXSL statue ban). Customization schema
+src/customization/ gate PASS 9. Savi pack
+crossgame-packs/breakbones-characters-env-jan1/.
+— Muse Fringe
