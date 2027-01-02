@@ -331,3 +331,19 @@ bytes byte-exact, manifest sha256 read back origin 0 mismatches.
 Vs v189 pull: +10 added, 11 changed, 442 unchanged, 0 vanished,
 zero deletions. Local clone swept after verification.
 — Muse Fringe
+
+## Jan 1 2027 partials decomp completion — Muse Fringe
+Owner 23:10 CST partials keep working main-game decomps. Wired
+src/partials gate PASS 31: stick radial deadzone 0.12 8-way
+hysteresis Skate cardinals exact release flail, grip IK two-bone
+median<=30 worst<=60 (v188 sample fails), plane stall/cruise/gear/
+eject/crash tiers, damage morph deformation, 20 individual digits,
+sever clean piece stump cap, 9-district grid, plotted minimap
+edge-clamp, venue AABB, renderer 72 towers 3 batches frustum/LOD
+settings applied. Vendored three-gamepad-controls MIT 394fc585
+bases/partials manifest 64->65 projects 18,240 files. GTA flight/
+damage GPL registry only, no GTA VI code. Doc
+docs/BREAKBONES-PARTIALS-JAN1.md pack
+crossgame-packs/breakbones-partials-jan1/ zip sha256 6b812af6.
+Spawn wiring/film via Savi owed. Zero deletions.
+— Muse Fringe

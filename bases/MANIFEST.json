@@ -1648,8 +1648,18 @@
    "files_kept": 3,
    "bytes_kept": 52693,
    "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA/Blade&Sorcery/GTA6 registry-only in bases/physical-damage/README.md"
+  },
+  {
+   "group": "partials",
+   "name": "three-gamepad-controls",
+   "upstream": "https://github.com/luckasnix/three-gamepad-controls",
+   "head": "394fc5851a80c7e248deb84d72216042b9fdcb55",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/partials/three-gamepad-controls",
+   "files_kept": 5,
+   "bytes_kept": 38011
   }
  ],
- "total_files": 18235,
- "total_bytes": 208229036
+ "total_files": 18240,
+ "total_bytes": 208267047
 }
