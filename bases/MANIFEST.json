@@ -1516,8 +1516,30 @@
    "files_kept": 5,
    "bytes_kept": 49565,
    "prune_rule": "selected source+license files only; full tree at upstream head"
+  },
+  {
+   "group": "open-world",
+   "name": "three-pathfinding",
+   "upstream": "https://github.com/donmccurdy/three-pathfinding",
+   "head": "b55cd7e825c5bd01965083f2543b13048a7d4127",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/open-world/three-pathfinding",
+   "files_kept": 9,
+   "bytes_kept": 33815,
+   "prune_rule": "actual source subset via GitHub API, license kept"
+  },
+  {
+   "group": "open-world",
+   "name": "yuka",
+   "upstream": "https://github.com/Mugen87/yuka",
+   "head": "10591304811222d6856020d5de129b39ef43b58d",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/open-world/yuka",
+   "files_kept": 10,
+   "bytes_kept": 36678,
+   "prune_rule": "actual source subset via GitHub API, license kept"
   }
  ],
- "total_files": 18185,
- "total_bytes": 207906404
+ "total_files": 18204,
+ "total_bytes": 207976897
 }

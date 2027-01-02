@@ -218,3 +218,18 @@ Owner approved Jan 1 22:15 CST copying v167 Spawn clone into GitHub repo despite
 ## Jan 1 2027 v167 upgrade wave — Muse Fringe
 Owner 22:20 CST keep upgrading decomps/physics/quality. Audited v167 partials exact in spawn/game, wired src/upgrade-v167 gate PASS 18: moving jack relative-speed/window shards+laceration/counter hit test/ranked throw injury/rendered IK measurement/ch2 collision venues/true instancing 72 towers to 6 draws. Bases cannon-es/three-mesh-bvh/three MIT actual files bases/upgrade-v167, manifest 52 projects. Doc docs/BREAKBONES-UPGRADE-V167-JAN1.md, Savi pack crossgame-packs/breakbones-upgrade-v167-jan1. Spawn film/publish next, zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 open world/missions/menus — Muse Fringe
+Owner 22:22 CST different areas/missions go-to-marker Skate/GTA,
+open-world mission decomps wired, RPG/story/customization real menus
+previews no obscure/terminal/text dump retail. Audit v167: 8 route
+names one corridor same level, story text list, studio/team opaque
+panels covering rider, no map/markers/blips/fast travel. Wired
+src/open-world gate PASS 32: Bannon City 9 districts, 21 mission
+markers 8 districts, 27 side activities, Dijkstra travel, visited
+fast travel, radar blips, MENU_RULES validateMenuLayout retail gate.
+Bases MIT actual files bases/open-world three-pathfinding b55cd7e8 +
+yuka 10591304, manifest 54 projects. Doc
+docs/BREAKBONES-OPEN-WORLD-JAN1.md, pack
+crossgame-packs/breakbones-open-world-jan1/. Zero deletions.
+— Muse Fringe
