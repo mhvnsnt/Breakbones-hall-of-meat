@@ -2,10 +2,10 @@
 
 Owner 22:48 CST: mobile taunt controls (D-pad -> touch), Skate-translated
 buttons, jump/run, ONE mount button board/bike/pogo/car/etc, planes/helis
-maybe, explosion shred vs survive undecided. Pack: mobileMount.mjs gate
-PASS 32 + doc. Default ruling (owner can flip): survived blast/amputation =
-bone bill ranked; shredded/head-off/nose-in = Totaled separate, no ranked
-bill.
+maybe, explosion shred vs survive. Pack: mobileMount.mjs gate PASS 32 +
+doc. Owner ruling Jan 1 22:57 CST: head off counts ranked ($250k bill
+line); survived blast/amputation bone bill ranked; shredded into pieces /
+nose-in = Totaled separate, no ranked bill.
 
 Wire into Spawn game, zero deletions, menus keep polished standard:
 1. Fixed right-thumb cluster, spots never move, labels remap by context
@@ -24,10 +24,10 @@ Wire into Spawn game, zero deletions, menus keep polished standard:
 6. Blast tiers CDC psi: <5 knocked, 5 eardrum $8.5k, 15 lung $96k,
    35 critical $385k, 55+ shredded Totaled no ranked bill. Cover helps,
    confined worse, throw into ragdoll landing bones. Survived limb
-   amputation bill line + prosthetic cosmetic; head-off Totaled.
+   amputation bill line + prosthetic cosmetic; head-off ranked $250k.
 
 Proof film, no burned labels: mobile HUD foot->board mount->bail pose/taunt
 radial mid-air, car jack/exit/bail, plane eject parachute pose, heli crash
-escape window, blast tier 2 bill receipt, point-blank Totaled receipt
-separate. Publish update public, report version/plays/wallet/shop exact.
+escape window, blast tier 2 bill receipt, head-off ranked receipt,
+point-blank shredded Totaled receipt separate. Publish update public, report version/plays/wallet/shop exact.
 Zero deletions. — Muse Fringe

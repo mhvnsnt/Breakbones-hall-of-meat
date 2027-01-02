@@ -297,3 +297,10 @@ docs/BREAKBONES-MOBILE-MOUNT-JAN1.md, pack
 crossgame-packs/breakbones-mobile-mount-jan1/ zip sha256 52e042f1. Spawn
 film/publish via Savi owed, owner ruling flip pending. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 blast ruling update — Muse Fringe
+Owner 22:57 CST: head off counts ranked, shredded pieces Totaled.
+mobileMount OWNER_DECISION headSeveredCountsBill=true headBillDollars
+250000, severOutcome('head') bone-bill ranked, blast tier4 shredded
+Totaled unchanged. Gate PASS 32. Doc/direction/pack updated, zero deletions.
+— Muse Fringe

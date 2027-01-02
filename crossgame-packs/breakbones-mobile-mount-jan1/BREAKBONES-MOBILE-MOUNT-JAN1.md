@@ -13,20 +13,21 @@ Signed Muse Fringe.
 
 Split it in two categories, this is how it stays fair and fun:
 
-1. **Bone bill (ranked)** — you survived it. Blast knocks you around, breaks
-   bones, ruptures eardrums/lungs, burns you, throws you into stuff, even
-   takes an arm or leg off and you live: all of that is body damage and it
-   goes on the hospital bill. Survived amputation is a huge bill line
-   (leg $196k, arm $148k) plus a prosthetic cosmetic unlock.
-2. **Totaled (separate, not ranked)** — direct explosion shreds you, head
-   comes off, nose-in plane crash at full energy. No bill, because there is
-   nobody left to bill. It gets its own "Totaled" receipt/board category so
-   players cannot farm the ranked bill board by standing on a bomb, and a
-   shred never beats a real survived $700k bill.
+Owner ruling Jan 1 2027 22:57 CST: **head off counts ranked, shredded
+pieces Totaled.**
 
-That answers his instinct exactly: explosion knocking you around breaking
-bones counts; too-direct explosion shredding you apart does not count as
-breaking bones; limb loss survived counts as body damage.
+1. **Bone bill (ranked)** — blast knocks you around, breaks bones, ruptures
+   eardrums/lungs, burns you, throws you into stuff, takes an arm or leg
+   off, or takes your head off: one clean body-damage event, huge bill line
+   (leg $196k, arm $148k, head $250k) plus prosthetic cosmetic unlock.
+2. **Totaled (separate, not ranked)** — direct explosion shreds you into
+   pieces, nose-in plane crash at full energy. No ranked bill. It gets its
+   own "Totaled" receipt/board category so players cannot farm the ranked
+   bill board by standing on a bomb, and a shred never beats a real
+   survived $700k bill.
+
+Explosion knocking you around breaking bones counts; head off counts;
+too-direct explosion shredding you apart does not count as breaking bones.
 
 ## Blast tiers (CDC/NIOSH overpressure anchors)
 

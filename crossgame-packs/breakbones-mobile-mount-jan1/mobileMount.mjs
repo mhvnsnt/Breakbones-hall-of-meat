@@ -1,11 +1,10 @@
 // Breakbones mobile controls / unified mount / aircraft / blast-bill tiers
 // Owner Jan 1 2027 22:48 CST: mobile taunt controls (D-pad -> touch),
 // Skate-translated buttons, jump/run, ONE mount button for board/bike/pogo/
-// car/etc, maybe planes/helis, explosion shred vs survive undecided.
-// Recommendation wired as default, owner can flip OWNER_DECISION flags:
-//   survived amputation/decapitation-of-limb = body-damage hospital bill;
-//   head severed / body shredded = separate "Totaled" category, NOT a bone
-//   bill, no ranked bill (you cannot run up a bill you did not survive).
+// car/etc, maybe planes/helis, explosion shred vs survive.
+// Owner ruling Jan 1 2027 22:57 CST: head off counts ranked (one clean
+// body-damage event like limb off, huge bill); exploded/shredded into
+// pieces = separate "Totaled" category, NOT ranked bone bill.
 // Sources: GTA V controls (F/Triangle/Y enter-exit-bail same button, parachute
 // auto-equip in aircraft, ejector seats), Skate Hall of Meat stick poses +
 // D-pad taunts, CDC/NIOSH blast overpressure thresholds (eardrum ~5 psi,
@@ -14,10 +13,11 @@
 // Signed Muse Fringe.
 
 export const OWNER_DECISION = {
-  // Owner undecided Jan 1 22:48; defaults below, flip = one-line change.
-  survivedAmputationCountsBill: true,   // limb off, lived -> big bill line
-  headSeveredCountsBill: false,         // totaled, separate category
-  shreddedCountsBill: false,            // direct blast shred -> totaled
+  // Owner ruling Jan 1 22:57 CST.
+  survivedAmputationCountsBill: true,   // limb off -> big bill line ranked
+  headSeveredCountsBill: true,          // head off counts ranked (owner)
+  headBillDollars: 250000,              // head-off body-damage bill line
+  shreddedCountsBill: false,            // exploded into pieces -> Totaled
   aircraftAllowed: true,                // planes/helis in, crash rules below
 };
 
@@ -186,10 +186,14 @@ export function blastOutcome({ yieldKg, distanceM, confined = false, shielded = 
   };
 }
 
-// Amputation / decapitation ruling (owner undecided, defaults above):
+// Amputation / decapitation ruling (owner Jan 1 22:57 CST): head off
+// ranked; shredded into pieces Totaled (blastOutcome tier 4).
 export function severOutcome(part) {
   if (part === 'head') return { category: OWNER_DECISION.headSeveredCountsBill ? 'bone-bill' : 'totaled',
-    billCounts: OWNER_DECISION.headSeveredCountsBill, billDollars: 0, ranked: false };
+    billCounts: OWNER_DECISION.headSeveredCountsBill,
+    billDollars: OWNER_DECISION.headSeveredCountsBill ? OWNER_DECISION.headBillDollars : 0,
+    ranked: OWNER_DECISION.headSeveredCountsBill,
+    note: 'head off counts ranked body-damage bill (owner ruling); shredded pieces Totaled' };
   const limbBill = { arm: 148000, leg: 196000, hand: 92000, foot: 88000 }[part] || 100000;
   return { category: 'bone-bill', billCounts: OWNER_DECISION.survivedAmputationCountsBill,
     billDollars: OWNER_DECISION.survivedAmputationCountsBill ? limbBill : 0,
@@ -238,7 +242,7 @@ export function runGate() {
   ok(blastOutcome({ yieldKg: 8, distanceM: 6, shielded: true }).psi < blastOutcome({ yieldKg: 8, distanceM: 6 }).psi, 'cover helps');
   ok(blastOutcome({ yieldKg: 8, distanceM: 6, confined: true }).psi > blastOutcome({ yieldKg: 8, distanceM: 6 }).psi, 'confined worse');
   ok(severOutcome('leg').billDollars === 196000 && severOutcome('leg').ranked, 'survived leg bill');
-  ok(severOutcome('head').category === 'totaled' && !severOutcome('head').ranked, 'head totaled separate');
+  ok(severOutcome('head').category === 'bone-bill' && severOutcome('head').ranked && severOutcome('head').billDollars === 250000, 'head off counts ranked');
   ok(AIRCRAFT.parachuteMinDeployM >= 50, 'parachute min altitude');
   return n;
 }
