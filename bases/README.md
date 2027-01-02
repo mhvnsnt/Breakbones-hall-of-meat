@@ -79,3 +79,15 @@ keep GPL notices; copyleft applies to derivative distribution — plain.
   FlatOut 1 byte-matching decomp, Wreckfest/Carmageddon/Burnout decomp,
   People Playground mod API repo, Exanima/Blade & Sorcery clean source,
   Dying Light parkour repo. Gaps named, not faked.
+
+## Correction Jan 1 (sk8pcport read file-by-file)
+Most Skate (2007) tuning is attribute-collection data in retail game files,
+not literals in the decomp: gravity (physicsworld.h GetGravity ->
+WorldGravity attribute), push DV/speed caps, ollie height curves, camera
+parameters, flick patterns (loaded from file). Readable literals wired in
+`src/skate-bases/wipeout.mjs`: kUpdateTime=0.0166666675,
+kMaxWipeoutImpulseFrames=21, kDotToStopPush=-0.75, WipeoutType 0-22
+(9 named read, rest unknown), high-cam constants. Hall of Meat scoring is
+NOT in Skate (2007) readable code (predates it; score/ is trick scoring).
+sk8pcport license: no root LICENSE; source/ is EA code, no licence stated
+(THIRD_PARTY.md) — study/wiring reference, upstream credit, not ours.
