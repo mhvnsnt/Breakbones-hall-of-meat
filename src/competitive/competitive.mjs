@@ -298,6 +298,14 @@ export const ACHIEVEMENTS = [
   ['insurance-nightmare', 'Insurance Nightmare', 'Run up $1,000,000 in career hospital bills', (r, c) => (c?.careerBill ?? 0) >= 1000000, 'muse-suggested'],
   ['meat-wagon', 'Meat Wagon', 'Get hit by an ambulance', (r) => r.hitByVehicleType === 'ambulance', 'muse-suggested'],
   ['frequent-patient', 'Frequent Patient', 'Finish 25 runs', (r, c) => (c?.runsFinished ?? 0) >= 25, 'muse-suggested'],
+  // Owner APPROVED Jan 1 2027 19:50 CST second set. Big Bill exact:
+  // first $100,000 hospital bill.
+  ['tony-hawk', 'Tony Hawk', 'Land a skate trick combo', (r) => r.ride === 'skateboard' && (r.comboEvents ?? 0) >= 3 && !r.bailed, 'owner-approved'],
+  ['beamng', 'BeamNG', 'Soft body crash, crumple a vehicle', (r) => (r.crumple ?? r.maxStrain ?? 0) >= 0.4, 'owner-approved'],
+  ['wipeout', 'Wipeout', 'Wipe out, full wipeout state', (r) => r.wipeout === true || r.bailed === true, 'owner-approved'],
+  ['zero-gravity', 'Zero Gravity', 'Bail in zero gravity', (r) => (r.gravity === 'zero' || r.gravityMps2 === 0) && r.bailed, 'owner-approved'],
+  ['traffic', 'Traffic', 'Get hit in traffic', (r) => r.hitByVehicle === true && (r.traffic === true || (r.vehicleHits ?? 0) >= 1), 'owner-approved'],
+  ['big-bill', 'Big Bill', 'First $100,000 hospital bill', (r, c) => r.bill >= 100000 && (c?.careerBill ?? r.bill) <= r.bill + 100000, 'owner-approved'],
 ];
 export function evaluateAchievements(run, career = {}, alreadyEarned = new Set()) {
   return ACHIEVEMENTS
