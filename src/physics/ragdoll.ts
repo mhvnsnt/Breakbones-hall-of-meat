@@ -5,6 +5,7 @@ import { soundEngine } from '../audio/soundEngine';
 import { createSkate, stepSkate, createFlail, stepFlail, registerHit,
   createPogo, stepPogo, createUnicycle, stepUnicycle,
   evaluateParkourLanding, parkourWallKick } from '../chimera-wave2/breakbones-wave2.mjs';
+import { selectEuphoriaBehavior, BEHAVIOR_TENSION } from '../skate-bases/euphoria-behaviors.mjs';
 import { MODE_TUNING, createLooseGear, stepLooseGear, boxTriangles,
   pogoAnimPose, unicycleAnimPose } from '../chimera-wave3/breakbones-wave3.mjs';
 
@@ -67,6 +68,8 @@ export class RagdollPhysics {
   public isBailed: boolean = false;
   public currentPose: RagdollPose = 'none';
   public vehicle: VehicleType = 'foot';
+  /** Euphoria-style active-ragdoll behavior (src/skate-bases/euphoria-behaviors.mjs). */
+  public euphoriaBehavior: string = 'balance';
 
   // Standing / Parkour character controller state
   public characterPos: THREE.Vector3 = new THREE.Vector3(0, 5, 0);
@@ -1352,9 +1355,15 @@ export class RagdollPhysics {
 
     // Wave 2 flail/hit-reaction/gravity: terminal-softened gravity,
     // speed-driven limb windmill damped by muscle tension, hit reactions.
+    this.euphoriaBehavior = selectEuphoriaBehavior({
+      airborne: !this.contactNow, contact: this.contactNow,
+      speed: this.nodes[1].vel.length(),
+      broken: this.bones.filter(b => b.isBroken).length,
+    });
     const flailOut = stepFlail(this.wave2Flail, dt, {
       bailed: true, vy: this.nodes[1].vel.y,
-      speed: this.nodes[1].vel.length(), muscle: this.muscleTension,
+      speed: this.nodes[1].vel.length(),
+      muscle: Math.max(this.muscleTension, BEHAVIOR_TENSION[this.euphoriaBehavior] ?? 0),
     });
     // Gravity & Air Steering Forces
     const gravity = new THREE.Vector3(0, flailOut.gravity, 0);

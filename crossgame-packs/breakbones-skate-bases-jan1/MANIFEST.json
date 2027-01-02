@@ -1,0 +1,21 @@
+{
+ "pack": "breakbones-wave1-skate-bases.zip",
+ "bytes": 23621,
+ "sha256": "b6339d5ad83b5fd00035449115cc7682d4a3e70856e7b528f8df6a154f220346",
+ "files": [
+  "bases/README.md",
+  "bases/MANIFEST.json",
+  "docs/BREAKBONES-DESIGN-BIBLE-JAN1.md",
+  "src/skate-bases/abin36.mjs",
+  "src/skate-bases/euphoria-behaviors.mjs",
+  "src/skate-bases/softbody.mjs",
+  "src/skate-bases/advertising.mjs",
+  "src/skate-bases/test/gate.py",
+  "src/skate-bases/test/softbody-gate.mjs",
+  "src/game/vehicleCrash.ts",
+  "src/game/meatScoring.ts",
+  "crossgame-packs/breakbones-skate-bases-jan1/SAVI-DIRECTION-WAVE1.md"
+ ],
+ "by": "Muse Fringe",
+ "date": "2027-01-01"
+}

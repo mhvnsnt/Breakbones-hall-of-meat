@@ -1,3 +1,4 @@
+import { ADVERTISING } from '../skate-bases/advertising.mjs';
 import React from 'react';
 import { GameMode, StuntSpot } from '../types/game';
 import { CHARACTERS } from '../character/characterModel';
@@ -61,6 +62,7 @@ export const MainMenu: React.FC<Props> = (p) => (
           BREAK<span className="text-rose-500">BONES</span>
         </h1>
         <div className="mt-2 text-sm font-bold text-zinc-300">Bail big. Break bones. Run up the bill.</div>
+        <div className="mt-1 text-[11px] font-black tracking-widest text-amber-300">{ADVERTISING.lines.title} · {ADVERTISING.channel} {ADVERTISING.handle}</div>
       </div>
 
       {/* Mode picture cards */}

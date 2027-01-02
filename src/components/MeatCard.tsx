@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MeatSnapshot } from '../game/meatScoring';
+import { ADVERTISING } from '../skate-bases/advertising.mjs';
 
 /**
  * LIVE HALL OF MEAT CARD — boss order 2026-12-14 (NO TEXT DUMPS).
@@ -106,6 +107,7 @@ export const MeatCard: React.FC<MeatCardProps> = ({ snap, bones }) => {
           <div className="text-[26px] leading-none font-black tabular-nums text-emerald-300 drop-shadow-[0_2px_3px_rgba(0,0,0,0.9)]">
             ${snap.bill.toLocaleString()}
           </div>
+          <div className="text-[8px] font-bold text-zinc-400">{ADVERTISING.lines.hospitalBill}</div>
         </div>
         <div className="text-right">
           <div className="text-base leading-none font-black tabular-nums">

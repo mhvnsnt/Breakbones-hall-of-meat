@@ -24,3 +24,16 @@ blobs, deleted []), manifest verified on origin/main
 No Bannon-game copy made this round per owner correction above.
 
 — Muse Fringe
+
+## 2027-01-01 — Skate/GTA/Euphoria/parkour/FlatOut/soft-body bases pulled + wired wave 1 — Muse Fringe
+Owner Jan 1 19:04-19:15 CST: pull all Skate decomp/recomp projects into Hall
+of Meat repo, wire repo+game+Spawn, correctly no guessing; expanded GTA/
+Euphoria, Mirror's Edge parkour, FlatOut, BeamNG/Rigs of Rods soft-body 100%
+target, advertising throughout game. Landed: bases/ (29 projects, manifest
+bases/MANIFEST.json with head/license/files), src/skate-bases/ (36-bone ABIN
+playback gate PASS on real clips, Euphoria behaviors wired ragdoll.ts,
+soft-body crash/ejection gate PASS, advertising wired MainMenu+MeatCard),
+design bible docs/BREAKBONES-DESIGN-BIBLE-JAN1.md, Savi pack
+crossgame-packs/breakbones-skate-bases-jan1/ (direction wave 1).
+GTA VI: no public decomp, no GTA6 code held. Story/RPG = wave 3, not done.
+— Muse Fringe
