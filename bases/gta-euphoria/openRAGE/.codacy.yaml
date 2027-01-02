@@ -1,0 +1,17 @@
+# Codacy (https://app.codacy.com): what it analyses. Rust lints (clippy, rustfmt)
+# run in CI (.github/workflows/ci.yml) and block merges there; Codacy adds the
+# overview, duplication, complexity, the other languages and test coverage.
+exclude_paths:
+  # Generated from Cargo.lock (dev/third_party_licenses.py, checked in CI).
+  - "THIRD_PARTY_LICENSES.md"
+  - "crates/openrage-app/src/third_party_licenses.json"
+  # Name lists and lookup data, not code.
+  - "crates/rage-formats/src/meta/meta_names.txt"
+  - "**/*.txt"
+  # Tables of constants in Rust syntax: fingerprints of key material, and the
+  # frequency models and rank tables of the BCPack codec.
+  - "crates/rage-crypto/src/key_hashes.rs"
+  - "crates/rage-formats/src/texture/bcpack/tables.rs"
+  # Build output.
+  - "target/**"
+  - "plugins/target/**"

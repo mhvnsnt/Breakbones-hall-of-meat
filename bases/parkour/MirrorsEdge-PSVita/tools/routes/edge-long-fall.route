@@ -1,0 +1,48 @@
+# Three long falls: she runs into the last gap of the Edge without a jump. Each one is over 2000 units in a second for 2 s,
+# the speed at which the picture of a long fall shows. For the trial of screen_effects.flag on the console.
+# Start: me_auto_player --chapter SP01a DATA STAGE ROUTE TABLE SWAT_Response
+chapter SP01a
+check Edge_Start 5
+check SWAT_Response 5
+wait .3
+run -21575 4520 7310 30 6
+wait .3
+climb -21770 4565 7677 60 8
+check SWAT_Response2 40
+run -21860 3850 7677 45 8
+run -22400 3790 7677 60 6
+run -23750 3780 7677 45 8
+climb -24180 3700 7677 90 6
+run -24550 3480 7677 70 6
+run -26150 3400 7677 60 8
+run -27655 3290 7677 45 8
+die -28400 3290 6000 90 20
+check SWAT_Response 5
+wait .3
+run -21575 4520 7310 30 6
+wait .3
+climb -21770 4565 7677 60 8
+check SWAT_Response2 40
+run -21860 3850 7677 45 8
+run -22400 3790 7677 60 6
+run -23750 3780 7677 45 8
+climb -24180 3700 7677 90 6
+run -24550 3480 7677 70 6
+run -26150 3400 7677 60 8
+run -27655 3290 7677 45 8
+die -28400 3290 6000 90 20
+check SWAT_Response 5
+wait .3
+run -21575 4520 7310 30 6
+wait .3
+climb -21770 4565 7677 60 8
+check SWAT_Response2 40
+run -21860 3850 7677 45 8
+run -22400 3790 7677 60 6
+run -23750 3780 7677 45 8
+climb -24180 3700 7677 90 6
+run -24550 3480 7677 70 6
+run -26150 3400 7677 60 8
+run -27655 3290 7677 45 8
+die -28400 3290 6000 90 20
+check SWAT_Response 8

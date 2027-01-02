@@ -1,0 +1,29 @@
+// The glass has no artist UV input. Those two halfs store the tangent
+// in octahedral coordinates. All of its vertices ride a single bone.
+void main(float3 aPosition : POSITION,
+          float2 aTexcoord : TEXCOORD0,
+          float4 aNormal : TEXCOORD1,
+          uniform float4x4 wvp,
+          uniform float4x4 uBone,
+          uniform float4 uCamera,
+          uniform float4 uMotion,
+          float4 out vPosition : POSITION,
+          float3 out vLookup : TEXCOORD0)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    if (uMotion.w < 0.5f) {
+        float2 p = aTexcoord - 0.5f;
+        vLookup = float3(0.5f + uMotion.x * p.x - uMotion.y * p.y + uMotion.z,
+                         0.5f + uMotion.y * p.x + uMotion.x * p.y, 0.0f);
+    } else {
+        float3 t = float3(aTexcoord, 1.0f - abs(aTexcoord.x) - abs(aTexcoord.y));
+        float fold = max(-t.z, 0.0f);
+        t.xy -= sign(t.xy) * fold;
+        float3 T = normalize(mul(float4(t, 0.0f), uBone).xyz);
+        float3 N = normalize(aNormal.xyz * 2.0f - 1.0f);
+        float3 B = cross(N, T);
+        float3 E = uCamera.xyz - aPosition;
+        // Interpolate the unnormalized view vector in the tangent frame.
+        vLookup = float3(-dot(E, T), -dot(E, B), dot(E, N));
+    }
+}

@@ -1,0 +1,18 @@
+// grade_w1_lut_death_f without the part that darkens what is near, so without a read of the depth.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D postLut, uniform half3 uDeath) {
+    half4 c = tex2D(tex, uv);
+    half2 p = (uv - 0.5) * float2(1.0, 1.5);
+    half light = uDeath.y - uDeath.z * dot(p, p);
+    // The storage transfer of the scene (vita/lightmap_math.h, the fast one) and its inverse.
+    half3 l = max(max(c.rgb * (255.0/1023.0), c.rgb * (510.0/1023.0) - 64.0/1023.0),
+                  max(c.rgb * (387.0*255.0/(96.0*1023.0)) - 259.0/1023.0,
+                      c.rgb * (508.0*255.0/(63.0*1023.0)) + 1.0 - 508.0*255.0/(63.0*1023.0))) * light;
+    c.rgb = min(min(l * (1023.0/255.0), l * (1023.0/510.0) + 64.0/510.0),
+                min((l + 259.0/1023.0) * (96.0*1023.0/(387.0*255.0)),
+                    l * (63.0*1023.0/(508.0*255.0)) + 1.0 - 63.0*1023.0/(508.0*255.0)));
+    half3 u = c.rgb * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    c.rgb = half3(tex2D(postLut, float2(u.r, .5)).r,
+                  tex2D(postLut, float2(u.g, .5)).g,
+                  tex2D(postLut, float2(u.b, .5)).b);
+    return c;
+}

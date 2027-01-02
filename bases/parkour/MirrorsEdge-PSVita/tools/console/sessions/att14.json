@@ -1,0 +1,684 @@
+{
+  "session": "att14",
+  "note": "AMR att14 six-arm render diagnosis (unattended), 17a25d2; expressed as a session file for tools/console.",
+  "base": "/Users/anezium/vita-j0/madness-spike",
+  "out": "amr-data/console-att14-17a25d2",
+  "state": "receipt.json",
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "candidate": {
+    "revision": "17a25d282d423f96f14b85aa58ccfeffa7b76971",
+    "archive": "build",
+    "eboot_sha256": "c3e3e40d15f5147dd40fdfcbd9d4220c0a9ed9e47804b685c31e40ce434da473",
+    "self_sha256": "6c434c935bd31f518034f9a79a54970f621e1f0c31656a60c76ec738786c395f"
+  },
+  "pack": {
+    "root": "pack",
+    "manifest": "manifest.json",
+    "revision": "17a25d282d423f96f14b85aa58ccfeffa7b76971",
+    "pack_id": "7638c77fff13faa69d4350063b719ca592eacd580860548fe55bf3f990a76555",
+    "verified": 1091,
+    "scene": {
+      "sha256": "a23b603581cece8977cd6a7e6b6395e35a44f8f965079a6e31763539c37c418b",
+      "bytes": 3248644,
+      "textures": 57
+    },
+    "shaders": {
+      "app/shaders/grade_post_f.gxp": {
+        "sha256": "3929f6c505d2fcf4f52e09cdbcf82c1287529e1dc80fa1810014369fdd94a171",
+        "bytes": 424
+      },
+      "app/shaders/tex_char_f.gxp": {
+        "sha256": "fb58f290d6b7e754f32e7532c1335d7d8733a1b445b7f5b3194b1734fef8dee5",
+        "bytes": 940
+      },
+      "app/shaders/tex_char_f_lean.gxp": {
+        "sha256": "8a5250ad0453f1ff0588d1dae1a1aa5f494a71f5105cc78ba09551a14b0294aa",
+        "bytes": 996
+      },
+      "app/shaders/tex_char_f_nograde.gxp": {
+        "sha256": "5942418346dce6bf5af799c9d72ffb8018e8f26b2785ea85afcca00362023705",
+        "bytes": 828
+      },
+      "app/shaders/tex_char_f_post.gxp": {
+        "sha256": "15442fd988c0e8819d53f1a0cde2de12d51ecaa601658fc57de11fb1673c44e4",
+        "bytes": 756
+      },
+      "app/shaders/tex_char_v.gxp": {
+        "sha256": "06f8e390edabdcad21f0fb608fecc87437d20def623885d664eb73ce7e8556ad",
+        "bytes": 652
+      },
+      "app/shaders/tex_f.gxp": {
+        "sha256": "9f136007b19bb9519782016151afee0186c58f5989694b51f3760224afa5378b",
+        "bytes": 456
+      },
+      "app/shaders/tex_lit_f.gxp": {
+        "sha256": "bbc0688bb10e4d2a6139bfdef1c19be893eb45f7478fee83438d8cd4dc269ea9",
+        "bytes": 1064
+      },
+      "app/shaders/tex_lit_f_lean.gxp": {
+        "sha256": "fe2336dde8cf8d9f361ffda561a3f692ee3e28ebe38c181f48426d0d5bfd7813",
+        "bytes": 1112
+      },
+      "app/shaders/tex_lit_f_nograde.gxp": {
+        "sha256": "cadcbeffc3439b4a128b440d3a8415bace5a12ac0ca7813fd8a8e30d753ffbbc",
+        "bytes": 960
+      },
+      "app/shaders/tex_lit_f_post.gxp": {
+        "sha256": "927b4e1740f4af3d9354ff6c7947f52dc89ae9686e0428d405332ff0c7ee65d6",
+        "bytes": 872
+      },
+      "app/shaders/tex_lit_v.gxp": {
+        "sha256": "e9d78d095d5d6decde461602a84a8a9011f699301ada0021552a304aa152f2cd",
+        "bytes": 380
+      },
+      "app/shaders/tex_v.gxp": {
+        "sha256": "ed7048d96baad4cb3a79aadda16d79d6bb5848773d391e7682bcfbd2bc6da4b2",
+        "bytes": 360
+      },
+      "app/shaders/tex_vc_v.gxp": {
+        "sha256": "4cf8cb15a3a50b434bdbf35a862e202e21f2a42b4c3364410b7983fbee4963dd",
+        "bytes": 384
+      }
+    },
+    "shader_entries": 14,
+    "shader_sizes": {
+      "fragment": {
+        "tex_v": 360,
+        "tex_f": 456,
+        "tex_lit_v": 380,
+        "tex_vc_v": 384,
+        "tex_char_v": 652,
+        "tex_lit_f": 1064,
+        "tex_char_f": 940
+      },
+      "fragment_lean": {
+        "tex_v": 360,
+        "tex_f": 456,
+        "tex_lit_v": 380,
+        "tex_vc_v": 384,
+        "tex_char_v": 652,
+        "tex_lit_f_lean": 1112,
+        "tex_char_f_lean": 996
+      },
+      "post": {
+        "tex_v": 360,
+        "tex_f": 456,
+        "tex_lit_v": 380,
+        "tex_vc_v": 384,
+        "tex_char_v": 652,
+        "tex_lit_f_post": 872,
+        "tex_char_f_post": 756,
+        "grade_post_f": 424
+      },
+      "off": {
+        "tex_v": 360,
+        "tex_f": 456,
+        "tex_lit_v": 380,
+        "tex_vc_v": 384,
+        "tex_char_v": 652,
+        "tex_lit_f_nograde": 960,
+        "tex_char_f_nograde": 828
+      }
+    },
+    "mode_fragments": {
+      "fragment": [
+        [
+          "tex_lit_f.gxp",
+          "bbc0688bb10e4d2a6139bfdef1c19be893eb45f7478fee83438d8cd4dc269ea9"
+        ],
+        [
+          "tex_char_f.gxp",
+          "fb58f290d6b7e754f32e7532c1335d7d8733a1b445b7f5b3194b1734fef8dee5"
+        ]
+      ],
+      "fragment_lean": [
+        [
+          "tex_lit_f_lean.gxp",
+          "fe2336dde8cf8d9f361ffda561a3f692ee3e28ebe38c181f48426d0d5bfd7813"
+        ],
+        [
+          "tex_char_f_lean.gxp",
+          "8a5250ad0453f1ff0588d1dae1a1aa5f494a71f5105cc78ba09551a14b0294aa"
+        ]
+      ],
+      "post": [
+        [
+          "tex_lit_f_post.gxp",
+          "927b4e1740f4af3d9354ff6c7947f52dc89ae9686e0428d405332ff0c7ee65d6"
+        ],
+        [
+          "tex_char_f_post.gxp",
+          "15442fd988c0e8819d53f1a0cde2de12d51ecaa601658fc57de11fb1673c44e4"
+        ],
+        [
+          "grade_post_f.gxp",
+          "3929f6c505d2fcf4f52e09cdbcf82c1287529e1dc80fa1810014369fdd94a171"
+        ]
+      ],
+      "off": [
+        [
+          "tex_lit_f_nograde.gxp",
+          "cadcbeffc3439b4a128b440d3a8415bace5a12ac0ca7813fd8a8e30d753ffbbc"
+        ],
+        [
+          "tex_char_f_nograde.gxp",
+          "5942418346dce6bf5af799c9d72ffb8018e8f26b2785ea85afcca00362023705"
+        ]
+      ]
+    },
+    "pack_id_file": {
+      "path": "data/amr/pack-id",
+      "sha256": "6ce00c646c1cadc7f3124465a7d545a8700312c31c55a839ee894aaf7ddf40c2"
+    },
+    "collision": {
+      "path": "data/amr/collision/world.acc",
+      "sha256": "ba68e887c704f3a5e1c2384767b180b185a7f6b6807a09fdcaa8488ada50b288",
+      "bytes": 13588143,
+      "pack_id": "7638c77fff13faa69d4350063b719ca592eacd580860548fe55bf3f990a76555",
+      "core_revision": "fe2a566551e22dedd97de91fa7af23147627c9c4dcc141dfebd5b991bbf0b9c8",
+      "version": 3
+    },
+    "atlas": {
+      "path": "data/amr/vita-textures/Chapter1_L1_Irradiance_0.vtex",
+      "sha256": "490c4f6b359150c8502a32eb1ec59f1d4a3d4b67ebfada688caef5040123a13f",
+      "bytes": 8388672
+    },
+    "probes": {
+      "path": "data/amr/vita-textures/irradiance.probes",
+      "sha256": "8400759224aaaa545bd0f41825bd4f4ed96407fc8575a892ad1e9b5fb4c8aae3",
+      "bytes": 25692
+    },
+    "legacy": [
+      "data/amr/vita-textures/NormalizedAverageColor0_100.vtex",
+      "data/amr/vita-textures/NormalizedAverageColor0_25.vtex",
+      "data/amr/vita-textures/DirectionalMaxComponent0_100.vtex",
+      "data/amr/vita-textures/DirectionalMaxComponent0_25.vtex"
+    ]
+  },
+  "trees": [
+    {
+      "name": "london",
+      "root": "london",
+      "manifest": "london-manifest.json",
+      "destination": "ux0:/data/amr/alice-london",
+      "set_id": "6715b0249181888a756c5766c91d3231c6248f97ce6f92cb8375d45b3d6f8ea9",
+      "files": 13,
+      "bytes": 1159170,
+      "required": [
+        "alice.vsk",
+        "alice_skirt.vsk",
+        "alice_bow.vsk",
+        "alice_ribbon.vsk",
+        "alice_hair.vsk",
+        "alice_idle.van",
+        "alice_run.van",
+        "alice_walk.van"
+      ]
+    },
+    {
+      "name": "npc",
+      "root": "npc",
+      "manifest": "npc-manifest.json",
+      "destination": "ux0:/data/amr/vita-npc",
+      "set_id": "0e238bb3a62e8adc334784ed0070f40797617db25006ae3d112491ba612a7c39",
+      "files": 22,
+      "bytes": 1782848,
+      "required": [
+        "npc.manifest"
+      ]
+    }
+  ],
+  "expected_files": 1126,
+  "required_directories": [
+    "ux0:/app/AMRV00001/shaders",
+    "ux0:/data/amr",
+    "ux0:/data/amr/alice",
+    "ux0:/data/amr/alice/textures",
+    "ux0:/data/amr/collision",
+    "ux0:/data/amr/packages",
+    "ux0:/data/amr/vita-audio",
+    "ux0:/data/amr/vita-audio/files",
+    "ux0:/data/amr/vita-textures"
+  ],
+  "defaults": {
+    "cfg": "mode game\nautopilot paced\nstart checkpoint\nticks 900\nevery 30\ndt 1/30\nprofile 0\nroute chapter1_progress\nbitdump 1\n"
+  },
+  "stills": [
+    {
+      "name": "s1",
+      "what": "corridor",
+      "witness": "route chapter1_progress stop 4/16 corner",
+      "frame": 89
+    },
+    {
+      "name": "s2",
+      "what": "bedroom",
+      "witness": "route chapter1_progress stop 9/16 context room",
+      "frame": 218
+    },
+    {
+      "name": "s3",
+      "what": "end of route: pawn parked, wardrobe black",
+      "witness": "render pose f779",
+      "frame": 780
+    }
+  ],
+  "bit": {
+    "ref_arm": "normal",
+    "rows": 900,
+    "host_ref": "build/bit-run.log"
+  },
+  "time_guard": 240,
+  "expect": {
+    "still_tolerance": 150,
+    "scene_textures": 57,
+    "submitted_draws": 78,
+    "npc_rows": 8,
+    "read_window": 16384
+  },
+  "prior_receipts": [
+    {
+      "path": "amr-data/deploy-3862e51/audio-receipt.json",
+      "require": {
+        "phase": "payloads-complete",
+        "connection_closed": true
+      }
+    },
+    {
+      "path": "amr-data/deploy-3862e51/additive-receipt.json",
+      "require": {
+        "phase": "complete"
+      }
+    }
+  ],
+  "prior_rollover": {
+    "receipt": "amr-data/console-paced-7940e0e/receipt.json",
+    "shutdown": "amr-data/console-paced-7940e0e/shutdown.json",
+    "phase": "restored"
+  },
+  "arms": [
+    {
+      "name": "normal",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": null
+      }
+    },
+    {
+      "name": "nocull",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        0,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [
+        [
+          "scene_cull",
+          "0"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "normal",
+          0,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": "normal"
+      }
+    },
+    {
+      "name": "flip",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        1
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [
+        [
+          "scene_cull_flip",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          1
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": "normal"
+      }
+    },
+    {
+      "name": "diffuse",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "diffuse",
+        1,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [
+        [
+          "render_audit",
+          "diffuse"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "diffuse",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": "normal"
+      }
+    },
+    {
+      "name": "light",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "light",
+        1,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [
+        [
+          "render_audit",
+          "light"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "light",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": "normal"
+      }
+    },
+    {
+      "name": "white",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "white",
+        1,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "keys": [
+        [
+          "render_audit",
+          "white"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 1.0,
+      "slot_reserve": 330,
+      "expect": {
+        "audit": [
+          "white",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": "normal"
+      }
+    },
+    {
+      "name": "attended",
+      "kind": "game",
+      "ticks": 40000,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "0",
+      "route": "",
+      "dt": "",
+      "pad_record": 1,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": false,
+      "ingame": true,
+      "keys": [
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ]
+      ],
+      "end_marker": [
+        "game result"
+      ],
+      "run_window": 900,
+      "poll_interval": 20,
+      "slot_reserve": 1080,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        },
+        "bit_match": null
+      }
+    }
+  ]
+}

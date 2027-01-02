@@ -1,0 +1,7 @@
+// grade_hit_direct_f in a frame without the lens and without added light.
+half4 main(float2 uv : TEXCOORD0, half3 vPart : TEXCOORD1, uniform sampler2D tex, uniform sampler2D postLut,
+           uniform half2 uMix, uniform half3 uGrey) {
+    float3 u = tex2D(tex, uv).rgb;
+    half3 c = half3(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b);
+    return half4((c * uMix.x + (dot(c, uGrey) + uMix.y)) * vPart, 1.0);
+}

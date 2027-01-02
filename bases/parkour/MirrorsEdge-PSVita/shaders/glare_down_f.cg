@@ -1,0 +1,9 @@
+// The other way of the blur of the glare, with the haze (`light`) into the small picture of added light.
+// uStep.z: how much of the glare is added.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D light,
+           uniform float3 uStep) {
+    half3 x = (half3(tex2D(tex, uv + uStep.xy * 0.6156).rgb) + half3(tex2D(tex, uv - uStep.xy * 0.6156).rgb)) * half(0.3521) +
+              (half3(tex2D(tex, uv + uStep.xy * 2.2476).rgb) + half3(tex2D(tex, uv - uStep.xy * 2.2476).rgb)) * half(0.1479);
+    half3 h = tex2D(light, uv).rgb;
+    return half4(sqrt(x * half(uStep.z) + h * h), 1.0);
+}

@@ -1,0 +1,15 @@
+// The other way of the blur of the lens. `light`: the haze and the glare (added_light.h). The last pass of a hit has no
+// room for a table with both, so what they add to the curve of the scene here goes into this small picture.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D scene, uniform sampler2D light,
+           uniform float2 uStep) {
+    half4 x = (half4(tex2D(tex, uv + uStep * 0.6156)) + half4(tex2D(tex, uv - uStep * 0.6156))) * half(0.3521) +
+              (half4(tex2D(tex, uv + uStep * 2.2476)) + half4(tex2D(tex, uv - uStep * 2.2476))) * half(0.1479);
+    // The fog of a level takes a share of both, 1 without: the scene is read again by the last pass, so x.a takes it there.
+    half3 c = tex2D(scene, uv).rgb;
+    half4 l = tex2D(light, uv);
+    half left = l.a > half(0.0) ? l.a : half(1.0);
+    x.a = half(1.0) - (half(1.0) - x.a) * left;
+    c *= left;
+    x.rgb = x.rgb * left + (sqrt(c * c + l.rgb * l.rgb) - c);
+    return x;
+}

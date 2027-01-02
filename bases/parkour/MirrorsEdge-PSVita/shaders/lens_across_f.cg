@@ -1,0 +1,5 @@
+// One way of the blur of the lens, seven texels in four reads: vita/added_light.h, GlareTerms.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform float2 uStep) {
+    return (half4(tex2D(tex, uv + uStep * 0.6156)) + half4(tex2D(tex, uv - uStep * 0.6156))) * half(0.3521) +
+           (half4(tex2D(tex, uv + uStep * 2.2476)) + half4(tex2D(tex, uv - uStep * 2.2476))) * half(0.1479);
+}

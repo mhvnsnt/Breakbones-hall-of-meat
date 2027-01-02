@@ -1,0 +1,34 @@
+date	issue	area	defect	regression
+2026-12-29	#1	ME-Setup	v0.0.3 retained repeated zone packages in the player output	tests/tool/test_user_setup.py Setup.test_once_loader Setup.test_shrink_cli
+2026-12-29	P0	ME-Setup	v0.0.3 omitted sp00/characters/celeste-stand.van from Training	tests/tool/test_user_setup.py Setup.test_cook Setup.test_training_shrink
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - i_Maintenance.BSPMaterials.MI_ConcreteCeiling_01 (draw 17) - slow layer flattened	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - i_Maintenance.BSPMaterials.MI_BricksLarge_01_DirtyWhite (draw 38) - slow layer flattened	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted fan and trail phase for v0.0.5 only (2026-12-30 15:14 CET) - P_Ventilation.ACSystem_01.M_ACSystemFan_01 (draw 264) - UV rotation checked at 30 Hz, PC and console phase unverified	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted fan and trail phase for v0.0.5 only (2026-12-30 15:14 CET) - P_Ventilation.ACRooftop_14.M_ACRooftop_14_Fan (draw 269) - UV rotation checked at 30 Hz, PC and console phase unverified	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - M_Rooftops.MI_C_RooftopsStructure_01 (draw 489) - slow layer flattened	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted fan and trail phase for v0.0.5 only (2026-12-30 15:14 CET) - P_Ventilation.ACSystem_01.M_ACSystemFan_01_with_other_texCoord (draw 536) - UV rotation checked at 30 Hz, PC and console phase unverified	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted Godray for v0.0.5 only (2026-12-30 15:14 CET) - FX_LevelEffects.Materials.M_FX_LevelFX_Light_Godray_01 (draw 744) - view-dependent light shaft	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.M_Sidewalk_01 (draw 964) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted small litter for v0.0.5 only (2026-12-30 15:14 CET) - P_Waste.LitterSmall_01.M_LitterSmall_01_LODFade (draw 1684) - view-dependent opacity	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.MI_SidewalkEdge_01_B (draw 2888) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_RoadLines_01_A (draw 2889) - paint wear restored on UV1, secondary dirt variation averaged	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_Asphalt_01_A (draw 2890) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.MI_Sidewalk_01_B (draw 2892) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.M_BlindLines_01 (draw 2896) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.M_RoadLines_01 (draw 2897) - paint wear restored on UV1, secondary dirt variation averaged	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.M_SidewalkEdge_01 (draw 2899) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - RoadTemplates.M_Asphalt_01 (draw 2900) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_RoadLines_01_B (draw 3128) - paint wear restored on UV1, secondary dirt variation averaged	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_Asphalt_01_B (draw 3129) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_RoadLines_01_C (draw 3138) - paint wear restored on UV1, secondary dirt variation averaged	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_Asphalt_01_C (draw 3139) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_PlazaTemplates.MI_PlazaGroundTiles_01_B (draw 3143) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_PlazaTemplates.MI_PlazaTreeGrating_01_B (draw 3147) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_RoadLines_01_D (draw 3150) - paint wear restored on UV1, secondary dirt variation averaged	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted secondary UV dirt for v0.0.5 only (2026-12-30 15:14 CET) - G_SP00.MI_Asphalt_01_D (draw 3151) - secondary UV variation lost	issue3a-v3-proof/diagnostics.tsv
+2026-12-30	#3A	SP00	Owner accepted fan and trail phase for v0.0.5 only (2026-12-30 15:14 CET) - VH_BackdropVehicles.Airliner_01.M_AirlinerTrail (draw 2873) - BC1 panning checked on host, PC and console phase unverified	issue3a-v3-proof/trail-green.log
+2026-12-30	#3A	SP00	Owner accepted cube reflections for v0.0.5 only (2026-12-30 15:14 CET) - 126 materials use averaged cube reflections, including B_C_06.M_C_06_02, M_SolarPanel_01 and facades	tools/cook_check/sp00/compare.py
+2026-12-30	B1	OTA	First 00.05 candidate lost cooked.rev and the update refusal on incompatible data	tests/tool/test_cooked_revision.py and tests/tool/test_vita_updater.py Updater.test_cooked_revision
+2026-12-30	B2	Vita saves	First 00.05 candidate restored 0600 for save and checkpoint creation instead of 0777	tests/tool/test_vita_file_modes.py
+2026-12-30	B3	SP00	First 00.05 candidate lost the Celeste fallback for installations prepared with v0.0.3	tests/sp00_celeste.cpp
+2026-12-30	M1	Vita films	First 00.05 candidate stopped the player before the audio thread and GPU finished	tests/tool/test_me_film_gxm.py

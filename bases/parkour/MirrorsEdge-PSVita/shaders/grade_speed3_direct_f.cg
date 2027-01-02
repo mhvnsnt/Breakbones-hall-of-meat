@@ -1,0 +1,5 @@
+// grade_speed_direct_f where the line is short: three reads, after speed3_v.
+float4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, uniform sampler2D tex, uniform sampler2D postLut) {
+    float3 u = tex2D(tex, vA).rgb * 0.58333 + tex2D(tex, vB).rgb * 0.33333 + tex2D(tex, vC).rgb * 0.08333;
+    return float4(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b, 1.0);
+}

@@ -1,0 +1,31 @@
+// Lit character fragment: diffuse sample, alpha test, the instance's probe
+// light from vColor, and the same Xbox PWL transfer the level pass uses so the
+// children sit in the room's exposure instead of on top of it.
+// uTransfer.w is zero for textures the cook did not tag SRGB (no transfer).
+float3 decodeXbox(float3 x) {
+    x = saturate(x);
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+float3 encodeXbox(float3 x) {
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float4 vColor : COLOR0,
+            uniform sampler2D tex,
+            uniform float4 uTint,
+            uniform float4 uTransfer,
+            uniform float uAlphaCutoff)
+{
+    float4 c = tex2D(tex, vTexcoord);
+    if (c.a * uTint.a < uAlphaCutoff) discard;
+    if (uTransfer.w > 0.0) {
+        // Light in linear space, then re-encode: the level pass's transfer.
+        c.rgb = encodeXbox(decodeXbox(c.rgb) * vColor.rgb * uTint.rgb);
+    } else {
+        c.rgb *= vColor.rgb * uTint.rgb;
+    }
+    return c;
+}

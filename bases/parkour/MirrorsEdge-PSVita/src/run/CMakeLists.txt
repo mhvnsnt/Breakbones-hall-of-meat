@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+project(roof_run LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(RoofRun run.cpp frame.cpp course_test.cpp)
+if(WIN32)
+  target_sources(RoofRun PRIVATE windows.cpp)
+  target_link_libraries(RoofRun PRIVATE opengl32 gdi32 user32)
+  if(MINGW)
+    target_link_options(RoofRun PRIVATE -static -mwindows)
+  endif()
+elseif(CMAKE_CXX_COMPILER MATCHES "arm-vita-eabi")
+  include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+  target_sources(RoofRun PRIVATE vita.cpp)
+  target_compile_options(RoofRun PRIVATE -mcpu=cortex-a9 -Wall -Wextra)
+  target_link_options(RoofRun PRIVATE -Wl,--defsym=__sce_headroom=0x10000)
+  target_link_libraries(RoofRun PRIVATE SceDisplay_stub SceCtrl_stub SceGxm_stub
+    SceSysmem_stub SceLibKernel_stub SceIofilemgr_stub SceProcessmgr_stub m)
+  vita_create_self(eboot.bin RoofRun UNSAFE)
+  set(SHADERS "${CMAKE_CURRENT_SOURCE_DIR}/../../shaders")
+  vita_create_vpk(RoofRun.vpk MERR00001 eboot.bin VERSION 01.00 NAME "Roof Run"
+    FILE ${SHADERS}/tex_vc_v.gxp shaders/tex_vc_v.gxp
+    FILE ${SHADERS}/tex_f_opaque.gxp shaders/tex_f_opaque.gxp)
+else()
+  message(FATAL_ERROR "Use Windows or the VitaSDK toolchain")
+endif()

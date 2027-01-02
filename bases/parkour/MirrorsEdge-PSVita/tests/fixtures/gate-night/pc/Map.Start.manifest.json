@@ -1,0 +1,15 @@
+{
+ "files": {
+  "Map.Start.census.tsv": "547b484d8eab7ccd52970cf6b50d07e51c3546f093f3afdc82586fadc41e64bd"
+ },
+ "exe": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+ "movies": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+ "startup_movies": true,
+ "sound": true,
+ "physx": true,
+ "physx_view": {
+  "on": "1",
+  "off": "2"
+ },
+ "hz": 30
+}

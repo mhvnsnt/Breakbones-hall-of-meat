@@ -1,0 +1,148 @@
+{
+  "session": "att17",
+  "note": "AMR att17 slot template: one measured arm on d740a26's defaults (CL's AMB1 body blobs, CK's scene level chains, CH's character mips, CG's corrected winding, post/0.85), then the owner's attended session. make-session cooks world.acc and the AMB1 blobs with the candidate's own tools and checks offline that the candidate accepts them; there is no prebuilt draft to pin.",
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {"file": "slot.json", "owner": "AMR"},
+  "state": "receipt.json",
+  "scene": {
+    "path": "amr-data/cg-proof-20261115Tcg/scene/Chapter1_L1.vsc",
+    "note": "REPORT-CG's corrected-winding scene; CH's mip chains, CK's scene level chains and CO's door-jamb movement do not re-bake it"
+  },
+  "defaults": {
+    "cfg": "mode game\nautopilot paced\nstart checkpoint\nticks 900\nevery 30\ndt 1/30\nprofile 0\nroute chapter1_progress\nbitdump 1\n"
+  },
+  "stills": [
+    {
+      "name": "s1",
+      "what": "corridor",
+      "witness": "route chapter1_progress stop 4/16 corner",
+      "frame": 89,
+      "fast_lead": 200,
+      "fast_poll": 0.5
+    },
+    {
+      "name": "s2",
+      "what": "bedroom",
+      "witness": "route chapter1_progress stop 9/16 context room",
+      "frame": 218,
+      "fast_lead": 200,
+      "fast_poll": 0.5
+    },
+    {
+      "name": "s3",
+      "what": "end of route: pawn parked, wardrobe lit",
+      "witness": "render pose f779",
+      "frame": 780,
+      "fast_from": 580,
+      "fast_poll": 0.5,
+      "min_frame": 750,
+      "max_frame": 860
+    }
+  ],
+  "bit": {"ref_arm": "fixed", "rows": 900, "host_ref": "build/bit-run.log"},
+  "time_guard": 240,
+  "expect": {
+    "still_tolerance": 150,
+    "scene_textures": 57,
+    "submitted_draws": 78,
+    "npc_rows": 8,
+    "read_window": 16384,
+    "fast_poll": 0.5,
+    "fast_lead": 200,
+    "require_scene_mips": true,
+    "startup_phases": ["load", "link", "instantiate", "collision", "startup"]
+  },
+  "prior_receipts": [],
+  "arms": [
+    {
+      "name": "fixed",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": ["normal", 1, 0],
+      "stills": true,
+      "ingame": false,
+      "capture": false,
+      "keys": [],
+      "end_marker": ["autoexit file present", "game result"],
+      "run_window": 240,
+      "poll_interval": 5.0,
+      "slot_reserve": 330,
+      "bit_match": null,
+      "expect": {
+        "audit": ["normal", 1, 0],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {},
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        }
+      }
+    },
+    {
+      "name": "attended",
+      "kind": "game",
+      "ticks": 40000,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "0",
+      "route": "",
+      "dt": "",
+      "pad_record": 1,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": ["normal", 1, 0],
+      "stills": false,
+      "ingame": true,
+      "capture": true,
+      "keys": [["grade_mode", "post"], ["render_scale", "0.85"]],
+      "end_marker": ["game result"],
+      "run_window": 900,
+      "poll_interval": 20,
+      "slot_reserve": 1080,
+      "bit_match": null,
+      "expect": {
+        "audit": ["normal", 1, 0],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {},
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 424
+        }
+      }
+    }
+  ]
+}

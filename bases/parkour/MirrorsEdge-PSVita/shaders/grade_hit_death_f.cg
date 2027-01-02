@@ -1,0 +1,21 @@
+// grade_hit_f with the picture of a death. The PC draws the death before the grade and the hit after it: the light of
+// grade_w1_lut_death_f, the table, then the part of the grid.
+half4 main(float2 uv : TEXCOORD0, half3 vPart : TEXCOORD1, uniform sampler2D tex, uniform sampler2D postLut,
+           uniform sampler2D lens, uniform sampler2D depth, uniform half2 uMix, uniform half3 uGrey,
+           uniform half3 uDeath, uniform float2 uDepth) {
+    half4 b = tex2D(lens, uv);
+    half3 s = half3(tex2D(tex, uv).rgb) * (half(1.0) - b.a) + b.rgb;
+    half2 p = (uv - 0.5) * float2(1.0, 1.5);
+    float far = uDepth.y / (uDepth.x - tex2D<float>(depth, uv));
+    half light = min(uDeath.x + far, 1.0) * (uDeath.y - uDeath.z * dot(p, p));
+    // The storage transfer of the scene (vita/lightmap_math.h, the fast one) and its inverse.
+    half3 l = max(max(s * (255.0/1023.0), s * (510.0/1023.0) - 64.0/1023.0),
+                  max(s * (387.0*255.0/(96.0*1023.0)) - 259.0/1023.0,
+                      s * (508.0*255.0/(63.0*1023.0)) + 1.0 - 508.0*255.0/(63.0*1023.0))) * light;
+    s = min(min(l * (1023.0/255.0), l * (1023.0/510.0) + 64.0/510.0),
+                min((l + 259.0/1023.0) * (96.0*1023.0/(387.0*255.0)),
+                    l * (63.0*1023.0/(508.0*255.0)) + 1.0 - 63.0*1023.0/(508.0*255.0)));
+    half3 u = s * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    half3 c = half3(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b);
+    return half4((c * uMix.x + (dot(c, uGrey) + uMix.y)) * vPart, 1.0);
+}

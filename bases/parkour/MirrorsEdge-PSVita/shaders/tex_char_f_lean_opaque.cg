@@ -1,0 +1,40 @@
+// CD allocation candidate: keep conditional transfer to shorten live ranges;
+// grade in fp16 using Horner form. See shaders/README.md for host/hardware limits.
+// Lit character fragment: diffuse sample, alpha test, the instance's probe
+// light from vColor, and the same Xbox PWL transfer the level pass uses so the
+// children sit in the room's exposure instead of on top of it.
+// uTransfer.w is zero for textures the cook did not tag SRGB (no transfer).
+float3 decodeXbox(float3 x) {
+    x = saturate(x);
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+float3 encodeXbox(float3 x) {
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+half3 gradeScene(half3 c) {
+    half l = dot(c, half3(0.2126, 0.7152, 0.0722));
+    half3 g = half3(1.0, 1.0, 1.0) + l * (half3(0.5, 0.5, 0.3) + l * half3(-1.0, -1.0, -0.3));
+    c = c * g + (1.0 - l) * (1.0 - l) * half3(0.0015, 0.0005, -0.00005);
+    half n = dot(c, half3(0.2126, 0.7152, 0.0722));
+    return saturate(lerp(half3(n, n, n), c, half(0.65)));
+}
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float4 vColor : COLOR0,
+            uniform sampler2D tex,
+            uniform float4 uTint,
+            uniform float4 uTransfer,
+            uniform float uAlphaCutoff)
+{
+    float4 c = tex2D(tex, vTexcoord);
+    if (uTransfer.w > 0.0) {
+        // Light in linear space, then re-encode: the level pass's transfer.
+        c.rgb = encodeXbox(decodeXbox(c.rgb) * vColor.rgb * uTint.rgb);
+    } else {
+        c.rgb *= vColor.rgb * uTint.rgb;
+    }
+    c.rgb = gradeScene(c.rgb);
+    return c;
+}

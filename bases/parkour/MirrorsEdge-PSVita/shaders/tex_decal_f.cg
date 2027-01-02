@@ -1,0 +1,9 @@
+// A decal that darkens what is under it: darken_frame in src/vita/decal.h. The picture holds the root of the factor.
+__nativecolor __regformat unsigned char4 main(float2 vTexcoord : TEXCOORD0,
+                                              __regformat unsigned char4 frame : FRAGCOLOR, uniform sampler2D tex)
+{
+    half3 root = tex2D(tex, vTexcoord).rgb;
+    half3 code = half3(frame.rgb) * root;
+    code *= min(max(root, code * half(4.0/255.0)), half(1.0));
+    return unsigned char4(unsigned char3(code + half(0.5)), frame.a);
+}

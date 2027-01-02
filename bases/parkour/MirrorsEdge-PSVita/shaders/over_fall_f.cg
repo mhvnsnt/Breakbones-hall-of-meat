@@ -1,0 +1,6 @@
+// The moved copy of a long fall, mixed over the finished picture by its alpha: vita/fall_picture.h. It goes through the colour
+// table as the picture did.
+half4 main(float2 vAt : TEXCOORD0, uniform sampler2D tex, uniform sampler2D table, uniform half uMuch) {
+    float3 u = tex2D(tex, vAt).rgb;
+    return half4(tex2D(table, float2(u.r, 0.5)).r, tex2D(table, float2(u.g, 0.5)).g, tex2D(table, float2(u.b, 0.5)).b, uMuch);
+}

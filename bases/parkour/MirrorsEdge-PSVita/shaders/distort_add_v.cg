@@ -1,0 +1,9 @@
+// Affine field coordinates commute with perspective-correct interpolation.
+// Keep unwrapped coordinates so the sampler owns repeat and filtering.
+void main(float3 aPosition : POSITION, float2 aTexcoord : TEXCOORD0,
+          uniform float4x4 wvp, uniform float4 uField,
+          float4 out position : POSITION, float2 out uv : TEXCOORD0)
+{
+    position = mul(float4(aPosition, 1.0f), wvp);
+    uv = aTexcoord * uField.xy + uField.zw;
+}

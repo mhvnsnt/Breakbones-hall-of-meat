@@ -1,0 +1,7 @@
+// The screen as a grid for the picture of a hit: vita/hit_picture.h. aPart: what stays of the colour.
+void main(float2 aPosition, float4 aPart, out float4 vPosition : POSITION, out float2 vAt : TEXCOORD0,
+          out float3 vPart : TEXCOORD1) {
+    vPosition = float4(aPosition, 0.0, 1.0);
+    vAt = aPosition * float2(0.5, -0.5) + 0.5;
+    vPart = aPart.rgb;
+}

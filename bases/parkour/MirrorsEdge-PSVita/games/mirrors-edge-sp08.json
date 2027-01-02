@@ -1,0 +1,18 @@
+{
+ "name": "Mirror's Edge, chapter 8 alone: a package on top of the release of the same commit",
+ "on_top": true,
+ "programs": {},
+ "packs": {
+  "sp08": {
+   "id": "SP08",
+   "cook": ["0+1", "1+2", "2+3", "3+4", "4+5", "5+6"],
+   "rows": ["0", "1", "2", "3", "4", "5", "6"],
+   "row_file": "tools/routes/kate.level-sets.txt",
+   "free": [80740352, 27262976, 55349248],
+   "ahead": "tools/routes/kate.stream-ahead.txt",
+   "play": {"route": "tools/routes/kate.route", "console": "tools/routes/kate.console-stream.txt", "from": "kates_convoy", "end": "Atrium_soft_cp", "seed": 1}
+  }
+ },
+ "images": [],
+ "gates": ["cook-check", "presence", "play", "memory"]
+}

@@ -1,0 +1,6 @@
+// The lens blurred both ways at once in a picture of 120x68, after taps_v: glow_blur_f with the share in w.
+half4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3, float2 vAt : TEXCOORD4,
+           uniform sampler2D tex) {
+    return (half4(tex2D(tex, vA)) + half4(tex2D(tex, vB)) + half4(tex2D(tex, vC)) + half4(tex2D(tex, vD)) +
+            half4(tex2D(tex, vAt))) * half(0.2);
+}

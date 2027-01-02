@@ -1,0 +1,34 @@
+name: Dev environment
+
+# Keeps dev/Containerfile working: builds the image and OpenRAGE inside it
+# whenever the environment or the dependencies change.
+on:
+  push:
+    # Not on main: it only takes releases from develop, tested there.
+    branches: [develop]
+    paths: ["dev/**", "rust-toolchain.toml", "Cargo.lock", ".github/workflows/dev-env.yml"]
+  pull_request:
+    paths: ["dev/**", "rust-toolchain.toml", "Cargo.lock", ".github/workflows/dev-env.yml"]
+
+concurrency:
+  group: dev-env-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  container:
+    # The release pull request (develop into main) has the commit that the push to develop already
+    # tested: only the push run is needed. Forks have no push run, so their pull requests always run.
+    if: >-
+      github.event_name != 'pull_request' || github.head_ref != 'develop'
+      || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: |
+          cp rust-toolchain.toml dev/
+          podman build -t localhost/openrage-dev -f dev/Containerfile dev
+      - name: Build OpenRAGE in the container
+        run: |
+          podman run --rm -v "$PWD":/src -w /src localhost/openrage-dev \
+            cargo build --locked --workspace

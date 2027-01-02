@@ -1,0 +1,43 @@
+route chapter1_progress: start PathNode_9 (35915.65, 1735.99, 116783.00) from the checkpoint restore, 16 stops; walks the loaded levels' collision
+route chapter1_progress stop 1/16 south corridor at (35853.84, 1737.36, 116783.00)
+route chapter1_progress stop 2/16 south corridor at (35651.47, 1741.07, 116783.00)
+route chapter1_progress stop 3/16 south corridor at (35454.04, 1739.53, 116783.00)
+route chapter1_progress stop 4/16 corner at (35350.37, 1739.98, 116783.00)
+game camera first pull at frame 91: t 0.894 at (35465.3 1671.2 116847.3) normal (0.00 1.00 0.00) brush; pivot (35332.8 1740.1 116833.0)
+route chapter1_progress stop 5/16 north corridor at (35275.25, 1854.12, 116783.00)
+route chapter1_progress stop 6/16 DocUp Trigger_4 at (35309.12, 2001.84, 116783.00)
+route chapter1_progress stop 7/16 context doorway at (35308.74, 2006.82, 116783.00)
+route chapter1_progress stop 8/16 context doorway at (35138.69, 2047.26, 116783.00)
+route chapter1_progress stop 9/16 context room at (35031.65, 2008.93, 116783.00)
+route chapter1_progress stop 10/16 ContextActor_0 at (34905.08, 2045.22, 116783.00)
+route chapter1_progress stop 10 ContextActor_0: context press accepted 1, dispatched 1, script ok 1, context started 0, synchronous event delta 1; diagnostic activation disabled
+game frames 1..300: tick ms 5.76/10.51/89.09 skin 2.02/4.58/7.19 submit 1.03/1.15/1.30 gpu wait 0.01/1.17/14.05 frame 14.83/19.24/99.97 (min/median/p99), 52.0 fps
+game GPU window frames 1..300: display_queue_finish ms 0.00/0.00/0.00 gxm_finish 0.00/1.16/14.01 submit_to_vertex_done 4.67/4.96/5.36 submit_to_fragment_done 22.51/26.08/29.90 (min/median/p99; CPU-observed notification latency, not hardware GPU duration; unavailable=-1)
+route chapter1_progress stop 11/16 context doorway at (34978.86, 2060.45, 116783.00)
+route chapter1_progress stop 12/16 context doorway at (35058.97, 1974.01, 116783.00)
+route chapter1_progress stop 13/16 context doorway at (35249.78, 2018.12, 116783.00)
+route chapter1_progress stop 14/16 south strip at (35245.34, 1633.75, 116783.00)
+route chapter1_progress stop 15/16 DocUp Trigger_3 at (35016.34, 1457.72, 116783.00)
+route chapter1_progress stop 16/16 DocUp Trigger_3 at (35011.43, 1456.79, 116783.00)
+game frames 301..600: tick ms 10.95/11.90/17.85 skin 2.86/5.04/6.49 submit 1.10/1.15/1.27 gpu wait 0.02/1.82/5.19 frame 16.08/19.97/29.76 (min/median/p99), 50.1 fps
+game GPU window frames 301..600: display_queue_finish ms 0.00/0.00/0.00 gxm_finish 0.00/1.79/5.01 submit_to_vertex_done 4.67/4.95/5.17 submit_to_fragment_done 21.76/26.57/28.21 (min/median/p99; CPU-observed notification latency, not hardware GPU duration; unavailable=-1)
+game frames 601..900: tick ms 10.92/11.22/17.32 skin 3.55/5.05/5.74 submit 1.11/1.14/1.25 gpu wait 0.02/3.41/5.75 frame 15.98/20.64/28.78 (min/median/p99), 48.4 fps
+route chapter1_progress kismet: 6 touch firings, 31 event activations, 68 op activations
+route chapter1_progress: 16/16 stops reached
+route chapter1_progress actions: 1 attempted, 1 accepted, 0 observed started, 1 synchronous events; waypoint arrival is not interaction success; public axes and common collision; original-game equivalence unproven
+game GPU window frames 601..900: display_queue_finish ms 0.00/0.00/0.00 gxm_finish 0.00/3.37/5.67 submit_to_vertex_done 4.85/4.95/5.17 submit_to_fragment_done 26.42/26.69/28.31 (min/median/p99; CPU-observed notification latency, not hardware GPU duration; unavailable=-1)
+game GPU summary frames 1..900: display_queue_finish ms 0.00/0.00/0.00 gxm_finish 0.00/2.43/13.05 submit_to_vertex_done 4.67/4.95/5.27 submit_to_fragment_done 21.76/26.61/29.58 (min/median/p99; CPU-observed notification latency, not hardware GPU duration; unavailable=-1)
+game frames 900 in 74.59 s (49.6 fps from the median frame); tick ms 5.76/11.22/25.16 skin 2.02/4.91/6.84 submit 1.03/1.15/1.29 gpu wait 0.01/2.46/13.31 frame 14.83/20.16/33.18 (min/median/p99)
+game alice: pose frames animtree 900, van 0, clip switches 0; camera pulls 72, pad errors 0; normal word on every other frame (positions every frame)
+game npc skin: 900 frames, skinned/frame 2.33 (median 2, min 0, max 5), culled/frame 5.41 (median 6, max 8), 8 rows, 3 lanes; normal word on 1061 of 2095 row-frames (alternate frames per row, always on a row's first frame or after a clip switch)
+game skin split: 900 frames, body+outfits 6085 vertices/frame, rows 5357 vertices/frame, 3 lanes, one dispatch per frame (Alice chunks + whole rows on one least-loaded assignment); lane spread mean 76, max 217 vertices
+game camera: fov 70 deg horizontal, offset (160 48 16), last (35163.7 1433.5 116849.0) yaw -530.45 pitch 0.00 deg
+game final pawn location (34997.95, 1454.26, 116783.00) rotation (0, -96566, 0)
+heap after_game arena 160710656 used 70528888 free 90181768
+game result ok (exit 0), frames 900, 49.6 fps, pose frames animtree 900 van 0
+game pawn final location (34997.95, 1454.26, 116783.00) rotation (0, -96566, 0)
+audio out final: capacity 16384 frames (32768 samples), submitted 1440000, accepted 1288256, played 1288256, dropped 151744, silence 41920, queued 0 frames (0 samples), discarded 0, underrun grains 93, output errors 0
+audio cues 13 nodes 26 assets 976; requests 8 ambient 6 finishes 0 stops 0 native 6 errors 0
+audio mix: 1440000 frames in 1521.46 ms (1.691 ms per tick), encoded resident 3043040 B, vorbis streams 1
+audio mix voices: 1440000 output frames, 9430400 of them a silent voice's (10446400 voice-frames, 9.7% mixed); ima blocks 30
+autoexit file present, exiting without START

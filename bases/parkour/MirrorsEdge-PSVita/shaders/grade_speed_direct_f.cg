@@ -1,0 +1,5 @@
+// grade_speed_f with PostLut::direct: nothing is scaled before the read.
+float4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3, uniform sampler2D tex, uniform sampler2D postLut) {
+    float3 u = tex2D(tex, vA).rgb * 0.41667 + tex2D(tex, vB).rgb * 0.30556 + tex2D(tex, vC).rgb * 0.19444 + tex2D(tex, vD).rgb * 0.08333;
+    return float4(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b, 1.0);
+}

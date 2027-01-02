@@ -1,0 +1,119 @@
+# Computed by tools/stream_ahead.py for SP04 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Subway_Sky 24 0
+reader Subway_RenBuilding 85 0
+reader Subway_MoPu 161 0
+reader Subway_MoPu_Art 23 0
+reader Subway_MoPu_Aud 25 0
+reader Subway_MoPu_Spt 39 0
+reader Subway_MoPu_LW 23 0
+reader Subway_MoPu-Ren_Slc 83 0
+reader Subway_MoPu-Ren_Spt 24 0
+reader Subway_MoPu-Ren_ASlc 24 0
+reader Subway_MoPu-Ren_Slc_Lgts 23 0
+reader Subway_Ren 117 0
+reader Subway_Ren_Spt 36 0
+reader Subway_Ren_Art 22 0
+reader Subway_Ren_Aud 26 0
+reader Subway_Ren_Lgts 23 0
+reader Subway_Ren-RenCo_Slc 61 0
+reader Subway_Ren-RenCo_Spt 27 0
+reader Subway_Ren-RenCo_ASlc 24 0
+reader Subway_Ren-RenCo_Slc_Lgts 24 0
+reader Subway_RenCo 100 0
+reader Subway_RenCo_Aud 22 0
+reader Subway_RenCo_Spt 30 0
+reader Subway_RenCo_Door 23 0
+reader Subway_RbMiller_CS 37 0
+reader Subway_Roof 111 0
+reader Subway_Roof_Art 22 0
+reader Subway_Roof_Aud 25 0
+reader Subway_Roof_Spt 80 0
+reader Subway_Roof_LW 23 0
+reader Subway_Roof-RenCo_Slc 52 0
+reader Subway_Roof-RenCo_Spt 47 0
+reader Subway_Roof-RenCo_ASlc 22 0
+reader Subway_Elev 63 0
+reader Subway_Elev_Spt 30 0
+reader Subway_Elev_Aud 24 0
+reader Subway_Chase-Stat_Slc 79 0
+reader Subway_Chase-Stat_Spt 26 0
+reader Subway_Chase-Stat_ASlc 24 0
+reader Subway_Chase-Stat_Slc_Lgts 22 0
+reader Subway_Stat 128 0
+reader Subway_Stat_Spt 44 0
+reader Subway_Stat_Art 22 0
+reader Subway_Stat_Aud 26 0
+reader Subway_Stat_Lgts 29 0
+reader Subway_Stat-Plat_Slc 98 0
+reader Subway_Stat-Plat_Spt 38 0
+reader Subway_Stat-Plat_ASlc 23 0
+reader Subway_Stat-Plat_Lgts 30 0
+reader Subway_Plat 188 0
+reader Subway_Plat_Spt 57 0
+reader Subway_Plat_Art 22 0
+reader Subway_Plat_Aud 26 0
+reader Subway_Plat_Lgts 32 0
+reader Subway_Plat-Tunnel_Slc 98 0
+reader Subway_Plat-Tunnel_Spt 31 0
+reader Subway_Plat-Tunnel_ASlc 23 0
+reader Subway_Plat-Tunnel_Slc_Lgts 22 0
+reader Subway_Tunnel 142 0
+reader Subway_Tunnel_Art 22 0
+reader Subway_Tunnel_Aud 25 0
+reader Subway_Tunnel_Spt 51 0
+reader Subway_Tunnel_Lgts 24 0
+reader Subway_FanP 129 0
+reader Subway_FanP_Aud 25 0
+reader Subway_FanP_Spt 44 0
+reader Subway_FanP_Lgts 24 0
+reader Subway_Train_Spt 114 0
+reader Subway_Train 23 0
+reader Subway_Train_Art 22 0
+reader Subway_Train_Aud 23 0
+reader Subway_NxtPlat 144 0
+reader Subway_NxtPlat_Art 22 0
+reader Subway_NxtPlat_Aud 30 0
+reader Subway_NxtPlat_Spt 36 0
+reader Subway_Bac 155 0
+reader Subway_BacSub 50 0
+reader Subway_BacRen 115 0
+reader Subway_Ext_Lgts 22 0
+reader Subway_SB01_Mus 38 0
+reader Subway_SB02_Mus 31 0
+reader Subway_SL01_Mus 24 0
+reader Subway_LookAt 23 0
+mark Start_Point_subway 0
+mark Start_subway_after 0
+mark subway_inside_renovation 0
+mark Renovation 0
+mark ren-renco_slc 0
+mark renco_after_cs 0
+mark Subway_bossfight 0
+mark boss_fight_no_cs 0
+mark Renovation_Fight 0
+mark Subway_Station 0
+mark scaffolding_stat 0
+mark after_scaffolding 0
+mark Platform_fight 0
+mark Subway_Tunnels 0
+mark subway_traintunnel 0
+mark FanP 0
+mark Train_Ride 0
+mark Train_Ride_End 0
+free 0 11069 0

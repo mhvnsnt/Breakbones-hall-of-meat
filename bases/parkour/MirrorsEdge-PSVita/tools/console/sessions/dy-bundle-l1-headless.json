@@ -1,0 +1,207 @@
+{
+  "session": "dy-bundle-l1-headless",
+  "headless": true,
+  "note": "Host-cooked sequential activation bundles; paired raw/bundle, async 1/2, start/warm/overlap; measurement-only.",
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "state": "receipt.json",
+  "time_guard": 240,
+  "packages": [
+    "Chapter1_L1_Cin_114",
+    "Chapter1_L1_Doctor_Ext",
+    "Chapter1_L1_Doctor_Ins",
+    "Chapter1_L1_Doctor_Ins2",
+    "Chapter1_L1_Doctor_S",
+    "Chapter1_L1_LSP_DocLow",
+    "Chapter1_L1_LSP_DocUp",
+    "Chapter1_L1_LSP_Market",
+    "Chapter1_L1_LSP_Pubs",
+    "Chapter1_L1_LSP_Road",
+    "Chapter1_L1_Minge_01",
+    "Chapter1_L1_Minge_02",
+    "Chapter1_L1_Minge_World",
+    "Chapter1_L1_Music_01",
+    "Chapter1_L1_P",
+    "Chapter1_L1_Sound_01"
+  ],
+  "arms": [
+    {
+      "name": "start-mode1-bundle0",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_L1_P",
+        "Chapter1_L1_Doctor_Ins"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ],
+        [
+          "load_bundle",
+          "0"
+        ],
+        [
+          "start",
+          "checkpoint"
+        ],
+        [
+          "route",
+          "chapter1_progress"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-mode2-bundle0",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_L1_P",
+        "Chapter1_L1_Doctor_Ins"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "2"
+        ],
+        [
+          "load_bundle",
+          "0"
+        ],
+        [
+          "start",
+          "checkpoint"
+        ],
+        [
+          "route",
+          "chapter1_progress"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-mode1-bundle1",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_L1_P",
+        "Chapter1_L1_Doctor_Ins"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ],
+        [
+          "load_bundle",
+          "1"
+        ],
+        [
+          "start",
+          "checkpoint"
+        ],
+        [
+          "route",
+          "chapter1_progress"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-mode2-bundle1",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_L1_P",
+        "Chapter1_L1_Doctor_Ins"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "2"
+        ],
+        [
+          "load_bundle",
+          "1"
+        ],
+        [
+          "start",
+          "checkpoint"
+        ],
+        [
+          "route",
+          "chapter1_progress"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    }
+  ],
+  "level_collision": true,
+  "async_load": true,
+  "load_bundle": true,
+  "initial_levels": [
+    "Chapter1_L1_P",
+    "Chapter1_L1_Doctor_Ins"
+  ],
+  "start": "checkpoint",
+  "route": "chapter1_progress"
+}

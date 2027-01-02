@@ -1,0 +1,29 @@
+{
+ "programs": {
+  "tests": [
+   "ZLIB"
+  ],
+  "more": []
+ },
+ "not_built": {
+  "without_zlib": "ZLIB"
+ },
+ "other_game_prefix": "OTHER_",
+ "other_game": {
+  "other": {
+   "needs": "OTHER_DATA",
+   "why": "its level is not here"
+  }
+ },
+ "images": [
+  {
+   "name": "end",
+   "chapter": "C1",
+   "cameras": "end.tsv"
+  }
+ ],
+ "gates": [
+  "units",
+  "cases"
+ ]
+}

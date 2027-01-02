@@ -1,0 +1,13 @@
+// The fog of a level over the small picture of light (`light`, roots): vita/added_light.h, HeightFogTerms. The alpha is what
+// the last pass leaves of the stored scene: a root, and a line in the dark, as the curve of the store. uDepth.z: where the depth ends for a fog. uEnds: top, low, half of the scale, start.
+// uLight.a: with so much fog nothing is left.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D depth, uniform sampler2D light, uniform float3 uSlope, uniform float3 uDepth,
+           uniform float4 uEnds, uniform float4 uLight, uniform half2 uCode) {
+    float near = max(uDepth.x - tex2D<float>(depth, uv), uDepth.z);
+    float along = uDepth.y / near, over = 1.0 / (dot(uv, uSlope.xy) + uSlope.z);
+    float2 at = clamp(uEnds.xy * over, 0.0, along);
+    float way = abs(at.x - at.y) * max(0.0, 1.0 - near * uEnds.w);
+    half root = way < uLight.a ? half(exp2(way * uEnds.z)) : half(0.0);
+    half3 h = tex2D(light, uv).rgb;
+    return half4(sqrt(half3(uLight.rgb) * (half(1.0) - root * root) + h * h) * uCode.x + uCode.y, max(half(1.0 / 255.0), min(root, root * root * half(2.1))));
+}

@@ -1,0 +1,10 @@
+# Optional external host-only diagnostic target; shared CMakeLists stays untouched.
+function(amr_aq_diagnostic_target)
+  if(NOT AMR_VITA)
+    add_executable(amr_scene_diagnose tools/scene_diagnose.cpp src/vita/scene_file.cpp)
+    target_link_libraries(amr_scene_diagnose amr_core)
+    add_executable(amr_pose_replay tools/pose_replay.cpp src/vita/camera.cpp)
+    target_link_libraries(amr_pose_replay amr_core)
+  endif()
+endfunction()
+cmake_language(DEFER CALL amr_aq_diagnostic_target)

@@ -1,0 +1,8 @@
+// sun_haze_f after haze_mesh_v. The picture holds a root of the light, so the power is halved and no root is taken here.
+// uCode: the place in the table of the last pass, LightTable::code. uHigh: the root of the most light, near and far, then where far begins.
+half4 main(float2 uv : TEXCOORD0, float2 vWay : TEXCOORD1, uniform sampler2D depth, uniform float2 uDepth, uniform float3 uHigh, uniform half3 uColor,
+           uniform half2 uCode) {
+    float far = min(1.0, vWay.x / (uDepth.x - tex2D<float>(depth, uv)));
+    half3 root = half(pow(far, uDepth.y) * vWay.y) * uColor;
+    return half4(min(root, far > uHigh.z ? half(uHigh.y) : half(uHigh.x)) * uCode.x + uCode.y, 1.0);
+}

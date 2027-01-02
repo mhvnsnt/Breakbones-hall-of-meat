@@ -1,0 +1,7 @@
+// The frame holds encoded colour, so the linear factor is encoded as well.
+// The blend adds frame * output to the frame; the target clamps at one.
+float4 main(float vGain : TEXCOORD0)
+{
+    float s = pow(1.0f + max(vGain, 0.0f), 1.0f / 2.2f) - 1.0f;
+    return float4(s, s, s, 0.0f);
+}

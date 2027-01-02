@@ -1,0 +1,10 @@
+// grade_hit_taser_f with PostLut::direct and the picture of taser_field_f.
+half4 main(float2 uv : TEXCOORD0, half4 vPart : TEXCOORD1, float2 vShift : TEXCOORD4, uniform sampler2D tex,
+           uniform sampler2D postLut, uniform sampler2D lens, uniform sampler2D field, uniform half2 uMix, uniform half3 uGrey) {
+    float4 f = tex2D(field, uv);
+    float2 at = uv - vShift * f.xy;
+    float4 b = tex2D(lens, at);
+    float3 u = tex2D(tex, at).rgb * (1.0 - b.a) + b.rgb;
+    half3 c = half3(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b);
+    return half4((c * uMix.x + (dot(c, uGrey) + uMix.y)) * vPart.rgb + half3(0.0, f.zw), 1.0);
+}

@@ -1,0 +1,45 @@
+// Shafts and cards of light, see src/core/me_beam.h. The vertices are the ones of tex_beam_v.cg, which is for cones.
+// All that is linear over a triangle is computed here, so that the pixel program reads the noise at interpolated
+// coordinates and has few instructions left. tools/me_beam_half.h is the host model of the two programs.
+float3 unfold(float2 p)
+{
+    float3 n = float3(p, 1.0f - abs(p.x) - abs(p.y));
+    float fold = max(-n.z, 0.0f);
+    n.xy -= sign(n.xy) * fold;
+    return normalize(n);
+}
+void main(float3 aPosition : POSITION,
+          float4 aRoom : TEXCOORD0,
+          float4 aFrame : TEXCOORD1,
+          float4 aWalls : TEXCOORD2,
+          uniform float4x4 wvp,
+          uniform float4 uCamera,          // w = span of a room byte, which starts at -200
+          uniform float4 uFade,            // 1 / distance from the eye, 1 / distance to a wall, 1 for a card, bias of the first
+          uniform float4 uScroll,          // offsets of the two layers of noise
+          uniform float uGain,             // strength, with the constants of the shape
+          float4 out vPosition : POSITION,
+          float3 out vView : TEXCOORD0,    // view vector in the tangent frame
+          float4 out vRoom : TEXCOORD1,    // room along the ray on each axis, 1 = full light; depth
+          float3 out vRay : TEXCOORD2,     // eye to vertex
+          float4 out vOne : TEXCOORD3,     // u, v, 1 - v, gain
+          float4 out vTwo : TEXCOORD4,     // 1 - u, 1 - v, fade near the eye, 1
+          float2 out vNoise0 : TEXCOORD5,
+          float2 out vNoise1 : TEXCOORD6)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    float3 N = unfold(aFrame.xy);
+    float3 T = unfold(aFrame.zw);
+    float3 B = cross(N, T);
+    float3 D = aPosition - uCamera.xyz;
+    vView = float3(-dot(D, T), -dot(D, B), -dot(D, N));
+    float3 low = float3(aWalls.x, aWalls.z, aRoom.z);
+    float3 high = float3(aWalls.y, aWalls.w, aRoom.w);
+    vRoom = float4((lerp(low, high, step(0.0f, D)) * uCamera.w - 200.0f) * uFade.y, vPosition.w);
+    vRay = D;
+    // Only a card fades at its sides. A shaft gets u = 1/2 everywhere, and its gain takes the quarter out again.
+    float u = lerp(0.5f, aRoom.x, uFade.z), v = aRoom.y;
+    vOne = float4(u, v, 1.0f - v, uGain);
+    vTwo = float4(1.0f - u, 1.0f - v, vPosition.w * uFade.x + uFade.w, 1.0f);
+    vNoise0 = aRoom.xy * float2(0.3f, 0.01f) + uScroll.xy;
+    vNoise1 = aRoom.xy * float2(0.2f, 0.01f) + uScroll.zw;
+}

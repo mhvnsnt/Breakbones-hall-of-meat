@@ -1,0 +1,14 @@
+# What the screen must show and what must be heard around the events of a run. tools/device_check.py judges it.
+# The values come from the game on the PC. A host cell judges what the renderer is asked for, never the picture.
+id	side	kind	chapter	trigger	branch	window	expected
+restart/white	console	cover	SP01b	restart	-	0-1.4	ffffff>=0.94
+restart/white-asked	host	cover	SP01b	restart	-	0-1.4	ffffff>=0.94
+flight-start/white	console	cover	SP01b	start:Start	-	0-4.4	ffffff>=0.94
+flight-start/white-asked	host	cover	SP01b	start:Start	-	0-4.4	ffffff>=0.94
+office-skip/white	console	cover	SP01b	matinee_seek:Escape_Off_CS.SeqAct_Interp_8	skip	0-2.0	ffffff>=0.94
+office-skip/white-asked	host	cover	SP01b	matinee_seek:Escape_Off_CS.SeqAct_Interp_8	skip	0-2.0	ffffff>=0.94
+office/voices	console	voice	SP01b	checkpoint:Office_AfterCS	-	0-60	TdBot>=50
+office/voices-mixed	host	voice	SP01b	checkpoint:Office_AfterCS	-	0-60	TdBot>=50
+flight/materials	console	nomat	SP01b	-	-	-	0
+flight/sprites	console	effects	SP01b	-	-	-	sprites
+flight/effect-meshes	console	effects	SP01b	-	-	-	meshes

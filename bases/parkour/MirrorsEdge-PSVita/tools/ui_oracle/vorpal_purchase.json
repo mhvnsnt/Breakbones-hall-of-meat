@@ -1,0 +1,45 @@
+{
+  "movies": {
+    "HUD": "payloads/HUD.gfx",
+    "uiShare": "payloads/uiShare.gfx",
+    "weapons": "payloads/weapons.gfx"
+  },
+  "imports": {
+    "/ package/AliceGameUI/uiShare/uiShare.swf": "uiShare",
+    "/ package/AliceGameUI/weapons/weapons.swf": "weapons"
+  },
+  "responses": {
+    "GetPlatform": 3,
+    "GetCalloutPlatform": 2,
+    "getLanguage": "INT",
+    "PS3UseCircleToAccept": false,
+    "getAliceHealth": 64,
+    "getAliceHealthMax": 64,
+    "IsPepperGrinderAvailable": true,
+    "IsTeapotCannonAvailable": false,
+    "GetVorpalBladeLevel": 1,
+    "GetEyeStaffLevel": 0,
+    "GetHobbyHorseLevel": 0,
+    "GetTeaPotLevel": 0,
+    "getAbilityGot": [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
+    "getTeethNumber": 120,
+    "getWeaponUpgradeXp": {
+      "$cases": [{"args": [0, 2], "return": 100}],
+      "$default": 300
+    }
+  },
+  "events": [
+    {"tick": 0, "movie": "hud", "op": "open", "asset": "HUD"},
+    {"tick": 1, "movie": "hud", "op": "invoke", "method": "weaponUpgrade"},
+    {"tick": 1, "movie": "hud", "op": "key", "edge": "down", "code": 13},
+    {"tick": 1, "movie": "hud", "op": "key", "edge": "up", "code": 13},
+    {"tick": 40, "movie": "hud", "op": "key", "edge": "down", "code": 13},
+    {"tick": 40, "movie": "hud", "op": "key", "edge": "up", "code": 13},
+    {"tick": 80, "movie": "hud", "op": "key", "edge": "down", "code": 13},
+    {"tick": 80, "movie": "hud", "op": "key", "edge": "up", "code": 13},
+    {"tick": 81, "movie": "hud", "op": "respond", "responses": {"getTeethNumber": 20, "GetVorpalBladeLevel": 2}},
+    {"tick": 150, "movie": "hud", "op": "key", "edge": "down", "code": 27},
+    {"tick": 150, "movie": "hud", "op": "key", "edge": "up", "code": 27}
+  ],
+  "end_tick": 160
+}

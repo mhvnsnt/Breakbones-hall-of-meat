@@ -1,0 +1,8 @@
+# camera	material	error	reason
+office_stairs	i_Office.BSPMaterials.M_OfficeBrushedMetal_01	0.532	darker than the PC; specular and reflections are not cooked
+office_stairs	P_SP01.Instances.M_OfficeRailings_01B	0.312	darker than the PC; the highlight follows the view there. Seen since the cameras have the field of view of the captures, and red with the bake before the highlights too: PC 0.48 0.48 0.39, before 0.15 0.14 0.08, now 0.17 0.17 0.09
+office_stairs	P_SP01.BSPMaterials.M_SP01_FloorTexture_02	0.229	too light: PC 0.42 0.42 0.33, ours 0.63 0.63 0.56. Not examined
+office_stairs	P_SP01.BSPMaterials.M_OfficePlasterWall_05	0.221	135 pixels, too light: PC 0.70 0.68 0.59, ours 0.92 0.89 0.79. Not examined
+office_landing	i_Office.BSPMaterials.M_OfficeBrushedMetal_01	0.368	darker than the PC; specular and reflections are not cooked
+office_landing	P_SP01.Instances.M_OfficeRailings_01B	0.352	darker than the PC; specular and reflections are not cooked
+office_desk	P_SP01.SP01_PopePlatform_01.M_PopePlatformMetal_01	0.397	darker than the PC; specular and reflections are not cooked

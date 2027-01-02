@@ -1,0 +1,171 @@
+{
+  "session": "att22",
+  "note": "AMR att22 on main 5883462 for the owner's morning play: pipeline 1, present_sync gpu, hsr_opaque 1, post_impl lut, begin_route original (DZ, works with release_packages), DH braking, CW eyes; load_bundle/collision_source/async stay off. Arms: fixed (defaults, stills) and attended.",
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "state": "receipt.json",
+  "scene": {
+    "path": "amr-data/vita-scene-cv/Chapter1_L1.vsc",
+    "note": "CV's L1 scene (1edc1e37, 3,256,416 B), kept in a stable shared folder; restored from the HK2 bls12 archive on 2026-11-16"
+  },
+  "defaults": {
+    "cfg": "mode game\nautopilot paced\nstart checkpoint\nticks 900\nevery 30\ndt 1/30\nprofile 0\nroute chapter1_progress\nbitdump 1\n"
+  },
+  "stills": [
+    {
+      "name": "s1",
+      "what": "corridor",
+      "witness": "route chapter1_progress stop 4/16 corner",
+      "frame": 89,
+      "fast_lead": 200,
+      "fast_poll": 0.5
+    },
+    {
+      "name": "s2",
+      "what": "bedroom",
+      "witness": "route chapter1_progress stop 9/16 context room",
+      "frame": 218,
+      "fast_lead": 200,
+      "fast_poll": 0.5
+    },
+    {
+      "name": "s3",
+      "what": "end of route: pawn parked, wardrobe lit",
+      "witness": "render pose f779",
+      "frame": 780,
+      "fast_from": 580,
+      "fast_poll": 0.5,
+      "min_frame": 750,
+      "max_frame": 860
+    }
+  ],
+  "bit": {
+    "ref_arm": "fixed",
+    "rows": 900,
+    "host_ref": "build/bit-run.log"
+  },
+  "time_guard": 240,
+  "expect": {
+    "still_tolerance": 150,
+    "scene_textures": 57,
+    "submitted_draws": 78,
+    "npc_rows": 8,
+    "read_window": 16384,
+    "fast_poll": 0.5,
+    "fast_lead": 200,
+    "require_scene_mips": true,
+    "startup_phases": [
+      "load",
+      "link",
+      "instantiate",
+      "collision",
+      "startup"
+    ]
+  },
+  "prior_receipts": [],
+  "arms": [
+    {
+      "name": "fixed",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": true,
+      "ingame": false,
+      "capture": false,
+      "keys": [],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5.0,
+      "slot_reserve": 330,
+      "bit_match": null,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {}
+      }
+    },
+    {
+      "name": "attended",
+      "kind": "game",
+      "ticks": 40000,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "0",
+      "route": "",
+      "dt": "",
+      "pad_record": 1,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": false,
+      "ingame": true,
+      "capture": true,
+      "keys": [
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ]
+      ],
+      "end_marker": [
+        "game result"
+      ],
+      "run_window": 900,
+      "poll_interval": 20,
+      "slot_reserve": 1080,
+      "bit_match": null,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {}
+      }
+    }
+  ]
+}

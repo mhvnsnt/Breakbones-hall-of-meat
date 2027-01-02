@@ -1,0 +1,3 @@
+    SKIP: no data
+FAIL other
+1 cases, 1 failed, 0 checks failed, 0 passed, 0 partial, 0 skipped

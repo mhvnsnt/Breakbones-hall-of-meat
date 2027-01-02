@@ -1,0 +1,3 @@
+# Accepted failures. `since` is the day of the acceptance. Without `until` an entry expires after 7 days.
+# Only a failed check can be here: a case that skips or does not run is always red.
+case	since	until	reason

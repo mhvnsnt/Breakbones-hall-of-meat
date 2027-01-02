@@ -1,0 +1,10 @@
+Escape_Intro-Off_Spt 2703 ride
+Escape_Intro-Off_Spt 2715 join
+Escape_Intro-Off_Spt 2705 door
+Escape_p 1424 loaded
+Escape_p 1421 signal
+Escape_p 1440 exit
+Escape_p 1441 request
+Escape_R1 0 destination
+Avenue 4253 upper_floor
+Escape_R1-St1_Spt.TheWorld.PersistentLevel.InterpActor_2 8372 open_x

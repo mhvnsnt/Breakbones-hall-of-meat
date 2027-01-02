@@ -1,0 +1,10 @@
+// W1Combat resolves to a zero-desaturation volume. All three channels
+// are independent, so the 4096-entry table includes the display exponent.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D postLut) {
+    float4 c = tex2D(tex, uv);
+    float3 u = c.rgb * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    c.rgb = float3(tex2D(postLut, float2(u.r, .5)).r,
+                   tex2D(postLut, float2(u.g, .5)).g,
+                   tex2D(postLut, float2(u.b, .5)).b);
+    return c;
+}

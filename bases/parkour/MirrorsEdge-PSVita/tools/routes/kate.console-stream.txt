@@ -1,0 +1,93 @@
+# Computed by tools/stream_ahead.py for SP08 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Convoy_Ext_Lgts 24 0
+reader Convoy_Bac 52 0
+reader Convoy_Roof 167 0
+reader Convoy_Roof_Art 103 0
+reader Convoy_Roof_Lw 34 0
+reader Convoy_Roof_Aud 25 0
+reader Convoy_Roof_Bac 123 0
+reader Convoy_Roof_Spt 49 0
+reader Convoy_Roof-Conv_slc 52 0
+reader Convoy_Roof-Conv_slc_Spt 47 0
+reader Convoy_Roof-Conv_slc_Building 51 0
+reader Convoy_Roof-Conv_Aud 27 0
+reader Convoy_Roof-Conv_slc_lgts 22 0
+reader Convoy_Conv 147 0
+reader Convoy_Conv_Art 103 0
+reader Convoy_Conv_Lw 29 0
+reader Convoy_Conv_Aud 25 0
+reader Convoy_Conv_Bac 80 0
+reader Convoy_Conv_Spt 60 0
+reader Convoy_Conv-Snipe_Slc 50 0
+reader Convoy_Conv-Snipe_Slc_Spt 54 0
+reader Convoy_Conv-Snipe_Aud 24 0
+reader Convoy_Conv-Snipe_Slc_lgts 22 0
+reader Convoy_Snipe 105 0
+reader Convoy_Snipe_Art 139 0
+reader Convoy_Snipe_Lw 25 0
+reader Convoy_Snipe_Aud 22 0
+reader Convoy_Snipe_Bac 36 0
+reader Convoy_Snipe_Bac2 65 0
+reader Convoy_Snipe_Spt 27 0
+reader Convoy_Snipe_Lgts 25 0
+reader Convoy_Snipe-Chase_Slc 36 0
+reader Convoy_Snipe-Chase_Aud 22 0
+reader Convoy_Chase 39 0
+reader Convoy_Chase_Art 63 0
+reader Convoy_Chase_Aud 23 0
+reader Convoy_Chase_Bac 60 0
+reader Convoy_Chase_Bac2 45 0
+reader Convoy_Chase_Spt 63 0
+reader Convoy_Chase_Lgts 22 0
+reader Convoy_Chase-Mall_Slc 117 0
+reader Convoy_Chase-Mall_Slc_Lw 25 0
+reader Convoy_Chase-Mall_Aud 23 0
+reader Convoy_Chase-Mall_Slc_Lgts 23 0
+reader Convoy_Mall_Spt 60 0
+reader Convoy_Mall 99 0
+reader Convoy_Mall_Art 96 0
+reader Convoy_Mall_Lw 26 0
+reader Convoy_Mall_Aud 27 0
+reader Convoy_Mall_Bac 78 0
+reader Convoy_Mall_Bac2 22 0
+reader Convoy_Mall_Lgts 32 0
+reader Convoy_SB01_Mus 34 0
+reader Convoy_SB02_Mus 31 0
+reader Convoy_SL01_Mus 24 0
+reader Convoy_LookAt 22 0
+mark atrium_3 0
+mark After_intro08 0
+mark kates_convoy 0
+mark Start_chasing 0
+mark Elevator_to_Conv 0
+mark LandingAfterChase 0
+mark Stretch2 0
+mark combat_2 0
+mark combat1 0
+mark combat_3 0
+mark Atrium 0
+mark 1st_floor 0
+mark 2nd_floor 0
+mark 3rd_floor 0
+mark 4th_floor 0
+mark CP_Vent 0
+mark Sniper 0
+mark Atrium2 0
+mark Atrium_soft_cp 0
+free 0 11069 0

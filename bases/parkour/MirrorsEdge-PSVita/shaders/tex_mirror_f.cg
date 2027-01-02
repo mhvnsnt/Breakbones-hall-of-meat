@@ -1,0 +1,36 @@
+// What a mirror adds to its surface, after tex_lit_v: the picture of the mirror at the place of this pixel on the screen, times
+// the image of the surface, times its light. The sum with the frame is the one of tex_add_f.cg.
+// docs/engine/rule-mirrors-of-a-level.md.
+float3 decodeXbox(float3 x)
+{
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+// Exact inverse of encodeXbox for a code of 0 to 255: where no light falls the frame keeps its value.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+float3 encodeXbox(float3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float2 vTexcoord : TEXCOORD0,
+            float2 vLightmap : TEXCOORD1,
+            float4 vPixel : WPOS,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,      // what the picture is multiplied by
+            uniform sampler2D texLm,
+            uniform sampler2D mirror,   // encoded, times exposure
+            uniform float4 uLight,      // of `tex`
+            uniform float4 uPixel)      // 1 / width and height of the frame, and the exposure: the picture of the PC stops at 1
+{
+    float3 seen = min(decodeXbox(tex2D(mirror, vPixel.xy * uPixel.xy).rgb), uPixel.zzz);
+    float3 part = decodeXbox(tex2D(tex, vTexcoord).rgb) * tex2D(texLm, vLightmap).rgb;
+    float3 sum = encodeXbox(decodeFrame(float3(frame.rgb)) + uLight.rgb * seen * part);
+    return unsigned char4(unsigned char3(sum * 255.0f + 0.5f), frame.a);
+}

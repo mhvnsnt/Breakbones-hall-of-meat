@@ -1,0 +1,16 @@
+// fog_f with two layers, the furthest first.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D depth, uniform sampler2D light, uniform float3 uSlope, uniform float3 uDepth,
+           uniform float4 uEnds[2], uniform float4 uLight[2], uniform half2 uCode) {
+    float near = max(uDepth.x - tex2D<float>(depth, uv), uDepth.z);
+    float along = uDepth.y / near, over = 1.0 / (dot(uv, uSlope.xy) + uSlope.z);
+    float2 atA = clamp(uEnds[0].xy * over, 0.0, along);
+    float wayA = abs(atA.x - atA.y) * max(0.0, 1.0 - near * uEnds[0].w);
+    float2 atB = clamp(uEnds[1].xy * over, 0.0, along);
+    float wayB = abs(atB.x - atB.y) * max(0.0, 1.0 - near * uEnds[1].w);
+    half a = wayA < uLight[0].a ? half(exp2(wayA * uEnds[0].z)) : half(0.0);
+    half b = wayB < uLight[1].a ? half(exp2(wayB * uEnds[1].z)) : half(0.0);
+    half root = a * b, left = b * b;
+    half3 sum = half3(uLight[0].rgb) * (left - root * root) + half3(uLight[1].rgb) * (half(1.0) - left);
+    half3 h = tex2D(light, uv).rgb;
+    return half4(sqrt(sum + h * h) * uCode.x + uCode.y, max(half(1.0 / 255.0), min(root, root * root * half(2.1))));
+}

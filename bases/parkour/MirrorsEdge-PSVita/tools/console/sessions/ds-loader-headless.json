@@ -1,0 +1,276 @@
+{
+  "session": "ds-loader-headless",
+  "headless": true,
+  "note": "Measurement-only collision-loader prototype. Package link/instantiate and readiness barriers remain synchronous. No <=2ms activation acceptance. Original tie-order limitation still applies.",
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "state": "receipt.json",
+  "time_guard": 240,
+  "packages": [
+    "Chapter1_W1_P",
+    "Chapter1_W1_VoT_World",
+    "Chapter1_W1_Cin_121",
+    "Chapter1_W1_VoT_01",
+    "Chapter1_W1_VoT_01_S",
+    "Chapter1_W1_VoT_02",
+    "Chapter1_W1_VoT_02_S",
+    "Chapter1_W1_VoT_03",
+    "Chapter1_W1_VoT_03_S",
+    "Chapter1_W1_VoT_06b",
+    "Chapter1_W1_VoT_06b_S",
+    "Chapter1_W1_VoT_06_NPC",
+    "Chapter1_W1_Music_01",
+    "Chapter1_W1_Sound_01"
+  ],
+  "arms": [
+    {
+      "name": "start-clean",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-exclusive",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 1,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "fight-clean",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P",
+        "Chapter1_W1_VoT_06b",
+        "Chapter1_W1_VoT_06b_S",
+        "Chapter1_W1_VoT_06_NPC"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "fight-exclusive",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P",
+        "Chapter1_W1_VoT_06b",
+        "Chapter1_W1_VoT_06b_S",
+        "Chapter1_W1_VoT_06_NPC"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 1,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-heap-high-water",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "heap_high_water",
+          "1"
+        ],
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "stream-06b-scripted",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "heap_high_water",
+          "1"
+        ],
+        [
+          "stream_request",
+          "0:Chapter1_W1_VoT_06b"
+        ],
+        [
+          "async_load",
+          "1"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "start-clean-sync",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "async_load",
+          "0"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    },
+    {
+      "name": "stream-06b-scripted-sync",
+      "kind": "headless",
+      "levels": [
+        "Chapter1_W1_P"
+      ],
+      "ticks": 240,
+      "exclusive_profile": 0,
+      "keys": [
+        [
+          "level_collision",
+          "1"
+        ],
+        [
+          "heap_high_water",
+          "1"
+        ],
+        [
+          "stream_request",
+          "0:Chapter1_W1_VoT_06b"
+        ],
+        [
+          "async_load",
+          "0"
+        ]
+      ],
+      "end_marker": [
+        "scenario result",
+        "heap after"
+      ],
+      "run_window": 600,
+      "poll_interval": 5,
+      "slot_reserve": 660
+    }
+  ],
+  "level_collision": true,
+  "async_load": true
+}

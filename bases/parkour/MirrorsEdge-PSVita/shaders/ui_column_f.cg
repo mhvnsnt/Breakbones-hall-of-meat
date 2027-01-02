@@ -1,0 +1,23 @@
+// The column behind the menus, after tex_vc_v: the compiled material M_MainMenuStick_01 of the PC game with its numbers worked
+// out beforehand. The same steps are column_masks and column_pixel of src/core/ui/widget_column.cpp, which the bench proves.
+// The three masks are linear, one channel, clamped across and repeated down.
+float4 main(float2 vTexcoord : TEXCOORD0,
+            uniform sampler2D tex,        // the left side
+            uniform sampler2D texRight,
+            uniform sampler2D texShadow,
+            uniform float4 uEdges,        // left, right, how far each went down
+            uniform float4 uField,        // top, bottom, 1 - opacity; w: what is left of the whole menu
+            uniform float4 uSelect,
+            uniform float4 uStick)
+{
+    float across = vTexcoord.x * 40.0f;
+    float down = vTexcoord.y * 0.15f;
+    float left = tex2D(tex, float2(across - uEdges.x, down + uEdges.z)).r;
+    float2 at = float2(across - uEdges.y, down + uEdges.w);
+    float right = tex2D(texRight, at).r;
+    float shadow = tex2D(texShadow, float2(at.x - 0.5f, at.y)).r;
+    float v = vTexcoord.y * 512.0f;
+    float outside = saturate(saturate(uField.x - v) + saturate(v - uField.y) + uField.z);
+    float3 face = lerp(uSelect.rgb, uStick.rgb, outside);
+    return float4(lerp(float3(0.1f, 0.2f, 0.4f), face, right), left * saturate(right + shadow) * uField.w);
+}

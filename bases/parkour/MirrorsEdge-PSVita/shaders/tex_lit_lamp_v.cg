@@ -1,0 +1,16 @@
+// 24-byte upload: F32 position, F16 diffuse UV, F32 irradiance UV.
+void main(float3 aPosition : POSITION,
+          float2 aTexcoord : TEXCOORD0,
+          float2 aLightmap : TEXCOORD1,
+          uniform float4x4 wvp,
+          uniform float4 uLampPlace,
+          float4 out vPosition : POSITION,
+          float2 out vTexcoord : TEXCOORD0,
+          float3 out vLamp : TEXCOORD2,
+          float2 out vLightmap : TEXCOORD1)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    vTexcoord = aTexcoord;
+    vLamp = (uLampPlace.xyz - aPosition) * uLampPlace.w;
+    vLightmap = aLightmap;
+}

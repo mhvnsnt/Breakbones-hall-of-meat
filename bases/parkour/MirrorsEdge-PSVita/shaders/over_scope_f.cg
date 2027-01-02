@@ -1,0 +1,4 @@
+// The scope of the rifle: the blend multiplies the finished picture by it. vita/fall_picture.h, ScopePicture.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex) {
+    return half4(tex2D(tex, uv));
+}

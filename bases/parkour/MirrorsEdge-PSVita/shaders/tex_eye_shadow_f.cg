@@ -1,0 +1,7 @@
+// The translucent sheet over the eyes stores opacity in sRGB red.
+// Its BC1 alpha is solid. Apply the gain after sampling, before blending.
+float4 main(float2 vTexcoord : TEXCOORD0, uniform sampler2D tex)
+{
+    float mask = tex2D(tex, vTexcoord).r;
+    return float4(0.0f, 0.0f, 0.0f, saturate(1.5f * pow(mask, 2.2f)));
+}

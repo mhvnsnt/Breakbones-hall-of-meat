@@ -1,0 +1,206 @@
+//! The Edit actions of the toolbar for folders on disk (not inside archives): a new folder, importing files,
+//! replacing a file and renaming a row. Archives have their own in `archive_ops`; these work in the game folder
+//! as well as in the mods folder.
+//!
+//! All of them are recorded in the journal, so Undo takes them back.
+
+use openrage_app::disk;
+use openrage_app::install::{LooseFile, LooseRoot, is_archive_name};
+
+use crate::*;
+
+/// What the selected row on disk allows.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct Selection {
+    /// The row stands for one file or folder on disk.
+    pub(crate) rename: bool,
+    /// The row is a file whose content can be replaced (the game's archives never are).
+    pub(crate) replace: bool,
+}
+
+/// The selected row of a listing on disk and the one path on disk it stands for.
+fn selected_path(a: &App) -> Option<(Item, PathBuf)> {
+    let listing = a.listing.as_ref().filter(|l| trash_ui::on_disk(l))?;
+    let item = listing.items.get(a.selected?)?;
+    let mods = a.game_dir.as_deref().and_then(rage_mods::mods_dir);
+    match trash_ui::item_paths(listing, item, mods.as_deref()).as_slice() {
+        [path] => Some((item.clone(), path.clone())),
+        _ => None,
+    }
+}
+
+pub(crate) fn selection(a: &App) -> Selection {
+    let Some((item, path)) = selected_path(a) else { return Selection::default() };
+    let replace = path.is_file() && !is_archive_name(&item.name);
+    Selection { rename: true, replace }
+}
+
+/// Tells the window what the selected row on disk allows.
+pub(crate) fn show_selection(ui: &AppWindow) {
+    let s = with_app(|a| selection(a));
+    ui.set_disk_can_rename(s.rename);
+    ui.set_disk_can_replace(s.replace);
+}
+
+/// The folder on disk on show, if it can take new files and folders.
+fn shown_folder() -> Option<PathBuf> {
+    with_app(|a| a.listing.as_ref().and_then(shown_folder_of))
+}
+
+/// The folder on disk `listing` shows, if it can take new files and folders.
+pub(crate) fn shown_folder_of(listing: &Listing) -> Option<PathBuf> {
+    match &listing.location {
+        Location::Disk(dir) if trash_ui::on_disk(listing) => Some(dir.clone()),
+        _ => None,
+    }
+}
+
+/// Whether the folder on show is on disk (the toolbar's actions go here instead of into an archive).
+pub(crate) fn active() -> bool {
+    shown_folder().is_some()
+}
+
+fn needs_edit_mode(ui: &AppWindow) -> bool {
+    if !ui.get_edit_mode() {
+        ui.set_status(told("Unlock editing first.").into());
+        return true;
+    }
+    // A name or file dialog may be answered after another task started.
+    mods_ui::refuse_while_writing(ui)
+}
+
+/// Why something on disk is not to be changed: GTA VI's own files never are.
+pub(crate) fn locked(path: &Path) -> Option<String> {
+    let game = with_app(|a| a.game_dir.clone()).filter(|d| openrage_app::gta6::install::is_gta6(d))?;
+    let mods = rage_mods::mods_dir(&game);
+    let own = openrage_app::trash::touches_game(&[path.to_path_buf()], Some(&game), mods.as_deref());
+    own.then(|| "OpenRAGE never changes GTA VI's own files; changed copies go into its mods folder.".to_owned())
+}
+
+/// New folder…: asks for the name.
+pub(crate) fn ask_new_folder(ui: &AppWindow) {
+    let Some(dir) = shown_folder() else { return };
+    archive_ops::open_prompt(ui, archive_ops::Prompt::DiskFolder { dir }, "New folder name", "new_folder");
+}
+
+/// Rename…: asks for the new name of the selected row.
+pub(crate) fn ask_rename(ui: &AppWindow) {
+    let Some((item, path)) = with_app(|a| selected_path(a)) else { return };
+    archive_ops::open_prompt(ui, archive_ops::Prompt::DiskRename { path }, "Rename to", &item.name);
+}
+
+/// Creates the folder `name` in `dir`, which may be several levels (`a/b`), then shows the first one selected.
+pub(crate) fn create_folder(ui: &AppWindow, dir: &Path, name: &str) {
+    if needs_edit_mode(ui) {
+        return;
+    }
+    let status = format!("Created folder {name}");
+    let result = change(&dir.join(name), |game| disk::create_folder(game, dir, name, &status));
+    let first = name.split('/').next().unwrap_or(name).to_owned();
+    finish(ui, result.map(|()| (status, first)));
+}
+
+/// Renames the file or folder at `path` to `name`, then shows it selected.
+pub(crate) fn rename(ui: &AppWindow, path: &Path, name: &str) {
+    if needs_edit_mode(ui) {
+        return;
+    }
+    let old = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let status = format!("Renamed {old} to {name}");
+    let result = change(path, |game| disk::rename(game, path, name, &status));
+    finish(ui, result.map(|()| (status, name.to_owned())));
+}
+
+/// Makes a change at `path` of the open game, unless it is locked; what went wrong as text.
+fn change(path: &Path, make: impl FnOnce(&Path) -> anyhow::Result<()>) -> Result<(), String> {
+    if let Some(reason) = locked(path) {
+        return Err(reason);
+    }
+    let game = game_dir().ok_or("Open a game first.")?;
+    make(&game).map_err(|e| format!("{e:#}."))
+}
+
+/// After a new folder or a rename: the tree and the folder again, the row selected; or what went wrong.
+fn finish(ui: &AppWindow, result: Result<(String, String), String>) {
+    match result {
+        Ok((status, select)) => {
+            let current = with_app(|a| a.listing.as_ref().map(|l| l.vpath.clone())).unwrap_or_default();
+            drop_ui::show_copied(ui, false, &current, Some(&select));
+            ui.set_status(told(&status).into());
+        }
+        Err(e) => show_error(ui, e),
+    }
+}
+
+/// Import files…: picks files and copies them like a drop (the dialog asks where).
+pub(crate) fn import(ui: &AppWindow) {
+    let weak = ui.as_weak();
+    let title = crate::file_types::text("Import files");
+    std::thread::spawn(move || {
+        let Some(files) = rfd::FileDialog::new().set_title(title).pick_files() else { return };
+        let _ = weak.upgrade_in_event_loop(move |ui| drop_ui::files_dropped(&ui, files));
+    });
+}
+
+/// Where replacing the selected file writes: the folder it is in, below the game or the overlay folder.
+pub(crate) fn replace_job(
+    listing: &Listing,
+    item: &Item,
+    source: PathBuf,
+    overlay: &str,
+    gta6: bool,
+) -> Option<drop_ui::FolderJob> {
+    let drop_ui::Place::Folder { rel, in_overlay } = drop_ui::place_of(listing, overlay).ok()? else { return None };
+    let a_mod = matches!(item.mark, Some(Mark::New | Mark::Replaced));
+    // GTA VI: the changed file is kept beside the game's own.
+    let root = if in_overlay || a_mod || gta6 { LooseRoot::Overlay } else { LooseRoot::Game };
+    let files = vec![LooseFile { rel: item.name.clone(), source }];
+    Some(drop_ui::FolderJob { root, rel, files, description: format!("Replaced {}", item.name) })
+}
+
+/// Replace…: picks a file and writes its content over the selected file (recorded in the journal).
+pub(crate) fn replace(ui: &AppWindow) {
+    let Some((item, _)) = with_app(|a| selected_path(a).filter(|_| selection(a).replace)) else { return };
+    let title = text_with("Replace {}", &item.name);
+    let weak = ui.as_weak();
+    std::thread::spawn(move || {
+        let Some(source) = rfd::FileDialog::new().set_title(title).pick_file() else { return };
+        let _ = weak.upgrade_in_event_loop(move |ui| replace_with(&ui, &item, source));
+    });
+}
+
+/// Writes `source` over the selected `item` in the background, then shows it selected.
+pub(crate) fn replace_with(ui: &AppWindow, item: &Item, source: PathBuf) {
+    if needs_edit_mode(ui) {
+        return;
+    }
+    if audio_replace_ui::replaces_sounds(&item.name, &source) {
+        return show_error(
+            ui,
+            format!("{} was not replaced: audio can only be converted into an .awc inside an archive.", item.name),
+        );
+    }
+    let (overlay, gta6) = (overlay_name(), is_gta6());
+    let job = with_app(|a| a.listing.as_ref().and_then(|l| replace_job(l, item, source, overlay, gta6)));
+    let (Some(job), Some(game_dir)) = (job, game_dir()) else { return };
+    let current = with_app(|a| a.listing.as_ref().map(|l| l.vpath.clone())).unwrap_or_default();
+    set_busy(ui, true, format!("Replacing {}…", item.name));
+    let weak = ui.as_weak();
+    let name = item.name.clone();
+    std::thread::spawn(move || {
+        let result = job.run(&game_dir);
+        let _ = weak.upgrade_in_event_loop(move |ui| {
+            set_busy(&ui, false, String::new());
+            match result {
+                Ok(_) => {
+                    drop_ui::show_copied(&ui, job.root == LooseRoot::Overlay, &current, Some(&name));
+                    ui.set_status(told(&job.description).into());
+                }
+                Err(e) => show_error(&ui, format!("{} failed: {e:#}", job.description)),
+            }
+        });
+    });
+}
+
+#[cfg(test)]
+mod tests;

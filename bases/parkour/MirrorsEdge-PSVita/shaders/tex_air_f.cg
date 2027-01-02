@@ -1,0 +1,5 @@
+// Emission and continuous coverage have identical moving coordinates.
+float4 main(float3 vLookup : TEXCOORD0, uniform sampler2D tex)
+{
+    return tex2D(tex, vLookup.xy);
+}

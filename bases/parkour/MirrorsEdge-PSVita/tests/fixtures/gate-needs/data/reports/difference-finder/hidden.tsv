@@ -1,0 +1,5 @@
+class	package	root	slot	name	use	address	bytes	body	quoted	named
+Flyer	Game	Actor	0x01	TickSpecial	play	000000a1	90	real	0	2
+Flyer	Game	Actor	0x02	vf_008	play	000000a2	6	empty	0	0
+Flyer	Game	Actor	0x03	CheckForErrors	edit	000000a3	80	real	0	0
+Voice	Game	Object	0x04	vf_010	play	000000a4	80	real	0	0

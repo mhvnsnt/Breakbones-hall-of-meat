@@ -1,0 +1,22 @@
+// The picture of a death, grade_w1_lut_death_f, with the added light under it: both get darker by the same part.
+// The alpha of the light is the fog of a level, 1 without.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D table, uniform sampler2D light,
+            uniform sampler2D depth, uniform half3 uDeath, uniform float2 uDepth) {
+    half4 c = tex2D(tex, uv), more = tex2D(light, uv);
+    c.rgb *= more.a;
+    half2 p = (uv - 0.5) * float2(1.0, 1.5);
+    float far = uDepth.y / (uDepth.x - tex2D<float>(depth, uv));
+    half left = min(uDeath.x + far, 1.0) * (uDeath.y - uDeath.z * dot(p, p));
+    half3 l = max(max(c.rgb * (255.0/1023.0), c.rgb * (510.0/1023.0) - 64.0/1023.0),
+                  max(c.rgb * (387.0*255.0/(96.0*1023.0)) - 259.0/1023.0,
+                      c.rgb * (508.0*255.0/(63.0*1023.0)) + 1.0 - 508.0*255.0/(63.0*1023.0))) * left;
+    c.rgb = min(min(l * (1023.0/255.0), l * (1023.0/510.0) + 64.0/510.0),
+                min((l + 259.0/1023.0) * (96.0*1023.0/(387.0*255.0)),
+                    l * (63.0*1023.0/(508.0*255.0)) + 1.0 - 63.0*1023.0/(508.0*255.0)));
+    half3 u = c.rgb * (255.0 / 256.0) + (0.5 / 256.0);
+    half3 v = more.rgb * sqrt(saturate(left)) * (63.0 / 64.0) + (0.5 / 64.0);
+    c.rgb = half3(tex2D(table, float2(u.r, v.r)).r,
+                  tex2D(table, float2(u.g, v.g)).g,
+                  tex2D(table, float2(u.b, v.b)).b);
+    return c;
+}

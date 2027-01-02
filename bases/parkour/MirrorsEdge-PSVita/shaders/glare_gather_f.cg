@@ -1,0 +1,17 @@
+// The light that glows: what is brighter than white before the exposure and not too far, the haze (`light`) included, as an
+// average of 4x4 pixels of the scene, in linear light. vita/added_light.h, GlareTerms. uEdge: one pixel of the scene, the
+// white, the furthest value of the depth buffer. A square stands for the curve of the scene, close to it near white.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D light, uniform sampler2D depth,
+            uniform float4 uEdge) {
+    float3 h = tex2D(light, uv).rgb;
+    h *= h;
+    float3 a = tex2D(tex, uv + float2(-uEdge.x, -uEdge.y)).rgb, b = tex2D(tex, uv + float2(uEdge.x, -uEdge.y)).rgb;
+    float3 c = tex2D(tex, uv + float2(-uEdge.x, uEdge.y)).rgb, d = tex2D(tex, uv + uEdge.xy).rgb;
+    a = a * a + h;
+    b = b * b + h;
+    c = c * c + h;
+    d = d * d + h;
+    float4 top = max(max(float4(a.r, b.r, c.r, d.r), float4(a.g, b.g, c.g, d.g)), float4(a.b, b.b, c.b, d.b));
+    float4 on = step(uEdge.zzzz, top) * (0.25 * step(tex2D<float>(depth, uv), uEdge.w));
+    return float4(a * on.x + b * on.y + c * on.z + d * on.w, 1.0);
+}

@@ -1,0 +1,37 @@
+// Exact inverse of encodeSteps for a code of 0 to 255: where no light falls the frame keeps its value.
+half3 decodeFrame(half3 code)
+{
+    return max(max(code*half(1.0/1023.0), code*half(1.0/511.5)-half(32.0/511.5)),
+               max(code*half(1.0/255.75)-half(64.0/255.75), code*half(1.0/127.875)-half(128.0/127.875)));
+}
+// The curve of the frame in steps of 8 bits, with the half step that rounds. The conversion to a byte needs a value in range.
+half3 encodeSteps(half3 x)
+{
+    return min(min(min(x*half(1023.0)+half(0.5), x*half(511.5)+half(32.5)),
+                   min(x*half(255.75)+half(64.5), x*half(127.875)+half(128.5))), half(255.0));
+}
+// Masked planes share tex_beam_noise_v with cards. The mask stays fixed on
+// vOne.xy, the two noise coordinates scroll only on an animated plane.
+// Keep the reads before the branch so GXM can prefetch all three.
+__nativecolor __regformat unsigned char4 main(
+            float3 vView : TEXCOORD0,
+            float4 vOne : TEXCOORD3,
+            float4 vTwo : TEXCOORD4,
+            float2 vNoise0 : TEXCOORD5,
+            float2 vNoise1 : TEXCOORD6,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform half4 uLight) // colour times exposure, animated (0 or 1)
+{
+    float side = tex2D(tex, vOne.xy).g;
+    float noise = tex2D(tex, vNoise0).a;
+    float second = tex2D(tex, vNoise1).a;
+    float len2 = dot(vView, vView);
+    float facing = 1.0f - 2.0f * pow(1.0f - saturate(vView.z * rsqrt(max(len2, 1.17549435e-38f))), 0.8f);
+    if (min(facing, side) <= 0.0f) return frame;
+    noise *= lerp(1.0f, second, uLight.w);
+    float shape = vOne.x * vTwo.x * vOne.y * vOne.z * vTwo.y;
+    half light = saturate(vOne.w * facing * saturate(vTwo.z) * shape * side * noise);
+    half3 sum = encodeSteps(decodeFrame(half3(frame.rgb)) + uLight.rgb * light);
+    return unsigned char4(unsigned char3(sum), frame.a);
+}

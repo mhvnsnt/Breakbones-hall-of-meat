@@ -1,0 +1,19 @@
+[package]
+name = "rage-crypto"
+description = "RAGE archive cryptography (GTA V AES/NG, GTA IV AES) and user-side key extraction"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+keywords = ["rage", "gta", "rpf", "modding", "aes"]
+categories = ["cryptography", "game-development"]
+
+[dependencies]
+aes.workspace = true
+flate2.workspace = true
+rayon.workspace = true
+sha1.workspace = true
+thiserror.workspace = true

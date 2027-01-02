@@ -1,0 +1,1091 @@
+{
+ "pulled": "2027-01-01",
+ "by": "Muse Fringe",
+ "projects": [
+  {
+   "group": "skate",
+   "name": "skate3recomp",
+   "upstream": "https://github.com/mchughalex/skate3recomp",
+   "head": "9d555f800e7de0ae807919cea44329e496c8384b",
+   "license_spdx": "BSD-3-Clause",
+   "default_branch": "main",
+   "pushed_at": "2026-12-08T22:02:12Z",
+   "vendored_path": "bases/skate/skate3recomp",
+   "files_kept": 109,
+   "bytes_kept": 2491036,
+   "files_excluded": 4,
+   "excluded_detail": [
+    {
+     "path": "banner-light.png",
+     "bytes": 140844,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "banner.png",
+     "bytes": 140815,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/native/shaders/spirv/skate3_native_shaders_spirv.h",
+     "bytes": 4176206,
+     "reason": ">2MB"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "third_party/rexglue-sdk"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "skate3recomp-plus",
+   "upstream": "https://github.com/dougieprishpreed/skate3recomp-plus",
+   "head": "08cddae781c6e0146e8568adbf547fe1529ceee1",
+   "license_spdx": "BSD-3-Clause",
+   "default_branch": "main",
+   "pushed_at": "2026-12-13T18:58:05Z",
+   "vendored_path": "bases/skate/skate3recomp-plus",
+   "files_kept": 307,
+   "bytes_kept": 6469388,
+   "files_excluded": 21,
+   "excluded_detail": [
+    {
+     "path": "assets/installer/title.png",
+     "bytes": 1919322,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "packaging/release.ico",
+     "bytes": 204862,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/native/skate3_native_indoor_data.h",
+     "bytes": 13855646,
+     "reason": ">2MB"
+    },
+    {
+     "path": "src/native/shaders/spirv/skate3_native_shaders_spirv.h",
+     "bytes": 7314393,
+     "reason": ">2MB"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "third_party/recast/License.txt",
+    "third_party/recast/Recast/Include/Recast.h",
+    "third_party/recast/Recast/Include/RecastAlloc.h",
+    "third_party/recast/Recast/Include/RecastAssert.h",
+    "third_party/recast/Recast/Source/Recast.cpp",
+    "third_party/recast/Recast/Source/RecastAlloc.cpp",
+    "third_party/recast/Recast/Source/RecastArea.cpp",
+    "third_party/recast/Recast/Source/RecastAssert.cpp",
+    "third_party/recast/Recast/Source/RecastContour.cpp",
+    "third_party/recast/Recast/Source/RecastFilter.cpp",
+    "third_party/recast/Recast/Source/RecastLayers.cpp",
+    "third_party/recast/Recast/Source/RecastMesh.cpp",
+    "third_party/recast/Recast/Source/RecastMeshDetail.cpp",
+    "third_party/recast/Recast/Source/RecastRasterization.cpp",
+    "third_party/recast/Recast/Source/RecastRegion.cpp",
+    "third_party/recast/UPSTREAM.txt",
+    "third_party/rexglue-sdk"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "skate-3-trick-toolkit",
+   "upstream": "https://github.com/chasmlol/skate-3-trick-toolkit",
+   "head": "85d9d679bc35462ce66fdbba95007b56a94579f0",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-08-04T00:10:19Z",
+   "vendored_path": "bases/skate/skate-3-trick-toolkit",
+   "files_kept": 270,
+   "bytes_kept": 3569774,
+   "files_excluded": 4,
+   "excluded_detail": [
+    {
+     "path": "banner-light.png",
+     "bytes": 140844,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "banner.png",
+     "bytes": 140815,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/native/shaders/spirv/skate3_native_shaders_spirv.h",
+     "bytes": 3558540,
+     "reason": ">2MB"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "third_party/rexglue-sdk"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "DumbadsSkate3ModdingTools",
+   "upstream": "https://github.com/Ethanw05/DumbadsSkate3ModdingTools",
+   "head": "cc1bd428b6bd1713376b59f580ec9cb422ca348c",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-12-03T10:24:23Z",
+   "vendored_path": "bases/skate/DumbadsSkate3ModdingTools",
+   "files_kept": 372,
+   "bytes_kept": 2774405,
+   "files_excluded": 13,
+   "excluded_detail": [
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_barriers__0x2c701707000f00df.rx2",
+     "bytes": 8860,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_bins__0x2c701707000f00e1.rx2",
+     "bytes": 12612,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_boxes__0x0001907703e38707.rx2",
+     "bytes": 13548,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_misc__0x000196b503e38707.rx2",
+     "bytes": 5572,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_rails__0x2c70170700110586.rx2",
+     "bytes": 7332,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_ramps__0x2c701707000f00e2.rx2",
+     "bytes": 13172,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena.Tests/TestData/dmo/dmo_tables__0x2c701707000600d8.rx2",
+     "bytes": 12220,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena/Dlc/lib/Stream File Tool.exe",
+     "bytes": 4692992,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Arena/Dlc/lib/bigfile.exe",
+     "bytes": 363008,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Assets/DONOTREMOVE/Stream File Tool.exe",
+     "bytes": 4692992,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Assets/DONOTREMOVE/cpres_xbox/0000043D03E3870A.rx2",
+     "bytes": 8760,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Assets/DONOTREMOVE/cpres_xbox/054A480902FD9A8D.rx2",
+     "bytes": 16952,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "ArenaBuilder/Assets/DONOTREMOVE/cpres_xbox/2C70170A000B0040.rx2",
+     "bytes": 8760,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "Skate-3-Texture-Tools",
+   "upstream": "https://github.com/Shellywell123/Skate-3-Texture-Tools",
+   "head": "eead38d85a16b4cf13a16e69b83f24d6bef9a14c",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2022-11-24T18:02:49Z",
+   "vendored_path": "bases/skate/Skate-3-Texture-Tools",
+   "files_kept": 21,
+   "bytes_kept": 19780,
+   "files_excluded": 22,
+   "excluded_detail": [
+    {
+     "path": "docs/Images/Custom_Coping_RiseUp.png",
+     "bytes": 2756107,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/Custom_Deck_RiseUp.png",
+     "bytes": 3315325,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/Custom_Grip_RiseUp.png",
+     "bytes": 2173355,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/Custom_TShirt_RiseUp.png",
+     "bytes": 3391293,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/Custom_Tattoo_RiseUp.png",
+     "bytes": 2917114,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/Custom_TeamLogo_RiseUp.png",
+     "bytes": 4204513,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/Images/RUN.png",
+     "bytes": 15384,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180001000f.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180008001c.dds",
+     "bytes": 349680,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180008001d.dds",
+     "bytes": 349680,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f381800171902.dds",
+     "bytes": 349680,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f381800171911.dds",
+     "bytes": 349680,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f3818001e0003.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f3818001e0004.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f3818002d0000.dds",
+     "bytes": 21992,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180037007b.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180037007d.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/createacharacter/texture/0x2c7f38180037007e.dds",
+     "bytes": 43856,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/static/texture/0x03f306e05c624581.dds",
+     "bytes": 174928,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/world/models/DIST_CreateSakter_Textures.dds",
+     "bytes": 174904,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_DDS/data/content/world/models/DIST_skybox_industrial_Textures.dds",
+     "bytes": 262272,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "src/Texture_Files/Modded_PSG/data/content/world/models/DIST_CreateSakter_Textures.psg",
+     "bytes": 2003336,
+     "reason": ">2MB"
+    }
+   ],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "RW4ArchiveTool",
+   "upstream": "https://github.com/GHFear/RW4ArchiveTool",
+   "head": "ae100e1ce44c58633c3511b9bdbc5181e85fee24",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2024-01-18T10:33:17Z",
+   "vendored_path": "bases/skate/RW4ArchiveTool",
+   "files_kept": 44,
+   "bytes_kept": 643986,
+   "files_excluded": 7,
+   "excluded_detail": [
+    {
+     "path": "rw4_archive_tool_github.png",
+     "bytes": 44123,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Archives/Compression/Zlib/Libraries/ZlibDllDebug/zlibwapi.dll",
+     "bytes": 246272,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Archives/Compression/Zlib/Libraries/ZlibDllRelease/zlibwapi.dll",
+     "bytes": 115712,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Archives/Compression/Zlib/Libraries/ZlibStatDebug/zlibstat.lib",
+     "bytes": 784536,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Archives/Compression/Zlib/Libraries/ZlibStatRelease/zlibstat.lib",
+     "bytes": 771710,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Resources/RW4ArchiveTool.ico",
+     "bytes": 46227,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "RW4ArchiveTool/Resources/small.ico",
+     "bytes": 46227,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "skate3-audio",
+   "upstream": "https://github.com/andrewnakas/skate3-audio",
+   "head": "c55a638da2c6b9d2a8dddd7a60786273b7366587",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-09-15T18:25:00Z",
+   "vendored_path": "bases/skate/skate3-audio",
+   "files_kept": 42,
+   "bytes_kept": 239070,
+   "files_excluded": 0,
+   "excluded_detail": [],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "Skate3RTE",
+   "upstream": "https://github.com/Jack06WS/Skate3RTE",
+   "head": "6937b5bfe0f5ceb12579275c585b20c2090ff138",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2022-07-31T14:57:24Z",
+   "vendored_path": "bases/skate/Skate3RTE",
+   "files_kept": 1,
+   "bytes_kept": 828,
+   "files_excluded": 11,
+   "excluded_detail": [
+    {
+     "path": "Skate3RTE.exe",
+     "bytes": 184320,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "XRPC.dll",
+     "bytes": 53760,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "xdrpc.dll",
+     "bytes": 77824,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/1.png",
+     "bytes": 896891,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/2.png",
+     "bytes": 68700,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/3.png",
+     "bytes": 1982969,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/v1.0.png",
+     "bytes": 7908,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/v1.1.png",
+     "bytes": 18682,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Images/v1.2.png",
+     "bytes": 8965,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Old Versions/Skate3RTE v1.0.exe",
+     "bytes": 13312,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "Old Versions/Skate3RTE v1.1.exe",
+     "bytes": 184320,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "sk8pcport",
+   "upstream": "https://github.com/5C8/sk8pcport",
+   "head": "73eea2911838aa7e2ada425e7a6513f14bda71f4",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-12-25T22:01:59Z",
+   "vendored_path": "bases/skate/sk8pcport",
+   "files_kept": 3969,
+   "bytes_kept": 36548604,
+   "files_excluded": 4424,
+   "excluded_detail": [
+    {
+     "path": "port/sk8pc/res/sk8pc.ico",
+     "bytes": 96312,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "mods/offboard/src/port/src/packages/engine/core/sk8math/1.00.00/source/math.cpp",
+    "source/packages/Apt/2.03.00/include/Apt/AptObject/AptObject.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptPubDebugCallStack.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptStd/AptMath.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptStd/aptcxform.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptStd/aptmatrix.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptStd/aptrect.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/AptValue.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/aptarray.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/aptboolean.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/aptfloat.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/aptinteger.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValue/aptstring.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValueGCAllocator.h",
+    "source/packages/Apt/2.03.00/include/Apt/AptValueHelper.h",
+    "source/packages/Apt/2.03.00/include/Apt/DogmaAllocator.h",
+    "source/packages/Apt/2.03.00/include/Apt/apt.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptdefine.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptextobject.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptinputkeycode.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptnativehash.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptsharedptr.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptstring/eastring.h",
+    "source/packages/Apt/2.03.00/include/Apt/aptvaluefactory.h",
+    "source/packages/Apt/2.03.00/source/Apt/Apt.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/Apt.inl",
+    "source/packages/Apt/2.03.00/source/Apt/AptActionInterpreter.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptActionInterpreter.inl",
+    "source/packages/Apt/2.03.00/source/Apt/AptAnimation.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptAnimationTarget.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptAnimationTarget.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptBCRender.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptCharacter.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptCharacter/AptCharacter.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptCharacterInst.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptCharacterInst.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptCharacterInst.inl",
+    "source/packages/Apt/2.03.00/source/Apt/AptDecoupledRender.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptDisplayList.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptFastStack.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptGC.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptGC.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptLoad.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptMovie.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptMovie.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptNativeHash.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptObject/AptCXForm.cpp",
+    "source/packages/Apt/2.03.00/source/Apt/AptObject/AptDate.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptObject/AptError.h",
+    "source/packages/Apt/2.03.00/source/Apt/AptObject/AptGlobalExtensionObject.cpp"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "skate2-recompile-pc",
+   "upstream": "https://github.com/christianortel/skate2-recompile-pc",
+   "head": "2e53d80a0fd1e2adb2e078386a2e627fa9953fd1",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "pushed_at": "2026-12-27T22:01:03Z",
+   "vendored_path": "bases/skate/skate2-recompile-pc",
+   "files_kept": 122,
+   "bytes_kept": 584753,
+   "files_excluded": 0,
+   "excluded_detail": [],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "Skate2Recompiled",
+   "upstream": "https://github.com/cookingwithsimon/Skate2Recompiled",
+   "head": "bcbc1e55cc2a14e97f077ca7540b1f9ca97fbb15",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-10-11T09:54:07Z",
+   "vendored_path": "bases/skate/Skate2Recompiled",
+   "files_kept": 23,
+   "bytes_kept": 42776,
+   "files_excluded": 1,
+   "excluded_detail": [],
+   "excluded_dir_files_sample": [
+    "third_party/rexglue-sdk"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "Skate-Decompilation-Project",
+   "upstream": "https://github.com/Skate-Modding-Team/Skate-Decompilation-Project",
+   "head": "9b3485cd1bfb445514b623120340673bccde48f5",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-01-03T23:33:51Z",
+   "vendored_path": "bases/skate/Skate-Decompilation-Project",
+   "files_kept": 29,
+   "bytes_kept": 18076,
+   "files_excluded": 0,
+   "excluded_detail": [],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "Skate-It-Decompilation",
+   "upstream": "https://github.com/zombiedestroyer29/Skate-It-Decompilation",
+   "head": "0a283f8c296181239ee31adb342f6d4c13b7eff0",
+   "license_spdx": "CC0-1.0",
+   "default_branch": "main",
+   "pushed_at": "2026-01-13T19:31:05Z",
+   "vendored_path": "bases/skate/Skate-It-Decompilation",
+   "files_kept": 31,
+   "bytes_kept": 431883,
+   "files_excluded": 12,
+   "excluded_detail": [
+    {
+     "path": "assets/objdiff.png",
+     "bytes": 66571,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "config/RVSE69/symbols.txt",
+     "bytes": 8186603,
+     "reason": ">2MB"
+    },
+    {
+     "path": "docs/images/github_actions_secrets.png",
+     "bytes": 45216,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/images/github_build_repo_create.png",
+     "bytes": 57068,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/images/github_build_repo_packages.png",
+     "bytes": 12167,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/images/github_package_settings.png",
+     "bytes": 11419,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/images/github_package_settings_access.png",
+     "bytes": 19975,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "code/packages/ea/rwcore/1.02.03/include/cmn/rw/core/hash/hash.h",
+    "code/packages/ea/rwcore/1.02.03/source/core/hash/rwhash.cpp",
+    "code/packages/sk8/scaffold/core/appman/appman.cpp",
+    "code/packages/sk8/scaffold/core/appman/appman.h",
+    "code/packages/sk8/scaffold/core/appman/wiimain.cpp"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "skate-it-recomp",
+   "upstream": "https://github.com/AquaDanCookie/skate-it-recomp",
+   "head": "5c3afc1f01dc4a203d35079a9b2c220196e3494b",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "pushed_at": "2027-01-01T06:47:09Z",
+   "vendored_path": "bases/skate/skate-it-recomp",
+   "files_kept": 103,
+   "bytes_kept": 768606,
+   "files_excluded": 4,
+   "excluded_detail": [
+    {
+     "path": "dist/skateit-recomp.ico",
+     "bytes": 42686,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "dist/skateit-recomp.png",
+     "bytes": 60115,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/gameplay.png",
+     "bytes": 1117298,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "docs/settings.png",
+     "bytes": 908657,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "gta-euphoria",
+   "name": "mod-GTA-Euphoria-Physics",
+   "upstream": "https://github.com/top-master/mod-GTA-Euphoria-Physics",
+   "head": "5361b9ea2fb975f1ecc7e1e422936aa57c5344a3",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "pushed_at": "2025-04-07T07:22:14Z",
+   "vendored_path": "bases/gta-euphoria/mod-GTA-Euphoria-Physics",
+   "files_kept": 7,
+   "bytes_kept": 13728,
+   "files_excluded": 0,
+   "excluded_detail": [],
+   "excluded_dir_files_sample": [],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "parkour",
+   "name": "MirrorsEdge-PSVita",
+   "upstream": "https://github.com/Anezium/MirrorsEdge-PSVita",
+   "head": "88155ef4a8056e0982395351171fd1976db9781a",
+   "license_spdx": "GPL-3.0",
+   "default_branch": "main",
+   "pushed_at": "2026-12-31T23:07:06Z",
+   "vendored_path": "bases/parkour/MirrorsEdge-PSVita",
+   "files_kept": 3098,
+   "bytes_kept": 34660639,
+   "files_excluded": 18,
+   "excluded_detail": [
+    {
+     "path": "media/cover.png",
+     "bytes": 1473421,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-01-prologue-rooftops.png",
+     "bytes": 844288,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-02-ch5-new-eden-rooftops.png",
+     "bytes": 662875,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-03-ch3-heat-atrium.png",
+     "bytes": 420378,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-04-ch9-shard-atrium.png",
+     "bytes": 453868,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-05-ch9-swat-disarm.png",
+     "bytes": 413304,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/shot-06-ch3-helicopter.png",
+     "bytes": 739487,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/livearea/bg.png",
+     "bytes": 261177,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/livearea/icon0.png",
+     "bytes": 1906,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/livearea/pic0.png",
+     "bytes": 318067,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "media/livearea/startup.png",
+     "bytes": 3273,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "third_party/meshoptimizer/LICENSE.md",
+    "third_party/meshoptimizer/allocator.cpp",
+    "third_party/meshoptimizer/meshoptimizer.h",
+    "third_party/meshoptimizer/simplifier.cpp",
+    "third_party/stb_vorbis.c",
+    "third_party/stb_vorbis_amr.c",
+    "third_party/stb_vorbis_amr.h"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "flatout",
+   "name": "flatout2-re",
+   "upstream": "https://github.com/capy-security/flatout2-re",
+   "head": "d3974fd5edacb8e17a05b431e9bdb6d0671dba68",
+   "license_spdx": "none-declared",
+   "default_branch": "fix/lan-own-ip",
+   "pushed_at": "2026-12-29T14:07:32Z",
+   "vendored_path": "bases/flatout/flatout2-re",
+   "files_kept": 88,
+   "bytes_kept": 1482887,
+   "files_excluded": 29,
+   "excluded_detail": [
+    {
+     "path": "android/icon-512.png",
+     "bytes": 135529,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-hdpi/ic_launcher.png",
+     "bytes": 7611,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-hdpi/ic_launcher_bg.png",
+     "bytes": 512,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-hdpi/ic_launcher_fg.png",
+     "bytes": 18041,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-mdpi/ic_launcher.png",
+     "bytes": 3743,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-mdpi/ic_launcher_bg.png",
+     "bytes": 331,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-mdpi/ic_launcher_fg.png",
+     "bytes": 9200,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xhdpi/ic_launcher.png",
+     "bytes": 11854,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xhdpi/ic_launcher_bg.png",
+     "bytes": 682,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xhdpi/ic_launcher_fg.png",
+     "bytes": 28525,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxhdpi/ic_launcher.png",
+     "bytes": 23127,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxhdpi/ic_launcher_bg.png",
+     "bytes": 1020,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxhdpi/ic_launcher_fg.png",
+     "bytes": 54485,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxxhdpi/ic_launcher.png",
+     "bytes": 36039,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxxhdpi/ic_launcher_bg.png",
+     "bytes": 1708,
+     "reason": "binary/media/archive"
+    },
+    {
+     "path": "android/res/mipmap-xxxhdpi/ic_launcher_fg.png",
+     "bytes": 83357,
+     "reason": "binary/media/archive"
+    }
+   ],
+   "excluded_dir_files_sample": [
+    "third_party/monocypher/LICENCE.md",
+    "third_party/monocypher/README.vendor",
+    "third_party/monocypher/monocypher.c",
+    "third_party/monocypher/monocypher.h",
+    "third_party/recompkit/.gitignore",
+    "third_party/recompkit/README.md",
+    "third_party/recompkit/recomp/data_entries.py",
+    "third_party/recompkit/recomp/find_helpers.py",
+    "third_party/recompkit/recomp/recomp.py",
+    "third_party/recompkit/runtime/runtime.h",
+    "third_party/recompkit/runtime/runtime_fp.h",
+    "third_party/recompkit/runtime/runtime_simd.h",
+    "third_party/recompkit/tests/simd_test.c"
+   ],
+   "prune_rule": "no .git/binaries/archives/media/>2MB/third-party External|vendor|packages/node_modules; full tree at upstream head"
+  },
+  {
+   "group": "skate",
+   "name": "ReSkate",
+   "upstream": "https://github.com/Dingo-Shenanigans/ReSkate",
+   "head": "ea6ca30dc4bbc739f266a6a3bb332b7beb385b65",
+   "license_spdx": "GPL-3.0",
+   "default_branch": "main",
+   "pushed_at": "2027-01-01T23:19:02Z",
+   "vendored_path": "bases/skate/ReSkate",
+   "files_kept": 1754,
+   "bytes_kept": 23560581,
+   "files_excluded": 432,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "skate",
+   "name": "skatemods",
+   "upstream": "https://github.com/andrewnakas/skatemods",
+   "head": "a5c9a65d7312e2199f3413e79e28d87f130f0ceb",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-12-03T04:18:34Z",
+   "vendored_path": "bases/skate/skatemods",
+   "files_kept": 433,
+   "bytes_kept": 4645941,
+   "files_excluded": 111,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "skate",
+   "name": "sk83.GLB2ARENA",
+   "upstream": "https://github.com/SunJaycy/sk83.GLB2ARENA",
+   "head": "2acad8a96b48d8397f1b4ad1762006584a704d27",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2026-04-21T21:53:06Z",
+   "vendored_path": "bases/skate/sk83.GLB2ARENA",
+   "files_kept": 5,
+   "bytes_kept": 122647,
+   "files_excluded": 3,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "skate",
+   "name": "skate3-level-loader",
+   "upstream": "https://github.com/andrewnakas/skate3-level-loader",
+   "head": "ca90e50bc762e02306a42b70ccf753afaa780a9c",
+   "license_spdx": "none-declared",
+   "default_branch": "master",
+   "pushed_at": "2026-09-28T06:15:04Z",
+   "vendored_path": "bases/skate/skate3-level-loader",
+   "files_kept": 273,
+   "bytes_kept": 604676,
+   "files_excluded": 10,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "skate",
+   "name": "skate-3-rust-engine",
+   "upstream": "https://github.com/SK8-ENGINE/skate-3-rust-engine",
+   "head": "2e16697797c8358d16f747a8259354ff2921041a",
+   "license_spdx": "GPL-3.0",
+   "default_branch": "main",
+   "pushed_at": "2026-10-09T09:50:07Z",
+   "vendored_path": "bases/skate/skate-3-rust-engine",
+   "files_kept": 1954,
+   "bytes_kept": 15005280,
+   "files_excluded": 439,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "gta-euphoria",
+   "name": "gta4-reversed",
+   "upstream": "https://github.com/master4824/gta4-reversed",
+   "head": "db66134b19e151592cbcb49ada4d4e38a18b9f39",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "pushed_at": "2026-12-17T18:11:48Z",
+   "vendored_path": "bases/gta-euphoria/gta4-reversed",
+   "files_kept": 204,
+   "bytes_kept": 6173305,
+   "files_excluded": 14,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "gta-euphoria",
+   "name": "openRAGE",
+   "upstream": "https://github.com/Two-Play/openRAGE",
+   "head": "b0b1e4c1a9d8c9970d3acb93b951276c829f0a3c",
+   "license_spdx": "NOASSERTION",
+   "default_branch": "develop",
+   "pushed_at": "2026-12-31T12:47:54Z",
+   "vendored_path": "bases/gta-euphoria/openRAGE",
+   "files_kept": 1552,
+   "bytes_kept": 17934590,
+   "files_excluded": 102,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "flatout",
+   "name": "FlatOut-2-decomp",
+   "upstream": "https://github.com/ZackWilde27/FlatOut-2-decomp",
+   "head": "e22b2417f8c17c064fa08552cc7ec622d388f7cb",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2025-10-16T10:08:16Z",
+   "vendored_path": "bases/flatout/FlatOut-2-decomp",
+   "files_kept": 143,
+   "bytes_kept": 2098510,
+   "files_excluded": 118,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "softbody",
+   "name": "rigs-of-rods",
+   "upstream": "https://github.com/RigsOfRods/rigs-of-rods",
+   "head": "4c5f3328468705229ccc451130d77b958ae15741",
+   "license_spdx": "GPL-3.0",
+   "default_branch": "master",
+   "pushed_at": "2026-12-28T20:05:12Z",
+   "vendored_path": "bases/softbody/rigs-of-rods",
+   "files_kept": 229,
+   "bytes_kept": 4298681,
+   "files_excluded": 3536,
+   "only_paths": [
+    "source/main/physics",
+    "source/main/gameplay",
+    "doc",
+    "COPYING",
+    "README.md"
+   ],
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "destruction",
+   "name": "sledge",
+   "upstream": "https://github.com/alexandargyurov/sledge",
+   "head": "edcb23f6ac857a8e5d2c085787d6352bac4ab639",
+   "license_spdx": "none-declared",
+   "default_branch": "main",
+   "pushed_at": "2021-12-30T21:08:38Z",
+   "vendored_path": "bases/destruction/sledge",
+   "files_kept": 130,
+   "bytes_kept": 1612100,
+   "files_excluded": 16,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "injury",
+   "name": "OpenWheels",
+   "upstream": "https://github.com/officialmelon/OpenWheels",
+   "head": "8768c7223df8dc1de733588a3522540ef1b52f5d",
+   "license_spdx": "NOASSERTION",
+   "default_branch": "main",
+   "pushed_at": "2026-12-17T00:25:00Z",
+   "vendored_path": "bases/injury/OpenWheels",
+   "files_kept": 847,
+   "bytes_kept": 8405879,
+   "files_excluded": 173,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "injury",
+   "name": "ReEndorphin",
+   "upstream": "https://github.com/endorphinwres/ReEndorphin",
+   "head": "d608f82d99cce2b246bccd5685f4566d4ac9c8af",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "pushed_at": "2026-12-28T21:14:48Z",
+   "vendored_path": "bases/injury/ReEndorphin",
+   "files_kept": 58,
+   "bytes_kept": 1727583,
+   "files_excluded": 6,
+   "only_paths": null,
+   "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  }
+ ],
+ "total_files": 16218,
+ "total_bytes": 176949992
+}

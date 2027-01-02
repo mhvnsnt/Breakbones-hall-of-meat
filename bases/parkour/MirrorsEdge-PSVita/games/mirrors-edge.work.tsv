@@ -1,0 +1,5 @@
+# The windows of tools/gate_work.py: a fight that the route plays from this checkpoint, with the seed 1.
+window	chapter	route	from	seconds
+office	SP01b	tools/routes/flight.route	Office_AfterCS	40
+avenue	SP01b	tools/routes/flight.route	Avenue	40
+plaza	SP01b	tools/routes/still-plaza.route	Plaza	40

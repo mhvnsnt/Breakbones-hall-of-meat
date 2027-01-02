@@ -1,0 +1,109 @@
+# Computed by tools/stream_ahead.py for SP09 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Scraper_OnlyTower 36 0
+reader Scraper_Out 63 0
+reader Scraper_Out_Art 103 0
+reader Scraper_Out_Aud 24 0
+reader Scraper_Out_Spt 25 0
+reader Scraper_Out_Bac 38 0
+reader Scraper_Out_Lgts 22 0
+reader Scraper_Out-Deck_Slc 99 0
+reader Scraper_Out-Deck_Spt 35 0
+reader Scraper_Out-Deck_Aud 24 0
+reader Scraper_Deck 144 0
+reader Scraper_Deck_Spt 67 0
+reader Scraper_Deck_Art 106 0
+reader Scraper_Deck_Aud 25 0
+reader Scraper_Deck_LGTs 29 0
+reader Scraper_Deck-Lobby_Slc 61 0
+reader Scraper_Deck-Lobby_Spt 43 0
+reader Scraper_Deck-Lobby_Aud 23 0
+reader Scraper_Deck-Lobby_Lgts 22 0
+reader Scraper_Lobby 195 0
+reader Scraper_Lobby_Art 49 0
+reader Scraper_Lobby_Aud 23 0
+reader Scraper_Lobby_Spt 72 0
+reader Scraper_Lobby_Bac 26 0
+reader Scraper_Lobby_Lgts 22 0
+reader Scraper_Lobby-Shaft_Slc 23 0
+reader Scraper_Lobby-Shaft_Spt 30 0
+reader Scraper_Lobby-Shaft_Aud 22 0
+reader Scraper_Shaft 79 0
+reader Scraper_Shaft_Art 83 0
+reader Scraper_Shaft_Aud 24 0
+reader Scraper_Shaft_Spt 47 0
+reader Scraper_Shaft_Lgts 23 0
+reader Scraper_Shaft-Reno_Slc 49 0
+reader Scraper_Shaft-Reno_Spt 22 0
+reader Scraper_Shaft-Reno_Aud 25 0
+reader Scraper_Duct 50 0
+reader Scraper_Duct_Art 46 0
+reader Scraper_Duct_Aud 25 0
+reader Scraper_Duct_Spt 22 0
+reader Scraper_Duct-Roof_Slc 31 0
+reader Scraper_Duct-Roof_Spt 24 0
+reader Scraper_Duct-Roof_Aud 23 0
+reader Scraper_Roof 100 0
+reader Scraper_Roof_Art 101 0
+reader Scraper_Roof_Spt 42 0
+reader Scraper_Roof_Aud 22 0
+reader Scraper_Roof_LW 22 0
+reader Scraper_Roof_Lgts 30 0
+reader Scraper_Roof_Buildings 43 0
+reader Scraper_Roof-Mill_Slc 89 0
+reader Scraper_Roof-Mill_Spt 35 0
+reader Scraper_Roof-Mill_Aud 23 0
+reader Scraper_Mill 233 0
+reader Scraper_Mill_Art 34 0
+reader Scraper_Mill_Aud 24 0
+reader Scraper_Mill_Spt 61 0
+reader Scraper_Mill_Bac 22 0
+reader Scraper_Mill_Lgts 22 0
+reader Scraper_Mill-Main_Slc 98 0
+reader Scraper_Mill-Main_Spt 31 0
+reader Scraper_Mill-Main_Aud 26 0
+reader Scraper_Heli_Lgts 25 0
+reader Scraper_Heli_Spt 108 0
+reader Scraper_Heli 199 0
+reader Scraper_Heli_Art 188 0
+reader Scraper_Heli_Aud 22 0
+reader Scraper_Heli_Bac 41 0
+reader Scraper_SB01_Mus 36 0
+reader Scraper_SB02_Mus 28 0
+reader Scraper_SL01_Mus 24 0
+reader Scraper_Ext_Lgts 23 0
+reader Scraper_LookAt 22 0
+reader Scraper_Plaza_Bac 46 0
+reader Scraper_Roof_Bac 57 0
+reader Scraper_Roof_Bac2 63 0
+mark Scraper_Start 0
+mark Out_soft 0
+mark Carpark 0
+mark scraper_before_lobby 0
+mark Lobby 0
+mark Scraper_Inside_elevator_lobby 0
+mark Elevator_shaft 0
+mark Elevator_shaft_b 0
+mark scraper_goldenswing 0
+mark Duct_streaming 0
+mark Rooftops 0
+mark subway_roof-mill 0
+mark Server_room 0
+mark Scraper_Mill-Main_Slc 0
+mark End_game 0
+free 0 11069 0

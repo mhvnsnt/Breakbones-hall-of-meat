@@ -1,0 +1,27 @@
+# The straight way through the last roofs of E6: at the lift doors she waits in front
+# of the policemen. Not the way the level intends. Kept to test that fight.
+check Chase_SolarPanels 12
+run 7660 37955 3900 65 4
+run 7660 39150 3900 48 4
+run 8110 39125 3900 45 4
+climb 8370 39125 4270 100 5
+run 8640 39125 4270 70 4
+run 8650 39350 4270 45 4
+run 8680 39860 3900 110 5
+run 8680 41750 3900 100 8
+run 8560 42470 3325 80 4
+wait 2.2
+run 8770 42535 3325 38 3
+run 8770 43220 3325 70 3
+run 8450 43290 3325 45 4
+run 8445 43415 3325 24 3
+barge 8442 43790 3350 75 4
+run 8447 47950 3325 55 12
+run 8447 48512 3325 35 15
+wait .6
+run 8375 48518 3325 32 3
+wait .5
+run 8545 48510 3325 35 3
+wait .5
+use 0.3
+check Elev_R1-St1 30

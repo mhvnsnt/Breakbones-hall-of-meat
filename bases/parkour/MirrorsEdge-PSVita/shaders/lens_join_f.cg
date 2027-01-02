@@ -1,0 +1,12 @@
+// The blurred lens and the added light in one picture, as the end of lens_down_f.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D scene, uniform sampler2D light) {
+    half4 x = tex2D(tex, uv);
+    // The fog of a level takes a share of both, 1 without: the scene is read again by the last pass, so x.a takes it there.
+    half3 c = tex2D(scene, uv).rgb;
+    half4 l = tex2D(light, uv);
+    half left = l.a;
+    x.a = half(1.0) - (half(1.0) - x.a) * left;
+    c *= left;
+    x.rgb = x.rgb * left + (sqrt(c * c + l.rgb * l.rgb) - c);
+    return x;
+}

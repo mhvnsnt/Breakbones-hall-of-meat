@@ -1,0 +1,7 @@
+// A part of the small picture of the smoke stands in the world. aFrames.xy counts its tiles, 16 to a side.
+void main(float3 aPosition : POSITION, float4 aFrames : TEXCOORD0, uniform float4x4 wvp,
+          out float4 position : POSITION, out float2 uv : TEXCOORD0)
+{
+    position = mul(float4(aPosition, 1.0), wvp);
+    uv = aFrames.xy * (1.0/16.0);
+}

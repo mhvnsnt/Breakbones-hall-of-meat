@@ -1,0 +1,58 @@
+# The training with three falls at two places: the first gap twice, then the wall. After each one the game must give her back
+# the controls and the same lesson. "die" is a fall on purpose. docs/FLIGHT_PLAYER.md explains the lines.
+chapter SP00
+# A checkpoint is the number of a lesson. Every wait asks the game: none of them counts the ticks of a film.
+check C0 5
+until [L] 24                    # tick 452: the opening gives the buttons back
+check C36 2
+wait 0.5
+press jump 0.2
+until [R] 5
+wait 0.7
+press slide 0.5
+until [SELECT] 5
+wait 0.3
+press select 0.1
+until objectives 2
+wait 0.5
+press select 0.1
+
+check C1 5                      # the first gap
+until free 5
+run -2900 -7904 5853 60 8
+run -940 -7904 5930 45 8
+die -250 -7904 5000 60 8         # over the edge without a jump
+die -250 -7904 5000 60 8         # and again
+jump -250 -7904 5893 60 4 straight
+check C2 3                      # under the pipes
+run 850 -7888 5853 50 5
+slide 1340 -7884 5824 80 4
+run 1600 -7886 5853 60 3
+check C3 3                      # down the stairs
+run 2700 -7886 5853 60 5
+run 2945 -7700 5853 50 3
+run 2945 -7200 5757 70 3
+run 2890 -6800 5485 110 4
+run 2860 -6420 5485 45 3
+jump 2865 -5700 5135 120 4 straight
+run 2865 -5470 5135 50 3
+jump 2870 -4600 4900 120 4 straight
+run 2870 -4250 5050 100 2
+check C5 3                      # after the runner in red, down two roofs
+run 2080 -4300 5051 80 5
+run 1950 -4900 4739 60 5
+run 1880 -5330 4722 50 5
+jump 1860 -6300 4317 150 5 straight
+run 1800 -6400 4317 80 3
+check C6 5
+run 1100 -6390 4317 35 3        # over the fence
+climb 560 -6390 4317 250 6 straight
+check C8 6                      # along the wall
+run 250 -6280 4317 60 5
+run -45 -6190 4330 25 3
+die -1500 -6190 3000 60 8
+go jump 5 -700 -5990 4400 2 straight
+hold jump -1000 -6120 4400 0.3 straight
+run -780 -6120 4400 60 3
+jump -1450 -6560 4317 120 4 straight
+check C4 4                      # over the rail without a stop

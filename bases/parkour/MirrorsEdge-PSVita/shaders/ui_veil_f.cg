@@ -1,0 +1,9 @@
+// The game behind the pause: 40 % of its colour goes, then it turns pale blue. The compiled SaturationFilter of the PC game, on the
+// frame as it is shown. It reads the pixel that is there, so nothing is copied.
+__nativecolor __regformat unsigned char4 main(__regformat unsigned char4 frame : FRAGCOLOR)
+{
+    float3 c = float3(frame.rgb) * (1.0f / 255.0f);
+    c = lerp(c, dot(c, float3(0.426f, 0.974f, 0.482f)).xxx, 0.4f);
+    c = saturate(c * float3(0.3f, 0.3f, 0.7f) + float3(0.65f, 0.7f, 1.0f));
+    return unsigned char4(unsigned char3(c * 255.0f + 0.5f), frame.a);
+}

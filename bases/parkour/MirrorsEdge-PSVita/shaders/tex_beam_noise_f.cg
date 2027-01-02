@@ -1,0 +1,39 @@
+// Shaft or card of light with slow stripes: two layers of the same noise, no texture for the shape.
+// After tex_beam_noise_v.cg. These pixels lie in up to four layers over the whole screen, so instructions count:
+// 16 bits where they are enough, and out at once where no light falls. tools/me_beam_half.h is the host model.
+// Exact inverse of encodeSteps for a code of 0 to 255: where no light falls the frame keeps its value.
+half3 decodeFrame(half3 code)
+{
+    return max(max(code*half(1.0/1023.0), code*half(1.0/511.5)-half(32.0/511.5)),
+               max(code*half(1.0/255.75)-half(64.0/255.75), code*half(1.0/127.875)-half(128.0/127.875)));
+}
+// The curve of the frame in steps of 8 bits, with the half step that rounds. The conversion to a byte needs a value in range.
+half3 encodeSteps(half3 x)
+{
+    return min(min(min(x*half(1023.0)+half(0.5), x*half(511.5)+half(32.5)),
+                   min(x*half(255.75)+half(64.5), x*half(127.875)+half(128.5))), half(255.0));
+}
+__nativecolor __regformat unsigned char4 main(
+            float3 vView : TEXCOORD0,
+            float4 vRoom : TEXCOORD1,
+            float3 vRay : TEXCOORD2,
+            half4 vOne : TEXCOORD3,
+            half4 vTwo : TEXCOORD4,
+            float2 vNoise0 : TEXCOORD5,
+            float2 vNoise1 : TEXCOORD6,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform half4 uLight)   // colour times exposure
+{
+    // Both reads come before the branch: after it they would need a gradient of their own.
+    half noise = tex2D(tex, vNoise0).g * tex2D(tex, vNoise1).g;
+    half facing = 2.0f * vView.z * rsqrt(dot(vView, vView)) - 1.0f;
+    if (facing <= 0.0h) return frame;  // more than 60 degrees from the normal
+    float3 t = vRoom.xyz / max(abs(vRay), 0.001f);
+    half gone = saturate(min(t.x, min(t.y, t.z)) * vRoom.w);
+    half4 a = vOne * min(vTwo, 1.0h);
+    half2 b = a.xy * a.zw * half2(facing, noise);
+    half light = saturate(b.x * b.y * gone);
+    half3 sum = encodeSteps(decodeFrame(half3(frame.rgb)) + uLight.rgb * light);
+    return unsigned char4(unsigned char3(sum), frame.a);
+}

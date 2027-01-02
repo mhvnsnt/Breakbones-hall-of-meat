@@ -1,0 +1,54 @@
+# A short film of details for a recording with sound: a skipped cutscene, the own
+# body seen from above, and the two buttons of the first lift.
+check Start 5
+event film 30
+skip
+wait 15
+check after_intro_flight 35
+# Straight down, standing still.
+look -80 90
+wait 1
+run 17220 -7700 12101 60 4
+run 17286 -6080 12101 60 4
+run 17180 -6000 12101 31 3
+jump 16560 -5740 11917 175 4
+run 16100 -5700 11917 80 4
+run 15920 -5530 11906 115 3
+climb 15405 -5180 12013 210 4
+run 14949 -4457 12049 90 4
+jump 14942 -3541 11502 115 4
+run 14720 -2916 11517 70 4
+jump 14677 -1913 11517 120 4
+run 14534 -112 11517 70 5
+jump 14412 1029 11293 165 5
+run 14230 1773 11293 90 5
+climb 14156 2063 11554 90 5
+run 14135 2260 11557 24 3
+jump 14104 2650 11676 80 4
+run 13672 2787 11697 70 4
+climb 12606 2772 11293 175 6
+run 11676 2550 11293 35 4
+climb 11481 2520 11658 80 8
+run 9950 2380 11658 20 5
+jump 8817 2369 10701 115 5
+run 7180 2395 10701 80 6
+barge 6543 2472 10701 110 4
+check RPA_Lower 4
+# Continue spawns outside the door. A continuous run is already through.
+barge 6543 2472 10701 110 4
+run 6550 3400 10701 65 4
+run 5100 3430 10701 70 5
+# Straight down again, while running along the corridor.
+look -80 45 5100 5630 10701 70
+run 5100 5630 10701 70 6
+run 5782 5610 10701 55 5
+# The button outside, then the one inside. Each is left alone for 5 s.
+use 0.3
+wait 5
+run 5834 5700 10701 32 2
+run 6052 5700 10701 35 3
+run 6058 5592 10701 16 3
+wait 0.3
+use 0.3
+wait 5
+check Office 30

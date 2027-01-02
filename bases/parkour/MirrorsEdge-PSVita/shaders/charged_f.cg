@@ -1,0 +1,14 @@
+// The flash of a full slow time over the small picture of light (`light`, roots): vita/added_light.h, ChargedTerms. The
+// alpha goes on: it is what a fog leaves of the scene, or uAll for a picture without one.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D light, uniform float4 uRing, uniform half3 uDim,
+           uniform half3 uCode) {
+    float2 at = (uv - 0.5) * float2(uRing.w, 1.0);
+    float off = dot(at, at);
+    half ring = half(saturate(uRing.x - off * uRing.y) * uRing.x + min(off, 1.0) * uRing.z);
+    half4 below = tex2D(light, uv);
+    half left = max(below.a, uCode.z);
+    half3 scene = tex2D(tex, uv).rgb * left;
+    half grey = dot(scene * scene, half3(0.3, 0.59, 0.11));
+    half3 sum = (uDim + half3(0.9, 2.75, 14.5) * grey) * ring + below.rgb * below.rgb;
+    return half4(sqrt(sum) * uCode.x + uCode.y, left);
+}

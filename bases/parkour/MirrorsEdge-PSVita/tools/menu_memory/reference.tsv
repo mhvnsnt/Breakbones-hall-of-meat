@@ -1,0 +1,16 @@
+# 1469779a (g11), without the real menus. console_bytes: heap_used of the whole Flight on the Vita, 25 December 2026 (one play, 37 samples).
+# host_bytes: me_auto_player of the same release on its own files, Linux, heap at each tick, the lowest peak of three plays.
+part	console_bytes	host_bytes
+Start	153916024	164058432
+after_intro_flight	159107016	166612736
+RPA_Lower	160458664	166708976
+Office	245853728	264057440
+Office_AfterCS	245613392	264062112
+After_Office	240760568	260799920
+Chase	205011992	220891776
+Chase_SoftLanding	202182576	219594992
+Chase_SolarPanels	205302296	223888608
+Elev_R1-St1	219037288	223928128
+Avenue	263654216	286371648
+01bPlaza_Tunnels	263878368	286308224
+Plaza	207378480	213986800

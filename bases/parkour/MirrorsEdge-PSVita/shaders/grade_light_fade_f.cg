@@ -1,0 +1,14 @@
+// grade_light_f under the fog of a level (the alpha of the light, 1 without), then the fade of grade_w1_lut_fade_f.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D table, uniform sampler2D light,
+            uniform float4 uFade, uniform float uFadeGain) {
+    float4 c = tex2D(tex, uv), l = tex2D(light, uv);
+    float3 u = c.rgb * l.a * (255.0 / 256.0) + (0.5 / 256.0);
+    float3 v = l.rgb * (63.0 / 64.0) + (0.5 / 64.0);
+    c.rgb = float3(tex2D(table, float2(u.r, v.r)).r,
+                   tex2D(table, float2(u.g, v.g)).g,
+                   tex2D(table, float2(u.b, v.b)).b);
+    float3 d = uFade.rgb - c.rgb;
+    float near = saturate((1.0 - saturate(0.577 * dot(d, d))) * uFadeGain);
+    c.rgb += d * (near + uFade.a * (uFade.a - near));
+    return c;
+}

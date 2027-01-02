@@ -1,0 +1,5 @@
+// The haze (`light`, a root) and the blurred glare (`tex`, linear) in one picture.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D light, uniform half2 uCode) {
+    half3 x = tex2D(tex, uv).rgb, h = tex2D(light, uv).rgb;
+    return half4(sqrt(x * half(0.15) + h * h) * uCode.x + uCode.y, 1.0);
+}

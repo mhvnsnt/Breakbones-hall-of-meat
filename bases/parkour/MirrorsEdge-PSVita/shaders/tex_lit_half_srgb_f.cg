@@ -1,0 +1,22 @@
+// The scene under a light map, not masked: an sRGB image.
+// The sums run in half: the picture has 8 bits, and the test me_transfer_scene_in_half_gives_the_same_picture holds the
+// difference from tex_lit_f_post_opaque to one step. That one also serves the audit views and both kinds of image.
+half3 decodeXbox(half3 x) {
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+half3 encodeXbox(half3 x) {
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+half4 main(float2 vTexcoord : TEXCOORD0, float2 vLightmap : TEXCOORD1,
+            uniform sampler2D tex, uniform sampler2D texLm,
+            uniform half4 uTint, uniform half4 uDirTint)
+{
+    half4 c = tex2D(tex, vTexcoord);
+    c.rgb = decodeXbox(c.rgb);
+    c *= uTint;
+    c.rgb = encodeXbox(c.rgb * ((half3)tex2D(texLm, vLightmap).rgb + uDirTint.x));
+    return c;
+}

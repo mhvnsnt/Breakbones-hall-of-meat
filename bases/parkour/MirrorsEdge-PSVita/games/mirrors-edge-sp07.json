@@ -1,0 +1,18 @@
+{
+ "name": "Mirror's Edge, chapter 7 alone: a package on top of the release of the same commit",
+ "on_top": true,
+ "programs": {},
+ "packs": {
+  "sp07": {
+   "id": "SP07",
+   "cook": ["0+1", "1+2", "2+3", "3+4", "4+5", "5+6"],
+   "rows": ["0", "1", "2", "3", "4", "5", "6"],
+   "row_file": "tools/routes/boat.level-sets.txt",
+   "free": [82837504, 27262976, 54300672],
+   "ahead": "tools/routes/boat.stream-ahead.txt",
+   "play": {"route": "tools/routes/boat.route", "console": "tools/routes/boat.console-stream.txt", "from": "Start", "end": "Celeste", "seed": 1}
+  }
+ },
+ "images": [],
+ "gates": ["cook-check", "presence", "play", "memory"]
+}

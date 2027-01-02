@@ -1,0 +1,14 @@
+// Vertex program of the level pass: transform a world-space position and pass
+// the diffuse UV through. The scene has no vertex colours, so this variant
+// writes white; tex_vc_v.cg is the variant that reads a COLOR0 attribute.
+void main(float3 aPosition : POSITION,
+          float2 aTexcoord : TEXCOORD0,
+          uniform float4x4 wvp,
+          float4 out vPosition : POSITION,
+          float2 out vTexcoord : TEXCOORD0,
+          float4 out vColor : COLOR0)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    vTexcoord = aTexcoord;
+    vColor = float4(1.0f, 1.0f, 1.0f, 1.0f);
+}

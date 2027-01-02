@@ -1,0 +1,40 @@
+amr vita world
+build Nov 15 2026 10:36:14
+heap newlib_request_bytes 268435456 main_stack_bytes 1048576
+log ux0:data/amr/amr.log
+memory before user_free 104857600 cdram_free 117440512 phycont_free 27262976 rc 0
+heap before arena 20480 used 19944 free 536
+clock before arm 333 bus 222 gpu 0 gpu_xbar 111 MHz
+clock set rc arm 0 bus 0 gpu 0 gpu_xbar -2144665600
+clock after arm 444 bus 222 gpu 222 gpu_xbar 111 MHz
+package list 9 entries
+run config ux0:data/amr/run.cfg: ticks 900, dt 0.033333, every 30, input forward:30-150, route chapter1_progress, start checkpoint
+run mode game
+package read window 16384 B, block 1024 B (default)
+audio port config: len 1024 freq 48000 mode 1 volume 32768/32768 rc 0
+audio out: port 7, 48000 Hz stereo, grain 1024 frames (21.3 ms), ring 16384 frames (32768 samples, 341.3 ms), policy drop-new, prefill 1024 frames
+game: render_scale 0.85 from ux0:data/amr/run.cfg (GPU A/B only; overlay stays full size)
+game mode: autopilot paced, ticks 900, dt 0.033333, input forward:30-150, route chapter1_progress, start checkpoint
+game scene ux0:data/amr/Chapter1_L1.vsc: 106318 vertices, 326661 indices, 285 draws, 57 textures, load 873.2 ms
+render: grade_mode post
+render: render scale 0.85, scene target 816x462 (1572864 B colour, 3194880 B depth+stencil), display 960x544, overlay at display resolution; linear upscale
+render: gxm init 960x544, cdram 4194304 B, user 7143424 B
+render: GPU notification observer enabled; submit-start to vertex/fragment completion (CPU observed, scheduling upper bound; not GPU execution duration)
+render: shader tex_v      360 B, discard no
+render: shader tex_f      456 B, discard yes
+render: shader tex_lit_v  380 B, discard no
+render: shader tex_lit_f_post 872 B, discard yes
+render: shader tex_vc_v   384 B, discard no
+render: shader tex_char_v 652 B, discard no
+render: shader tex_char_f_post 756 B, discard yes
+render: shader grade_post_f 424 B, discard no
+render: default uniform blocks vertex 64 B, fragment 24 B
+render: textures 57 loaded, 12591104 B base levels, 12845056 B arena, 0 missing
+render: character probes ux0:data/amr/vita-textures/irradiance.probes: 104864 samples, 1424 occupied cells, cell 96.0 uu, 81549 B
+render: scene upload vertices 2551632 B, indices 653322 B, draws 78, triangles 108887
+game skin: 3 participants (main included), synchronous
+game mode: fixed-step autopilot, ticks 900, dt 0.033333, autopilot paced, scene ux0:data/amr/Chapter1_L1.vsc, alice no
+package Core                     file_size 191236 load_us 40622 v690/0 engine 6759 cooker 107 names 728 imports 18 exports 1449 heap_used 3774800
+package Engine                   file_size 10818961 load_us 960453 v690/0 engine 6759 cooker 107 names 21270 imports 198 exports 33945 heap_used 8338352
+package GameFramework            file_size 557234 load_us 73130 v690/0 engine 6759 cooker 107 names 2056 imports 494 exports 2171 heap_used 8595504
+package IpDrv                    file_size 167280 load_us 37772 v690/0 engine 6759 cooker 107 names 827 imports 108 exports 1052 heap_used 8722296

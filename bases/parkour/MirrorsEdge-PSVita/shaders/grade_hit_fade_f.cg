@@ -1,0 +1,11 @@
+// grade_hit_f, then the fade of grade_w1_lut_fade_f.
+half4 main(float2 uv : TEXCOORD0, half3 vPart : TEXCOORD1, uniform sampler2D tex, uniform sampler2D postLut,
+           uniform sampler2D lens, uniform half2 uMix, uniform half3 uGrey, uniform half4 uFade, uniform half uFadeGain) {
+    half4 b = tex2D(lens, uv);
+    float3 u = (tex2D(tex, uv).rgb * (1.0 - b.a) + b.rgb) * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    half3 c = half3(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b);
+    c = saturate((c * uMix.x + (dot(c, uGrey) + uMix.y)) * vPart);
+    half3 d = uFade.rgb - c;
+    half near = saturate((half(1.0) - saturate(half(0.577) * dot(d, d))) * uFadeGain);
+    return half4(c + d * (near + uFade.a * (uFade.a - near)), 1.0);
+}

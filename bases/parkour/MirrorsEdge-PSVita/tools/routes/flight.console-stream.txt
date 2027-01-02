@@ -1,0 +1,520 @@
+# Measured on the console with trial, trial.2, trial.3, trial, trial.2. Made by tools/console_stream_model.py.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Escape_R1 56 0 0.08
+reader Escape_R1_Art 23 0 0.15
+reader Escape_R1_Aud 4 0 0.15
+reader Escape_R1_Bac 33 0 0.15
+reader Escape_R1_Spt 82 0 0.15
+reader Escape_R1_LW 11 0 0.15
+reader Escape_R1_Lgts 5 0 0.15
+reader Escape_R1-R2_Slc 25 0 0.33
+reader Escape_R1-R2_Aud 6 0 0.15
+reader Escape_R1-St1_Spt 13 0 0.15
+reader Escape_R1-R2_Slc_lgts 5 0 0.15
+reader Edge_SL01_Mus 2 0 0.06
+reader Escape_Plaza 53 0 0.18
+reader Escape_St1 62 0 0.15
+reader Escape_St1_Art 29 0 0.15
+reader Escape_St1_Aud 2 0 0.15
+reader Escape_St1_Spt 154 0 0.15
+reader Escape_St1_Bac 14 0 0.15
+reader Escape_St1_LW 11 0 0.15
+reader Escape_St1_Lgts 13 0 0.15
+reader Edge_SB02_Mus 3 0 0.15
+reader Escape_St1-Plaza_Slc 39 0 0.15
+reader Escape_St1-Plaza_Spt 8 0 0.15
+reader Escape_St1-Plaza_Aud 3 0 0.15
+reader Escape_St1-Plaza_Slc_Lgts 7 0 0.15
+reader Escape_Plaza_Spt 129 0 0.11
+reader Escape_Plaza_Art 77 0 0.15
+reader Escape_Plaza_Aud 7 0 0.15
+reader Escape_Plaza_LW 35 0 0.15
+reader Escape_Plaza_Bac 29 0 0.15
+reader Escape_Plaza_Lgts 12 0 0.15
+reader Escape_Off_CS 126 1 0.15
+reader Escape_Off 26 0 0.15
+reader Escape_Off_Spt 58 0 0.15
+reader Escape_Off_Art 21 0 0.15
+reader Escape_Off_Aud 3 0 0.15
+reader Escape_Off_LW 2 0 0.15
+reader Escape_Off_Lgts 9 0 0.15
+reader Escape_Off-R1_Slc 35 0 0.15
+reader Escape_Off-R1_Aud 3 0 0.15
+reader Escape_Off-R1_Bac 39 0 0.15
+reader Escape_Off-R1_Slc_Lgts 8 0 0.15
+reader Escape_Off-R1_Spt 15 5 0.15
+display Escape_Intro 67
+display Escape_Intro-Off_Spt 4
+display Escape_Intro_Art 5
+display Escape_Intro_Bac 47
+display Escape_Intro_LW 3
+display Escape_Intro_Lgts 4
+display Escape_Intro_Spt 1
+display Escape_Off 64
+display Escape_Off-R1_Bac 53
+display Escape_Off-R1_Slc 31
+display Escape_Off-R1_Slc_Lgts 2
+display Escape_Off-R1_Spt 2
+display Escape_Off_Art 33
+display Escape_Off_Bac 35
+display Escape_Off_CS 0
+display Escape_Off_Lgts 5
+display Escape_Off_Spt 3
+display Escape_Plaza 114
+display Escape_Plaza_Art 47
+display Escape_Plaza_Bac 18
+display Escape_Plaza_LW 2
+display Escape_Plaza_Lgts 4
+display Escape_Plaza_Spt 12
+display Escape_R1 101
+display Escape_R1-R2_Slc 21
+display Escape_R1-St1_Spt 5
+display Escape_R1_Art 15
+display Escape_R1_Bac 21
+display Escape_R1_LW 2
+display Escape_R1_Lgts 2
+display Escape_R1_Spt 2
+display Escape_St1 117
+display Escape_St1-Plaza_Slc 47
+display Escape_St1-Plaza_Slc_Lgts 4
+display Escape_St1-Plaza_Spt 2
+display Escape_St1_Art 41
+display Escape_St1_Bac 16
+display Escape_St1_LW 1
+display Escape_St1_Lgts 8
+display Escape_St1_Spt 9
+display Escape_bac 27
+display Escape_p 7
+mark Office_AfterCS 1
+mark After_Office 1687
+mark Chase 2763
+mark Chase_SoftLanding 4598
+mark Chase_SolarPanels 5790
+mark Elev_R1-St1 6988
+mark Avenue 7836
+mark 01bPlaza_Tunnels 9944
+free 0 14978 0.08
+free 25 15107 0.00
+free 50 15538 0.00
+free 75 15144 0.00
+free 100 14836 0.00
+free 125 12876 0.00
+free 150 7993 0.00
+free 175 8066 0.04
+free 200 9111 0.04
+free 225 12615 0.04
+free 250 12753 0.00
+free 275 12760 0.00
+free 300 13098 0.00
+free 325 13023 0.00
+free 350 13881 0.00
+free 375 13265 0.04
+free 400 12266 0.12
+free 425 11474 0.08
+free 450 11020 0.00
+free 475 9020 0.04
+free 500 8973 0.04
+free 525 5389 0.04
+free 550 9219 0.00
+free 575 4752 0.00
+free 600 5081 0.04
+free 625 10575 0.00
+free 650 6181 0.00
+free 675 7882 0.00
+free 700 6864 0.00
+free 725 9468 0.00
+free 750 9698 0.00
+free 775 9583 0.00
+free 800 12670 0.00
+free 825 9950 0.00
+free 850 9188 0.00
+free 875 9683 0.00
+free 900 7206 0.00
+free 925 7043 0.00
+free 950 7485 0.00
+free 975 7723 0.00
+free 1000 9315 0.00
+free 1025 10473 0.00
+free 1050 10091 0.00
+free 1075 11946 0.00
+free 1100 12907 0.00
+free 1125 13542 0.00
+free 1150 11428 0.00
+free 1175 12728 0.00
+free 1200 12000 0.00
+free 1225 11624 0.00
+free 1250 9339 0.00
+free 1275 8673 0.00
+free 1300 12084 0.00
+free 1325 15004 0.00
+free 1350 14648 0.00
+free 1375 14326 0.00
+free 1400 13498 0.00
+free 1425 8398 0.08
+free 1450 7200 0.00
+free 1475 9649 0.00
+free 1500 8065 0.00
+free 1525 7335 0.00
+free 1550 4978 0.04
+free 1575 5489 0.00
+free 1600 5733 0.00
+free 1625 11069 0.00
+free 1650 10870 0.00
+free 1675 7635 0.12
+free 1700 13884 0.16
+free 1725 17892 0.00
+free 1750 18000 0.04
+free 1775 17163 0.08
+free 1800 17225 0.08
+free 1825 17029 0.04
+free 1850 17908 0.12
+free 1875 17697 0.20
+free 1900 17720 0.08
+free 1925 17187 0.04
+free 1950 16711 0.04
+free 1975 17884 0.00
+free 2000 17627 0.00
+free 2025 17855 0.00
+free 2050 18000 0.00
+free 2075 18000 0.00
+free 2100 18000 0.00
+free 2125 17691 0.00
+free 2150 17927 0.00
+free 2175 17531 0.00
+free 2200 17898 0.00
+free 2225 18000 0.00
+free 2250 16278 0.00
+free 2275 14831 0.00
+free 2300 16150 0.00
+free 2325 16898 0.00
+free 2350 12874 0.00
+free 2375 8881 0.04
+free 2400 9565 0.00
+free 2425 12091 0.00
+free 2450 12405 0.00
+free 2475 9627 0.00
+free 2500 9555 0.04
+free 2525 6181 0.04
+free 2550 9914 0.04
+free 2575 16749 0.00
+free 2600 10177 0.00
+free 2625 17093 0.00
+free 2650 16319 0.00
+free 2675 17993 0.00
+free 2700 17149 0.00
+free 2725 17457 0.00
+free 2750 16559 0.00
+free 2775 15206 0.04
+free 2800 16004 0.00
+free 2825 17266 0.00
+free 2850 17364 0.00
+free 2875 17596 0.00
+free 2900 17242 0.00
+free 2925 17357 0.00
+free 2950 13733 0.00
+free 2975 16531 0.00
+free 3000 14518 0.00
+free 3025 16063 0.00
+free 3050 16350 0.00
+free 3075 17604 0.00
+free 3100 15190 0.04
+free 3125 11644 0.12
+free 3150 13048 0.04
+free 3175 12367 0.00
+free 3200 12718 0.00
+free 3225 15855 0.00
+free 3250 16889 0.00
+free 3275 16941 0.00
+free 3300 16810 0.00
+free 3325 16614 0.00
+free 3350 16561 0.00
+free 3375 15902 0.00
+free 3400 16279 0.00
+free 3425 16674 0.00
+free 3450 17125 0.00
+free 3475 16168 0.00
+free 3500 14395 0.04
+free 3525 17580 0.00
+free 3550 17492 0.00
+free 3575 17513 0.00
+free 3600 16816 0.00
+free 3625 17609 0.00
+free 3650 17435 0.00
+free 3675 15316 0.00
+free 3700 14655 0.00
+free 3725 13700 0.00
+free 3750 15555 0.00
+free 3775 16998 0.00
+free 3800 17083 0.00
+free 3825 15960 0.00
+free 3850 16173 0.00
+free 3875 16736 0.00
+free 3900 15413 0.00
+free 3925 15499 0.00
+free 3950 17064 0.00
+free 3975 17372 0.00
+free 4000 17807 0.00
+free 4025 17444 0.00
+free 4050 16965 0.00
+free 4075 17684 0.00
+free 4100 17625 0.00
+free 4125 17573 0.00
+free 4150 17371 0.00
+free 4175 17061 0.00
+free 4200 17445 0.00
+free 4225 17618 0.00
+free 4250 18000 0.00
+free 4275 17904 0.00
+free 4300 16921 0.00
+free 4325 16838 0.00
+free 4350 16170 0.00
+free 4375 16631 0.00
+free 4400 16148 0.00
+free 4425 15883 0.00
+free 4450 15103 0.00
+free 4475 13730 0.04
+free 4500 13885 0.00
+free 4525 12963 0.00
+free 4550 14234 0.00
+free 4575 13607 0.04
+free 4600 14169 0.08
+free 4625 17870 0.00
+free 4650 17159 0.20
+free 4675 16621 0.16
+free 4700 15964 0.12
+free 4725 15911 0.08
+free 4750 17031 0.00
+free 4775 14021 0.00
+free 4800 16858 0.00
+free 4825 17172 0.00
+free 4850 16555 0.08
+free 4875 15291 0.04
+free 4900 15509 0.00
+free 4925 16426 0.00
+free 4950 16782 0.00
+free 4975 16556 0.00
+free 5000 17143 0.00
+free 5025 17532 0.00
+free 5050 15978 0.04
+free 5075 16394 0.04
+free 5100 17519 0.00
+free 5125 17486 0.00
+free 5150 16588 0.00
+free 5175 15010 0.00
+free 5200 13923 0.08
+free 5225 12944 0.00
+free 5250 12965 0.00
+free 5275 13188 0.00
+free 5300 13735 0.00
+free 5325 14412 0.00
+free 5350 13235 0.00
+free 5375 13943 0.00
+free 5400 13284 0.00
+free 5425 13394 0.00
+free 5450 14680 0.00
+free 5475 14758 0.00
+free 5500 17575 0.00
+free 5525 15770 0.00
+free 5550 15904 0.00
+free 5575 15818 0.00
+free 5600 15296 0.00
+free 5625 15782 0.00
+free 5650 15393 0.00
+free 5675 15247 0.00
+free 5700 14563 0.00
+free 5725 15729 0.00
+free 5750 15790 0.00
+free 5775 14737 0.04
+free 5800 14347 0.00
+free 5825 14779 0.00
+free 5850 15319 0.00
+free 5875 13259 0.04
+free 5900 11466 0.00
+free 5925 13551 0.00
+free 5950 15936 0.00
+free 5975 14461 0.00
+free 6000 14125 0.00
+free 6025 14649 0.00
+free 6050 15577 0.00
+free 6075 14895 0.00
+free 6100 13971 0.00
+free 6125 13600 0.00
+free 6150 15679 0.00
+free 6175 17011 0.00
+free 6200 16956 0.00
+free 6225 14256 0.00
+free 6250 14552 0.00
+free 6275 13972 0.00
+free 6300 12788 0.00
+free 6325 15143 0.00
+free 6350 14929 0.00
+free 6375 12485 0.04
+free 6400 9364 0.00
+free 6425 9015 0.00
+free 6450 10296 0.00
+free 6475 14764 0.00
+free 6500 14902 0.00
+free 6525 12741 0.00
+free 6550 12150 0.00
+free 6575 12416 0.00
+free 6600 12744 0.00
+free 6625 13097 0.00
+free 6650 12969 0.00
+free 6675 11979 0.00
+free 6700 13872 0.00
+free 6725 12018 0.00
+free 6750 11659 0.00
+free 6775 11602 0.00
+free 6800 10991 0.00
+free 6825 12898 0.00
+free 6850 14072 0.00
+free 6875 14476 0.00
+free 6900 14144 0.00
+free 6925 14879 0.00
+free 6950 14206 0.00
+free 6975 13672 0.00
+free 7000 13719 0.00
+free 7025 13222 0.00
+free 7050 17116 0.00
+free 7075 17265 0.00
+free 7100 16966 0.04
+free 7125 16818 0.04
+free 7150 17533 0.00
+free 7175 17892 0.04
+free 7200 17816 0.04
+free 7225 18000 0.00
+free 7250 18000 0.00
+free 7275 18000 0.00
+free 7300 18000 0.00
+free 7325 18000 0.00
+free 7350 18000 0.00
+free 7375 18000 0.04
+free 7400 18000 0.00
+free 7425 18000 0.04
+free 7450 17902 0.00
+free 7475 18000 0.00
+free 7500 18000 0.00
+free 7525 18000 0.00
+free 7550 18000 0.00
+free 7575 18000 0.00
+free 7600 18000 0.00
+free 7625 18000 0.00
+free 7650 18000 0.00
+free 7675 18000 0.04
+free 7700 18000 0.08
+free 7725 17712 0.08
+free 7750 17854 0.12
+free 7775 17824 0.00
+free 7800 17544 0.12
+free 7825 17252 0.00
+free 7850 17496 0.12
+free 7875 17912 0.08
+free 7900 17571 0.04
+free 7925 16781 0.08
+free 7950 16220 0.04
+free 7975 17507 0.00
+free 8000 17920 0.00
+free 8025 17516 0.00
+free 8050 17865 0.00
+free 8075 17267 0.00
+free 8100 17704 0.00
+free 8125 17841 0.00
+free 8150 17907 0.00
+free 8175 17924 0.00
+free 8200 16530 0.04
+free 8225 13981 0.04
+free 8250 12995 0.04
+free 8275 14088 0.00
+free 8300 13678 0.00
+free 8325 14029 0.00
+free 8350 12015 0.08
+free 8375 12898 0.00
+free 8400 14739 0.00
+free 8425 14580 0.00
+free 8450 11591 0.00
+free 8475 11346 0.00
+free 8500 7990 0.00
+free 8525 9280 0.00
+free 8550 10183 0.00
+free 8575 10822 0.00
+free 8600 12284 0.00
+free 8625 12904 0.00
+free 8650 13923 0.00
+free 8675 14922 0.00
+free 8700 11686 0.04
+free 8725 13114 0.00
+free 8750 10829 0.00
+free 8775 11425 0.00
+free 8800 11342 0.00
+free 8825 8420 0.00
+free 8850 7312 0.12
+free 8875 1709 0.12
+free 8900 3714 0.12
+free 8925 4987 0.00
+free 8950 4484 0.00
+free 8975 5329 0.00
+free 9000 2757 0.00
+free 9025 6425 0.00
+free 9050 5366 0.00
+free 9075 4425 0.16
+free 9100 4020 0.00
+free 9125 4351 0.00
+free 9150 4273 0.00
+free 9175 4379 0.00
+free 9200 3532 0.00
+free 9225 3160 0.00
+free 9250 1638 0.04
+free 9275 1511 0.00
+free 9300 1383 0.04
+free 9325 2168 0.04
+free 9350 2486 0.00
+free 9375 2603 0.04
+free 9400 5686 0.00
+free 9425 5109 0.00
+free 9450 4149 0.00
+free 9475 4949 0.00
+free 9500 5181 0.00
+free 9525 6018 0.00
+free 9550 5332 0.00
+free 9575 5225 0.00
+free 9600 3661 0.00
+free 9625 4882 0.00
+free 9650 6145 0.00
+free 9675 7043 0.00
+free 9700 6835 0.00
+free 9725 8392 0.00
+free 9750 8244 0.00
+free 9775 7481 0.00
+free 9800 8159 0.00
+free 9825 8332 0.00
+free 9850 6391 0.00
+free 9875 7241 0.00
+free 9900 7341 0.00
+free 9925 7025 0.08
+free 9950 8759 0.16
+free 9975 12773 0.08
+free 10000 17925 0.00
+free 10025 17092 0.12
+free 10050 15563 0.12
+free 10075 15341 0.36
+free 10100 13464 0.16
+free 10125 13142 0.16
+free 10150 12096 0.08
+free 10175 12197 0.16
+free 10200 10488 0.12
+free 10225 11650 0.12
+free 10250 13371 0.00

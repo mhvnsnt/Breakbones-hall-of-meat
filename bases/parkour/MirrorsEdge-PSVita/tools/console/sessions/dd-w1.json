@@ -1,0 +1,407 @@
+{
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "state": "receipt.json",
+  "scene_qualification": true,
+  "session": "dd-w1",
+  "note": "Host-staged static W1 proof. Device costs, banding and allocation ledger remain unmeasured. scene_cull means spatial culling in qualification mode; face winding remains enabled. Control arm uses separate L1 scene in the same pack. GPU notifications are CPU-observed latencies.",
+  "defaults": {
+    "cfg": "mode scene\nscene_view_frames 300\nscene_warmup 60\nvsync 1\ndisplay_buffers 3\ndisplay_gamma 2.2\n"
+  },
+  "time_guard": 240,
+  "arms": [
+    {
+      "name": "baseline",
+      "kind": "scene",
+      "ticks": 1500,
+      "views": 5,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_W1_worst.vsc"
+        ],
+        [
+          "scene_cull",
+          "1"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ],
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "scene_draw_percent",
+          "100"
+        ],
+        [
+          "scene_view",
+          "-54030.1 -134505.4 -128152.2 108.62173987135806 -5.7755864622572375 90"
+        ],
+        [
+          "scene_view",
+          "-53876.8 -131789.9 -128304 10.23818284119268 0.0 90"
+        ],
+        [
+          "scene_view",
+          "-56375.8 -133560.5 -128340.2 105.0332479046742 5.985919268849763 90"
+        ],
+        [
+          "scene_view",
+          "-57492.4 -131538.7 -128580.7 97.84640909723024 17.41969314114193 90"
+        ],
+        [
+          "scene_view",
+          "-62648.7 -133071.3 -129186 -61.831542602455976 19.93320169260134 90"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    },
+    {
+      "name": "nocull",
+      "kind": "scene",
+      "ticks": 1500,
+      "views": 5,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_W1_worst.vsc"
+        ],
+        [
+          "scene_cull",
+          "0"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ],
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "scene_draw_percent",
+          "100"
+        ],
+        [
+          "scene_view",
+          "-54030.1 -134505.4 -128152.2 108.62173987135806 -5.7755864622572375 90"
+        ],
+        [
+          "scene_view",
+          "-53876.8 -131789.9 -128304 10.23818284119268 0.0 90"
+        ],
+        [
+          "scene_view",
+          "-56375.8 -133560.5 -128340.2 105.0332479046742 5.985919268849763 90"
+        ],
+        [
+          "scene_view",
+          "-57492.4 -131538.7 -128580.7 97.84640909723024 17.41969314114193 90"
+        ],
+        [
+          "scene_view",
+          "-62648.7 -133071.3 -129186 -61.831542602455976 19.93320169260134 90"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    },
+    {
+      "name": "scale075",
+      "kind": "scene",
+      "ticks": 1500,
+      "views": 5,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.75,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_W1_worst.vsc"
+        ],
+        [
+          "scene_cull",
+          "1"
+        ],
+        [
+          "render_scale",
+          "0.75"
+        ],
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "scene_draw_percent",
+          "100"
+        ],
+        [
+          "scene_view",
+          "-54030.1 -134505.4 -128152.2 108.62173987135806 -5.7755864622572375 90"
+        ],
+        [
+          "scene_view",
+          "-53876.8 -131789.9 -128304 10.23818284119268 0.0 90"
+        ],
+        [
+          "scene_view",
+          "-56375.8 -133560.5 -128340.2 105.0332479046742 5.985919268849763 90"
+        ],
+        [
+          "scene_view",
+          "-57492.4 -131538.7 -128580.7 97.84640909723024 17.41969314114193 90"
+        ],
+        [
+          "scene_view",
+          "-62648.7 -133071.3 -129186 -61.831542602455976 19.93320169260134 90"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    },
+    {
+      "name": "cheap",
+      "kind": "scene",
+      "ticks": 1500,
+      "views": 5,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "off",
+      "scale": 0.85,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_W1_worst.vsc"
+        ],
+        [
+          "scene_cull",
+          "1"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ],
+        [
+          "grade_mode",
+          "off"
+        ],
+        [
+          "scene_draw_percent",
+          "100"
+        ],
+        [
+          "scene_view",
+          "-54030.1 -134505.4 -128152.2 108.62173987135806 -5.7755864622572375 90"
+        ],
+        [
+          "scene_view",
+          "-53876.8 -131789.9 -128304 10.23818284119268 0.0 90"
+        ],
+        [
+          "scene_view",
+          "-56375.8 -133560.5 -128340.2 105.0332479046742 5.985919268849763 90"
+        ],
+        [
+          "scene_view",
+          "-57492.4 -131538.7 -128580.7 97.84640909723024 17.41969314114193 90"
+        ],
+        [
+          "scene_view",
+          "-62648.7 -133071.3 -129186 -61.831542602455976 19.93320169260134 90"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    },
+    {
+      "name": "nearest50",
+      "kind": "scene",
+      "ticks": 1500,
+      "views": 5,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_W1_worst.vsc"
+        ],
+        [
+          "scene_cull",
+          "1"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ],
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "scene_draw_percent",
+          "50"
+        ],
+        [
+          "scene_view",
+          "-54030.1 -134505.4 -128152.2 108.62173987135806 -5.7755864622572375 90"
+        ],
+        [
+          "scene_view",
+          "-53876.8 -131789.9 -128304 10.23818284119268 0.0 90"
+        ],
+        [
+          "scene_view",
+          "-56375.8 -133560.5 -128340.2 105.0332479046742 5.985919268849763 90"
+        ],
+        [
+          "scene_view",
+          "-57492.4 -131538.7 -128580.7 97.84640909723024 17.41969314114193 90"
+        ],
+        [
+          "scene_view",
+          "-62648.7 -133071.3 -129186 -61.831542602455976 19.93320169260134 90"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    },
+    {
+      "name": "control",
+      "kind": "scene",
+      "ticks": 300,
+      "views": 1,
+      "hold": 300,
+      "warmup": 60,
+      "profile": 0,
+      "bitdump": 0,
+      "autopilot": "paced",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "keys": [
+        [
+          "scene_path",
+          "ux0:data/amr/Chapter1_L1.vsc"
+        ],
+        [
+          "scene_cull",
+          "0"
+        ],
+        [
+          "render_scale",
+          "0.85"
+        ],
+        [
+          "grade_mode",
+          "post"
+        ],
+        [
+          "scene_draw_percent",
+          "100"
+        ],
+        [
+          "scene_view",
+          "36191 1736 116845 -180 0 90"
+        ],
+        [
+          "scene_global_batch",
+          "1"
+        ]
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "end_marker": [
+        "scene result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5,
+      "slot_reserve": 240
+    }
+  ],
+  "stills": [],
+  "expect": {}
+}

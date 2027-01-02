@@ -1,0 +1,6 @@
+// grade_w1_lut_f for a scene of the size of the display: a colour is then one of 256 levels, and PostLut::direct holds two
+// equal columns for each. A read at the level itself lies between the two, so nothing has to be scaled first.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D postLut) {
+    float4 c = tex2D(tex, uv);
+    return float4(tex2D(postLut, float2(c.r, .5)).r, tex2D(postLut, float2(c.g, .5)).g, tex2D(postLut, float2(c.b, .5)).b, c.a);
+}

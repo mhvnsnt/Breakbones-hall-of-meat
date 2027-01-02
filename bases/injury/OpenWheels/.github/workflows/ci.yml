@@ -1,0 +1,118 @@
+# Runs on every push and pull request: the engine-free unit tests, the version / changelog
+# consistency check, and the smoke tests that play synthetic levels in the real game (headless).
+# The release workflow runs the same checks before it publishes anything.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ENGINE_CACHE_VERSION: 1
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          set -euo pipefail
+          # GitHub's Ubuntu image may include Microsoft's optional apt feed.
+          # It is not needed for this project; a transient 403 from that feed
+          # otherwise makes apt-get update fail before Ubuntu packages install.
+          for source in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$source" ] || continue
+            if grep -q "packages.microsoft.com" "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq g++ zlib1g-dev libssl-dev python3 ffmpeg
+      - name: Unit tests (site protocol, level lists, records, versions)
+        run: tests/run_unit.sh
+      - name: iOS sound conversion script
+        run: tests/test_aac_script.sh
+      - name: Version / changelog consistency
+        run: python3 tests/check_release_consistency.py
+      - name: Button icon generator
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 tests/test_button_icons.py
+      - name: Python tools compile
+        run: python3 -m compileall -q tools tests
+      - name: Xbox asset staging tests
+        run: python3 tests/test_xbox_asset_staging.py
+
+  smoke:
+    name: Smoke tests (game, headless)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          set -euo pipefail
+          # GitHub's Ubuntu image may include Microsoft's optional apt feed.
+          # It is not needed for this project; a transient 403 from that feed
+          # otherwise makes apt-get update fail before Ubuntu packages install.
+          for source in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            [ -f "$source" ] || continue
+            if grep -q "packages.microsoft.com" "$source"; then
+              sudo mv "$source" "$source.disabled"
+            fi
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake ninja-build python3 libx11-dev libxi-dev \
+            libxrandr-dev libxxf86vm-dev libxinerama-dev libxcursor-dev libfontconfig1-dev libgtk-3-dev \
+            zlib1g-dev libpng-dev libglew-dev libgl1-mesa-dev libcurl4-openssl-dev libsqlite3-dev \
+            libopenal-dev libvorbis-dev libmpg123-dev xvfb xdotool imagemagick python3-pil python3-numpy \
+            libgl1-mesa-dri
+      - uses: actions/cache@v4
+        with:
+          path: thirdparty/cocos2d-x
+          key: engine-posix-${{ env.ENGINE_CACHE_VERSION }}-${{ hashFiles('tools/fetch_engine.sh', 'thirdparty/patches/*.patch') }}
+      - name: Fetch cocos2d-x
+        run: tools/fetch_engine.sh
+      - name: Build
+        run: tools/build.sh --config Release --build-dir build-ci
+      - name: Game files from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dl game
+          release_repo="${GITHUB_REPOSITORY}"
+          if ! gh release download -R "${release_repo}" -p OpenWheels-linux-x86_64.tar.gz -D dl --clobber; then
+            # Forks do not automatically inherit upstream Releases. The public
+            # upstream release supplies the proprietary asset bundle; the smoke
+            # tests still run the freshly built executable copied below.
+            release_repo="officialmelon/OpenWheels"
+            echo "No Linux asset bundle in ${GITHUB_REPOSITORY}; using ${release_repo} release assets"
+            gh release download -R "${release_repo}" -p OpenWheels-linux-x86_64.tar.gz -D dl --clobber
+          fi
+          tar -xzf dl/OpenWheels-linux-x86_64.tar.gz -C game
+          exe="$(find game -maxdepth 2 -name OpenWheels -type f | head -1)"
+          cp build-ci/bin/OpenWheels/OpenWheels "${exe}"   # the freshly built game on the released files
+          echo "SMOKE_EXE=${PWD}/${exe}" >> "${GITHUB_ENV}"
+      - name: Smoke tests
+        run: |
+          python3 -m pip install --quiet pycryptodome
+          python3 tests/smoke/run_smoke.py --exe "${SMOKE_EXE}" --retries 1 --keep
+      - name: Screenshots and logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-output
+          path: /tmp/ow-smoke-*
+          retention-days: 3

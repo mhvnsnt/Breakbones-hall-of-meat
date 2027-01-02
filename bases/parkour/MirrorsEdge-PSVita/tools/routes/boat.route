@@ -1,0 +1,543 @@
+check Start 5
+event film 10
+skip
+# Chapter 7, from the start to the car deck: the roofs, the swing, the truck ride.
+check Truck 60
+wait 0.5
+run 6920 22300 2301 40 5
+run 6810 21500 2013 60 4
+run 6780 22300 2013 60 6
+run 6765 21750 2013 20 6
+run 6758 21250 2013 40 6
+go jump 60 6750 20480 1850 2
+swing 6750 19850 1357 200 8
+event ground 4
+run 6750 19960 733 90 5
+event ground 3
+run 6640 19700 733 60 4
+run 6420 20200 733 50 5
+run 5700 20260 -180 180 6
+run 5300 20900 -180 120 5
+run 5000 21600 -180 100 6
+run 3640 21912 -163 60 8
+run 3520 21912 -163 70 3
+check Boat_Truckride 60
+check CarDeck 90
+wait 1.5
+run -3830 26780 286 40 4
+run -3775 26700 286 30 4
+wait 1.5
+run -3950 26100 190 100 6
+run -4250 25800 190 100 6
+run -4320 25100 157 60 6
+# Five guns look down the car deck. She takes the first one here, and with it the men who come up the lane.
+disarm 8 900 keep
+face -4700 24323 2
+gun 2600 20 4
+# Two more come up behind the trucks on the left. From here she has them before they are behind the crates.
+run -4330 24450 157 50 4
+face -4850 23500 1
+gun 2600 25 6
+disarm 15 1400
+# The machine gunner stays at his post on the far right: behind the trucks on the left he does not see her.
+run -4310 23700 157 90 6
+run -4950 23260 157 80 6
+run -5020 22300 157 90 6
+run -5120 21090 157 40 6
+# Over the low box between the trucks, where he does not see her.
+climb -5120 20850 349 60 5
+run -5000 20670 157 50 4
+run -4995 20450 157 40 6
+# Out of his sight she gets her health back.
+wait 7
+run -5010 20100 157 50 6
+run -5700 20080 157 50 6
+run -5710 19620 157 50 6
+run -5490 19500 157 50 6
+run -5470 18850 157 40 6
+run -5440 18570 157 25 5
+face -5700 18560 1
+climb -5640 18550 430 60 5
+run -5640 18560 434 25 3
+mount -5850 18580 534 70 5
+# The pipe on the right side hides her here. The machine gunner sees all of the ladder.
+run -5850 18430 534 40 4
+wait 5
+run -5950 18560 534 40 4
+run -6330 18520 534 40 5
+go jump 21 -6728 18496 700 3
+ascend 1145 14
+hold - -6320 18510 1262 1.2
+hold jump -6320 18510 1262 0.2
+hold - -6320 18560 1262 0.5
+event hang 3
+wait 0.4
+ahead jump 0.5
+event ground 4
+run -6340 18890 1196 25 5
+run -5760 18900 1196 40 5
+run -5600 18760 1109 50 5
+run -5300 18760 1109 40 4
+run -4660 18760 1109 60 4
+run -4320 18760 1106 60 4
+run -4100 18800 1116 50 4
+run -4060 19350 1116 60 4
+climb -4020 19540 1180 70 4
+run -3680 19860 1180 50 4
+check CarDeck_Upper 5
+wait 0.5
+run -3560 21200 1181 60 8
+run -3320 21600 1181 25 6
+wait 0.3
+roll -3280 21720 605 90 5
+run -3560 22120 605 40 5
+run -3640 22190 605 25 5
+# Three men come at her. She takes the gun of the first one and waits behind the crate until nobody shoots. Then she shoots
+# the machine gunner at his post and the man who comes up beside him.
+run -3890 22190 605 40 4
+run -3880 22950 605 50 4
+disarm 15 1200 keep
+run -4110 23750 605 30 3
+face -4300 24700 3
+gun 2600 15 4
+run -4170 23650 605 30 3
+face -5078 24778 3
+gun 2600 5 1
+# Straight to the lever, before the last man has come up the deck.
+run -4330 23720 605 40 3
+run -4400 24400 605 80 5
+run -4900 25300 605 60 5
+disarm 15 1000
+run -5184 26040 605 40 5
+face -5184 26200 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -5153 26070 605 10 3
+run -5153 26380 605 80 5
+check Vent_Start 5
+
+# Chapter 7, from the save Vent_Start to the checkpoint Ventilation.
+wait 0.5
+run -5330 26784 605 40 5
+face -5500 26784 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -5400 26815 605 12 3
+run -5650 26815 605 40 4
+run -5690 26650 605 20 4
+run -5850 26640 605 15 4
+run -6010 26640 605 15 4
+run -6100 26640 605 20 4
+run -6470 26584 605 25 12
+run -6700 26640 605 40 5
+run -6900 26620 605 20 5
+climb -6900 26790 605 70 6
+run -6888 26850 605 40 5
+check Ventilation 2
+
+# Chapter 7, from the save Ventilation to the checkpoint Ventilation_2.
+wait 0.5
+run -6960 27200 605 60 5
+run -7000 27440 605 50 5
+face -7112 27440 2
+climb -7112 27440 760 60 4
+ascend 1215 8
+hold - -7090 27600 1230 0.4
+hold jump -7090 27600 1230 0.2
+edge -6288 27569 1260 10 25
+wait 0.3
+press turn 0.1
+wait 0.7
+press jump 0.2
+go - 60 -6243 26895 1412 2
+hold - -6243 26895 1412 0.8
+hold jump -6243 26895 1412 0.1
+hold - -6243 26895 1412 1
+wait 0.5
+run -6120 26885 1412 20 5
+climb -5985 26890 1540 50 5
+run -5985 27112 1540 20 5
+wait 0.5
+jump -6300 27112 1480 60 1.5
+go - 60 -6700 27146 1480 1.5
+hold - -6880 27112 1544 0.8
+hold jump -6880 27112 1544 0.1
+hold - -6880 27112 1544 0.8
+climb -7000 27112 1796 60 4
+wait 0.3
+slide -7170 27112 1775 40 4
+run -7400 27112 1500 80 4
+run -7514 27108 1277 80 4
+check Ventilation_2 3
+
+# Chapter 7, from the save Ventilation_2 to the checkpoint Ventilation_3.
+# 'ahead': the hop onto the step and the climb after the jump off the wall want the stick straight ahead.
+wait 0.5
+run -7700 27000 1276 40 4
+run -7700 26700 1412 40 4
+run -7655 26350 1412 20 5
+run -7655 26110 1412 25 3
+ahead jump 0.1
+hold jump -7560 25887 1600 0.3
+press turn 0.1
+wait 0.07
+press jump 0.15
+ahead - 0.8
+wait 0.6
+event hang 1
+edge -7477 26009 1732 8 4
+wait 1
+press turn 0.1
+wait 1.2
+press jump 0.1
+hold jump -7481 25600 1900 0.4
+event hang 1
+wait 0.7
+edge -7640 25899 1864 9 8
+wait 0.4
+press turn 0.1
+wait 1.0
+hold - -7900 25990 1987 0.8
+hold jump -7900 25990 1987 0.2
+hold - -7900 25990 1987 1
+event hang 1
+wait 0.7
+press turn 0.1
+wait 1.2
+press jump 0.1
+hold jump -7400 25940 2115 0.7
+check Ventilation_3 4
+
+# Chapter 7, from the save Ventilation_3 to the checkpoint TopBoat.
+# Shaft along the west wall: a wall run, the turn button and a jump carry her onto the duct (z 2704). The jump off a wall
+# is higher the more her view points away from it, so without the turn she ends 40 to 60 units too low.
+# Then the hatch (kick from close by), two wheel doors, two stairs, the same wall run with a turn into the high window,
+# and down through the vent opening in the fenced room.
+wait 0.5
+mount -7460 26160 2432 55 5
+# She stands still before the run, so the line onto the wall is always the same.
+run -7570 26090 2432 12 4
+face -7690 26490 2
+wait 0.5
+run -7690 26490 2432 30 4
+hold jump -7800 26900 2700 0.47
+press turn 0.1667
+ahead jump 0.8
+event hang 1
+wait 0.5
+run -7385 27220 2770 40 12
+run -7385 27350 2790 30 6
+run -7461 27410 2790 25 6
+run -7461 27490 2790 15 3
+face -7461 27800 2
+attack 0.2
+wait 1.5
+run -7461 27700 2400 75 5
+run -7472 28300 2397 25 5
+face -7472 28400 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -7441 28330 2397 10 3
+run -7441 28560 2397 60 5
+run -7300 28700 2397 40 5
+run -6240 28704 2397 30 8
+face -6100 28704 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -6205 28674 2397 8 3
+run -6060 28674 2397 40 6
+run -5900 28640 2397 40 4
+run -5860 28400 2540 40 5
+run -5880 28200 2637 40 5
+run -6020 28200 2637 40 5
+run -6020 28600 2890 40 6
+run -5900 28650 2893 40 5
+run -5870 28500 2985 60 4
+run -5870 28240 3157 40 5
+run -5900 28120 3156 40 4
+run -6060 28120 3156 40 4
+run -6060 28080 3156 20 3
+run -6140 28240 3156 30 3
+hold jump -6260 28700 3400 0.5
+press turn 0.15
+ahead jump 1.2
+wait 0.3
+run -5560 28440 3580 30 4
+run -5470 28440 3580 30 4
+hold jump -5250 28440 3490 0.3
+event ground 3
+run -5060 28430 3485 40 5
+run -5170 28420 3485 30 5
+run -5165 28330 3485 30 5
+run -5155 28180 3485 40 5
+run -4960 28060 3485 40 4
+run -4862 28070 3485 25 4
+run -4866 28195 3340 60 2
+wait 0.5
+press slide 0.2
+event ground 4
+check TopBoat 6
+
+# Chapter 7, from the save TopBoat to the checkpoint Boat_Sniper_Top.
+wait 0.5
+run -5140 27696 3037 30 6
+face -5300 27696 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -5230 27670 3037 20 4
+run -5420 27696 3037 60 4
+run -5640 25520 3036 60 9
+run -6000 24920 3036 60 5
+run -6320 24700 3036 50 5
+run -7180 24000 3036 60 6
+run -7190 25110 3036 40 7
+wait 0.4
+run -7180 25200 3036 20 4
+wait 0.3
+face -7300 25200 2
+go jump 21 -7262 25200 3200 4
+ascend 3428 14
+run -7340 25100 3428 60 5
+run -7340 23980 3428 50 7
+run -7180 23960 3428 40 5
+run -7048 23905 3428 14 5
+face -7048 23800 2
+wait 0.3
+go jump 22 -7048 23840 3480 4
+ascend 3800 12
+check Boat_Sniper_Top 2
+
+# Chapter 7, from the save Boat_Sniper_Top to the checkpoint Boat_Sniper_Interior.
+# The long wall on the deck carries barbed wire (35 health a touch), so she goes south along the upper walkway,
+# over its rail and down inside with a roll. The wait in the pipe trench lets her heal before the open part.
+wait 0.5
+run -7150 22700 3820 60 6
+run -7190 21700 3820 50 6
+run -6920 21650 3820 50 5
+hold jump -6150 21690 3165 0.4
+roll -6100 21690 3165 70 5
+run -6260 21680 3165 50 5
+wait 0.3
+face -6280 22060 2
+mount -6290 21840 3301 60 7
+run -6340 22100 3044 50 5
+run -5650 22140 3044 60 6
+wait 4
+run -5000 22120 3044 60 9
+run -3720 22120 3044 50 9
+run -3600 21640 3036 50 4
+run -3500 21580 3068 50 3
+run -3338 21564 3100 40 3
+check Boat_Sniper_Interior 2
+
+# Chapter 7, from the save Boat_Sniper_Interior to the checkpoint Approaching_Sniper.
+wait 0.5
+run -3500 21560 3068 50 3
+run -3620 21440 3036 50 3
+run -3800 18980 3036 60 10
+check Approaching_Sniper 2
+
+# The first Celeste fight. Eight blows, one every 3 s because she butts a quick second one, then the weapon in her stumble.
+# After it Faith lies on the ground until jump is pressed; the game holds her there for the first second. The door opens on Disarmed.
+wait 0.5
+run -3520 18920 3036 50 4
+run -3520 18410 3036 50 4
+run -3740 18420 3036 30 5
+run -3770 18560 3107 30 3
+run -3770 18800 3267 30 3
+run -3770 18920 3347 30 3
+run -3770 18980 3390 30 3
+run -3760 19110 3429 35 4
+run -4050 19120 3557 50 4
+run -4400 19000 3557 60 6
+fight 8 90 3000
+wait 5
+press jump 0.1
+wait 1.5
+run -5600 18680 3556 90 8
+run -6780 18340 3556 50 12
+run -6820 18100 3556 50 5
+run -7120 17700 3556 40 6
+run -7160 17560 3557 60 6
+run -7160 17220 3494 90 6
+check Celeste_Chase 3
+
+# Chapter 7, from the save Celeste_Chase to the checkpoint Celeste_Chase2, with both wheel doors.
+wait 0.5
+run -7200 16940 3520 50 4
+jump -7200 16580 3296 80 5
+run -7240 16540 3289 50 3
+run -7400 16560 3280 40 4
+jump -7420 16880 3084 80 5
+run -7380 17000 3033 60 4
+run -7220 16980 3033 40 4
+jump -7180 16860 2976 80 5
+jump -7180 16520 2780 80 5
+run -7160 16240 2780 50 4
+run -6880 15960 2780 40 4
+jump -6560 15930 2780 80 5
+run -5920 15904 2780 40 5
+run -5890 15904 2780 14 3
+face -5800 15904 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -5890 15880 2780 20 4
+run -5720 15880 2780 50 4
+run -5680 14480 2780 60 8
+run -5850 14432 2780 40 4
+run -5960 14432 2780 16 4
+face -6100 14432 2
+use 0.3
+event interact 2
+event ground 15
+wait 2.5
+run -5960 14480 2780 20 4
+run -6200 14470 2780 50 4
+check Celeste_Chase2 3
+
+# Chapter 7, from the save Celeste_Chase2 to the checkpoint Celeste.
+# The level fails her when she is late (Boat_Chase_Spt, SeqAct_TdPlayerFail): she slides under both doors before they
+# are down, without the valves, and is at trigger 3741 (y 12500) before tick 1222. The route is there at 1127 to 1170.
+# The crates by the forklift stand at 45 degrees: run square at their north-east side.
+wait 0.5
+near -5868 14443 2781 150 1
+run -5960 14480 2780 20 4
+run -6205 14465 2780 50 4
+run -6420 14530 2780 50 4
+run -6590 14430 2780 30 4
+jump -6700 14060 2644 90 4
+run -6750 13900 2644 50 4
+jump -6750 13100 2332 170 4
+run -6740 12900 2332 60 4
+run -6720 12380 2332 50 4
+hold slide -6720 11800 2304 0.45
+run -6720 11200 2120 70 4
+run -6720 10520 1916 60 4
+hold slide -6720 9900 1888 0.45
+run -6640 9440 1916 60 5
+run -6420 8020 1916 70 8
+run -6680 7760 1916 40 3
+mount -6908 7510 2190 90 8
+run -6900 7530 2190 25 3
+face -7110 7540 2
+run -6945 7532 2190 20 2
+mount -7110 7540 2428 70 6
+event ground 2
+wait 0.1
+face -7150 7420 2
+mount -7150 7420 2532 50 4
+event ground 2
+wait 0.1
+run -7195 7350 2532 25 3
+face -6720 7330 2
+run -7112 7330 2532 24 3
+go jump 60 -6720 7330 2688 3
+swing -6145 7340 2340 110 9
+mount -6000 7330 2364 70 5
+run -5800 7700 2364 50 5
+run -5760 8100 2364 50 5
+run -5620 8300 2364 50 4
+run -5490 8240 2372 40 4
+run -5320 8440 2364 40 4
+run -5280 8620 2364 40 4
+# the left opening of the rail: a fast vault, then the bar behind it
+run -5280 9330 2364 40 5
+ahead jump 0.45
+ahead - 0.2
+go - 60 -5280 10016 2236 2
+swing -5180 10400 1916 150 8
+run -5130 10350 1916 40 4
+run -4990 10350 1916 30 4
+run -4880 10760 1916 50 4
+run -4800 11660 1916 50 5
+run -4840 13040 1909 60 6
+run -4840 13560 1756 60 4
+run -4840 13840 1653 50 4
+run -4620 13860 1653 50 4
+run -4626 13480 1500 40 4
+run -4420 13440 1500 40 4
+run -4080 13440 1500 40 4
+run -3960 13340 1500 50 4
+run -3460 13400 1500 50 4
+run -3260 13350 1500 40 4
+run -2960 13350 1500 40 4
+run -2800 13200 1500 50 5
+run -2800 12600 1500 50 5
+run -2800 9400 1500 50 10
+run -3060 8590 1500 50 5
+run -3480 8560 1500 50 5
+run -3530 8200 1500 40 4
+run -3480 8050 1500 40 4
+run -3300 7795 1500 30 4
+# the gallery on the west side: wall run on the east wall, quarter turn, jump
+hold jump -3148 7490 1700 0.35
+hold - -3190 6900 1700 0.22
+press turn 0.1
+wait 0.1
+press jump 0.15
+hold - -3760 7400 1916 1.4
+mount -3740 7400 1916 150 2
+run -3800 7000 1916 40 4
+run -3800 6380 1916 40 4
+run -3850 6050 1916 40 4
+run -3950 5770 1916 40 4
+wait 0.2
+run -3900 5770 1916 15 3
+run -3760 5770 1916 20 2
+# over the rail only when she runs straight at it
+ahead jump 0.3
+ahead - 0.8
+event ground 5
+wait 0.5
+run -3055 5661 1500 60 5
+run -2430 5660 1525 30 5
+# the line down to the harbour goes through the checkpoint
+hold jump -1700 5650 1600 0.5
+hold - -1700 5650 1600 2
+event ground 14
+wait 1
+check Celeste 9
+
+# The last Celeste fight, from the save to the end of the chapter. Over the container in the yard, whose fence has barbed wire: 35 health a touch.
+# Then over the dry canal, up two layers of the west stack and across to the deck where Celeste waits in a corner.
+# Eight blows and the weapon, as in the first fight. The fight begins in the middle of the deck: she jumps aside towards it.
+wait 0.5
+run 552 5788 -164 35 5
+run 840 5788 -164 45 4
+run 1060 5740 -164 30 4
+run 1080 5640 -164 40 4
+run 1070 5500 -164 35 4
+wait 0.3
+face 1400 5490 2
+climb 1330 5490 122 60 8 straight
+wait 0.2
+run 1320 5560 122 40 5
+run 1510 5580 122 30 4
+jump 1820 5560 -164 80 5
+run 2300 5200 -164 70 6
+run 3040 4240 -164 60 8
+run 3060 3300 -164 50 6
+face 2900 3260 2
+mount 2900 3260 92 40 7
+wait 0.4
+face 2700 3260 2
+mount 2780 3260 348 60 8
+run 2580 2640 348 50 6
+run 2620 2510 348 40 4
+run 2790 2505 348 30 4
+jump 3200 2500 348 70 5
+run 4000 2800 348 80 6
+fight 8 100 4900
+event completed 60

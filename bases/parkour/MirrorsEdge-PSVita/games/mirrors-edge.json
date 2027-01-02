@@ -1,0 +1,112 @@
+{
+ "name": "Mirror's Edge",
+ "programs": {
+  "amr_unit_tests": ["AMR_TEXTURE_PS3_ZLIB", "AMR_TEST_SWITCHES"],
+  "test_me_captions": ["ME_TEST_COOK_AUDIO", "ME_COUNT_MIX_ALLOCATIONS"],
+  "amr_audio_level_tests": [],
+  "amr_player_replay_tests": [],
+  "amr_player_context_tests": [],
+  "amr_movement_fuzz": [],
+  "amr_particle_cook_tests": [],
+  "amr_scene_binding_tests": [],
+  "amr_scene_lightmap_tests": [],
+  "amr_w1_health_tests": []
+ },
+ "needs": true,
+ "card": true,
+ "work_counts": true,
+ "opens": {
+  "root": ["AMR_VITA_DATA_ROOT", "std::string\\(root\\)"],
+  "sources": ["src/vita", "src/core", "src/automation"],
+  "kinds": ["pak", "fx", "list", "vsk", "van", "vsc", "vsl", "vtex", "vlp", "reach", "tsv", "txt", "meup", "sources", "levels", "vap", "vst", "upk", "alc", "bin", "id", "gen", "mp4", "ini"],
+  "other_sources": ["src/vita/main.cpp", "src/vita/game_app.cpp", "src/vita/game_app.h", "src/vita/alice_assets.cpp", "src/vita/w1_meeting.cpp",
+   "src/vita/game_camera_probe.cpp", "src/vita/particle_render.cpp", "src/vita/pc_post_math.h", "src/core/audio_prefetch.cpp",
+   "src/core/checkpoint_store.cpp", "src/core/game.cpp"],
+  "not_packed": {
+   "/boot.log": "a log",
+   "/frames": "a record that the program writes",
+   "/flight.route": "a route of the automatic player, kept off the card: the player starts when it is there",
+   "/flight.watch": "a list for the automatic player, kept off the card",
+   "/flight.tsv": "the record of a played route",
+   "flight.tsv": "the record of a played route",
+   "/flight.done": "the mark that a route has ended",
+   "/flight-": "pictures of a played route",
+   "/flight-tick": "pictures of a played route",
+   "/route-save": "the saves of a played route",
+   "/trial-save": "private trial profiles created on the card",
+   "/test-save": "isolated profiles created by test runs",
+   "/build.receipt": "install.py writes it last",
+   "/base.mepak": "an archive of the common files that an install may choose instead of loose files (docs/ME_MEPak.md)",
+   "/frames.off": "a switch of a trial",
+   "/device.off": "a switch of a trial",
+   "/render-audit": "a switch of a trial",
+   "/test_switch.txt": "names of faults for a trial program",
+   "test_switch.txt": "names of faults for a trial program",
+   "/bullet_marks.txt": "a number for a trial (docs/engine/rule-bullet-marks.md)",
+   "bullet_marks.txt": "a number for a trial (docs/engine/rule-bullet-marks.md)",
+   "stream-held-us.txt": "a number for a trial (docs/engine/platform-held-player-streaming.md)",
+   "/shaders": "the shaders are in app0:, this is the second place for a trial",
+   "/Chapter1_L1.vsc": "a default of the other game",
+   "/vita-textures": "a default of the other game",
+   "Chapter1_L1.vsc": "a default of the other game",
+   "Coalesced_INT.bin": "the settings of the other game",
+   "PawnMovement.ini": "a section name of the settings, not a file of the card",
+   "chapter.tsv": "in the package of each later chapter",
+   "cop-support.vsk": "the name of a package from before bodies.tsv; the body has the name of its template now",
+   "cop-patrol-riot.vsk": "the name of a package from before bodies.tsv; the body has the name of its template now"
+  }
+ },
+ "not_built": {"texture_ps3_unavailable_without_host_zlib": "AMR_TEXTURE_PS3_ZLIB"},
+ "other_game_prefix": "AMR_",
+ "other_game": {
+  "particle_life_retail_templates":
+   {"needs": "AMR_PARTICLE_MANIFEST", "why": "reads the cooked particle templates of Alice, no copy here"},
+  "scenario_checkpoint_title_continue_twice_in_one_process":
+   {"needs": "AMR_W1_TITLE_SAVE_FIXTURE", "why": "continues a saved game of Alice, no copy here"},
+  "w1_streamed_sublevel_reads_shared_mesh_from_cooked_retention":
+   {"needs": "AMR_W1_NATIVE_RETENTION", "why": "reads the retention pack of Alice's first world, no copy here"},
+  "scene_lightmap_cooked_components_end_to_end":
+   {"needs": "AMR_LIGHTMAP_BASELINE", "why": "compares with a saved light map cook of Alice, no copy here"},
+  "lightmap_cooked_upload_batch_retains_every_triangle_and_scale":
+   {"needs": "AMR_COST_SCENE", "why": "counts the draws of a cooked scene of Alice, no copy here"},
+  "irradiance_cooked_scene_preserves_geometry_and_upload_uvs":
+   {"needs": "AMR_COST_SCENE", "why": "counts the draws of a cooked scene of Alice, no copy here"},
+  "scene_binding_cooked_door_live_world_and_missing":
+   {"needs": "AMR_BOUND_SCENE", "why": "compares two cooked scenes of Alice, no copy here"},
+  "menu_pause_defers_cooked_gameplay_sound_finished":
+   {"needs": "AMR_PACKAGE_DIR", "why": "plays the cooked sounds of Alice (vita-audio beside its packages), no copy here"},
+  "audio_route_refreshes_listener_and_respects_cooked_ranges_required_data":
+   {"needs": "AMR_PACKAGE_DIR", "why": "plays the cooked sounds of Alice (vita-audio beside its packages), no copy here"}
+ },
+ "packs": {
+  "sp01b": {
+   "id": "SP01b",
+   "cook": ["4+6", "0+2", "2+3", "3+4", "4+5", "5+6", "6+7", "7+8", "1+6", "1+7", "0+2+3", "2+3+4", "3+4+5", "4+5+6", "5+6+7", "6+7+8", "1+8", "6+7+4"],
+   "rows": ["8+Escape_Off-R1_Slc+Escape_Off-R1_Slc_Lgts+Escape_Off+Escape_Off_Art+Escape_Off_Lgts+Escape_Off_Spt+Escape_Intro-Off_Spt",
+            "4+6", "0+2", "2+3", "3+4", "4+5", "5+6", "6+7+Escape_Off-R1_Spt", "7+8+Escape_Off-R1_Spt", "1+6"],
+   "free": [81788928, 27262976, 56397824],
+   "ahead": "tools/routes/flight.stream-ahead.txt"
+  }
+ },
+ "images": [
+  {"name": "flight_office", "chapter": "SP01b", "cameras": "tools/image_check/flight_office.tsv"},
+  {"name": "flight_end", "chapter": "SP01b", "cameras": "tools/image_check/flight_end.tsv"}
+ ],
+ "gates": ["units", "cases", "cook-check", "register", "image", "presence", "targeted"],
+ "night": {
+  "pc_starts": [],
+  "physx_view": {"start": "Escape_p.Elev_R1-St1", "shot": "8448 48250 3410 -1.5708 -0.05 60"},
+  "scenes": [
+   {"name": "chase", "chapter": "SP01b", "route": "tools/routes/still-chase.route", "pc": "Escape_p.Chase", "seconds": 10, "seeds": 8,
+    "classes": ["TdVehicle_Helicopter", "TdBotPawn_SupportHelicopterGunner"], "questions": ["turns", "spins", "still", "moves"]},
+   {"name": "office", "chapter": "SP01b", "route": "tools/routes/still-office.route", "pc": "Escape_p.Office_AfterCS", "seconds": 10, "seeds": 8,
+    "classes": ["TdBotPawn_Assault"], "questions": ["turns", "spins", "still", "moves"]},
+   {"name": "lift", "chapter": "SP01b", "route": "tools/routes/still-lift.route", "pc": "Escape_p.Elev_R1-St1", "seconds": 10,
+    "classes": ["TdPlayerPawn", "InterpActor", "SkeletalMeshActor"], "questions": ["turns", "spins", "still", "moves"]}
+  ],
+  "films": [
+   {"name": "office-film", "chapter": "SP01b", "from": "Office", "film": "Escape_Off_CS.SeqAct_Interp_8",
+    "skip": "tools/routes/flight-skip.route", "watch": "tools/routes/flight-watch.route"}
+  ]
+ }
+}

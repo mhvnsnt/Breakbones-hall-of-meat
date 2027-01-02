@@ -1,0 +1,16 @@
+// A flare of the lens (src/vita/flare_picture.h): its corners are places on the screen already. The boxes that measure how
+// much of a flare can be seen use the same program with a matrix.
+void main(float3 aPosition : POSITION,
+          float4 aTexcoord : TEXCOORD0,
+          float4 aLight : TEXCOORD1,
+          uniform float4x4 wvp,
+          float4 out vPosition : POSITION,
+          float2 out vFirst : TEXCOORD0,
+          float2 out vSecond : TEXCOORD1,
+          float4 out vLight : TEXCOORD2)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    vFirst = aTexcoord.xy;
+    vSecond = aTexcoord.zw;
+    vLight = aLight;
+}

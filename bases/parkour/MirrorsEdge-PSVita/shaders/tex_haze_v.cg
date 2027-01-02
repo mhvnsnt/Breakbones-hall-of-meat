@@ -1,0 +1,11 @@
+// Cards that brighten what lies behind them with the distance of the card:
+// frame *= 1 + uGain.x * max(depth - uGain.y, 0). See VITA_RENDER.md.
+void main(float3 aPosition : POSITION,
+          uniform float4x4 wvp,
+          uniform float2 uGain,
+          float4 out vPosition : POSITION,
+          float out vGain : TEXCOORD0)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    vGain = uGain.x * (vPosition.w - uGain.y);
+}

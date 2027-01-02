@@ -1,0 +1,123 @@
+# Computed by tools/stream_ahead.py for SP02 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Stormdrain_All 126 0
+reader Stormdrain_All_Art 74 0
+reader Stormdrain_All_Aud 23 0
+reader Stormdrain_All_Bac 112 0
+reader Stormdrain_All_SPT 80 0
+reader Stormdrain_All_Art_Lgts 24 0
+reader Stormdrain_All-std_Slc 77 0
+reader Stormdrain_All-std_Slc_Spt 30 0
+reader Stormdrain_All-std_Aud 22 0
+reader Stormdrain_All-std_Slc_Lgts 25 0
+reader Stormdrain_Std 64 0
+reader Stormdrain_Std_Art 129 0
+reader Stormdrain_Std_Aud 23 0
+reader Stormdrain_Std_Bac 95 0
+reader Stormdrain_Std_Spt 68 0
+reader Stormdrain_Std_Lgts 23 0
+reader Stormdrain_Std-StdP_Slc 61 0
+reader Stormdrain_Std-StdP_Slc_Spt 34 0
+reader Stormdrain_Std-StdP_Aud 25 0
+reader Stormdrain_Std-StdP_slc_Lgts 23 0
+reader Stormdrain_StdP 57 0
+reader Stormdrain_StdP_Art 256 0
+reader Stormdrain_StdP_Aud 26 0
+reader Stormdrain_StdP_Bac 22 0
+reader Stormdrain_StdP_Spt 45 0
+reader Stormdrain_StdP_Lgts 26 0
+reader Stormdrain_StdP-StdE_slc 72 0
+reader Stormdrain_StdP-StdE_slc_Spt 35 0
+reader Stormdrain_StdP-StdE_Aud 25 0
+reader Stormdrain_StdP-StdE_slc_Lgts 23 0
+reader Stormdrain_StdE 84 0
+reader Stormdrain_StdE_Art 150 0
+reader Stormdrain_StdE_Aud 23 0
+reader Stormdrain_StdE_Bac 99 0
+reader Stormdrain_StdE_Spt 71 0
+reader Stormdrain_StdE_Lgts 24 0
+reader Stormdrain_StdE-Out_slc 41 0
+reader Stormdrain_StdE-Out_slc_Spt 42 0
+reader Stormdrain_StdE-Out_Blding_slc 39 0
+reader Stormdrain_StdE-Out_Aud 22 0
+reader Stormdrain_StdE-Out_slc_lgts 23 0
+reader Stormdrain_Roof 109 0
+reader Stormdrain_Roof_Art 126 0
+reader Stormdrain_Roof_Aud 22 0
+reader Stormdrain_Roof_Bac 162 0
+reader Stormdrain_Roof_spt 57 0
+reader Stormdrain_Roof_LW 24 0
+reader Stormdrain_boss_Slc 84 0
+reader Stormdrain_boss_Slc_spt 55 0
+reader Stormdrain_boss_Slc_Aud 22 0
+reader Stormdrain_boss_Slc_Lgts 22 0
+reader Stormdrain_boss 114 0
+reader Stormdrain_boss_art 90 0
+reader Stormdrain_boss_Aud 26 0
+reader Stormdrain_boss_Bac 24 0
+reader Stormdrain_boss_Spt 69 0
+reader Stormdrain_StdE_Roof_Bac 59 0
+reader Stormdrain_bac 49 0
+reader Stormdrain_All_Std_Bac 57 0
+reader Stormdrain_Std_StdE_Bac 24 0
+reader Stormdrain_Roof_boss_Bac 107 0
+reader Stormdrain_StdE_Roof_boss_Bac 61 0
+reader Stormdrain_Ext_Lgts 28 0
+reader Stormdrain_Roof_lgts 22 0
+reader Stormdrain_SB01_Mus 35 0
+reader Stormdrain_SB02_Mus 35 0
+reader Stormdrain_SL01_Mus 22 0
+reader Stormdrain_LookAt 22 0
+mark Canals 0
+mark Canals_checkpoint_1 0
+mark Canals_checkpoint_2 0
+mark Canals_checkpoint_3 0
+mark Sluice_canals1 0
+mark Container 0
+mark Container_cp1 0
+mark Container_cp2 0
+mark Container_cp3 0
+mark Gate1 0
+mark PillarRoom_Savepoint 0
+mark Gate1_cp1 0
+mark Gate1_cp2 0
+mark Gate_3 0
+mark Gate_4 0
+mark Gate_5 0
+mark Gate_6 0
+mark Gate_8 0
+mark Gate_7 0
+mark Gate_9 0
+mark Gate1_cp5 0
+mark Gate1_cp4 0
+mark Gate1_cp6 0
+mark Waterfall 0
+mark Chute2 0
+mark Exit_checkpoint1 0
+mark Exit_checkpoint2 0
+mark Exit_checkpoint3 0
+mark bottons 0
+mark construction 0
+mark Sluice_out1 0
+mark Sluice_Out_RoofUp 0
+mark ChaseJK 0
+mark JKfight 0
+mark after_loading_boss 0
+mark Boss_checkpoint1 0
+mark jk_lastjump 0
+free 0 11069 0

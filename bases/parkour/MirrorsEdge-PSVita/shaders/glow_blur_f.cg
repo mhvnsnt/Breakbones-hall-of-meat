@@ -1,0 +1,6 @@
+// The glare blurred both ways at once in a picture of 120x68, after taps_v. With haze: linear light for glow_join_f.
+half4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3, float2 vAt : TEXCOORD4,
+           uniform sampler2D tex) {
+    return half4((half3(tex2D(tex, vA).rgb) + half3(tex2D(tex, vB).rgb) + half3(tex2D(tex, vC).rgb) + half3(tex2D(tex, vD).rgb) +
+                  half3(tex2D(tex, vAt).rgb)) * half(0.2), 1.0);
+}

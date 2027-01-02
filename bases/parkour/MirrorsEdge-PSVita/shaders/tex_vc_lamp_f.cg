@@ -1,0 +1,19 @@
+uniform half4 uLampColour;
+uniform float4 uLampCone;
+// LampTerms::shade of src/vita/lamp_light.h. vLamp: from the surface to the lamp, 1 long at the end of its reach.
+half3 lampLight(float3 vLamp) {
+    float3 n = cross(ddx(vLamp), ddy(vLamp));
+    float far = dot(vLamp, vLamp);
+    float one = rsqrt(far);
+    half facing = saturate(dot(n, vLamp) * one * rsqrt(dot(n, n)));
+    half ring = saturate(dot(vLamp, uLampCone.xyz) * one + uLampCone.w);
+    return uLampColour.rgb * (pow(saturate(1.0 - far), uLampColour.w) * facing * ring * ring);
+}
+half4 main(float2 vTexcoord : TEXCOORD0, float3 vLamp : TEXCOORD2, half4 vColor : COLOR0,
+            uniform sampler2D tex, uniform half4 uTint)
+{
+    half4 c = tex2D(tex, vTexcoord) * uTint;
+    c.rgb *= pow(pow(vColor.rgb, 2.2) + lampLight(vLamp), 1.0 / 2.2);
+    c.a *= vColor.a;
+    return c;
+}

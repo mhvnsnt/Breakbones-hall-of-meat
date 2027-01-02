@@ -1,0 +1,9 @@
+{
+ "work": "unused",
+ "build": [],
+ "cook": {
+  "run": "true"
+ },
+ "pack": "true",
+ "gates": []
+}

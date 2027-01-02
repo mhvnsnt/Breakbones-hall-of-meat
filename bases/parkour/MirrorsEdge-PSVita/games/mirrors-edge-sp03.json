@@ -1,0 +1,18 @@
+{
+ "name": "Mirror's Edge, chapter 3 alone: a package on top of the release of the same commit",
+ "on_top": true,
+ "programs": {},
+ "packs": {
+  "sp03": {
+   "id": "SP03",
+   "cook": ["0+1", "1+2", "2+3", "3+4", "4+5"],
+   "rows": ["0", "1", "2", "3", "4", "5"],
+   "row_file": "tools/routes/heat.level-sets.txt",
+   "free": [81788928, 27262976, 55349248],
+   "ahead": "tools/routes/heat.stream-ahead.txt",
+   "play": {"route": "tools/routes/heat.route", "console": "tools/routes/heat.console-stream.txt", "from": "SP03_Start", "end": "SP03_Plaza_04", "seed": 2}
+  }
+ },
+ "images": [],
+ "gates": ["cook-check", "presence", "play", "memory"]
+}

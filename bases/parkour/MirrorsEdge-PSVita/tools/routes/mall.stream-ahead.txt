@@ -1,0 +1,23 @@
+# Computed by tools/stream_ahead.py for SP05, door at CombatRooftops.
+Mall_Ext_Lgts Mall_R1_Spt paced
+Mall_R1_Spt Mall_R1 paced
+Mall_R1_Spt Mall_R1_Art paced
+Mall_R1_Spt Mall_R1_Lw paced
+Mall_R1_Spt Mall_R1_Aud paced
+Mall_R1_Spt Mall_R1_Bac paced
+Mall_R1 Mall_R1_Lgts paced
+Mall_R1 Mall_R1-R2_Slc paced
+Mall_R1_Aud Mall_R1-R2_Bac paced
+Mall_R1_Lgts Mall_R1-R2_Aud paced
+Mall_R1-R2_Slc Mall_R1-R2_Lgts paced
+# The loading bay leads into the two halves of the atrium and the roof duct.
+Mall_Mall_Lgts_Pt1 Mall_Mall_Art_Pt2 paced
+Mall_Mall_Lgts_Pt1 Mall_Mall_Lgts_Pt2 paced
+# Both backgrounds are ready. Finish the first bind before the shutter.
+Mall_Mall_Lgts_Pt1 Mall_Mall_Bac paced resume
+Mall_Mall_Lgts_Pt1 Mall_Mall-Roof_Bac paced
+Mall_Mall_Art_Pt2 Mall_Mall-Roof_Slc paced
+Mall_Mall_Art_Pt2 Mall_Mall-Roof_Spt paced
+Mall_Mall_Art_Pt2 Mall_Mall-Roof_Aud paced
+Mall_Mall_Art_Pt2 Mall_Mall-Roof_Lgts paced
+Mall_Mall_Art_Pt2 Mall_Roof_Bac paced

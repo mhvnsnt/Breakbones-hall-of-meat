@@ -1,0 +1,32 @@
+// Additive surface that multiplies two sliding copies of its picture: the waves behind the menu (core/me_waves.h).
+// The sum with the frame is the one of tex_add_f.cg.
+float3 decodeXbox(float3 x)
+{
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+// Exact inverse of encodeXbox for a code of 0 to 255: where no light falls the frame keeps its value.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+float3 encodeXbox(float3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float2 vTexcoord : TEXCOORD0,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform float4 uLight,   // colour times exposure
+            uniform float4 uFirst,   // tiles and place of each copy
+            uniform float4 uSecond)
+{
+    float3 wave = decodeXbox(tex2D(tex, vTexcoord * uFirst.xy + uFirst.zw).rgb) *
+                  decodeXbox(tex2D(tex, vTexcoord * uSecond.xy + uSecond.zw).rgb);
+    float3 sum = encodeXbox(decodeFrame(float3(frame.rgb)) + uLight.rgb * wave);
+    return unsigned char4(unsigned char3(sum * 255.0f + 0.5f), frame.a);
+}

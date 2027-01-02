@@ -1,0 +1,74 @@
+# From the save after the opening film. Drop to the lower roof and take the pipe back on the far side of the live fence.
+check Start_subway_after 4
+run -9920 -10300 5469 55 5
+run -9840 -11540 5469 55 6
+run -9590 -12704 5501 50 5
+go jump 3 -9390 -13730 5245 5
+wait 0.3
+mount -9380 -13670 5245 85 5
+run -7900 -13760 5245 42 5
+run -7860 -14400 5245 40 4
+wait 0.5
+face -7890 -12600 2
+run -7888 -13510 5277 30 4
+go jump 21 -7888 -12544 5000 4
+ascend 5250 8
+go - 1 -7888 -12300 5469 7
+run -7888 -12300 5501 75 4
+# Switch off the fence before vaulting it.
+run -8220 -12020 5469 60 5
+run -9030 -11970 5469 60 5
+run -9045 -11690 5469 30 4
+face -9045 -11613 2
+wait 0.3
+use 0.2
+event interact 2
+event ground 6
+run -9045 -11960 5469 55 5
+run -8020 -11960 5469 55 5
+run -8020 -11100 5469 45 4
+jump -8020 -10700 5469 60 4
+event ground 3
+# Climb the air conditioner, jump to the duct and turn off its raised end to catch the high roof.
+run -7950 -10400 5469 45 4
+face -8300 -10400 2
+wait 0.3
+mount -8090 -10400 5613 50 4
+wait 0.3
+face -8300 -10400 2
+mount -8300 -10400 5917 82 6
+wait 0.3
+run -8300 -10505 5917 33 4
+wait 0.4
+face -8300 -9400 2
+run -8300 -10125 5917 24 4
+jump -8300 -9506 5741 58 4 straight
+wait 0.3
+face -8880 -9525 2
+wait 0.3
+run -8520 -9525 5741 30 3
+go jump 6 -8800 -9525 6140 3 straight
+ahead - 0.18
+press turn 0.034
+wait 0.1
+ahead jump 0.12
+go jump 3 -8310 -9270 6269 5
+wait 0.3
+mount -8290 -9320 6237 80 4
+# Run up the sloping stairwell. Jump from unit to unit over the two rows of wire.
+run -8620 -8920 6237 60 5
+run -8680 -8530 6237 35 4
+wait 0.3
+face -7900 -8530 2
+run -8040 -8530 6619 46 6
+jump -7440 -8530 6685 92 5 straight
+run -7385 -8550 6685 55 4
+jump -6620 -8740 6637 110 6
+run -6190 -8720 6637 50 4
+jump -5370 -8780 6237 134 5
+# Drop across the street and barge through the door.
+run -5230 -10450 6237 65 6
+run -4830 -10700 6237 65 4
+jump -3850 -10730 5245 150 5
+barge -3290 -10730 5245 80 6
+check subway_inside_renovation 5

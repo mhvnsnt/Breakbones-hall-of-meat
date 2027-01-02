@@ -1,0 +1,8 @@
+// The PC screen shader subtracts the negative channels and inverts the vertical axis.
+float4 main(float2 vTexcoord : TEXCOORD0,
+            uniform sampler2D scene,
+            uniform sampler2D offsets)
+{
+    float4 d = tex2D(offsets, vTexcoord);
+    return tex2D(scene, vTexcoord + (d.xy - d.zw) * float2(0.25f, -0.25f));
+}

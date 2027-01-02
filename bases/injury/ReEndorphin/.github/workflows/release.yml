@@ -1,0 +1,121 @@
+name: Build & Publish Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build 32-bit opengl32.dll
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $env:REENDO_VERSION = $tag.TrimStart('v', 'V')
+          cmd /c build.bat
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package ReEndorphin-Release.zip
+        shell: pwsh
+        run: |
+          $stage = Join-Path $PWD 'build\release_stage'
+          $zip   = Join-Path $PWD 'build\ReEndorphin-Release.zip'
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item 'build\opengl32.dll' $stage -Force
+          Copy-Item 'assets\ReEndo_GettingStarted.html' $stage -Force
+          Copy-Item 'assets\ReEndo_Logo.png' $stage -Force
+          Copy-Item 'assets\ReEndo.ico' $stage -Force
+
+          $installTxt = @'
+          ReEndorphin (ReEndo) - Native Vulkan Viewport & Runtime Enhancements
+          For NaturalMotion Endorphin Learning Edition 2.7.1 (build 7332)
+          ====================================================================
+
+          REQUIREMENTS
+          - Windows 10 or Windows 11
+          - Vulkan 1.1+ capable GPU driver (standard NVIDIA / AMD / Intel drivers)
+          - Endorphin Learning Edition 2.7.1 (build 7332)
+
+          HOW TO INSTALL
+          1. Extract all files from ReEndorphin-Release.zip.
+          2. Find your Endorphin installation folder and open its "bin" subfolder
+             (the folder containing endorphin.exe):
+               - Default location:
+                 C:\Program Files (x86)\NaturalMotion\endorphin Learning Edition 2.7.1\bin\
+               - Quick tip: Right-click your Endorphin desktop/Start Menu shortcut
+                 and click "Open file location" to jump straight to the bin folder.
+          3. Place ALL 4 files from this zip directly into that "bin" folder
+             (right next to endorphin.exe, NOT the parent folder):
+               - opengl32.dll
+               - ReEndo_GettingStarted.html
+               - ReEndo_Logo.png
+               - ReEndo.ico
+          4. Launch endorphin.exe normally.
+
+          Nothing modifies endorphin.exe on disk, and no extra runtimes or codecs are needed.
+
+          HOW TO UNINSTALL
+          Delete opengl32.dll, ReEndo_GettingStarted.html, ReEndo_Logo.png, and ReEndo.ico
+          from your Endorphin "bin" folder.
+
+          Source & updates: https://github.com/endorphinwres/ReEndorphin
+          '@
+          Set-Content -Path (Join-Path $stage 'INSTALL.txt') -Value $installTxt -Encoding ASCII
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+          Get-FileHash $zip
+
+      - name: Create or update GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $notesTemplate = @'
+          ## ReEndorphin __TAG__
+
+          Drop-in 32-bit native Vulkan viewport renderer and runtime enhancements for **NaturalMotion Endorphin Learning Edition 2.7.1 (build 7332)**.
+
+          ### Installation
+          1. Download **ReEndorphin-Release.zip** below and extract it.
+          2. Open your Endorphin installation folder and go into the **`bin`** subfolder (the folder where `endorphin.exe` is located):
+             - **Default path:** `C:\Program Files (x86)\NaturalMotion\endorphin Learning Edition 2.7.1\bin\`
+             - **Quick way to find it:** Right-click your Endorphin shortcut and click **Open file location** — it will take you straight into the `bin` folder.
+          3. Place all 4 extracted files (`opengl32.dll`, `ReEndo_GettingStarted.html`, `ReEndo_Logo.png`, and `ReEndo.ico`) directly into that **`bin`** folder next to `endorphin.exe` (not the outer install folder).
+          4. Launch Endorphin normally.
+
+          > To uninstall, simply delete those 4 files from your Endorphin `bin` folder. `endorphin.exe` is never modified on disk.
+
+          ### Highlights
+          - Native 32-bit Vulkan viewport renderer with infinite far-clip plane, drag-selection marquee box & stippled overlay support
+          - In-Endorphin **Camera Keyframes** (`View -> Camera Keyframes...`, `Shift+K` / `Shift+P`) with Smooth Spline, Linear & Cut modes, live **`Ctrl + Scroll Wheel`** FOV control, Movie Export support, and `.camkeys` auto-save/load
+          - **Save Character (`.elc`)** directly from Scene mode (`Character -> Save Character...` & `File -> Save Character...`)
+          - Fast `.obj` 3D model loading, direct-to-VRAM baking, paged 1M+ triangle Karma collision BVH, and Property Editor **Scale**, **Collision** toggle & **Material** dropdown
+          - AVX2+FMA3 multi-core (up to 6 cores) Karma sparse Cholesky solver acceleration (up to 2.5x faster heavy multi-body simulations)
+          - Fast hardware-accelerated H.264 `.mp4` movie export (up to 4K) with live frame-by-frame viewport preview, progress bar, FPS/ETA, and Cancel
+          - Reliable Win32 crash-recovery Save As backup dialog, multi-level Undo/Redo, heavy-scene hitch prevention, and Scene Tree performance optimizations
+          - Built-in Discord Rich Presence, multi-monitor DWM docking-pane fix, and automatic GitHub one-click updater
+          '@
+          $notes = $notesTemplate.Replace('__TAG__', $tag)
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release_notes.md'
+          Set-Content -Path $notesFile -Value $notes -Encoding UTF8
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag "build/ReEndorphin-Release.zip" --clobber
+            gh release edit $tag --title "ReEndorphin $tag" --notes-file $notesFile
+          } else {
+            gh release create $tag "build/ReEndorphin-Release.zip" --title "ReEndorphin $tag" --notes-file $notesFile
+          }

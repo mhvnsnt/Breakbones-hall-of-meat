@@ -1,0 +1,32 @@
+// Light beams: cones and planes of additive light, see src/core/me_beam.h.
+// The cook packs them for this program: aRoom = uv, room below and above,
+// aFrame = octahedral normal and tangent, aWalls = room towards -x +x -y +y.
+float3 unfold(float2 p)
+{
+    float3 n = float3(p, 1.0f - abs(p.x) - abs(p.y));
+    float fold = max(-n.z, 0.0f);
+    n.xy -= sign(n.xy) * fold;
+    return normalize(n);
+}
+void main(float3 aPosition : POSITION,
+          float4 aRoom : TEXCOORD0,
+          float4 aFrame : TEXCOORD1,
+          float4 aWalls : TEXCOORD2,
+          uniform float4x4 wvp,
+          uniform float4 uCamera,          // w = span of a room byte, which starts at -200
+          float4 out vPosition : POSITION,
+          float4 out vView : TEXCOORD0,    // view vector in the tangent frame, v
+          float4 out vRoom : TEXCOORD1,    // room along the ray on each axis, depth
+          float4 out vRay : TEXCOORD2)     // eye to vertex, u
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    float3 N = unfold(aFrame.xy);
+    float3 T = unfold(aFrame.zw);
+    float3 B = cross(N, T);
+    float3 D = aPosition - uCamera.xyz;
+    vView = float4(-dot(D, T), -dot(D, B), -dot(D, N), aRoom.y);
+    float3 low = float3(aWalls.x, aWalls.z, aRoom.z);
+    float3 high = float3(aWalls.y, aWalls.w, aRoom.w);
+    vRoom = float4(lerp(low, high, step(0.0f, D)) * uCamera.w - 200.0f, vPosition.w);
+    vRay = float4(D, aRoom.x);
+}

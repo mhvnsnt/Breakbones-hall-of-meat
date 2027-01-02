@@ -1,0 +1,78 @@
+// The offline compiler specializes atlas (linear or sRGB) and vertex lighting,
+// each with either sampled or Fresnel alpha. Runner Vision materials never
+// enter the reflection table, so their extra emission is always zero here.
+#if !VERTEX_LIGHT
+#if SRGB
+float3 decodeXbox(float3 x) {
+    // Continuous four-piece approximation through the exact Xbox anchors.
+    // At 192/255 use the midpoint of its 2/1023 jump. Error <= 2.01/1023.
+    // UNORM input. Keeping the redundant clamp only for Fresnel saves
+    // two primary words with shacc r13225 on that permutation.
+#if FRESNEL
+    x = saturate(x);
+#endif
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+#endif
+half3 encodeXbox(half3 x) {
+    // Framebuffer UNORM quantization replaces explicit per-channel floor.
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+#endif
+
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float4 vLightmap : TEXCOORD1,
+            float3 vMirror : TEXCOORD2,
+            uniform sampler2D tex,
+            uniform sampler2D texSky,
+#if !VERTEX_LIGHT
+            uniform sampler2D texLm,
+#endif
+#if FRESNEL
+            uniform float3 uOpacity,
+#endif
+            uniform float4 uTint,
+            uniform float3 uMirrorAt,
+            uniform float3 uMirrorBy,
+            uniform float3 uSkyMean)
+{
+    float4 c = tex2D(tex, vTexcoord);
+    // The vertex shader emits abs(to.z). Keep the unnormalized vector
+    // through interpolation and use the L1 dot form only where it saves a word.
+#if FRESNEL
+    float2 p = vMirror.xy / max(dot(abs(vMirror), float3(1, 1, 1)), 0.00001);
+#else
+    float2 p = vMirror.xy / max(abs(vMirror.x) + abs(vMirror.y) + vMirror.z, 0.00001);
+#endif
+    // Both lanes share p.x. Multiplication by +/-1 is exact and lets
+    // the compiler issue the sum and difference together.
+    float2 uv = (p.xx + p.yy * float2(1, -1)) * 0.5 + 0.5;
+    // BC1 already returns half. Widen before squaring and subtracting the mean.
+    float3 sky = (half3)tex2D(texSky, uv).rgb;
+    float3 delta = sky * sky - uSkyMean;
+#if FRESNEL
+    float facing = vMirror.z * rsqrt(max(dot(vMirror, vMirror), 0.00001));
+    // Facing is nonnegative. Guard overshoot before the material power.
+    c.a = saturate(uOpacity.x + uOpacity.y * pow(max(1.0 - facing, 0.0), uOpacity.z));
+#else
+    c.a *= uTint.a;
+#endif
+#if VERTEX_LIGHT
+    float3 base = pow(max(c.rgb * uTint.rgb, 0.0), 2.2);
+#elif SRGB
+    float3 base = decodeXbox(c.rgb) * uTint.rgb;
+#else
+    float3 base = c.rgb * uTint.rgb;
+#endif
+    // Keep cancellation against the baked mean in float.
+    base += (uMirrorAt + base * uMirrorBy) * delta;
+#if VERTEX_LIGHT
+    c.rgb = (half3)pow(max(base, 0.0), 1.0/2.2) * (half3)vLightmap.rgb;
+#else
+    c.rgb = encodeXbox((half3)base * (half3)tex2D(texLm, vLightmap.xy).rgb);
+#endif
+    return c;
+}

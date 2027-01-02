@@ -1,0 +1,10 @@
+// speed_v with three places on the line: the eight places of the PC in groups of three, three and two.
+void main(float3 aPosition, float2 aTexcoord, uniform float uSpeed, out float4 vPosition : POSITION,
+          out float2 vA : TEXCOORD0, out float2 vB : TEXCOORD1, out float2 vC : TEXCOORD2, out float2 vAt : TEXCOORD3) {
+    float o = aPosition.z * uSpeed;
+    vPosition = float4(aPosition.xy, 0.0, 1.0);
+    vA = aTexcoord + o * 0.11310;
+    vB = aTexcoord + o * 0.47917;
+    vC = aTexcoord + o * 0.79167;
+    vAt = aTexcoord;
+}

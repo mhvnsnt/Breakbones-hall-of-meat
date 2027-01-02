@@ -1,0 +1,151 @@
+{
+ "kind": "reader switch",
+ "note": "a made-up build: the ways to pass by not running",
+ "run": [
+  "{python}",
+  "{root}/tools/gate.py",
+  "commit",
+  "--game",
+  "{here}/game.json",
+  "--config",
+  "{here}/config.json",
+  "--work",
+  "{here}/work",
+  "--src",
+  "{here}/src"
+ ],
+ "clean": true,
+ "switches": {
+  "dropped case": {
+   "remove": [
+    "work/cases/tests/data.txt"
+   ],
+   "red": [
+    "case-absent"
+   ]
+  },
+  "missing id": {
+   "replace": {
+    "work/expected.tsv": [
+     [
+      "case/tests/data\thost\tcase\t-\ttests\t-\t-\tPASS\n",
+      ""
+     ]
+    ]
+   },
+   "red": [
+    "list-changed"
+   ]
+  },
+  "no list": {
+   "remove": [
+    "work/expected.tsv"
+   ],
+   "red": [
+    "no-list"
+   ]
+  },
+  "skipped case": {
+   "replace": {
+    "work/cases/tests/data.txt": [
+     [
+      "PASS data",
+      "    SKIP: no data\nFAIL data"
+     ]
+    ]
+   },
+   "red": [
+    "case-skip"
+   ]
+  },
+  "failed case": {
+   "replace": {
+    "work/cases/tests/data.txt": [
+     [
+      "PASS data",
+      "    FAIL a.cpp:3 x\nFAIL data"
+     ]
+    ]
+   },
+   "red": [
+    "case-fails"
+   ]
+  },
+  "failed before": {
+   "append": {
+    "work/first-failures/tests/data.txt": "    FAIL a.cpp:3 x\nFAIL data\n"
+   },
+   "red": [
+    "case-failed-before"
+   ]
+  },
+  "unnamed skips": {
+   "replace": {
+    "work/units.txt": [
+     [
+      "PASS open_case\n",
+      ""
+     ]
+    ]
+   },
+   "red": [
+    "units-unnamed"
+   ]
+  },
+  "camera not compared": {
+   "replace": {
+    "work/image-end.tsv": [
+     [
+      "roof\tM2\texception\n",
+      ""
+     ]
+    ]
+   },
+   "red": [
+    "image-absent"
+   ]
+  },
+  "surface differs": {
+   "replace": {
+    "work/image-end.tsv": [
+     [
+      "exception",
+      "RED"
+     ]
+    ]
+   },
+   "red": [
+    "image-red"
+   ]
+  },
+  "gate not run": {
+   "replace": {
+    "work/receipt.json": [
+     [
+      "\"cases\"",
+      "\"other\""
+     ]
+    ]
+   },
+   "red": [
+    "gate-absent"
+   ]
+  },
+  "old known failure": {
+   "append": {
+    "src/tools/deploy/recipes/known-failures.tsv": "data\t2026-01-01\t2026-01-05\tan excuse without end\n"
+   },
+   "red": [
+    "known-expired"
+   ]
+  },
+  "undeclared path": {
+   "append": {
+    "src/tools/deploy/recipes/units.sh": "cp /home/me/old/a $OUT\n"
+   },
+   "red": [
+    "path-outside"
+   ]
+  }
+ }
+}

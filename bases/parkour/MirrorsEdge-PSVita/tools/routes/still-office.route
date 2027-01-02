@@ -1,0 +1,7 @@
+window Office_AfterCS 20
+# Still at a start, for the table of the actors (docs/FINDING_DIFFERENCES.md): only the window plays.
+check Start 5
+wait 1
+check Office_AfterCS 5
+wait 60
+check After_Office 1

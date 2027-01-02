@@ -1,0 +1,10 @@
+// The haze toward the sun, all that changes slowly over the screen: vita/added_light.h, SunHazeMesh. vWay.x over
+// (uDepth - z) is the distance along the ray, 1 at 65535 units; vWay.y is the root of the part of the angle.
+void main(float3 aPosition, float2 aTexcoord, uniform float4 uRay, uniform float3 uSun, uniform float4 uAngle, uniform float2 uWay,
+          out float4 vPosition : POSITION, out float2 vTexcoord : TEXCOORD0, out float2 vWay : TEXCOORD1) {
+    float3 ray = float3(aTexcoord * uRay.xy + uRay.zw, 1.0);
+    float along = length(ray);
+    vPosition = float4(aPosition.xy, 0.0, 1.0);
+    vTexcoord = aTexcoord;
+    vWay = float2(along * uWay.x, pow(clamp(dot(ray, uSun) / along * uAngle.x + uAngle.y, 0.0, uAngle.z), uAngle.w) * uWay.y);
+}

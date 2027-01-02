@@ -1,0 +1,13 @@
+// hit_v with what a taser adds: vita/taser_picture.h. aPart.w: the light at the bottom of the screen.
+void main(float2 aPosition, float4 aPart, uniform float4 uTile, uniform float4 uPan, uniform float4 uTaser,
+          out float4 vPosition : POSITION, out float2 vAt : TEXCOORD0, out float4 vPart : TEXCOORD1,
+          out float2 vFirst : TEXCOORD2, out float2 vSecond : TEXCOORD3, out float2 vShift : TEXCOORD4,
+          out float3 vLight : TEXCOORD5) {
+    vPosition = float4(aPosition, 0.0, 1.0);
+    vAt = aPosition * float2(0.5, -0.5) + 0.5;
+    vPart = float4(aPart.rgb, aPart.w * uTaser.y);
+    vFirst = vAt * uTile.xy + uPan.xy;
+    vSecond = vAt * uTile.zw + uPan.zw;
+    vShift = vAt * uTaser.x;
+    vLight = float3(0.0, uTaser.w, aPart.w * uTaser.z + 10.0 * uTaser.w);
+}

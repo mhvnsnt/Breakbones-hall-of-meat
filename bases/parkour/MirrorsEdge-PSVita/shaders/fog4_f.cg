@@ -1,0 +1,25 @@
+// fog_f with up to four layers, the furthest first. A layer that is not there has a scale of 0. No loop: it would cost more.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D depth, uniform sampler2D light, uniform float3 uSlope, uniform float3 uDepth,
+           uniform float4 uEnds[4], uniform float4 uLight[4], uniform half2 uCode) {
+    float near = max(uDepth.x - tex2D<float>(depth, uv), uDepth.z);
+    float along = uDepth.y / near, over = 1.0 / (dot(uv, uSlope.xy) + uSlope.z);
+    float4 way;
+    float2 at0 = clamp(uEnds[0].xy * over, 0.0, along);
+    way.x = abs(at0.x - at0.y) * max(0.0, 1.0 - near * uEnds[0].w);
+    float2 at1 = clamp(uEnds[1].xy * over, 0.0, along);
+    way.y = abs(at1.x - at1.y) * max(0.0, 1.0 - near * uEnds[1].w);
+    float2 at2 = clamp(uEnds[2].xy * over, 0.0, along);
+    way.z = abs(at2.x - at2.y) * max(0.0, 1.0 - near * uEnds[2].w);
+    float2 at3 = clamp(uEnds[3].xy * over, 0.0, along);
+    way.w = abs(at3.x - at3.y) * max(0.0, 1.0 - near * uEnds[3].w);
+    half4 one = half4(exp2(way.x * uEnds[0].z), exp2(way.y * uEnds[1].z), exp2(way.z * uEnds[2].z), exp2(way.w * uEnds[3].z)) *
+                half4(way < float4(uLight[0].a, uLight[1].a, uLight[2].a, uLight[3].a));
+    half4 left = one * one;
+    half3 sum = half3(uLight[0].rgb) * (half(1.0) - left.x);
+    sum = sum * left.y + half3(uLight[1].rgb) * (half(1.0) - left.y);
+    sum = sum * left.z + half3(uLight[2].rgb) * (half(1.0) - left.z);
+    sum = sum * left.w + half3(uLight[3].rgb) * (half(1.0) - left.w);
+    half root = one.x * one.y * one.z * one.w;
+    half3 h = tex2D(light, uv).rgb;
+    return half4(sqrt(sum + h * h) * uCode.x + uCode.y, max(half(1.0 / 255.0), min(root, root * root * half(2.1))));
+}

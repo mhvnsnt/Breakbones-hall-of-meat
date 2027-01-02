@@ -1,0 +1,25 @@
+half3 decodeXbox(half3 x) {
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+half3 encodeXbox(half3 x) {
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+// A and B have separate UVs. Decode before the products and the sum, encode only once.
+// uControl: clip-Z slope, shared diffuse product, emitting product.
+// uGain: base, image, additive pattern (zero when absent), scene exposure.
+half4 main(float4 uv : TEXCOORD0, float clipZ : TEXCOORD1, half3 light : COLOR0,
+           uniform sampler2D tex, uniform sampler2D texLm, uniform sampler2D texExtra,
+           uniform float3 uControl, uniform half4 uGain)
+{
+    half3 a=decodeXbox(tex2D(tex,uv.xy).rgb)*uGain.x;
+    half3 b=decodeXbox(tex2D(texLm,uv.zw).rgb)*uGain.y;
+    half3 emission=lerp(b,a*b,half(uControl.z));
+    emission+=decodeXbox(tex2D(texExtra,uv.xy).rgb)*uGain.z;
+    half3 diffuse=lerp(a,a*b,half(uControl.y));
+    half3 incident=pow(light,2.2);
+    half fade=1.0-saturate(clipZ*uControl.x);
+    return half4(encodeXbox((diffuse*incident+emission*fade)*uGain.w),1);
+}

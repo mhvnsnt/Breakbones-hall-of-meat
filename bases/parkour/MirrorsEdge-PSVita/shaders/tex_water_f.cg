@@ -1,0 +1,36 @@
+// RefShaderCache-PC-D3D-SM3 offset 64254286. Straight alpha.
+// Uniform transforms are (tile.xy, time offset.xy), in graph order.
+// Blend in 10-bit linear units. The framebuffer segments then use exact
+// powers of two, including the inverse conversion before rounding to U8.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code, code*2.0-64.0), max(code*4.0-256.0, code*8.0-1024.0));
+}
+__nativecolor __regformat unsigned char4 main(__regformat unsigned char4 frame : FRAGCOLOR,
+            float4 view : TEXCOORD1,
+            float2 uvFirst : TEXCOORD2,
+            float2 uvSecond : TEXCOORD3,
+            float2 uvE : TEXCOORD4,
+            float2 uvC : TEXCOORD5,
+            float2 uvB : TEXCOORD6,
+            float2 uvA : TEXCOORD7,
+            uniform sampler2D maskE, uniform sampler2D maskC,
+            uniform sampler2D maskB, uniform sampler2D maskA,
+            uniform float uOpacity, uniform sampler2D foam,
+            uniform float4 uColor)
+{
+    float z = view.w * rsqrt(max(dot(view.xyz,view.xyz),1e-6f));
+    float f = max(abs(1.0f-max(0.0f,z)),0.0001f);
+    float a = tex2D(maskA,uvA).r;
+    float b = tex2D(maskB,uvB).r;
+    float c = tex2D(maskC,uvC).r;
+    float e = tex2D(maskE,uvE).r;
+    float alpha = (1.0f-1.1f*f*f)*a*b*(2.0f*c+b*(1.0f-2.0f*c))*e*uOpacity;
+    float3 d0 = tex2D(foam,uvFirst).rgb;
+    float3 d1 = tex2D(foam,uvSecond).rgb;
+    float3 source = (2.0f*d0*d1+uColor.rgb)*(uColor.w*1023.0f);
+    float3 x = lerp(decodeFrame(float3(frame.rgb)), source, saturate(alpha));
+    half3 y = half3(x);
+    half3 code = min(min(y, y*0.5h+32.0h), min(y*0.25h+64.0h, y*0.125h+128.0h));
+    return unsigned char4(unsigned char3(clamp(code,0.0h,255.0h)+0.5h),frame.a);
+}

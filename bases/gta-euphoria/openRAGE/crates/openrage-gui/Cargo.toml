@@ -1,0 +1,45 @@
+[package]
+name = "openrage-gui"
+description = "OpenRAGE graphical explorer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "openrage-gui"
+path = "src/main.rs"
+
+[features]
+# Reads the windows from crates/openrage-ui/ui when the program starts (see there).
+live-ui = ["openrage-ui/live"]
+
+[dependencies]
+openrage-app = { path = "../openrage-app" }
+openrage-plugins = { path = "../openrage-plugins" }
+openrage-ui = { path = "../openrage-ui" }
+rage-core.workspace = true
+rage-crypto.workspace = true
+rage-rpf.workspace = true
+rage-index.workspace = true
+rage-mods.workspace = true
+rage-formats.workspace = true
+rage-resource.workspace = true
+anyhow.workspace = true
+log = "0.4"
+sys-locale = "0.3"
+rayon.workspace = true
+rfd = "0.15"
+wgpu = "30"
+rodio = { version = "0.23", default-features = false, features = ["playback"] }
+pollster = "1"
+bytemuck = { version = "1", features = ["derive"] }
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+slint = { workspace = true, features = ["backend-winit", "renderer-femtovg", "renderer-software", "accessibility", "unstable-winit-030"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+i-slint-backend-testing = "=1.19.1"
+# Tells a window in a test which color scheme the system has.
+i-slint-core = { version = "=1.19.1", default-features = false }

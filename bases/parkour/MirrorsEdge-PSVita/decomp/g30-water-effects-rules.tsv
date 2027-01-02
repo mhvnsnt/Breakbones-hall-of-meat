@@ -1,0 +1,15 @@
+source	address_kind	address	bytes	sha256	evidence	rule
+MirrorsEdge.exe	file	-	31596544	58de3df21f40e9953e00be92f7749097832bad02e5b657d8485cdb61f360a3dd	READ	PE32 ImageBase 0x400000
+MirrorsEdge.exe	RVA	0xa42b70	115	0fd993660866af2ae491b934cb1ba5ab926b0f274c3a04abc9a87ccdc36c771d	READ	FloatMaterialParam update: actor filter, cast RVA 0xa3dd40, MatInst +0x1c0, curve RVA 0x94a1d0 on +0x58, virtual +0x16c with name +0x6c.
+MirrorsEdge.exe	RVA	0x9a0460	97	8543d2afff1c17123369d8a979fe010a2b9bdf67f1ea7f8742f4d3fc5a4cbb60	READ	VA 0x00da0460 SetTemplate: check identity, set +0x1bc, copy cone and propagate activation on non-null, request proxy reattach via RVA 0x8169a0.
+MirrorsEdge.exe	RVA	0x9a04d0	82	23a02218937a46a84afef0a3798d5d6567bb13a7fe286b2d65d66148382f76e5	READ	VA 0x00da04d0 SetIsActive: compare bit 1, update only on change. Resolve proxy via RVA 0x7beee0 and tail-call RVA 0xca0ff0 when present.
+MirrorsEdge.exe	RVA	0x9a1690	244	05c4b10ec466930a91969a5586d5e52feae4ae9e077a5f8332f57e9e225dc49c	DIFFERENTIAL	Lens flare proxy: template +0x1bc copies byte and four floats, bit 0 implies bit 1 at +0x1cc before show/detail guards. After guards: allocator initialization if required, 368 bytes aligned to 8, construct if non-null. VA 0x00da1690, src/core/me_flare_proxy.h attach:18 shown:26 create:33, complete header LF SHA256 49372d7023d093b3fd11e8983e062d2205a763536f6a20ee5fd177b52caa4544 tests/tool/flare_proxy_oracle.py (outgoing heap and constructor calls modeled).
+RefShaderCache-PC-D3D-SM3.upk	file	-	121288938	c9cf232cd905879fa2ed99cc9a5e783e1fafd2c817dcab1de6550aca640d06b6	READ	Retail SM3 reference shader cache
+RefShaderCache-PC-D3D-SM3.upk	file_offset	1117632	1644	3e11e824e9f07e7ff07be7c833ee62c29fc36d6ddf519e15eddc7ef1980ecc09	READ	M_StormDrainWater_01 FLocalVertexFactory TBasePassVertexShaderFNoLightMapPolicyFNoDensityPolicy, tangent view and packed UV pairs.
+FX_LightEffects.upk	file	-	2949564	859852fa06145489c093ce6051d129453dd052f889402aa66060b65735fea199	READ	Material exports 3442,3443,3448,3450,3468
+Stormdrain_StdE_Spt.me1	file	-	9408818	820c15ddba709f9432a9debdc956fec8b11793d7464d4d596643c58e9f28e7a9	READ	Material exports 1851
+RefShaderCache-PC-D3D-SM3.upk	file_offset	64224339	1152	baf2215eb139ed6bbd11fef10aa00aa08eb0b9d221b201f1c51bcebf8b41a852	READ	M_StormDrainWater_01 FLocalVertexFactory TDistortionMeshPixelShader<FDistortMeshAccumulatePolicy> mul r0.x, r0.x, c5.x
+RefShaderCache-PC-D3D-SM3.upk	file_offset	64254286	1336	c68fbabf6887ebb8313c045edd94a8f618b58321a5d7615661b93a1519055232	READ	M_StormDrainWater_01 FLocalVertexFactory TBasePassPixelShaderFNoLightMapPolicyNoSkyLightNoBicubic mul_pp oC0.w, r0.x, c9.x
+Stormdrain_All-std_Slc_Spt.me1	file	-	1346285	4b2f22ba31ee8aa90fc1b1bdb9520bbb41f8b8f73e850adbfb43f9300bc01856	READ	Material exports 1290,1312
+Boat_Bac.me1	file	-	10678997	fca0993d445ed7747313c4f6fd96d9ab9433093fb58d35b6af7dd7f0434de8fd	READ	Material exports 1992,1993,1994,1995
+FX_LevelEffects.upk	file	-	10849677	8babc7f54263cf4a3465e5146d3ce84485b5d0e7fe6c4dc8803a98830a66ca1b	READ	Material exports 12517

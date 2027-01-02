@@ -1,0 +1,34 @@
+// Cone of light (PC shader 0x3efd3b1 of the SM3 cache). The reflection of the
+// eye picks the texel, so the rim of the cone is always soft. tex.g = fade
+// along the beam, tex.a = round spot. The frame holds encoded colour: read
+// it, add linear light, write it back.
+// Exact inverse of encodeXbox for a code of 0 to 255: where no light falls the frame keeps its value.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+float3 encodeXbox(float3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float4 vView : TEXCOORD0,
+            float4 vRoom : TEXCOORD1,
+            float4 vRay : TEXCOORD2,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform float4 uLight,  // colour times opacity and exposure
+            uniform float4 uFade)   // 1 / distance from the eye, 1 / distance to a wall, -, bias of the first
+{
+    float3 V = normalize(vView.xyz);
+    float2 spot = 0.5f - V.xy * rsqrt(0.85f * (V.z + 8.0f));
+    float light = tex2D(tex, float2(spot.x, vView.w)).g * tex2D(tex, spot).a;
+    if (light <= 0.0f) return frame;  // outside of the spot: half of the pixels of a cone
+    float3 t = vRoom.xyz / max(abs(vRay.xyz), 0.001f);
+    float room = min(t.x, min(t.y, t.z)) * vRoom.w;
+    light *= saturate(uFade.x * vRoom.w + uFade.w) * saturate(uFade.y * room);
+    float3 sum = encodeXbox(decodeFrame(float3(frame.rgb)) + uLight.rgb * light);
+    return unsigned char4(unsigned char3(sum * 255.0f + 0.5f), frame.a);
+}

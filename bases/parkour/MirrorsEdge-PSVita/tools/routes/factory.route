@@ -1,0 +1,570 @@
+# Factory, Start_point to the completion event. Seed 2.
+check Start_point 5
+event film 10
+skip
+check factory_renovafterCS 8
+wait 0.5
+run 23600 0 2797 60 5
+run 23650 -250 2797 50 5
+run 23600 -800 2797 30 5
+run 23750 -800 2807 25 5
+run 23830 -760 2807 25 5
+mount 23830 -380 3181 60 8
+run 23500 -380 3181 50 5
+run 23500 -800 3187 50 5
+run 23520 -1350 3181 50 5
+run 23250 -1450 3181 50 5
+run 23200 -1640 3181 30 5
+run 22950 -1660 3187 40 5
+run 22930 -1500 3222 40 4
+run 22950 -1200 3320 40 4
+run 22975 -1080 3335 30 3
+jump 22950 -450 3400 90 3
+event ground 14
+run 19000 860 1673 40 4
+climb 19000 640 1600 60 4
+run 19000 300 1517 60 4
+run 18995 -220 1517 25 4
+run 18900 -295 1517 25 4
+run 18470 -300 1514 25 4
+jump 17500 -600 1000 100 3
+event ground 5
+run 17250 -430 981 40 5
+run 17630 -850 1000 30 4
+jump 18030 -1330 985 60 3
+event ground 3
+run 18060 -1600 985 40 3
+run 17960 -1700 985 25 3
+jump 17600 -1750 960 60 3
+event ground 3
+run 16750 -1900 957 60 5
+mount 16700 -2210 1061 60 5
+run 16350 -2210 1070 40 5
+run 15650 -2210 1437 50 6
+run 15330 -2130 1439 40 5
+wait 0.2
+face 15800 -2140 2
+run 15600 -2170 1437 50 4
+run 15920 -2255 1342 40 4
+jump 16840 -2274 1470 25 2.4
+swing 17041 -2274 1502 42 5
+event hang 2
+mount 17170 -2220 1683 55 6
+# From the rail, take the ladder above the swing, cross two fences and climb the duct.
+wait 0.5
+run 17328 -2180 1690 18 3
+face 17328 -2370 2
+wait 0.3
+go jump 21 17328 -2330 1900 4
+ascend 2170 10
+wait 1
+run 17310 -2950 2140 40 4
+run 17215 -3000 2140 40 4
+climb 16820 -3050 2140 60 4
+event ground 4
+run 16650 -3060 2140 45 4
+climb 16340 -3060 2140 55 5
+event ground 3
+mount 16100 -3080 2530 80 6
+run 16040 -3340 2539 30 4
+mount 16054 -3500 2940 40 9
+run 16040 -3640 2892 55 4
+check factory_roof 4
+# After a death she starts again on the rail above the swing.
+near 17135 -2179 1691 250 17
+run 17328 -2180 1690 18 3
+face 17328 -2370 2
+wait 0.3
+go jump 21 17328 -2330 1900 4
+ascend 2170 10
+wait 1
+run 17310 -2950 2140 40 4
+run 17215 -3000 2140 40 4
+climb 16820 -3050 2140 60 4
+event ground 4
+run 16650 -3060 2140 45 4
+climb 16340 -3060 2140 55 5
+event ground 3
+mount 16100 -3080 2530 80 6
+run 16040 -3340 2539 30 4
+mount 16054 -3500 2940 40 9
+run 16040 -3640 2892 55 4
+# Take the north edge past the fans. Drop to the outer shelf and come back up behind the wire.
+run 16600 -3620 2910 60 4
+run 17450 -3620 2910 40 4
+run 17790 -3620 2910 35 4
+run 17790 -3040 2910 45 4
+run 19400 -3010 2910 55 6
+run 19550 -2620 2910 40 4
+wait 0.3
+face 19555 -3600 2
+run 19325 -2940 2910 50 4
+run 19230 -3090 3030 45 4
+wait 0.3
+run 19700 -3110 2910 60 4
+run 20040 -3120 2910 50 4
+wait 0.4
+run 20370 -3590 2525 65 4
+run 20400 -5000 2525 60 6
+wait 0.4
+run 20390 -5050 2525 30 3
+wait 0.2
+face 20180 -5048 2
+go jump 21 20200 -5048 2800 3
+ascend 2940 7
+wait 0.5
+run 19700 -4490 2910 60 4
+run 19300 -4790 2910 60 4
+wait 0.3
+face 19300 -4100 2
+run 19300 -4690 2940 24 3
+hold jump 19300 -4250 3450 0.6 straight
+event hang 2
+wait 0.5
+go jump 1 19300 -4220 3410 3 straight
+run 19300 -4150 3370 60 4
+# Climb the raised duct and jump onto the billboard roof to touch trigger 2634.
+run 18980 -4170 3370 70 4
+wait 0.3
+face 18964 -5400 2
+mount 18964 -4600 3500 70 4
+run 18964 -5410 3500 60 6
+run 18850 -5390 3500 42 4
+jump 18340 -5460 3370 85 3
+run 18020 -5360 3357 45 4
+check factory_sniper 4
+# After a death she starts again beside the raised duct.
+near 19200 -3695 3405 250 8
+run 18980 -4170 3370 70 4
+wait 0.3
+face 18964 -5400 2
+mount 18964 -4600 3500 70 4
+run 18964 -5410 3500 60 6
+run 18850 -5390 3500 42 4
+jump 18340 -5460 3370 85 3
+run 18020 -5360 3357 45 4
+# Roll off the west side, then take the cable to the loading bay.
+jump 17450 -5080 3370 90 4
+run 16800 -5100 3350 75 4
+run 16070 -5100 3295 55 4
+roll 15300 -5070 2910 80 6
+run 14980 -5100 2910 40 4
+run 15000 -5350 3050 45 4
+run 14912 -5650 3068 35 3
+run 14912 -6020 3068 55 3
+run 14910 -6200 3068 45 4
+go jump 28 14520 -6260 3320 3
+event ground 12
+run 9640 -4790 1000 60 4
+run 9600 -6900 983 65 6
+run 9590 -7170 983 42 4
+wait 0.4
+run 9590 -7340 983 80 3
+hold - 9440 -7215 553 0.95
+run 9535 -7285 237 60 4
+run 9462 -7298 241 20 2
+barge 9230 -7296 235 55 5
+run 9110 -7230 220 50 4
+wait 0.4
+face 9120 -7620 2
+mount 9120 -7540 625 80 6
+run 9270 -7645 630 25 4
+wait 0.4
+# The grille takes her only on a strip of some 30 units, so she starts right in front of it.
+run 9264 -7650 630 6 3
+wait 0.4
+near 9229 -7650 630 15 2
+hold - 9264 -7650 630 0.1
+wait 0.4
+face 9264 -6650 2
+run 9264 -7493 630 20 4
+climb 9264 -6870 740 85 6
+run 9270 -6720 710 55 4
+mount 9100 -6700 855 70 4
+run 9110 -6910 857 65 4
+check LoadingBay_LowerDoor 1
+# After a death here she starts on the floor again.
+near 9146 -7218 285 200 8
+run 9110 -7230 220 50 4
+wait 0.4
+face 9120 -7620 2
+mount 9120 -7540 625 80 6
+run 9270 -7645 630 25 4
+wait 0.4
+run 9264 -7650 630 6 3
+wait 0.4
+near 9229 -7650 630 15 2
+hold - 9264 -7650 630 0.1
+wait 0.4
+near 9264 -7650 630 60 6
+face 9264 -6650 2
+run 9264 -7493 630 20 4
+climb 9264 -6870 740 85 6
+run 9270 -6720 710 55 4
+mount 9100 -6700 855 70 4
+run 9110 -6910 857 65 4
+mount 9110 -7480 1260 60 6
+wait 1.5
+run 9300 -7570 1260 60 4
+run 9310 -6620 1260 50 6
+wait 0.4
+run 9320 -7200 1260 45 4
+wait 0.3
+run 9352 -7203 1260 8 3
+wait 0.3
+face 9100 -7200 2
+mount 9160 -7200 1615 60 6
+run 9110 -6660 1620 55 5
+run 8890 -6640 1620 55 4
+check Loading_bay 2
+run 8850 -7200 1995 55 5
+run 8850 -7580 2013 55 4
+run 8580 -7620 2013 60 4
+run 8370 -7620 2000 60 4
+climb 8400 -7310 2013 90 5
+check Loading_bay_2b 4
+# Let the lift settle before operating the gate. The game puts her past the gate after a death.
+near 8417 -7252 2021 300 3
+wait 6
+run 8520 -6870 220 65 5
+jump 8580 -6620 220 110 4
+run 8680 -6560 220 55 4
+wait 0.3
+face 8780 -6520 2
+use 0.4
+wait 2
+run 8660 -6200 220 70 5
+run 8220 -6120 220 50 4
+run 7790 -6170 220 60 4
+run 7270 -6160 310 65 4
+# Cross under the catwalk, vault the office canopy and take the rail to the door.
+run 7220 -5620 220 60 4
+run 7160 -5010 221 55 4
+run 7190 -4530 220 50 4
+wait 0.3
+face 7600 -4530 2
+run 7420 -4530 220 35 4
+mount 7640 -4530 605 65 6
+run 8050 -4800 605 35 4
+face 8400 -4000 2
+run 8150 -4490 605 40 4
+go jump 3 8400 -4020 770 3 straight
+wait 0.6
+go jump 1 8200 -3880 770 4
+# Off the wall she must keep her way to the landing: a start 15 units nearer to the wall stops it dead at the corner.
+run 8740 -4090 765 40 4
+hold jump 9180 -3610 765 0.77
+mount 9180 -3720 770 85 4
+run 9060 -3730 765 50 4
+barge 8750 -3700 765 55 4
+run 8440 -3800 765 50 4
+barge 7910 -3800 765 55 5
+run 7190 -3780 765 55 5
+run 6960 -3650 765 50 4
+run 6920 -3360 765 55 4
+barge 6920 -2840 765 60 5
+check Loading_bay_after 3
+run 6920 -2580 765 50 4
+run 6720 -2580 840 70 4
+run 6330 -2550 1090 70 4
+check steamroom_puzzle 3
+run 6030 -2560 1150 62 4
+go jump 60 5100 -2670 1480 4 straight
+swing 4820 -2670 1360 55 4
+event hang 3
+wait 1
+go jump 1 4370 -2670 1300 4 straight
+wait 3
+roll 4380 -2660 605 95 5
+run 4360 -2210 605 55 4
+run 3290 -2220 605 55 5
+run 2750 -2210 605 45 4
+barge 2750 -1780 605 55 5
+check Conveyor_puzzle 2
+run 1500 -1670 605 55 6
+run 1440 -1120 605 40 4
+slide 1440 -400 550 70 4
+run 1420 -110 615 55 4
+run 1620 -35 615 55 4
+run 2210 -25 615 60 4
+run 2650 -25 867 65 4
+run 3050 -35 867 55 4
+run 3010 -355 869 45 4
+# Clear the fence below, then double back up the stairs to the cistern.
+jump 2780 -880 221 160 4
+wait 1.2
+run 2820 -670 220 50 4
+wait 0.3
+face 3650 -670 2
+run 3100 -670 220 35 4
+jump 3480 -670 220 70 4
+run 3480 -920 220 44 4
+run 4310 -925 605 55 5
+run 4320 -1690 605 30 4
+wait 0.4
+face 3630 -1690 2
+# From far enough she comes down on the middle of the rail, and the jump from there takes the cistern while she still rises.
+run 4235 -1697 610 20 3
+hold jump 3800 -1900 610 0.034
+event ground 2
+hold jump 1000 -1750 1160 0.5
+# If she fell, up the stairs again.
+wait 1
+near 3800 -1600 220 260 9
+run 3480 -1300 220 60 5
+run 3480 -920 220 44 4
+run 4310 -925 605 55 5
+run 4320 -1690 605 30 4
+wait 0.4
+face 3630 -1690 2
+run 4235 -1697 610 20 3
+hold jump 3800 -1900 610 0.034
+event ground 2
+near 3980 -1665 724 60 1
+hold jump 1000 -1750 1160 0.5
+climb 3730 -1660 1170 80 5
+run 3600 -1700 1170 35 4
+wait 0.4
+run 3490 -1560 1170 35 4
+run 3500 -1560 1170 35 4
+climb 3390 -1200 1300 85 5
+slide 3410 -410 1290 60 7
+crouch 0.4
+slide 3412 -325 1290 20 5
+slide 3460 -290 1215 75 4
+event hang 2
+wait 0.6
+go jump 1 3495 1200 1373 4 straight
+run 3470 20 1373 50 4
+run 3890 10 1373 50 4
+jump 4450 -10 1373 75 4
+wait 1
+run 4330 126 877 45 4
+run 4100 130 877 47 4
+run 4100 625 877 55 4
+run 3960 694 877 42 4
+# Drop through the office roof and switch off the scanners.
+run 3410 680 877 47 4
+run 3276 647 877 36 4
+wait 0.3
+face 3276 760 2
+use 0.5
+wait 1
+wait 0.6
+run 3870 700 877 49 4
+run 4100 662 877 47 4
+run 4100 122 877 40 4
+wait 0.3
+face 3800 130 2
+barge 3640 130 877 60 5
+run 3530 -22 877 50 4
+barge 2990 -26 869 70 5
+wait 0.6
+run 3000 360 865 55 4
+jump 2740 943 250 137 4
+wait 2
+run 2770 867 220 30 4
+wait 0.4
+face 2770 1900 2
+climb 2770 1260 325 80 4
+run 2770 1540 325 38 3
+wait 0.5
+face 2770 3800 2
+slide 2770 4050 270 95 21
+slide 2770 4495 192 53 5
+run 2650 4520 220 50 4
+climb 2380 4500 280 60 5
+run 1940 4510 465 50 4
+barge 1340 4500 477 110 4
+check after_facto 2
+# After a death here she starts at the foot of this drop.
+near 1437 4510 477 250 3
+run 1370 4500 477 60 4
+run 1380 4850 477 50 4
+run 2350 4820 220 70 5
+run 2750 5010 220 50 4
+wait 1.5
+# Square to the wall, or she does not climb it.
+run 2750 5000 220 12 3
+wait 0.3
+face 2750 4300 2
+run 2750 4800 220 22 8
+hold jump 2750 4400 650 0.5 straight
+press turn 0.04
+ahead jump 0.5
+# Over the fence and hard to its far side: she hangs there, then goes down from edge to edge with the stick to the wall.
+hold - 2100 5080 605 1.4
+press slide 0.1
+hold - 2100 5180 420 0.8
+press slide 0.1
+hold - 2100 5180 -300 1.4
+press slide 0.1
+roll 2800 5220 -1200 140 5
+wait 1.5
+run 2830 5470 -1310 80 4
+run 2830 5840 -1825 95 5
+run 2900 5760 -1827 45 4
+run 2900 5400 -1827 65 4
+run 2680 5460 -1827 45 4
+run 2660 5580 -1827 35 4
+wait 0.4
+face 2500 5592 2
+use 0.6
+# Cross the fence and drop through the broken grate.
+wait 1
+run 2750 5460 -1827 42 4
+run 2900 5480 -1827 45 4
+run 2900 5980 -1827 60 4
+run 2510 6010 -1827 45 4
+climb 2080 6050 -1827 80 6
+wait 0.6
+run 2240 5770 -2520 75 4
+wait 0.6
+run 1350 5820 -2563 65 5
+barge 1340 6430 -2563 65 6
+run 1340 7020 -2563 65 5
+check TO_arena 2
+run 1360 7090 -2563 55 4
+run 2970 7080 -2563 55 6
+run 2980 5910 -2979 65 6
+run -570 5830 -2979 55 11
+run -1010 5830 -2979 55 4
+run -1300 5810 -2979 45 4
+wait 2
+face -1540 6020 2
+use 0.6
+wait 2
+run -1470 5960 -2979 45 4
+wait 0.3
+face -1515 6015 2
+use 0.6
+wait 13
+run -1810 6280 -1358 90 6
+# The scene fires both checkpoints. Run as soon as control returns.
+check Training_area 70
+check Training_area_after_cs 35
+run -3550 8230 -1187 130 9
+run -4130 9310 -1187 145 6
+run -4130 10500 -1187 95 5
+mount -4530 10830 -930 148 5
+run -4430 9840 -930 95 5
+climb -4700 9510 -675 115 5
+# Cross the top of the box, or go past it if a hit threw her down, and use the lower steps to reach the next wall.
+run -4940 9360 -800 150 4
+# Up the two steps from their side, not over the bin beside them.
+run -5450 9000 -931 70 4
+run -5760 8940 -931 40 4
+wait 0.4
+face -5760 8640 2
+mount -5760 8640 -800 90 5
+wait 0.4
+face -6170 8630 2
+mount -6200 8630 -548 145 5
+run -6940 8800 -547 80 6
+mount -7400 8800 -358 85 5
+run -7430 9720 -292 70 4
+run -7710 9850 -290 145 4
+mount -7930 10030 -162 108 7
+# Quick: the runners are at her heels. She who fell short vaults back up and looks the wrong way: she turns first.
+near -8020 10015 -148 80 2
+face -8040 10310 4
+hold jump -8040 10310 92 0.7
+# The others jump on the run, some way off the wall: closer, they run along it.
+near -7850 10000 -180 190 3
+run -8020 9950 -147 40 4
+run -8045 10080 -147 55 3
+hold jump -8140 10310 92 0.7
+mount -8150 10300 92 160 8
+run -8030 11150 92 90 10
+run -7990 11300 92 62 3
+run -7410 11730 -291 90 6
+climb -6870 11810 -164 210 6
+# Turn back on the lower platform, without a stop, for the climb to the upper walkway.
+run -6560 11640 -164 90 5
+run -6680 11990 -163 45 4
+mount -6730 12310 221 160 8
+run -6947 12850 221 95 5
+run -6947 13270 341 95 5
+# Turn at the foot of the ramp and take it whole as the run-up for the long jump. A stop here lets the runners catch her.
+run -6930 14180 341 80 5
+run -6240 14235 469 20 5
+hold jump -5540 14235 469 1.1
+wait 0.034
+mount -5540 14235 469 150 6
+run -5270 14190 469 75 4
+run -5260 12840 478 76 6
+run -5020 12645 477 43 4
+mount -4900 11500 605 130 6
+run -5120 11280 605 38 4
+mount -5950 11150 477 145 7
+# Climb to the exit walkway. Break through and operate the second lift.
+mount -5960 10800 605 125 5
+run -7250 10810 865 90 6
+run -9380 10810 865 70 7
+barge -10510 10820 860 80 6
+run -10530 11460 860 70 4
+run -10210 11460 860 60 5
+run -10204 11420 860 20 3
+wait 0.3
+face -10203 11345 2
+use 0.6
+wait 32
+check Pursuit_chase 8
+# Barge the doors before the pursuit catches up.
+run -11620 11520 4284 50 6
+run -13360 11600 4284 50 8
+run -13640 11880 4284 50 4
+barge -14720 11880 4284 50 9
+run -15000 11600 4284 50 4
+barge -15220 11540 4284 50 3
+barge -16680 11360 4284 50 7
+barge -17360 11420 4285 80 5
+run -17660 11300 3995 60 4
+run -17900 11060 3995 50 4
+run -19060 11060 3995 60 6
+run -19700 10400 3995 40 5
+run -19700 9950 3995 60 5
+run -19900 9800 3995 60 4
+run -20640 9780 4020 45 4
+jump -21300 9780 4020 100 3
+wait 0.3
+run -21290 9540 3957 40 5
+run -21280 9110 4150 40 5
+run -21480 8950 4150 40 5
+run -21648 9080 4170 40 5
+run -21680 9470 4340 40 5
+run -21480 9720 4340 40 5
+run -21472 10060 4373 50 5
+run -21980 11187 4373 60 8
+run -22250 11420 4373 50 4
+run -22700 11470 4440 40 4
+run -22970 11540 4490 40 4
+# The save starts back by the lift. The checkpoint fires farther along the roof.
+check Pursuit_chase_middle 5
+jump -23430 11700 4373 100 3
+run -23750 11710 4293 60 4
+run -24300 11710 4290 40 6
+run -24540 11690 4290 40 5
+run -24780 11490 4061 50 3
+run -25110 11505 4061 30 4
+jump -25290 11690 4170 75 3
+run -26300 11730 4170 60 6
+run -26900 11745 4170 25 6
+run -26920 11680 4170 30 2
+hold jump -26980 11380 4260 0.4
+hold - -26980 11380 4260 0.5
+# Only pull up if she caught the edge instead of vaulting it.
+near -27050 11415 4164 110 2
+event hang 1
+mount -26980 11330 4340 60 4
+run -27180 11150 4317 60 5
+run -27230 10800 4317 60 5
+run -27740 10760 4340 30 4
+jump -28450 10760 4030 95 3
+run -29600 10820 3997 60 6
+check Pursuit_chase_end 4
+run -29800 10960 3997 50 4
+run -29850 11425 4029 30 4
+ahead jump 0.1
+ahead - 0.8
+event completed 40

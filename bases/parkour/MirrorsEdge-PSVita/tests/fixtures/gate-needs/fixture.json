@@ -1,0 +1,91 @@
+{
+ "kind": "reader switch",
+ "note": "a made-up table of needs and its sources",
+ "git": [
+  "data/needs",
+  "src"
+ ],
+ "run": [
+  "{python}",
+  "{root}/tools/gate.py",
+  "needs",
+  "--game",
+  "{here}/game.json",
+  "--data",
+  "{here}/data",
+  "--parent",
+  "HEAD",
+  "--src",
+  "{here}/src"
+ ],
+ "clean": true,
+ "switches": {
+  "new note": {
+   "append": {
+    "src/src/core/engine.cpp": "void land() { note_once(\"wheels are not drawn\"); }\n"
+   },
+   "red": [
+    "note-without-row"
+   ]
+  },
+  "code of a need goes": {
+   "replace": {
+    "src/src/core/engine.cpp": [
+     [
+      "Thrust += Speed; ",
+      ""
+     ]
+    ]
+   },
+   "red": [
+    "state-falls"
+   ]
+  },
+  "lost row": {
+   "replace": {
+    "data/needs/states.tsv": [
+     [
+      "note/wing * missing\tsrc/core/engine.cpp\topen\t\t\t\t\n",
+      ""
+     ]
+    ]
+   },
+   "red": [
+    "id-gone",
+    "note-without-row"
+   ]
+  },
+  "console only code": {
+   "append": {
+    "src/src/core/engine.cpp": "#ifdef __vita__\n#endif\n"
+   },
+   "red": [
+    "vita-conditionals"
+   ]
+  },
+  "host check without its header": {
+   "append": {
+    "src/src/core/engine.cpp": "#if ME_HOST_CHECKS\n#endif\n"
+   },
+   "red": [
+    "host-checks-header"
+   ]
+  },
+  "called but not needed": {
+   "append": {
+    "data/needs/states.tsv": "pc/000000a2\tFlyer.vf_008\tnot-needed\tempty-body\t\t\t\n"
+   },
+   "red": [
+    "not-needed-but-called"
+   ]
+  },
+  "false reason": {
+   "append": {
+    "data/needs/states.tsv": "pc/000000a4\tVoice.vf_010\tnot-needed\tempty-body\t\t\t\n"
+   },
+   "red": [
+    "reason-not-verified"
+   ]
+  }
+ }
+}

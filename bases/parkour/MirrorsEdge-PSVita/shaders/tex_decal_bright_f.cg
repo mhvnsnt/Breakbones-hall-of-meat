@@ -1,0 +1,11 @@
+// A decal with a factor above one: brighten_frame in src/vita/decal.h. The alpha holds the part that all colours share.
+__nativecolor __regformat unsigned char4 main(float2 vTexcoord : TEXCOORD0,
+                                              __regformat unsigned char4 frame : FRAGCOLOR, uniform sampler2D tex)
+{
+    half4 parts = tex2D(tex, vTexcoord);
+    half3 root = parts.rgb + parts.a;
+    half3 code = half3(frame.rgb) * root;
+    half3 dark = code * root;
+    code = max(code, min(dark, dark * half(1.0/3.0) + half(42.5)));
+    return unsigned char4(unsigned char3(min(code + half(0.5), half(255.0))), frame.a);
+}

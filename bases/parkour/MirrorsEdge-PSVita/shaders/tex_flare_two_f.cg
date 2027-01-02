@@ -1,0 +1,26 @@
+// A flare of the lens that is the product of two pictures, which turn against each other: the star of the sun. See
+// tex_flare_f.
+// Exact inverse of encodeXbox for a code of 0 to 255: where no light falls the frame keeps its value.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+float3 encodeXbox(float3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float2 vFirst : TEXCOORD0,
+            float2 vSecond : TEXCOORD1,
+            float4 vLight : TEXCOORD2,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform sampler2D other)
+{
+    half root = tex2D(tex, vFirst).g * tex2D(other, vSecond).g;
+    float3 light = min(vLight.rgb * (root * root), vLight.a);
+    float3 sum = encodeXbox(decodeFrame(float3(frame.rgb)) + light);
+    return unsigned char4(unsigned char3(sum * 255.0f + 0.5f), frame.a);
+}

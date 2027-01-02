@@ -1,0 +1,29 @@
+// A particle whose light or opacity depends on what is behind it, between two pictures of an animation.
+// The frame holds encoded light: read it, mix in linear light as the PC does, write it back. The sums run in half, which
+// particle_look_steps_of_the_console_match_the_reference holds to one or two steps of 255.
+half3 decodeFrame(half3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+half3 encodeXbox(half3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float2 uv0 : TEXCOORD0, float3 uv1Blend : TEXCOORD1,
+            half4 picture : TEXCOORD2, half4 behind : TEXCOORD3, half3 tint : TEXCOORD4,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform half4 uMix)  // what stays of the frame under an opacity of 1, opacity, the same times the light behind, picture times it
+{
+    half4 texel = lerp(tex2D(tex, uv0), tex2D(tex, uv1Blend.xy), (half)uv1Blend.z);
+    half3 light = texel.rgb * texel.rgb;  // the cook stores the square root
+    half3 there = decodeFrame(half3(frame.rgb));
+    half cover = saturate(texel.a * picture.a + behind.a);
+    cover = saturate(cover * (uMix.y + uMix.z * dot(there, half3(0.3, 0.59, 0.11))));
+    light = light * picture.rgb + there * (light * tint * uMix.w + behind.rgb);
+    half3 sum = encodeXbox(there * (1.0 - cover * uMix.x) + cover * light);
+    return unsigned char4(unsigned char3(sum * 255.0 + 0.5), frame.a);
+}

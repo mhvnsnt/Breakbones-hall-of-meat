@@ -1,0 +1,6 @@
+PASS open_case
+    SKIP: no data
+FAIL data
+PASS zlib
+FAIL other
+4 cases, 0 failed, 0 checks failed, 0 passed, 0 partial, 0 skipped

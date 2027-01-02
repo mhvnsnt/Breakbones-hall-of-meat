@@ -1,0 +1,21 @@
+// The death material of the PC HUD on the linear colour of the scene, then grade_w1_lut_f. For its terms see
+// core/me_fade.h. uDepth is (A, a B / death_reach), where a buffer value z is a depth of B / (A - z).
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D postLut, uniform sampler2D depth,
+            uniform half3 uDeath, uniform float2 uDepth) {
+    half4 c = tex2D(tex, uv);
+    half2 p = (uv - 0.5) * float2(1.0, 1.5);
+    float far = uDepth.y / (uDepth.x - tex2D<float>(depth, uv));
+    half light = min(uDeath.x + far, 1.0) * (uDeath.y - uDeath.z * dot(p, p));
+    // The storage transfer of the scene (vita/lightmap_math.h, the fast one) and its inverse.
+    half3 l = max(max(c.rgb * (255.0/1023.0), c.rgb * (510.0/1023.0) - 64.0/1023.0),
+                  max(c.rgb * (387.0*255.0/(96.0*1023.0)) - 259.0/1023.0,
+                      c.rgb * (508.0*255.0/(63.0*1023.0)) + 1.0 - 508.0*255.0/(63.0*1023.0))) * light;
+    c.rgb = min(min(l * (1023.0/255.0), l * (1023.0/510.0) + 64.0/510.0),
+                min((l + 259.0/1023.0) * (96.0*1023.0/(387.0*255.0)),
+                    l * (63.0*1023.0/(508.0*255.0)) + 1.0 - 63.0*1023.0/(508.0*255.0)));
+    half3 u = c.rgb * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    c.rgb = half3(tex2D(postLut, float2(u.r, .5)).r,
+                  tex2D(postLut, float2(u.g, .5)).g,
+                  tex2D(postLut, float2(u.b, .5)).b);
+    return c;
+}

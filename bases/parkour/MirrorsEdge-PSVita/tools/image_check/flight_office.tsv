@@ -1,0 +1,6 @@
+# zone	camera	x	y	z	yaw	pitch	fov	exposure	gamma
+E2	office_lobby	5692.13	5672.34	12443.85	-3.1124	0.0085	90	0.959	2.0
+E2	office_entry	5400	5640	12446	-2.9	0.05	90	0.998	2.0
+E2	office_stairs	4420	5640	12636	1.95	0.1	90	1.029	2.0
+E2	office_landing	4321.91	6669.93	12828.75	1.6517	0.0082	90	1.017	2.0
+E2	office_desk	3749.35	7648.43	12832.63	1.2925	0.0111	90	0.965	2.0

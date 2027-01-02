@@ -1,0 +1,7 @@
+window Chase 20
+# Still at a start, for the table of the actors (docs/FINDING_DIFFERENCES.md): only the window plays.
+check Start 5
+wait 1
+check Chase 5
+wait 60
+check Chase_SoftLanding 1

@@ -1,0 +1,13 @@
+// The haze toward the sun into the small picture of added light: vita/added_light.h, SunHazeTerms. The depth of the scene
+// is read once per pixel. A buffer value z is a depth of uDepth.y / (uDepth.x - z).
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D depth, uniform float4 uRay, uniform float3 uSun, uniform float2 uDepth,
+            uniform float2 uDistance, uniform float4 uAngle, uniform float4 uLimits, uniform float4 uColor) {
+    float3 ray = float3(uv * uRay.xy + uRay.zw, 1.0);
+    float along = length(ray);
+    float facing = dot(ray, uSun) / along;
+    float far = min(65535.0, uDepth.y / (uDepth.x - tex2D<float>(depth, uv)) * along);
+    float thick = clamp(pow(far * uDistance.x, uDistance.y), 0.0, 500.0) *
+                  pow(clamp(facing * uAngle.x + uAngle.y, 0.0, uAngle.z), uAngle.w);
+    float3 light = min(max(thick * uColor.rgb, uLimits.x), far > uLimits.w ? uLimits.z : uLimits.y) * uColor.a;
+    return float4(sqrt(saturate(light)), 1.0);
+}

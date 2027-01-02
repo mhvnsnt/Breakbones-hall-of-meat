@@ -1,0 +1,842 @@
+check Canals 5
+#skip event film 9
+check Canals_checkpoint_1 12
+# The film carries her over the trigger of the checkpoint, tick 73, and lets her go at tick 229.
+wait 5.2
+run -20840 -28160 -389 28 4
+run -20610 -28160 125 23 10
+climb -20592 -28456 175 110 4
+climb -20616 -28895 214 71 7
+climb -20655 -28866 214 45 4
+wait 1.2
+edge -20672.6 -29010 214 10 8
+wait 1.4
+face -20800 -30000 4
+wait 0.3
+ahead jump 0.6
+go - 60 -20616 -30000 214 3
+ahead - 0.8
+hold jump -20616 -30500 214 0.3
+event ground 5
+run -20894 -30847 -410 100 8
+check Canals_checkpoint_2 3
+run -20885 -31190 -389 78 4
+climb -20885 -31440 -220 135 6
+run -20885 -33160 -1507 130 8
+climb -20885 -33390 -1332 90 6
+wait 0.6
+run -20220 -33348 -1331 56 6
+run -19350 -33352 -1331 110 6
+run -17635 -33352 -1327 56 6
+climb -17252 -33352 -1327 105 5
+run -17090 -33366 -1330 78 4
+run -16870 -33039 -1535 110 4
+run -15650 -33039 -1910 160 6
+run -15326 -33040 -1925 53 4
+climb -14980 -33040 -1730 111 5
+run -13250 -33040 -1925 110 7
+run -12220 -33032 -1900 155 5
+run -11770 -33188 -1900 130 5
+run -11340 -33870 -1900 140 5
+run -11300 -34948 -1925 63 5
+climb -11300 -35363 -1718 110 5
+run -11300 -37100 -1925 98 6
+run -11138 -37900 -1898 65 4
+run -11138 -38500 -1898 80 4
+# Stay on the east side past the first rail, then cut back under the patrol.
+run -11138 -39860 -1925 53 5
+climb -11138 -40293 -1718 165 5
+run -11138 -40585 -1925 110 4
+run -11138 -41150 -1925 70 4
+climb -11138 -41400 -1775 80 4
+slide -11200 -42000 -1955 120 4
+slide -11312 -42600 -1955 120 7
+run -11312 -43110 -1925 100 4
+climb -11312 -43400 -1718 92 5
+run -11312 -43920 -1918 85 5
+run -10994 -44790 -1913 89 6
+climb -10668 -45090 -1718 110 5
+run -9808 -45360 -1925 110 6
+run -9465 -45360 -1925 60 5
+climb -9160 -45360 -1718 110 5
+run -6700 -45360 -1925 60 7
+climb -6400 -45360 -1718 110 5
+run -4485 -45360 -1925 65 11
+climb -4200 -45360 -1718 100 5
+# Break across the sight line of the marksman before the low gate.
+run -2740 -45180 -1925 88 8
+run -1410 -45360 -1925 59 12
+slide -860 -45360 -1955 95 5
+run -720 -45360 -1925 92 8
+climb -690 -45010 -1718 115 5
+run -670 -44738 -1715 70 4
+run -210 -44658 -1758 100 6
+check Canals_checkpoint_3 4
+run -49 -44475 -1715 54 4
+run -39 -44140 -1715 45 4
+barge -40 -43500 -1715 85 6
+run -40 -43280 -1715 55 4
+run 522 -43386 -1715 37 4
+wait 0.6
+run 576 -43243 -1715 22 3
+wait 0.3
+use 0.3
+event interact 2
+event ground 10
+wait 1.5
+run 800 -43280 -1715 90 4
+check Sluice_canals1 5
+barge 1200 -43280 -1715 200 4
+run 1190 -43310 -1715 40 3
+jump 1724 -43381 -1318 116 6
+run 1724 -43348 -845 65 9
+jump 1670 -43187 -832 77 5
+run 1720 -43184 -496 80 7
+jump 1659 -43028 -500 62 4
+run 1695 -43028 -475 46 5
+# Up the wall from the ladder, a little to the left, then to the ledge.
+face 1450 -42600 2
+climb 1530 -42820 -395 72 7
+slide 1544 -42408 -390 47 5
+slide 2112 -42416 -390 90 5
+run 2577 -41090 -355 145 12
+check Container 5
+run 2577 -40415 -355 69 5
+barge 2584 -39810 -355 82 5
+run 2595 -38550 -353 55 5
+run 3300 -38000 -430 152 6
+run 4110 -37920 -356 54 4
+climb 4450 -37920 -100 84 7
+run 4450 -37676 -100 57 4
+climb 4350 -37250 157 90 5
+run 4400 -36565 157 45 5
+wait 0.6
+run 4235 -36520 157 27 4
+jump 3850 -36498 175 126 5
+run 3650 -36498 175 80 4
+run 2735 -36400 182 38 6
+jump 1970 -36304 -330 192 5
+# The girder starts when she lands. The gunner of the helicopter sees it until it falls.
+ride 0 1900 3
+wait 0.6
+run 1234 -36330 -2330 40 3
+run 1130 -36690 -2321 30 2
+jump 700 -37400 -2531 300 3
+slide 1060 -37360 -2531 380 2
+# Crouch before the ground: she rolls.
+slide 1060 -37360 -2531 380 2
+event ground 4
+run 1060 -37360 -2531 65 4
+run 1250 -37494 -2531 70 4
+check Container_cp1 3
+wait 0.6
+# After a death the game puts her back on the other side of the shaft.
+near 2676 -37400 -2531 300 5
+run 2400 -37560 -2531 60 4
+run 2130 -37605 -2531 25 4
+jump 1600 -37610 -2531 80 4
+event ground 3
+run 1250 -37494 -2531 70 4
+run 1020 -37379 -2531 56 4
+run 783 -37129 -2531 64 4
+run 668 -37015 -2531 43 4
+jump 475 -36517 -2630 120 3.2
+wait 0.5
+jump 458 -35835 -2850 98 4
+wait 0.38
+jump 745 -35350 -3300 151 4
+run 939 -35080 -3300 120 4
+run 1150 -34923 -3300 96 4
+run 1500 -34766 -3300 92 5
+run 1810 -34742 -3300 110 4
+run 2155 -34822 -3300 34 3
+jump 2650 -34840 -3300 116 4
+run 2840 -35136 -3300 90 4
+run 3041 -35419 -3300 96 4
+run 3220 -35842 -3300 86 5
+run 3245 -36542 -3524 155 4
+wait 0.47
+jump 3110 -37052 -4067 150 4
+run 2800 -37250 -4067 83 4
+run 2290 -37548 -4067 75 4
+check Container_cp2 3 resumed
+run 2120 -37584 -4067 40 4
+jump 1590 -37690 -4067 108 4
+run 1280 -37501 -4067 84 4
+run 975 -37344 -4067 75 4
+run 788 -37130 -4067 60 4
+run 668 -37015 -4067 43 4
+jump 470 -36560 -4060 127 4
+wait 0.51
+jump 490 -35819 -4835 135 4
+run 685 -35440 -4835 96 4
+run 939 -35080 -4835 120 4
+run 1150 -34923 -4835 96 4
+run 1500 -34766 -4835 92 5
+run 1810 -34742 -4835 110 4
+run 1940 -34700 -4835 57 4
+run 2170 -34750 -4835 34 4
+jump 2650 -34840 -4835 116 4
+run 2840 -35136 -4835 90 4
+run 3041 -35419 -4835 96 4
+run 3220 -35842 -4835 86 5
+jump 3270 -36386 -4910 120 4
+wait 0.47
+jump 3110 -37052 -5312 135 4
+descend -6090 5
+jump 2851 -37332 -6072 144 4
+descend -7420 6
+slide 2660 -37432 -7910 117 4
+run 2200 -37582 -7910 75 4
+check Container_cp3 4 resumed
+run 2120 -37584 -7907 40 4
+jump 1570 -37596 -7907 108 4
+run 1280 -37501 -7907 84 4
+run 780 -37148 -7907 50 4
+wait 0.6
+run 1148 -37416 -7907 43 4
+wait 0.3
+face 1250 -37455 2
+use 0.3
+event interact 2
+event ground 10
+wait 0.6
+run 975 -37344 -7907 75 4
+run 788 -37130 -7907 60 4
+run 680 -36932 -7907 34 3
+jump 434 -36364 -7907 129 4
+run 395 -36010 -7907 67 4
+run 530 -35760 -7907 35 4
+jump 760 -35170 -7827 155 4
+mount 752 -35164 -7827 62 6
+run 1740 -35160 -7827 88 4
+run 2220 -35126 -7827 43 4
+climb 2465 -35126 -7681 70 4
+climb 2680 -35165 -7467 87 5
+climb 2680 -34934 -7267 98 6
+run 1856 -34679 -7267 120 4
+run 1845 -33791 -7309 100 8
+run 1845 -30000 -7267 144 15
+check Gate1 30
+run 1750 -32050 -7267 82 6
+run 2490 -31600 -7267 72 8
+wait 0.4
+# Reach the opposite ledge and turn while hanging to jump onto the ladder.
+face 1360 -31600 2
+run 2000 -31600 -7267 42 3
+jump 1855 -31600 -7004 56 3
+event hang 2
+wait 0.6
+face 2460 -31620 5
+jump 2410 -31588 -6660 115 8
+event ground 3
+wait 0.6
+# Take a running jump, swing across and follow the walkway to the switch.
+run 2460 -31330 -6690 52 3
+wait 0.3
+face 1340 -31330 3
+run 2200 -31330 -6690 34 3
+climb 1420 -31330 -6640 125 4
+event ground 3
+run 1330 -30862 -6635 62 4
+run 1245 -30520 -6635 44 4
+run 1260 -30062 -6635 35 4
+wait 0.3
+face 1323 -29990 2
+use 0.4
+event interact 2
+event ground 10
+wait 2
+# Drop back to the floor and pass through the opened sluice.
+run 1920 -30055 -7267 160 12
+run 1845 -28891 -7303 135 12
+check PillarRoom_Savepoint 5
+# Up the west ladder, over the pipes, then off the box onto the walkway.
+wait 1
+run 1845 -28000 -7300 140 6
+run 1568 -26750 -7195 60 8
+run 1568 -26489 -7185 28 4
+face 1568 -26200 2
+wait 0.3
+jump 1568 -26350 -7070 60 3
+ascend -6780 8
+event ground 3
+run 1580 -26000 -6750 50 4
+run 1420 -25850 -6750 40 4
+run 1190 -25850 -6750 60 4
+run 1080 -26100 -6750 50 4
+face 1080 -25000 2
+wait 0.2
+run 1080 -25840 -6750 40 4
+jump 1080 -25250 -6750 90 4
+run 1070 -24300 -6750 60 5
+run 1070 -24130 -6750 50 4
+jump 1070 -23450 -6750 100 4
+run 1070 -22640 -6750 50 5
+run 1130 -22540 -6750 45 4
+run 1640 -22545 -6750 45 5
+run 1980 -22525 -6750 30 5
+run 2260 -22540 -6750 40 4
+jump 2720 -22560 -6250 60 5
+run 2800 -22552 -6250 40 4
+run 3300 -22552 -6250 50 7
+run 3600 -22552 -6250 60 5
+check Gate1_cp1 3
+wait 0.6
+run 4020 -22555 -6250 40 4
+jump 4520 -22550 -6250 80 3
+run 4850 -22550 -6250 60 6
+run 4960 -22750 -6250 50 4
+face 4960 -21500 2
+run 4960 -22480 -6250 45 4
+jump 4960 -21900 -6250 90 3
+run 4960 -21050 -6250 60 4
+run 4880 -20880 -6250 50 4
+run 4700 -20882 -6250 40 4
+run 4455 -20882 -6250 24 4
+climb 3850 -20880 -6250 80 4
+run 3650 -20880 -6250 40 4
+climb 3400 -20880 -6190 60 3
+jump 2860 -20872 -5940 40 3
+ascend -5820 14
+event ground 3
+run 2650 -20880 -5790 50 4
+run 2230 -20880 -5790 45 4
+climb 1600 -20880 -5790 80 5
+run 1522 -21150 -5790 50 4
+run 1522 -21720 -5790 40 4
+run 1522 -22480 -5790 40 7
+run 1601 -23009 -5790 60 4
+check Gate1_cp2 3
+wait 0.6
+run 1500 -23140 -5780 30 4
+face 1945 -23140 2
+run 1700 -23140 -5780 30 3
+jump 1895 -23140 -5670 60 3
+ascend -5400 12
+event ground 3
+run 2240 -23000 -5370 60 4
+run 2240 -22700 -5370 40 4
+run 2240 -22340 -5370 35 4
+jump 2240 -21800 -5320 90 3
+wait 1
+jump 2240 -21150 -5370 100 4
+event ground 3
+run 2240 -20800 -5370 40 4
+climb 2240 -20200 -5370 90 5
+run 2240 -19300 -5370 60 5
+run 2500 -19200 -5370 50 4
+run 2820 -19200 -5370 40 4
+climb 3285 -19194 -5370 80 5
+check Gate_3 3
+run 3420 -19200 -5370 50 4
+run 3600 -19210 -5370 40 4
+jump 4410 -19198 -5074 40 4
+ascend -4910 12
+event ground 3
+run 4990 -19230 -4880 60 5
+run 4970 -19480 -4880 40 4
+run 4955 -19590 -4880 22 4
+face 5500 -19595 2
+wait 0.2
+run 5085 -19592 -4880 26 3
+climb 5560 -19640 -4870 90 5
+# Disarming the marksman here earns Gate_4 and keeps him off the bars and pillars.
+disarm 12 700
+check Gate_4 3
+run 5840 -19750 -4890 60 3
+run 5860 -20250 -4890 60 3
+run 5800 -20830 -4890 45 5
+jump 5800 -21820 -4780 80 5
+run 5800 -22380 -4780 50 4
+climb 5790 -23010 -4770 90 5
+run 5620 -23352 -4770 60 5
+wait 0.25
+run 5700 -23260 -4770 40 4
+run 5780 -23240 -4770 25 4
+face 5780 -24600 3
+# Three bars under the ceiling, one after the other.
+run 5780 -23600 -4770 40 3
+climb 5790 -25680 -4770 80 10
+run 5720 -26180 -4770 50 4
+run 5720 -26640 -4490 40 5
+run 5778 -26680 -4490 30 4
+check Gate_7 3 resumed
+# The low box throws her over the pipe, onto the pillars.
+run 5860 -26700 -4490 40 4
+wait .5
+face 5000 -26700 3
+run 5650 -26697 -4490 40 4
+jump 5000 -26697 -4230 80 4
+event ground 3
+run 5000 -26500 -4227 50 4
+run 5000 -25860 -4227 40 6
+jump 5000 -25200 -4227 90 4
+run 5000 -24200 -4227 40 6
+jump 5000 -23560 -4227 90 4
+wait .3
+run 5000 -23500 -4227 40 4
+wait .5
+run 5000 -22540 -4227 30 6
+jump 5000 -21920 -4227 90 4
+run 5000 -20870 -4227 40 6
+jump 5000 -20240 -4227 90 4
+run 5000 -19190 -4227 40 6
+jump 5000 -18560 -4227 90 4
+check Gate1_cp4 3 resumed
+wait 0.5
+# After a death the game puts her back in front of the slide line.
+near 5000 -18500 -4227 900 7
+run 5000 -17700 -4227 50 5
+run 4940 -17540 -4227 40 4
+run 4470 -17552 -4227 20 5
+climb 3870 -17530 -4227 70 6
+run 3320 -17530 -4227 20 5
+climb 2730 -17530 -4227 70 6
+run 2600 -17520 -4227 40 4
+run 2476 -17510 -4227 20 3
+face 2476 -17000 3
+jump 2476 -15640 -4600 150 9
+event ground 4
+# Along the narrow ledge outside the pillars, then into the recess of the control room.
+run 2490 -15800 -4709 15 4
+wait 0.5
+face 2300 -15860 2
+run 2330 -15866 -4709 12 5
+run 1995 -15862 -4709 18 14
+run 1920 -15770 -4709 25 5
+run 1900 -15735 -4709 25 4
+wait 0.5
+face 1700 -15735 2
+run 1830 -15735 -4709 15 4
+wait 0.4
+face 1700 -15735 2
+use 0.3
+event ground 4
+wait 3
+run 1890 -15640 -4709 25 5
+run 1888 -15467 -4709 40 5
+# The lip of the pipes gives the checkpoint. A resume begins on the floor and climbs again.
+run 2100 -15390 -4709 30 4
+wait 0.4
+face 2100 -15000 3
+climb 2100 -15060 -4510 97 4
+event hang 3
+check Waterfall 4
+near 1888 -15467 -4709 120 5
+run 2100 -15390 -4709 30 4
+wait 0.4
+face 2100 -15000 3
+climb 2100 -15060 -4510 97 4
+event hang 3
+wait 0.7
+face 2300 -15330 3
+climb 2300 -15290 -4218 60 6
+run 2430 -15440 -4218 30 4
+wait 0.4
+face 2430 -15000 3
+climb 2430 -15060 -3820 60 7
+wait 0.3
+run 2230 -15060 -3820 25 5
+wait 0.4
+face 2200 -13400 3
+run 2222 -14600 -3990 160 5
+run 1900 -11900 -7100 300 14
+# The hall of the gate: a narrow ledge past the pit, the button of the gate, the second ledge.
+event ground 8
+wait 1
+run 1400 -11530 -7271 30 6
+wait 0.4
+run 1395 -11440 -7271 25 5
+run 1395 -10720 -7271 40 14
+run 1500 -10560 -7271 25 5
+wait 0.4
+face 1492 -10440 3
+run 1494 -10500 -7271 20 4
+use 0.3
+run 1395 -10530 -7271 25 5
+run 1395 -10440 -7271 25 5
+run 1395 -9960 -7271 40 14
+run 1700 -9700 -7271 60 6
+run 1888 -9352 -7271 60 6
+check Chute2 3
+run 2330 -9210 -7271 60 6
+run 2570 -9210 -7271 25 6
+wait 0.4
+run 2650 -9040 -7271 40 6
+jump 2790 -8470 -7304 110 5
+run 2800 -8450 -7304 60 3
+wait 3
+face 3300 -8210 3
+run 3300 -8210 -7225 280 5
+jump 3300 -8210 -7225 50 4
+run 3380 -8100 -7225 40 5
+run 3410 -7600 -7225 40 6
+run 3386 -7480 -7225 30 6
+# Straight to the pipe of the way out. Aimed at the ledge below, she caught the pipe or the ledge by half a unit.
+climb 3240 -7000 -6970 80 5
+ascend -6175 15
+wait 0.4
+face 3330 -7240 3
+jump 3316 -7238 -6100 60 4
+ascend -5630 12
+wait 0.4
+face 3416 -7600 3
+jump 3416 -7560 -5640 60 4
+run 3416 -7679 -5603 40 4
+check Exit_checkpoint1 3
+run 3445 -7900 -5609 60 5
+run 3430 -7985 -5609 30 5
+climb 3050 -8480 -5115 80 6
+wait 0.4
+run 3130 -8560 -5115 40 4
+wait 0.4
+face 3380 -8250 2
+run 3240 -8430 -5115 30 4
+climb 3390 -8240 -4833 60 6
+run 3440 -8100 -4833 60 5
+run 3420 -7700 -4833 40 6
+run 3375 -7470 -4833 30 6
+climb 3316 -7242 -4700 60 4
+ascend -4260 12
+wait 0.4
+face 3140 -7020 3
+jump 3130 -7040 -4180 80 4
+ascend -3990 8
+event ground 4
+run 2980 -6830 -3980 50 6
+run 2760 -6650 -3980 50 6
+check Exit_checkpoint2 3
+# The valve beside the platform turns off the water in the shaft. Until then the water is a wall: the PC gives it a
+# collision, and the jump below goes straight through its place.
+run 2632 -6496 -3980 20 5
+wait 0.4
+face 2584 -6448 3
+use 0.3
+event interact 2
+event ground 12
+wait 2.5
+run 2680 -6600 -3980 30 5
+wait 0.4
+face 2024 -6540 3
+run 2560 -6590 -3980 30 5
+jump 2024 -6500 -3980 120 4
+wait 0.7
+jump 1256 -6566 -4460 130 4
+wait 0.7
+jump 1000 -6780 -4840 150 4
+event ground 3
+run 850 -6830 -4840 60 5
+run 960 -6660 -4840 50 5
+check Exit_checkpoint3 3
+run 1000 -6660 -4840 40 5
+run 740 -6920 -4840 40 6
+run 663 -7085 -4810 40 6
+run 570 -7420 -4820 30 14
+run 470 -7540 -4840 40 6
+run 470 -7780 -4840 40 6
+run 480 -7880 -4840 30 6
+climb 700 -8480 -4270 60 6
+wait 0.4
+run 700 -8500 -4270 40 4
+wait 0.4
+face 450 -8200 2
+run 600 -8410 -4270 30 4
+climb 440 -8220 -3985 60 6
+run 430 -8080 -3985 60 5
+run 430 -7680 -3985 40 6
+run 480 -7470 -3985 30 6
+climb 536 -7277 -3850 60 4
+ascend -3515 12
+wait 0.4
+face 620 -7090 3
+jump 612 -7086 -3446 60 4
+ascend -3150 8
+event ground 4
+run 760 -6940 -3140 50 6
+check bottons 3
+run 905 -6825 -3140 25 5
+wait 0.4
+face 980 -6895 3
+use 0.3
+event interact 2
+event ground 3
+run 1000 -6660 -3140 50 5
+run 1150 -6540 -3140 40 5
+run 1230 -6550 -3140 30 5
+jump 1560 -6620 -3212 70 4
+run 1720 -6900 -3212 50 6
+run 1990 -7400 -3212 40 8
+run 2040 -7520 -3212 30 8
+wait 12.4
+run 2130 -7650 -3212 30 4
+jump 2640 -7980 -3600 330 4
+event ground 3
+# The load turns as it rises and carries her outwards, more so far from its middle: go there and keep the place.
+run 2560 -8073 -560 60 45
+check construction 3
+run 2560 -8073 -560 60 45
+run 3180 -8325 -590 70 5
+# Four shotguns hold the west of the yard. The ramp and the containers cover the way round by the south and the east.
+run 3800 -8230 -580 130 6
+run 4260 -8150 -350 60 6
+run 4560 -7850 -350 90 6
+run 5080 -7620 -350 90 6
+# A policeman walks the lane at x 5030. The containers east of it hide her from him.
+run 5600 -7600 -350 70 6
+run 5750 -7500 -350 25 6
+wait .3
+climb 5750 -7060 -97 120 9
+run 5500 -6680 -97 50 6
+run 5440 -6380 -350 130 6
+run 5150 -5800 -350 90 6
+run 4640 -5270 -350 70 8
+climb 4100 -5240 -100 90 7
+run 3550 -5195 -100 65 4
+run 3370 -5180 -100 60 4
+run 3160 -5113 -100 25 4
+jump 2600 -4830 -350 180 4
+run 2650 -4300 -350 90 6
+run 2300 -4180 -350 25 5
+wait .3
+mount 2300 -3930 -210 70 5
+run 2300 -3860 -210 50 5
+barge 2300 -3600 -203 60 6
+run 2276 -2967 -210 90 5
+check Sluice_out1 5
+wait 1
+run 1700 -2976 -210 60 6
+run 1200 -3200 -210 60 8
+# The kerb west of the button is 20 high: stay clear of it.
+run 1080 -3270 -210 30 4
+wait .4
+run 1025 -3280 -210 14 4
+wait .4
+face 992 -3338 2
+use .3
+wait 8
+run 1085 -3300 -210 40 5
+run 1085 -3480 -210 40 5
+run 1010 -3498 -210 25 3
+wait .4
+face 960 -3504 2
+use .3
+wait 5
+check Sluice_Out_RoofUp 90
+# A restart puts her outside the door of the lift, which stays closed.
+near 1010 -3500 4252 130 1
+run 1085 -3480 4252 30 5
+# Cross as soon as the lift door opens on the roof.
+enter 1085 -3240 4252 40 90
+run 1040 -2935 4252 30 6
+run 890 -2925 4252 30 6
+run 868 -2820 4252 50 6
+check ChaseJK 5
+barge 850 -2600 4253 60 8
+barge 889 -2400 4253 80 8
+run 900 -1800 4253 90 8
+run 960 -1450 4290 90 8
+run 828 3400 3980 300 25
+event ground 5
+run 747 3400 3945 50 6
+run 650 3740 3945 50 6
+climb 650 4030 3945 60 6
+climb 650 4320 3945 60 6
+run 743 4700 3945 90 6
+run 1100 5050 3960 70 6
+jump 1500 5800 3250 200 6
+run 950 7050 2870 70 8
+climb 950 7420 2870 90 8
+run 1560 7750 2870 100 8
+run 1500 7900 2870 50 5
+run 1480 8600 2870 60 6
+climb 1580 8780 3060 60 6
+climb 1720 8780 3130 60 6
+climb 1950 8780 3240 70 6
+climb 2050 9300 3360 80 7
+run 2400 9330 3380 60 6
+run 2450 9970 3380 40 6
+jump 2450 10900 2870 220 6
+# The springboard is 108 wide around x 2710.
+run 2705 10990 2870 40 6
+run 2710 11250 2870 14 6
+jump 2690 12000 3230 90 6
+climb 2650 12250 3110 100 6
+run 2850 12230 3130 60 6
+run 3000 12330 3110 60 6
+run 3270 12340 3110 50 6
+wait .4
+face 3560 12340 2
+climb 3560 12340 3450 45 6
+wait .3
+climb 3750 12400 3560 100 6
+wait .3
+run 3900 12600 3560 60 6
+jump 4050 13000 3480 120 6
+run 4200 13200 3480 60 6
+climb 4600 13200 3640 60 6
+run 5000 13200 3640 60 6
+run 5640 13200 3730 60 6
+jump 6850 13180 2830 200 6
+run 8010 13200 2830 50 6
+jump 8780 13200 2710 150 6
+run 8900 13180 2710 50 6
+jump 9350 13130 2720 80 6
+climb 9780 13050 2970 90 6
+wait .3
+run 9700 12500 2960 60 6
+climb 9700 12100 3110 90 6
+run 9760 11500 3110 80 6
+run 9736 10900 3110 50 6
+run 9736 10690 3180 35 6
+jump 9700 9500 2870 250 6
+run 9620 9250 2870 70 6
+climb 9600 8850 2870 80 8
+run 9400 8480 2870 50 6
+climb 9400 8300 3060 45 6
+run 9050 8300 3060 45 6
+run 8840 8325 3060 30 6
+run 8785 8215 3060 28 6
+run 8780 7980 3060 30 6
+run 8780 7980 3060 15 4
+wait .4
+face 8780 7700 2
+climb 8780 7770 3250 60 6
+run 9750 7580 3230 80 6
+run 9990 7190 3230 50 6
+jump 10650 6860 3270 200 6
+run 12750 5800 2400 300 25
+event ground 5
+run 12700 5800 2240 60 5
+run 12700 5550 2230 60 5
+run 13000 5480 2230 60 5
+run 13340 5500 2150 120 6
+run 14150 5650 1590 80 8
+climb 14680 5650 1590 100 8
+run 15100 5700 1590 80 8
+run 15320 5800 1590 60 8
+run 15400 6550 1590 80 8
+run 15560 6600 1590 50 8
+run 15580 6930 1590 40 8
+jump 15610 7650 1515 120 6
+run 15640 8140 1515 50 6
+jump 15640 8760 1250 120 6
+run 15720 9050 1240 60 6
+climb 16200 9080 1240 60 8
+run 16740 9285 1240 40 6
+wait .5
+face 16760 8880 2
+climb 16720 8630 1780 60 8
+run 16600 7800 1740 60 8
+run 16600 7540 1750 50 6
+jump 16800 6700 1320 180 6
+run 17000 5950 1330 80 5
+run 17900 5700 830 100 8
+run 18180 4800 800 60 8
+run 18180 3000 800 60 10
+run 18120 2800 800 50 6
+run 17700 2793 800 60 8
+check JKfight 5
+wait 3
+near 17700 2793 837 400 2
+run 16900 2805 837 50 8
+run 15690 2810 837 50 8
+run 15690 3400 837 50 6
+run 15500 3700 837 80 8
+run 15520 4130 837 50 8
+wait 2
+run 15300 4128 837 40 6
+run 15240 4190 837 26 4
+wait .4
+face 15236 4260 2
+use .3
+wait 2
+check after_loading_boss 60
+wait 2
+# From the checkpoint itself the film has already taken her.
+near 15236 4207 3917 400 1
+run 15500 4140 3910 40 8
+#skip event film 14
+wait 14
+check Boss_checkpoint1 5
+wait 9
+run 17396 3320 3905 40 8
+wait 0.5
+run 17396 3200 3905 12 5
+wait 0.3
+run 17396 2430 3930 20 8
+jump 17396 1375 3150 50 5
+climb 17396 900 3150 80 8
+climb 17396 480 3312 60 8
+event ground 3
+# The pipe hangs on the wall to the west. She takes it only while she looks a little west, so come from the east side.
+run 17395 330 3319 40 5
+run 17395 130 3319 30 5
+jump 17340 -204 3451 80 3
+ascend 4030 12
+wait .4
+face 17364 -564 3
+jump 17364 -564 4100 70 4
+wait 1
+face 17340 -964 3
+jump 17250 -1000 3900 230 4
+wait 1
+ascend 4100 12
+wait .4
+face 17390 -1400 3
+jump 17390 -1330 4035 60 4
+event ground 3
+run 17380 -1500 4035 60 5
+run 17350 -2300 4035 30 5
+wait 0.5
+face 18100 -2300 2
+run 17440 -2300 4035 30 4
+jump 18200 -2300 3340 120 5
+event ground 5
+wait 0.5
+# A sill of 51 units.
+run 18460 -2290 3350 50 6
+jump 18800 -2300 3377 90 5
+run 19440 -2300 3390 60 6
+run 19700 -2200 2870 90 6
+event ground 3
+run 19090 -1600 2877 50 6
+wait .3
+run 19080 -1400 2877 20 4
+wait .3
+climb 19080 -1310 3000 90 5
+ascend 3480 8
+event ground 4
+# West of the vents.
+run 19055 -1150 3501 40 5
+run 19060 -960 3501 50 5
+check jk_lastjump 5
+# She earns it on the roof, a respawn puts her in the yard.
+near 19200 -1000 3490 250 4
+run 19200 -640 3501 50 6
+run 19200 -400 3269 60 5
+run 19300 -270 3269 60 5
+run 19900 -260 2877 60 6
+run 20000 -300 2877 60 6
+run 20000 200 2877 60 6
+run 20130 550 2877 60 6
+run 20250 900 2915 50 6
+run 20250 1190 2965 25 5
+jump 20250 2220 2380 160 6
+event hang 5
+climb 20290 2200 2510 90 6
+event ground 5
+wait 0.5
+run 20800 2330 2137 60 6
+run 22280 2310 2137 60 8
+run 22270 2210 2140 40 5
+run 21480 2210 2517 50 8
+run 21490 2310 2517 50 5
+run 22280 2310 2510 60 8
+run 22270 2210 2510 40 5
+run 21480 2210 2890 50 8
+run 21490 2310 2890 50 5
+run 22330 2320 2890 40 8
+run 22335 2400 2894 60 5
+event film 10
+event completed 90

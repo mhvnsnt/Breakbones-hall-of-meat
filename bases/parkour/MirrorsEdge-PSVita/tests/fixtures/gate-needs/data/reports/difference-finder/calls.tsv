@@ -1,0 +1,3 @@
+group	state	function	address	starts	per_second	loading	first	objects	missing
+red	part	Flyer.TickSpecial	000000a1	7	30.5	0	1	Flyer	-
+red	-	Flyer.vf_008	000000a2	7	2	0	1	Flyer	-

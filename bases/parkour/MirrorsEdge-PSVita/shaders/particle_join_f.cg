@@ -1,0 +1,26 @@
+// Puts the small picture of the smoke into the frame, core/particle_half.h. Both hold encoded numbers.
+half3 decodeFrame(half3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+half3 encodeXbox(half3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float2 uv : TEXCOORD0,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform half3 uOwn, uniform half3 uScene, uniform half3 uBehind,
+            uniform half3 uShare)  // opacity, the same times the light behind, 0: light is added
+{
+    half4 smoke = tex2D(tex, uv);
+    half3 color = decodeFrame(smoke.rgb * 255.0);
+    half3 there = decodeFrame(half3(frame.rgb));
+    half share = min(max(uShare.x + uShare.y * dot(there, half3(0.3, 0.59, 0.11)), 0.0), 1.0 / max(smoke.a, 0.001));
+    half3 light = color * uOwn + there * (color * uScene + smoke.a * uBehind);
+    half3 sum = encodeXbox(there * (1.0 - smoke.a * share * uShare.z) + share * light);
+    return unsigned char4(unsigned char3(sum * 255.0 + 0.5), frame.a);
+}

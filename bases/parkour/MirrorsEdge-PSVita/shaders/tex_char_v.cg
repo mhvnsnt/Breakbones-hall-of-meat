@@ -1,0 +1,31 @@
+// Lit character vertex program (Alice and the placed skeletal actors).
+// 24-byte CPU-skinned stream: F32 world position, F16 diffuse UV, and the
+// packed world normal the renderer stores in the unused bytes at offset 16
+// (U8N x4). The light is an ambient RGB plus one lamp with its own RGB and world direction. uCharDir.w is the
+// floor of the lamp: 0 leaves the far side to the ambient part, -1 goes on around the body (half-Lambert).
+// uGround and uSky are the second light of a surface that has one, from below and from above; uUp.w is where they meet.
+// One varying carries the result, 1 at most: the fragment program multiplies the scale back (uTint).
+void main(float3 aPosition : POSITION,
+          float2 aTexcoord : TEXCOORD0,
+          float4 aNormal : TEXCOORD1,
+          uniform float4x4 wvp,
+          uniform float4 uAmbient,
+          uniform float4 uCharDir,
+          uniform float4 uCharLamp,
+          uniform float4 uGround,
+          uniform float4 uSky,
+          uniform float4 uUp,
+          float4 out vPosition : POSITION,
+          float2 out vTexcoord : TEXCOORD0,
+          float4 out vColor : COLOR0)
+{
+    vPosition = mul(float4(aPosition, 1.0f), wvp);
+    vTexcoord = aTexcoord;
+    float3 n = aNormal.xyz * 2.0f - 1.0f;
+    // An all-zero normal word means the skin path did not provide one.
+    if (dot(n, n) < 0.25f) n = float3(0.0f, 0.0f, 1.0f);
+    n = normalize(n);
+    float height = dot(n, uUp.xyz);
+    vColor = float4(uAmbient.rgb + uCharLamp.rgb * max(dot(n, uCharDir.xyz), uCharDir.w) +
+                    uGround.rgb * saturate(uUp.w - height) + uSky.rgb * saturate(uUp.w + height), 1.0f);
+}

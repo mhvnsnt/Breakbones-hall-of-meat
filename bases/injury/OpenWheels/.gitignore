@@ -1,0 +1,51 @@
+# Binary reference material (Fancy Force copyrighted data) — never commit
+binary/
+*.xapk
+*.ipa
+
+# re-agent runtime artifacts
+reports/
+re-agent-progress.json
+re-agent-progress.json.lock
+.cache/
+
+# Build output
+build/
+out/
+*.exe
+*.o
+
+# Engine: unpacked cocos2d-x 3.17.2 + v3-deps-158 and the downloaded zips are
+# recreated by tools/fetch_engine.ps1; thirdparty/patches/ stays tracked.
+thirdparty/cocos2d-x/
+thirdparty/_downloads/
+# Xbox 360 source dependencies (tools/fetch_engine.sh --xbox)
+thirdparty/xbox360-deps/
+
+# local clangd flags (machine-specific NDK path)
+compile_flags.txt
+
+# extra local build trees (tools/build.ps1 -BuildDir ...)
+build-*/
+build_*/
+
+# Android build (android/ Gradle project; tools/build_android.ps1)
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/app/.cxx/
+*.apk
+
+# Windows release packaging (tools/package_windows.ps1)
+dist/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# local reverse-engineering agent / Ghidra bridge config and scratch files
+re-agent*.json*
+re-agent.yaml
+ghidra-bridge.yaml
+recreated_test.exe
+src/.gitkeep

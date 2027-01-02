@@ -1,0 +1,87 @@
+# Computed by tools/stream_ahead.py for SP06 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Factory_Ren 89 0
+reader Factory_Roof 339 0
+reader Factory_Roof_Art 26 0
+reader Factory_Roof_Aud 26 0
+reader Factory_Roof_Spt 71 0
+reader Factory_Roof_Bac 120 0
+reader Factory_Roof-Lbay_Slc 106 0
+reader Factory_Roof-Lbay_Spt 29 0
+reader Factory_Roof-Lbay_Aud 23 0
+reader Factory_Roof-Lbay_Slc_Lgts 23 0
+reader Factory_Lbay 176 0
+reader Factory_Lbay_Art 22 0
+reader Factory_Lbay_Aud 24 0
+reader Factory_Lbay_Spt 32 0
+reader Factory_Lbay_Lgts 22 0
+reader Factory_Lbay-Facto_Slc 85 0
+reader Factory_Lbay-Facto_Spt 27 0
+reader Factory_Lbay-Facto_Aud 23 0
+reader Factory_Lbay-Facto_Slc_Lgts 23 0
+reader Factory_Facto 205 0
+reader Factory_Facto_Art 22 0
+reader Factory_Facto_Aud 25 0
+reader Factory_Facto_Spt 34 0
+reader Factory_Facto_Lgts 25 0
+reader Factory_Facto-Arena_Slc 99 0
+reader Factory_Facto-Arena_Spt 30 0
+reader Factory_Facto-Arena_Aud 23 0
+reader Factory_Facto-Arena_Slc_Lgts 23 0
+reader Factory_Arena_Slc 58 0
+reader Factory_Arena_Slc_Spt 23 0
+reader Factory_Arena 213 0
+reader Factory_Arena_Art 22 0
+reader Factory_Arena_Aud 25 0
+reader Factory_Arena_Spt 98 0
+reader Factory_Arena-Pursu_Slc 41 0
+reader Factory_Arena-Pursu_Spt 42 0
+reader Factory_Arena-Pursu_Aud 23 0
+reader Factory_Arena-Pursu_Slc_Lgts 22 0
+reader Factory_Pursu 250 0
+reader Factory_Pursu_Art 22 0
+reader Factory_Pursu_Aud 28 0
+reader Factory_Pursu_Spt 75 0
+reader Factory_Pursu_Bac 209 0
+reader Factory_Pursu_LW 35 0
+reader Factory_Pursu_lgts 22 0
+reader Factory_Bac 55 0
+reader Factory_Ext_Lgts 22 0
+reader Factory_SB01_Mus 34 0
+reader Factory_SB02_Mus 31 0
+reader Factory_SL01_Mus 22 0
+reader Factory_LookAt 22 0
+mark Start_point 0
+mark factory_renovafterCS 0
+mark factory_roof 0
+mark factory_sniper 0
+mark LoadingBay_LowerDoor 0
+mark Loading_bay 0
+mark Loading_bay_2 0
+mark Loading_bay_2b 0
+mark Loading_bay_after 0
+mark steamroom_puzzle 0
+mark Conveyor_puzzle 0
+mark after_facto 0
+mark TO_arena 0
+mark Training_area 0
+mark Training_area_after_cs 0
+mark Pursuit_chase 0
+mark Pursuit_chase_middle 0
+mark Pursuit_chase_end 0
+free 0 11069 0

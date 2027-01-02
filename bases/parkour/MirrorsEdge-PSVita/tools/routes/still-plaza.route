@@ -1,0 +1,6 @@
+# Still in the Plaza while its policemen attack, for the windows of tools/gate_work.py: flight.route ends as she arrives.
+check Start 5
+wait 1
+check Plaza 5
+wait 120
+check Plaza 5

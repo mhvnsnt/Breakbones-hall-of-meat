@@ -1,0 +1,49 @@
+// Pre-baked linear HDR irradiance, sampled natively with bilinear filtering.
+// One diffuse + one irradiance fetch; transfer matches the integrated cost path.
+// uLmTint.w = diffuse SRGB flag; uDirTint.x = emitted light, .w = normal vs raw.
+// Integer floors are removed; host BK error and transfer bounds: LIGHTING.md.
+float3 decodeXbox(float3 x) {
+    // Continuous four-piece approximation through the exact Xbox anchors.
+    // At 192/255 use the midpoint of its 2/1023 jump. Error <= 2.01/1023.
+    // x is a UNORM texture sample, so its 0..1 range needs no clamp; the host
+    // reference keeps one because it is also called with unclamped values.
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+float3 encodeXbox(float3 x) {
+    // Framebuffer UNORM quantization replaces explicit per-channel floor.
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+// Three-way scene grade of the PostProcessVolume that covers this level
+// (Chapter1_L1_Minge_World PostProcessVolume_1: desaturation 0.35, midtones
+// 1.25/1.25/1.15, highlights 0.5/0.5/1.0, shadow offset 0.0015/0.0005/-0.00005).
+// Applied to the encoded value, i.e. after the PWL transfer. Constants and the
+// reference implementation: src/core/post_grade.h and docs/LIGHTING.md.
+// gain = (1-l)^2 + 2l(1-l)*MT + l^2*HL is written as its expansion
+// 1 + l*2(MT-1) + l^2*(1-2MT+HL) to keep the fragment cheap.
+
+// Both flag words are exactly 0 or 1 (render.cpp), so the two conditional
+// stages are expressed as lerps and evaluated once. The early return for the
+// raw audit phase and the branch on the SRGB flag used to join two register
+// states: 10 primary instructions for the same values, plus 1 for the clamp
+// this decode no longer needs on a UNORM sample. 65 -> 54 instructions.
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float2 vLightmap : TEXCOORD1,
+            uniform sampler2D tex,
+            uniform sampler2D texLm,
+            uniform float4 uTint,
+            uniform float4 uLmTint,
+            uniform float4 uDirTint,
+            uniform float uAlphaCutoff)
+{
+    float4 c = tex2D(tex, vTexcoord);
+    if (c.a * uTint.a < uAlphaCutoff) discard;
+    c.rgb = lerp(c.rgb, decodeXbox(c.rgb), uLmTint.w);
+    c *= uTint;
+    float3 raw = c.rgb;
+    c.rgb = encodeXbox(c.rgb * (tex2D(texLm, vLightmap).rgb + uDirTint.x));
+    c.rgb = lerp(raw, c.rgb, uDirTint.w);
+    return c;
+}

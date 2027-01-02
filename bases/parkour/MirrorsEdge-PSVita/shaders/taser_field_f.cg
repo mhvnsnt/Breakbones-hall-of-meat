@@ -1,0 +1,6 @@
+// What a taser does, in a small picture: the two clouds, and the green and the blue that it adds. After hit_taser_v.
+half4 main(half4 vPart : TEXCOORD1, float2 vFirst : TEXCOORD2, float2 vSecond : TEXCOORD3, half3 vLight : TEXCOORD5,
+           uniform sampler2D clouds) {
+    half a = tex2D<float>(clouds, vFirst), b = tex2D<float>(clouds, vSecond);
+    return half4(a, b, vLight.yz + half2(1.0, 2.0) * (vPart.a * a));
+}

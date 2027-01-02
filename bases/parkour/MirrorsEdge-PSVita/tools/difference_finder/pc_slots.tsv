@@ -1,0 +1,99 @@
+# Names of the virtual functions of the PC executable, by class that introduces them and slot.
+# how: wrapper = named by a script wrapper; order = order of the engine's class plus the set of classes that redefine it;
+# read = the body was read. use: play = the game loop or script reaches it; edit = editor, cook or load; net = replication; type = type test.
+# class	slot	name	how	use
+UObject	0x00-0x02	class, scope and destructor	order	edit
+UObject	0x03-0x44	object life and editor	order	edit
+AActor	0x46	ConsoleCommand	order	play
+AActor	0x47	MovingWhichWay	wrapper	play
+AActor	0x48	GetTerminalVelocity	wrapper	play
+AActor	0x49	FindBase	wrapper	edit
+AActor	0x4a	GetBaseMost	wrapper	play
+AActor	0x4b	ReachedBy	order	play
+AActor	0x4c	PathNodeData	order	edit
+AActor	0x4d	GetGravityZ	wrapper	play
+AActor	0x4e	IsPlayerOwned	wrapper	play
+AActor	0x4f	GetTeamNum	wrapper	play
+AActor	0x50	GetPlayerPawn	order	play
+AActor	0x53	GetOptimizedRepList	order	net
+AActor	0x54	IsPlayer	order	type
+AActor	0x55	IsHumanControlled	order	type
+AActor	0x56	IgnoreBlockingBy	order	play
+AActor	0x57-0x59	editor transform	order	edit
+AActor	0x5a	GetNetPriority	order	net
+AActor	0x5b	Tick	order	play
+AActor	0x5c	PreTick	order	play
+AActor	0x5d-0x5e	PostEditMove, PostEditLoad	order	edit
+AActor	0x5f	Spawned	order	play
+AActor	0x60-0x62	network receive	order	net
+AActor	0x66	PostScriptDestroyed	order	play
+AActor	0x67	ShouldTrace	order	play
+AActor	0x68	NotifyBump	order	play
+AActor	0x69	SetBase	order	play
+AActor	0x6b	UpdateRelativeRotation	order	play
+AActor	0x6c	TickAuthoritative	order	play
+AActor	0x6d	TickSimulated	order	play
+AActor	0x6e	TickSpecial	read	play
+AActor	0x6f	PlayerControlled	order	play
+AActor	0x70-0x71	net relevance	order	net
+AActor	0x73	SetZone	order	play
+AActor	0x74-0x75	SetVolumes	order	play
+AActor	0x76	PreBeginPlay	order	play
+AActor	0x77	PostBeginPlay	order	play
+AActor	0x78	setPhysics	order	play
+AActor	0x79	performPhysics	order	play
+AActor	0x7a	physProjectile	order	play
+AActor	0x7b	BoundProjectileVelocity	order	play
+AActor	0x7c	processHitWall	order	play
+AActor	0x7d	processLanded	order	play
+AActor	0x7e	physFalling	order	play
+AActor	0x82	FindSlopeRotation	order	play
+AActor	0x84	stepUp	order	play
+AActor	0x8c	physRigidBody	order	play
+AActor	0x8e	InitRBPhys	order	play
+AActor	0x8f	TermRBPhys	order	play
+AActor	0x90	SyncActorToRBPhysics	order	play
+AActor	0x92-0x94	vehicle set-up	order	play
+AActor	0x95-0xa0	animation preview	order	edit
+AActor	0xa1-0xa2	path markers	order	edit
+AActor	0xa5	GetDestination	order	play
+AActor	0xa6-0xac	CheckForErrors, PrePath, PostPath	order	edit
+AActor	0xad-0xb9	type test	order	type
+AActor	0xbb-0xbf	components	order	play
+AActor	0xc0	ActorLineCheck	order	play
+AActor	0xc1-0xc5	path markers	order	edit
+APawn	0xc6	ValidAnchor	wrapper	play
+APawn	0xcb	SetAnchor	wrapper	play
+APawn	0xde	setMoveTimer	order	play
+APawn	0xdf	moveToward	read	play
+APawn	0xe1	rotateToward	order	play
+APawn	0xe5	pointReachable	order	play
+APawn	0xe6	actorReachable	order	play
+APawn	0xeb	ReachThresholdTest	order	play
+APawn	0xed	FindBestJump	order	play
+APawn	0xf2	calcMoveFlags	order	play
+UActorComponent	0x46	SetParentToWorld	order	play
+UActorComponent	0x47	Attach	order	play
+UActorComponent	0x48	UpdateTransform	order	play
+UActorComponent	0x49	Detach	order	play
+UActorComponent	0x4a	BeginPlay	order	play
+UActorComponent	0x4b	Tick	order	play
+UActorComponent	0x4c	UpdateChildComponents	order	play
+UActorComponent	0x4d	IsValidComponent	order	edit
+UActorComponent	0x4e	InvalidateLightingCache	order	edit
+UActorComponent	0x4f-0x51	component rigid body	order	play
+UActorComponent	0x52-0x53	CheckForErrors	order	edit
+USequenceObject	0x45-0x4a	drawing in the editor	order	edit
+USequenceObject	0x54-0x55	editor	order	edit
+USequenceOp	0x56	UpdateOp	order	play
+USequenceOp	0x57	Activated	order	play
+USequenceOp	0x58	DeActivated	order	play
+UTdMove	0x46	TickMove	order	play
+UAnimNode	0x47	InitAnim	order	play
+UAnimNode	0x4a	TickAnim	order	play
+UAnimNode	0x50	GetBoneAtoms	order	play
+UAnimNode	0x5b-0x5f	editor sliders	order	edit
+USkelControlBase	0x45	TickSkelControl	order	play
+USkelControlBase	0x46	GetAffectedBones	order	play
+USkelControlBase	0x47	CalculateNewBoneTransforms	order	play
+USkelControlBase	0x4b-0x4f	editor widget	order	edit

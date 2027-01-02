@@ -1,0 +1,13 @@
+// grade_hit_f for a taser: the clouds shift the whole picture, then the blue light comes on top. The vertex program holds
+// all that does not need a cloud. vPart.a: the light that the first clouds let through.
+half4 main(float2 uv : TEXCOORD0, half4 vPart : TEXCOORD1, float2 vFirst : TEXCOORD2, float2 vSecond : TEXCOORD3,
+           float2 vShift : TEXCOORD4, half3 vLight : TEXCOORD5, uniform sampler2D tex, uniform sampler2D postLut,
+           uniform sampler2D lens, uniform sampler2D clouds, uniform half2 uMix, uniform half3 uGrey) {
+    float2 n = float2(tex2D<float>(clouds, vFirst), tex2D<float>(clouds, vSecond));
+    float2 at = uv - vShift * n;
+    half4 b = tex2D(lens, at);
+    float3 u = (tex2D(tex, at).rgb * (1.0 - b.a) + b.rgb) * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    half3 c = half3(tex2D(postLut, float2(u.r, .5)).r, tex2D(postLut, float2(u.g, .5)).g, tex2D(postLut, float2(u.b, .5)).b);
+    c = (c * uMix.x + (dot(c, uGrey) + uMix.y)) * vPart.rgb + vLight;
+    return half4(c + half3(0.0, 1.0, 2.0) * (vPart.a * half(n.x)), 1.0);
+}

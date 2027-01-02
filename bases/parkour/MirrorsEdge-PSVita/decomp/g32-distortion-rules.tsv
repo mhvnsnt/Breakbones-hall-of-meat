@@ -1,0 +1,5 @@
+source	address_kind	address	bytes	sha256	evidence	rule
+RefShaderCache-PC-D3D-SM3.upk	file	-	121288938	c9cf232cd905879fa2ed99cc9a5e783e1fafd2c817dcab1de6550aca640d06b6	READ	Retail SM3 reference shader cache
+RefShaderCache-PC-D3D-SM3.upk	file_offset	834395	716	32be1fad245499b84900847c7f5184a40581a405eba1fe0448294dc741e8223e	READ	Projected scene depth gate before scaling XY by 4, squared length threshold 0.1, signed clamp to 255, RG positive BA negative. Cooked fields omit the displaced depth comparison.
+RefShaderCache-PC-D3D-SM3.upk	file_offset	111217684	336	a41716779c0813ced92abdc685e821fec90fc9c0086d045a792df4fc09530e29	READ	Read offsets, sample scene at UV + (RG - BA) * (0.25, -0.25).
+RefShaderCache-PC-D3D-SM3.upk	file_offset	64224339	1152	baf2215eb139ed6bbd11fef10aa00aa08eb0b9d221b201f1c51bcebf8b41a852	READ	Water mask order A B C E, opacity c5.x, both components equal 40 times coverage, same threshold and packing.

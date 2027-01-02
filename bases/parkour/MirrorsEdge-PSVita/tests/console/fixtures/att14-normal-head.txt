@@ -1,0 +1,30 @@
+amr vita world
+build Nov 15 2026 12:37:06
+heap newlib_request_bytes 268435456 main_stack_bytes 1048576
+log ux0:data/amr/amr.log
+memory before user_free 104857600 cdram_free 117440512 phycont_free 27262976 rc 0
+heap before arena 20480 used 19944 free 536
+clock before arm 333 bus 222 gpu 0 gpu_xbar 111 MHz
+clock set rc arm 0 bus 0 gpu 0 gpu_xbar -2144665600
+clock after arm 444 bus 222 gpu 222 gpu_xbar 111 MHz
+package list 9 entries
+run config ux0:data/amr/run.cfg: ticks 900, dt 0.033333, every 30, input forward:30-150, route chapter1_progress, start checkpoint
+run mode game
+package read window 16384 B, block 1024 B (default)
+audio port config: len 1024 freq 48000 mode 1 volume 32768/32768 rc 0
+audio out: port 7, 48000 Hz stereo, grain 1024 frames (21.3 ms), ring 16384 frames (32768 samples, 341.3 ms), policy drop-new, prefill 1024 frames
+game: render_scale 0.85 from ux0:data/amr/run.cfg (GPU A/B only; overlay stays full size)
+game mode: autopilot paced, ticks 900, dt 0.033333, input forward:30-150, route chapter1_progress, start checkpoint
+game scene ux0:data/amr/Chapter1_L1.vsc: 106318 vertices, 326661 indices, 285 draws, 57 textures, load 871.9 ms
+render: render_audit normal scene_cull 1 scene_cull_flip 0
+render: grade_mode post
+render: render scale 0.85, scene target 816x462 (1572864 B colour, 3194880 B depth+stencil), display 960x544, overlay at display resolution; linear upscale
+render: gxm init 960x544, cdram 4194304 B, user 7143424 B
+render: GPU notification observer enabled; submit-start to vertex/fragment completion (CPU observed, scheduling upper bound; not GPU execution duration)
+render: shader tex_v      360 B, discard no
+render: shader tex_f      456 B, discard yes
+render: shader tex_lit_v  380 B, discard no
+render: shader tex_lit_f_post 872 B, discard yes
+render: shader tex_vc_v   384 B, discard no
+render: shader tex_char_v 652 B, discard no
+render: shader tex_char_f_post 756 B, discard yes

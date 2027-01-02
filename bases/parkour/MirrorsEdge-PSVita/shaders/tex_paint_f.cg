@@ -1,0 +1,19 @@
+// GPU skin PS 615960a7. Face order is +X,-X,+Y,-Y,+Z,-Z.
+float3 encodeXbox(float3 x) {
+    // Framebuffer UNORM quantization replaces explicit per-channel floor.
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+float4 main(float2 uv : TEXCOORD0, float3 vEye : TEXCOORD1, float4 vColor : COLOR0,
+            uniform sampler2D diffuseMap, uniform sampler2D normalMap, uniform sampler2D specMap,
+            uniform samplerCUBE envMap, uniform float4 uPaint, uniform float uScale)
+{
+    float3 n = normalize(2.0 * tex2D(normalMap,uv).rgb - 1.0);
+    float3 d = reflect(normalize(vEye), n).xzy;
+    // g30 stores sRGB faces. Keep GAMMA_NONE to avoid double decoding.
+    // pow(2.2) is inherited from the port. M_Valve_01_SK.asm decodes sRGB at the sampler.
+    float3 cube = texCUBE(envMap,d).rgb;
+    float3 base = pow(tex2D(diffuseMap,uv).rgb,2.2) + 0.05 * pow(cube * tex2D(specMap,uv).rgb,2.2);
+    float3 paint = lerp(base,uPaint.rgb * saturate(base + 0.6),uPaint.w);
+    return float4(encodeXbox(paint * (vColor.rgb * uScale + 0.1 * uPaint.w)),1.0);
+}

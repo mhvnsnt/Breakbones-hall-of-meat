@@ -1,0 +1,12 @@
+// Clip W is positive eye depth in UE units.
+void main(float3 aPosition : POSITION, float2 aTexcoord : TEXCOORD0,
+          float2 aLightmap : TEXCOORD1, float4 aColor : COLOR0,
+          uniform float4x4 wvp,
+          out float4 position : POSITION, out float4 uv : TEXCOORD0,
+          out float clipZ : TEXCOORD1, out half3 light : COLOR0)
+{
+    position = mul(float4(aPosition,1),wvp);
+    clipZ = position.w-10.0;
+    uv = float4(aTexcoord,aLightmap);
+    light = aColor.rgb;
+}

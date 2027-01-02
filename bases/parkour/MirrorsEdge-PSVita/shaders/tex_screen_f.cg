@@ -1,0 +1,21 @@
+// Unlit screen. Both baked pictures are encoded BC1, with the same UVs.
+float3 decodeXbox(float3 x) {
+    // Continuous four-piece approximation through the exact Xbox anchors.
+    // At 192/255 use the midpoint of its 2/1023 jump. Error <= 2.01/1023.
+    // x is a UNORM texture sample, so its 0..1 range needs no clamp; the host
+    // reference keeps one because it is also called with unclamped values.
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+float3 encodeXbox(float3 x) {
+    // Framebuffer UNORM quantization replaces explicit per-channel floor.
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D first, uniform sampler2D second, uniform float4 uMix)
+{
+    float3 a = decodeXbox(tex2D(first, uv).rgb);
+    float3 b = decodeXbox(tex2D(second, uv).rgb);
+    return float4(encodeXbox(lerp(a, b, uMix.w) * uMix.rgb), 1.0);
+}

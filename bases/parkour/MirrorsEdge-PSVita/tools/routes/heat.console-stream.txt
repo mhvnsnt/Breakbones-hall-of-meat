@@ -1,0 +1,80 @@
+# Computed by tools/stream_ahead.py for SP03 from the console's times in Flight: a level takes
+# 49 ticks and 5.4 per megabyte, which covers 90 % of the 43 measured levels.
+record read_names 1.99
+record instantiate 57.22
+record ready 11.36
+record components 4.09
+record collision 20.02
+record startup 161.27
+record visible 1.12
+record shells 1.95
+record outers 2.27
+record paths 7.33
+record classes 0.81
+record fields 1.03
+record layout 2.57
+record gather 6.07
+record imports 1.69
+reader Cranes_Bac 135 13
+reader Cranes_Puzz 353 13
+reader Cranes_Puzz_Art 98 13
+reader Cranes_Puzz_Aud 57 13
+reader Cranes_Puzz_Bac 200 13
+reader Cranes_Puzz_Bac2 189 13
+reader Cranes_Puzz_Spt 64 13
+reader Cranes_Puzz_LW 55 13
+reader Cranes_Puzz-Off_Slc 133 13
+reader Cranes_Puzz-Off_Aud 56 13
+reader Cranes_Puzz-Off_Building 147 13
+reader Cranes_Off 296 13
+reader Cranes_Off_Art 279 13
+reader Cranes_Off_Aud 56 13
+reader Cranes_Off_Bac 56 13
+reader Cranes_Off_Spt 118 13
+reader Cranes_Off_Ropeburn_CS 81 13
+reader Cranes_Off_Lgts 50 13
+reader Cranes_Off-Roof_Slc 160 13
+reader Cranes_Off-Roof_Spt 56 13
+reader Cranes_Off-Roof_Slc_Lgts 49 13
+reader Cranes_Off-Roof_Aud 54 13
+reader Cranes_Off-Roof_Building 78 13
+reader Cranes_Roof 356 13
+reader Cranes_Roof_Art 154 13
+reader Cranes_Roof_Aud 57 13
+reader Cranes_Roof_Bac 212 13
+reader Cranes_Roof_Bac2 91 13
+reader Cranes_Roof_Spt 102 13
+reader Cranes_Roof_LW 57 13
+reader Cranes_Roof-Plaza_Slc 139 13
+reader Cranes_Roof-Plaza_Spt 89 13
+reader Cranes_Roof-Plaza_Slc_Lgts 50 13
+reader Cranes_Roof-Plaza_Aud 55 13
+reader Cranes_Plaza 405 13
+reader Cranes_Plaza_Art 264 13
+reader Cranes_Plaza_Aud 59 13
+reader Cranes_Plaza_Bac 223 13
+reader Cranes_Plaza_Spt 158 13
+reader Cranes_Plaza_LW 57 13
+reader Cranes_Bake 49 13
+reader Cranes_SB01_Mus 80 13
+reader Cranes_SL01_Mus 53 13
+reader Cranes_SB02_Mus 63 13
+reader Cranes_Ext_Lgts 52 13
+reader Cranes_LookAt 67 13
+mark SP03_Start 0
+mark SP03_half_puzzle 0
+mark First_sluice 0
+mark SP03_Office_01 0
+mark SP03_Office_02 0
+mark SP03_Office_03 0
+mark SP03_Office_03_slc 0
+mark SP03_Rooftop_01 0
+mark SP03_Rooftop_02 0
+mark SP03_Rooftop_before_swats 0
+mark CP_sluiceRoofPlaza 0
+mark SP03_Plaza_01 0
+mark SP03_Plaza_02 0
+mark SP03_Plaza_03 0
+mark SP03_Afterbalance 0
+mark SP03_Plaza_04 0
+free 0 2807 0

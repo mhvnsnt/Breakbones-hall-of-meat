@@ -1,0 +1,5 @@
+// grade_light_f with LightTable::build_direct: nothing is scaled before the read.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D table, uniform sampler2D light) {
+    float4 c = tex2D(tex, uv), v = tex2D(light, uv);
+    return float4(tex2D(table, float2(c.r, v.r)).r, tex2D(table, float2(c.g, v.g)).g, tex2D(table, float2(c.b, v.b)).b, c.a);
+}

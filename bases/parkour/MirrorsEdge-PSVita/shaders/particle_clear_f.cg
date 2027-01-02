@@ -1,0 +1,5 @@
+// Empties a part of the small picture of the smoke.
+__nativecolor __regformat unsigned char4 main(float2 uv : TEXCOORD0)
+{
+    return unsigned char4(0, 0, 0, 0);
+}

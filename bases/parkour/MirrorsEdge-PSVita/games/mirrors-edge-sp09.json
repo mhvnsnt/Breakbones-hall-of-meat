@@ -1,0 +1,18 @@
+{
+ "name": "Mirror's Edge, chapter 9 alone: a package on top of the release of the same commit",
+ "on_top": true,
+ "programs": {},
+ "packs": {
+  "sp09": {
+   "id": "SP09",
+   "cook": ["0+1", "1+2", "2+3", "3+4", "4+5", "5+6", "6+7"],
+   "rows": ["0", "1", "2", "3", "4", "5", "6", "7"],
+   "row_file": "tools/routes/shard.level-sets.txt",
+   "free": [81788928, 27262976, 53252096],
+   "ahead": "tools/routes/shard.stream-ahead.txt",
+   "play": {"route": "tools/routes/shard.route", "console": "tools/routes/shard.console-stream.txt", "from": "Scraper_Start", "end": "End_game", "seed": 1, "menus": true}
+  }
+ },
+ "images": [],
+ "gates": ["cook-check", "presence", "play", "memory"]
+}

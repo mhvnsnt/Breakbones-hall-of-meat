@@ -1,0 +1,3 @@
+device f=10 ev=skip_input id=- quad=- grid=- nomat=0
+device f=10 ev=matinee_seek id=Pack.Film_1 quad=- grid=- nomat=0
+device f=11 ev=matinee_completed id=Pack.Film_1 quad=- grid=- nomat=0

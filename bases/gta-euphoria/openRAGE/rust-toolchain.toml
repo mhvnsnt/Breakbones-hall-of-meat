@@ -1,0 +1,7 @@
+# The Rust version OpenRAGE is built and checked with (host, toolbox and CI).
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+# The test plugin (plugins/) is a WebAssembly component; the tests build it.
+targets = ["wasm32-wasip2"]
+profile = "minimal"

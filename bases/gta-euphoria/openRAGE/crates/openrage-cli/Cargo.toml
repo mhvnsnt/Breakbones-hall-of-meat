@@ -1,0 +1,28 @@
+[package]
+name = "openrage-cli"
+description = "OpenRAGE command-line tool"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "openrage"
+path = "src/main.rs"
+
+[dependencies]
+rage-crypto.workspace = true
+openrage-plugins = { path = "../openrage-plugins" }
+openrage-app = { path = "../openrage-app" }
+rage-rpf.workspace = true
+rage-index.workspace = true
+rage-mods.workspace = true
+rage-formats.workspace = true
+rage-resource.workspace = true
+rage-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+
+[build-dependencies]
+winresource = "0.1"

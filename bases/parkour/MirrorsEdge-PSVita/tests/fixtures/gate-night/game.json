@@ -1,0 +1,32 @@
+{
+ "night": {
+  "scenes": [
+   {
+    "name": "fight",
+    "chapter": "C1",
+    "route": "still.route",
+    "pc": "Map.Start",
+    "seconds": 10,
+    "classes": [
+     "Bot"
+    ],
+    "questions": [
+     "turns",
+     "spins",
+     "still",
+     "moves"
+    ]
+   }
+  ],
+  "films": [
+   {
+    "name": "film",
+    "chapter": "C1",
+    "from": "Lift",
+    "film": "Pack.Film_1",
+    "skip": "skip.route",
+    "watch": "watch.route"
+   }
+  ]
+ }
+}

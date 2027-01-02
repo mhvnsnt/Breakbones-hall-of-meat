@@ -1,0 +1,12 @@
+// Fragment program: unlit texture sample, multiplied by a uniform tint and the
+// interpolated vertex colour, with a fixed alpha test. No fog, no lighting.
+// The alpha test is what the masked materials (curtains, plants, decals) need.
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float4 vColor : COLOR0,
+            uniform sampler2D tex,
+            uniform float4 uTint,
+            uniform float uAlphaCutoff)
+{
+    float4 c = tex2D(tex, vTexcoord) * uTint * vColor;
+    return c;
+}

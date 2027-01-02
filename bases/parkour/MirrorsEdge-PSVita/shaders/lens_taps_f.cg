@@ -1,0 +1,8 @@
+// lens_gather_f after taps_v: vita/hit_picture.h, LensTerms.
+half4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3, float2 vAt : TEXCOORD4,
+           uniform sampler2D tex, uniform sampler2D depth, uniform float4 uDepth, uniform half2 uMost) {
+    half3 c = half3(tex2D(tex, vA).rgb) + half3(tex2D(tex, vB).rgb) + half3(tex2D(tex, vC).rgb) + half3(tex2D(tex, vD).rgb);
+    float off = (uDepth.y / (uDepth.x - tex2D<float>(depth, vAt)) - uDepth.z) * uDepth.w;
+    half share = min(off > 0.0 ? uMost.y : uMost.x, half(min(off * off, 1.0)));
+    return half4(c * (share * half(0.25)), share);
+}

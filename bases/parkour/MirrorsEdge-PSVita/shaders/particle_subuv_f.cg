@@ -1,0 +1,13 @@
+half4 main(float2 uv0 : TEXCOORD0, float3 uv1Blend : TEXCOORD1, half4 color : TEXCOORD2,
+           uniform sampler2D tex, uniform float3 uMaterial) : COLOR
+{
+    half4 sampleColor = lerp(tex2D(tex, uv0), tex2D(tex, uv1Blend.xy), (half)uv1Blend.z);
+    half mask = max(sampleColor.r, max(sampleColor.g, sampleColor.b));
+    sampleColor.a *= lerp((half)1, mask, (half)uMaterial.y);
+    // Premultiply before packing to the U8 render target. Texture alpha
+    // describes coverage for translucent materials and is ignored by additive.
+    half opacity = lerp(sampleColor.a, (half)1, (half)uMaterial.z) * color.a;
+    half3 rgb = sampleColor.rgb * color.rgb;
+    rgb = lerp(rgb * opacity, lerp(half3(1, 1, 1), rgb, opacity), (half)uMaterial.x);
+    return half4(rgb, opacity);
+}

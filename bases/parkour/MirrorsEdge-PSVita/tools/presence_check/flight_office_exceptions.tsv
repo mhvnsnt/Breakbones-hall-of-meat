@@ -1,0 +1,2 @@
+kind	level	mesh	reason
+missing	Escape_p	CH_TKY_Crim_Fixer.SK_TKY_Crim_Fixer	third-person body of the player; the check cannot tell whether the PC draws it or only its shadow

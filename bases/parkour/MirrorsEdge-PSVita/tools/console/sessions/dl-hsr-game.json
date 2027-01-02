@@ -1,0 +1,195 @@
+{
+  "session": "dl-hsr-game",
+  "note": "Host-only L1 paced route hsr_opaque 0/1, pipeline 1, present_sync gpu, present_log deferred, render_scale .85 and PC post. Owner/coordinator only; compare complete bits, p99/max and screenshots before acceptance.",
+  "device": {
+    "host": "192.168.1.23",
+    "ftp_port": 1337,
+    "launch_port": 1338,
+    "app": "AMRV00001",
+    "data_root": "ux0:/data/amr",
+    "app_root": "ux0:/app/AMRV00001",
+    "log": "ux0:/data/amr/amr.log",
+    "config": "ux0:/data/amr/run.cfg",
+    "marker": "ux0:/data/amr/autoexit"
+  },
+  "slot": {
+    "file": "slot.json",
+    "owner": "AMR"
+  },
+  "state": "receipt.json",
+  "scene": {
+    "path": "amr-data/cv-proof-20261115T190149/scene/Chapter1_L1.vsc",
+    "note": "REPORT-CV's scene: CG winding plus 142 BSP node lightmap bindings; pairs with the CV atlas/probes now in amr-data/vita-textures (old ones in vita-textures-pre-cv-20261115)"
+  },
+  "defaults": {
+    "cfg": "mode game\nautopilot paced\nstart checkpoint\nticks 900\nevery 30\ndt 1/30\nprofile 0\nroute chapter1_progress\nbitdump 1\n"
+  },
+  "stills": [],
+  "bit": {
+    "ref_arm": "hsr0",
+    "rows": 900,
+    "host_ref": "build/bit-run.log"
+  },
+  "time_guard": 240,
+  "expect": {
+    "still_tolerance": 150,
+    "scene_textures": 57,
+    "submitted_draws": 78,
+    "npc_rows": 8,
+    "read_window": 16384,
+    "fast_poll": 0.5,
+    "fast_lead": 200,
+    "require_scene_mips": true,
+    "startup_phases": [
+      "load",
+      "link",
+      "instantiate",
+      "collision",
+      "startup"
+    ]
+  },
+  "prior_receipts": [],
+  "arms": [
+    {
+      "name": "hsr0",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "keys": [
+        [
+          "hsr_opaque",
+          "0"
+        ],
+        [
+          "pipeline",
+          "1"
+        ],
+        [
+          "present_sync",
+          "gpu"
+        ],
+        [
+          "present_log",
+          "deferred"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5.0,
+      "slot_reserve": 330,
+      "bit_match": null,
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {},
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 808
+        },
+        "hsr_opaque": 0
+      }
+    },
+    {
+      "name": "hsr1",
+      "kind": "game",
+      "ticks": 900,
+      "profile": 0,
+      "bitdump": 1,
+      "autopilot": "paced",
+      "route": "chapter1_progress",
+      "dt": "1/30",
+      "pad_record": 0,
+      "grade_mode": "post",
+      "scale": 0.85,
+      "audit": [
+        "normal",
+        1,
+        0
+      ],
+      "stills": false,
+      "ingame": false,
+      "capture": false,
+      "keys": [
+        [
+          "hsr_opaque",
+          "1"
+        ],
+        [
+          "pipeline",
+          "1"
+        ],
+        [
+          "present_sync",
+          "gpu"
+        ],
+        [
+          "present_log",
+          "deferred"
+        ]
+      ],
+      "end_marker": [
+        "autoexit file present",
+        "game result"
+      ],
+      "run_window": 240,
+      "poll_interval": 5.0,
+      "slot_reserve": 330,
+      "bit_match": "hsr0",
+      "expect": {
+        "audit": [
+          "normal",
+          1,
+          0
+        ],
+        "grade_mode": "post",
+        "scale": 0.85,
+        "scene_mips": 1,
+        "bisect": {},
+        "expected_shader_sizes": {
+          "tex_v": 360,
+          "tex_f": 456,
+          "tex_lit_v": 380,
+          "tex_vc_v": 384,
+          "tex_char_v": 652,
+          "tex_lit_f_post": 872,
+          "tex_char_f_post": 756,
+          "grade_post_f": 808,
+          "tex_f_opaque": 328,
+          "tex_lit_f_post_opaque": 744,
+          "tex_char_f_post_opaque": 640
+        },
+        "hsr_opaque": 1
+      }
+    }
+  ]
+}

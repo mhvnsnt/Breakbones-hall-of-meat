@@ -1,0 +1,10 @@
+// Five places to read around a pixel, so that the pixel program has no sum to make for them.
+void main(float3 aPosition, float2 aTexcoord, uniform float2 uTap, out float4 vPosition : POSITION, out float2 vA : TEXCOORD0,
+          out float2 vB : TEXCOORD1, out float2 vC : TEXCOORD2, out float2 vD : TEXCOORD3, out float2 vAt : TEXCOORD4) {
+    vPosition = float4(aPosition.xy, 0.0, 1.0);
+    vA = aTexcoord - uTap;
+    vB = aTexcoord + float2(uTap.x, -uTap.y);
+    vC = aTexcoord + float2(-uTap.x, uTap.y);
+    vD = aTexcoord + uTap;
+    vAt = aTexcoord;
+}

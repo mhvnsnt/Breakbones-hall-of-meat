@@ -1,0 +1,11 @@
+// What the lens blurs: the scene times the share of the blur at its depth, an average of 4x4 pixels, and the share.
+// vita/hit_picture.h, LensTerms.
+half4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D depth, uniform float4 uDepth,
+           uniform float4 uAmount) {
+    half3 c = (half3(tex2D(tex, uv + float2(-uAmount.x, -uAmount.y)).rgb) + half3(tex2D(tex, uv + float2(uAmount.x, -uAmount.y)).rgb) +
+               half3(tex2D(tex, uv + float2(-uAmount.x, uAmount.y)).rgb) + half3(tex2D(tex, uv + uAmount.xy).rgb)) * half(0.25);
+    float off = (uDepth.y / (uDepth.x - tex2D<float>(depth, uv)) - uDepth.z) * uDepth.w;
+    half most = off > 0.0 ? uAmount.w : uAmount.z;
+    half share = min(most, half(min(off * off, 1.0)));
+    return half4(c * share, share);
+}

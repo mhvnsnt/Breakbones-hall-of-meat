@@ -1,0 +1,193 @@
+# The training chapter, from the opening to the question at its end. docs/FLIGHT_PLAYER.md explains the lines.
+chapter SP00
+# A checkpoint is the number of a lesson. Every wait asks the game: none of them counts the ticks of a film.
+check C0 5
+until [L] 24                    # tick 452: the opening gives the buttons back
+check C36 2
+wait 0.5
+press jump 0.2
+until [R] 5
+wait 0.7
+press slide 0.5
+until [SELECT] 5
+wait 0.3
+press select 0.1
+until objectives 2
+wait 0.5
+press select 0.1
+
+check C1 5                      # the first gap
+until free 5
+run -2900 -7904 5853 60 8
+run -940 -7904 5930 45 8
+jump -250 -7904 5893 60 4 straight
+check C2 3                      # under the pipes
+run 850 -7888 5853 50 5
+slide 1340 -7884 5824 80 4
+run 1600 -7886 5853 60 3
+check C3 3                      # down the stairs
+run 2700 -7886 5853 60 5
+run 2945 -7700 5853 50 3
+run 2945 -7200 5757 70 3
+run 2890 -6800 5485 110 4
+run 2860 -6420 5485 45 3
+jump 2865 -5700 5135 120 4 straight
+run 2865 -5470 5135 50 3
+jump 2870 -4600 4900 120 4 straight
+run 2870 -4250 5050 100 2
+check C5 3                      # after the runner in red, down two roofs
+run 2080 -4300 5051 80 5
+run 1950 -4900 4739 60 5
+run 1880 -5330 4722 50 5
+jump 1860 -6300 4317 150 5 straight
+run 1800 -6400 4317 80 3
+check C6 5
+run 1100 -6390 4317 35 3        # over the fence
+climb 560 -6390 4317 250 6 straight
+check C8 6                      # along the wall
+run 250 -6280 4317 60 5
+run -45 -6190 4330 25 3
+go jump 5 -700 -5990 4400 2 straight
+hold jump -1000 -6120 4400 0.3 straight
+run -780 -6120 4400 60 3
+jump -1450 -6560 4317 120 4 straight
+check C4 4                      # over the rail without a stop
+run -1700 -6506 4317 80 3
+run -2430 -6506 4317 40 4
+jump -3000 -6506 4317 100 4 straight
+check C9 4                      # the door
+run -3749 -6370 4317 50 5
+barge -4600 -6365 4317 100 6
+check C10 5                     # the beam
+run -5480 -6385 4317 50 6
+run -5700 -6368 4350 45 4
+run -6950 -5992 4365 80 25
+run -7125 -5890 4317 60 5
+check C11 5                     # up the wall
+run -7230 -5735 4317 50 5
+run -7540 -5590 4317 30 5
+wait 0.3
+face -7900 -5590 2
+ahead jump 0.4                  # up the wall from where she stands, and on top in one go, as on the PC
+climb -7900 -5605 4668 240 8 straight
+run -7750 -5530 4668 50 4
+run -7820 -5200 4800 60 5
+run -7830 -4850 4830 60 4
+check C35 4                     # the bar and the pipe
+run -7857 -4750 4837 30 5
+run -7860 -4425 4813 25 3
+go jump 60 -7868 -3700 4900 3 straight
+swing -7888 -3160 4700 60 6
+go - 21 -7890 -3106 4800 3
+check C12 6 from C35                     # from pipe to pipe
+hold - -7890 -3106 4900 3
+go jump 31 -7600 -3155 5000 1 straight
+go - 21 -7600 -3155 5000 4
+wait 0.5
+go jump 31 -7300 -3155 5000 1 straight
+go - 3 -7300 -3155 5000 4
+wait 0.5
+climb -7380 -3230 4797 60 5 straight
+check C15 5                     # along the edge, round the corner
+run -7112 -3225 4797 35 5
+wait 0.3
+face -7112 -3000 2
+go jump 3 -7112 -3000 4900 3 straight
+wait 0.5
+edge -6767 -3142 4930 40 25
+edge -6767 -2890 4930 40 25
+wait 0.3
+go jump 1 -7000 -2850 5086 5 straight
+check C17 5                     # off one wall and up the other
+run -7740 -2500 5086 40 5
+wait 0.4
+face -9100 -1000 2
+hold - -9100 -1000 5086 0.3
+hold jump -9100 -1000 5200 0.43 straight
+press turn 0.034
+ahead jump 0.53
+ahead - 1.1
+run -8014 -2740 5525 60 4
+wait 0.4
+face -8968 -3075 2
+run -8232 -2781 5525 25 5
+ahead jump 0.6
+ahead - 1.4
+check C34 5                     # along the ledge
+go - 30 -8391 -3050 5853 4
+edge -8391 -3720 5853 60 25
+check C18 4                     # down the cable
+run -8560 -3830 5853 70 5
+run -8896 -4764 5853 70 5
+run -8946 -5101 6121 60 5
+run -8984 -5300 6235 40 5
+wait 0.6
+face -8700 -5195 2              # turn first: a jump out of the turn goes past the cable
+run -8925 -5290 6235 30 3
+go jump 28 -8700 -5195 6400 4 straight
+check C19 4 from C18                     # into the cardboard
+run -6100 -4250 5900 150 12
+press slide 0.2
+run -4531 -3686 4330 80 5
+run -4145 -3768 4330 70 5
+run -3582 -3890 4330 70 5
+run -2850 -3915 4500 70 5
+check C37 4                     # over the wire, legs up
+run -2360 -3910 4503 35 5
+go jump 11 -1500 -3910 4461 1 straight
+hold slide -1500 -3910 4461 0.9
+run -1500 -3910 4461 100 4
+check C23 4                     # a long way down
+run -740 -3910 4500 35 5
+go jump 2 250 -3910 3933 3 straight
+roll 400 -3910 3933 80 4
+check C21 5                     # the board
+run 560 -3910 3933 35 5
+jump 1357 -3909 4331 60 5 straight
+climb 1400 -3909 4426 50 5 straight
+run 1448 -3700 4433 50 4
+climb 1448 -3400 4735 60 6 straight
+run 1448 -2957 4933 70 5
+run 1448 -2650 5093 70 5
+cross 1440 -1500 5086 80 6
+check C24 8                     # the blows
+foe 125 8
+press attack 0.1
+check C25 12
+wait 0.3
+foe 200 8
+ahead slide 0.27
+ahead slide+attack 0.1
+press slide 0.17
+check C26 12
+wait 0.3                        # the game puts her back to the start line
+foe 300 8
+ahead jump 0.27
+ahead attack 0.1
+check C27 12
+wait 0.3
+foe 180 8
+ahead slide 0.1
+ahead slide+attack 0.1
+press slide 0.67
+check C30 14
+wait 0.3
+foe 100 12
+press weapon 0.1
+wait 0.5
+event ground 8
+wait 0.3
+press weapon 0.1                # the gun goes
+check C31 14
+wait 0.3
+foe 130 12
+until disarm 15
+press weapon 0.1
+check C33 14
+wait 0.3
+until charged 40
+foe 130 12
+press react 0.1
+until disarm 15
+press weapon 0.1
+event complete 40

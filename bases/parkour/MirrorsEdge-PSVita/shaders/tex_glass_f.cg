@@ -1,0 +1,9 @@
+// Fresnel and both cubemaps depend only on this tangent-space direction.
+// The cooker combines them into a single octahedral map.
+float4 main(float3 vLookup : TEXCOORD0, uniform sampler2D tex)
+{
+    float3 d = vLookup / max(dot(abs(vLookup), float3(1.0f,1.0f,1.0f)), 0.00001f);
+    float2 signs = float2(d.x >= 0.0f ? 1.0f : -1.0f, d.y >= 0.0f ? 1.0f : -1.0f);
+    float2 p = d.z >= 0.0f ? d.xy : (1.0f - abs(d.yx)) * signs;
+    return float4(tex2D(tex, p * 0.5f + 0.5f).rgb, 0.6f);
+}

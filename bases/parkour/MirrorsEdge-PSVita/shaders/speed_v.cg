@@ -1,0 +1,14 @@
+// The screen of the blur of a fast run: vita/speed_mesh.h. aPosition.z is the length of the line there, for an amount of
+// 1. The line goes the same way in u and in v, as on the PC. The PC reads eight places along it, with weights 1 to 1/8;
+// here four, each between two of them.
+void main(float3 aPosition, float2 aTexcoord, uniform float uSpeed,
+          out float4 vPosition : POSITION, out float2 vA : TEXCOORD0, out float2 vB : TEXCOORD1,
+          out float2 vC : TEXCOORD2, out float2 vD : TEXCOORD3, out float2 vAt : TEXCOORD4) {
+    float o = aPosition.z * uSpeed;
+    vPosition = float4(aPosition.xy, 0.0, 1.0);
+    vA = aTexcoord + o * 0.05833;
+    vB = aTexcoord + o * 0.30682;
+    vC = aTexcoord + o * 0.55357;
+    vD = aTexcoord + o * 0.79167;
+    vAt = aTexcoord;
+}

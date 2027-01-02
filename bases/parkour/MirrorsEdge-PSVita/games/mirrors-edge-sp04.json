@@ -1,0 +1,22 @@
+{
+ "name": "Mirror's Edge, chapter 4 alone: a package on top of the release of the same commit",
+ "on_top": true,
+ "programs": {},
+ "packs": {
+  "sp04": {
+   "id": "SP04",
+   "cook": ["0+1", "1+2", "2+3", "3+4", "4+5", "5+6", "6+7", "7+8", "8+9", "9+10", "10+11", "11+12", "12+13"],
+   "rows": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13",
+            "Subway_Bac+Subway_BacSub+Subway_Ext_Lgts+Subway_LookAt+Subway_RbMiller_CS+Subway_Ren-RenCo_ASlc+Subway_Ren-RenCo_Slc_Lgts+Subway_Ren-RenCo_Spt+Subway_RenBuilding+Subway_RenCo+Subway_RenCo_Aud+Subway_RenCo_Door+Subway_Roof-RenCo_ASlc+Subway_Roof-RenCo_Slc+Subway_Roof-RenCo_Spt+Subway_SB01_Mus+Subway_Sky",
+            "Subway_Bac+Subway_BacSub+Subway_Ext_Lgts+Subway_LookAt+Subway_RbMiller_CS+Subway_RenBuilding+Subway_RenCo+Subway_RenCo_Aud+Subway_RenCo_Door+Subway_Roof+Subway_Roof-RenCo_ASlc+Subway_Roof-RenCo_Slc+Subway_Roof-RenCo_Spt+Subway_Roof_Art+Subway_Roof_Aud+Subway_Roof_LW+Subway_Roof_Spt+Subway_SB01_Mus+Subway_Sky",
+            "Subway_FanP+Subway_FanP_Aud+Subway_FanP_Lgts+Subway_FanP_Spt+Subway_LookAt+Subway_Plat-Tunnel_ASlc+Subway_Plat-Tunnel_Slc+Subway_Plat-Tunnel_Slc_Lgts+Subway_Plat-Tunnel_Spt+Subway_RenBuilding+Subway_SB02_Mus+Subway_Stat-Plat_Lgts+Subway_Tunnel+Subway_Tunnel_Art+Subway_Tunnel_Aud+Subway_Tunnel_Lgts+Subway_Tunnel_Spt",
+            "Subway_FanP+Subway_FanP_Aud+Subway_FanP_Lgts+Subway_FanP_Spt+Subway_LookAt+Subway_NxtPlat+Subway_NxtPlat_Art+Subway_NxtPlat_Aud+Subway_NxtPlat_Spt+Subway_RenBuilding+Subway_SB02_Mus+Subway_Sky+Subway_Stat-Plat_Lgts+Subway_Train+Subway_Train_Art+Subway_Train_Aud+Subway_Train_Spt"],
+   "row_file": "tools/routes/ropeburn.level-sets.txt",
+   "free": [80740352, 27262976, 54300672],
+   "ahead": "tools/routes/ropeburn.stream-ahead.txt",
+   "play": {"route": "tools/routes/ropeburn.route", "console": "tools/routes/ropeburn.console-stream.txt", "from": "Start_Point_subway", "end": "Train_Ride_End", "seed": 1}
+  }
+ },
+ "images": [],
+ "gates": ["cook-check", "presence", "play", "memory"]
+}

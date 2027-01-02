@@ -1,0 +1,175 @@
+# Native stores of an object reference that need no report of their own.
+# file | how many times | reason | text of the line. Read by tools/reference_stores.py.
+#   call   a parameter buffer or a result of a call in progress; it does not outlive the call
+#   lent   an address from Vm::get_ref, which reports the owner before the native writes
+#   local  a buffer or a snapshot that the native itself owns
+#   null   stores a null reference
+#   same   moves or restores references that the same object already holds
+#   caller a helper; its callers report the owner
+#   later  reported at the end of the same function
+#   struct defaults of a struct type; when one names a leaving object, Linker::remember goes back to the full walk
+#   plain  the copied type holds no object reference
+#   load   part of a package load or an object creation, which reports the owner as a whole
+actor_collision.cpp | 1 | call | std::memcpy(parms + p->offset, &value, sizeof value);
+animtree.cpp | 1 | caller | if (offset >= 0 && o && o->props) std::memcpy(o->props + offset, &value, sizeof(T));
+animtree.cpp | 1 | call | std::memcpy(parms + p->offset, &comp, sizeof comp);
+animtree.cpp | 1 | call | std::memcpy(parms + p->offset, &node, sizeof node);
+animtree.cpp | 1 | call | std::memcpy(parms + p->offset, &sequence, sizeof sequence);
+animtree.cpp | 2 | call | std::memcpy(parms + q->offset, &value, sizeof value);
+checkpoint_reflection.cpp | 1 | caller | std::memcpy(addr, &value, sizeof value);
+config.cpp | 1 | caller | prop_copy(p, dst, v.bytes.data());
+config.cpp | 1 | local | prop_copy(p, v->bytes.data(), src);
+config.cpp | 1 | local | prop_copy(prop, bytes.data(), o.bytes.data());
+config.cpp | 2 | caller | std::memcpy(dst, &d, sizeof d);
+config.cpp | 1 | caller | std::memcpy(dst, &o, sizeof o);
+config.cpp | 1 | caller | std::memcpy(dst, &si, sizeof si);
+config.cpp | 1 | caller | struct_copy(s, dst, ss->defaults.data());
+game.cpp | 1 | call | if (Property* p = parm_of(fn, name)) std::memcpy(parms + p->offset, &v, sizeof v);
+instance.cpp | 1 | load | prop_copy(p, dst + p->offset, src + p->offset);
+instance.cpp | 1 | load | std::memcpy(dst, &d, sizeof d);
+instance.cpp | 1 | load | std::memcpy(dst, &o, sizeof o);
+instance.cpp | 1 | load | std::memcpy(dst, &si, sizeof si);
+instance.cpp | 1 | load | struct_copy(s, dst, ss->defaults.data());
+instance.cpp | 1 | load | struct_copy(ss, buf + p->offset + size_t(i) * size_t(es), ss->defaults.data());
+kismet.cpp | 1 | same | agents[live++] = agent;
+kismet.cpp | 1 | call | if (Property* p = fn->find_prop(names().make(name))) std::memcpy(parms + p->offset, &value, sizeof value);
+kismet.cpp | 1 | lent | if (out) std::memcpy(out, &vars[next++], sizeof(Object*));
+kismet.cpp | 1 | caller | prop_copy(dst_prop, dst, src);
+kismet.cpp | 1 | call | std::memcpy(p + arg->offset, &point, sizeof point);
+kismet.cpp | 1 | call | std::memcpy(p + pr->offset, &dup, sizeof dup);
+kismet.cpp | 1 | same | std::memcpy(data + size_t(a) * stride, &points[size_t(b)], sizeof(Object*));
+kismet.cpp | 1 | same | std::memcpy(data + size_t(b) * stride, &points[size_t(a)], sizeof(Object*));
+kismet.cpp | 5 | call | std::memcpy(parms + action->offset, &op, sizeof op);
+kismet.cpp | 1 | call | std::memcpy(parms + p->offset, &mesh, sizeof mesh);
+kismet.cpp | 2 | call | std::memcpy(parms + p->offset, &op, sizeof op);
+kismet.cpp | 1 | call | std::memcpy(parms + p->offset, &pawn, sizeof pawn);
+kismet.cpp | 1 | call | std::memcpy(parms + p->offset, &tmpl, sizeof tmpl);
+kismet.cpp | 1 | lent | std::memcpy(static_cast<uint8_t*>(arr->data) + (first + i) * size_t(es),
+kismet.cpp | 1 | null | while (list->num > live) agents[--list->num] = nullptr;
+linker.cpp | 1 | load | prop_copy(p, o->props + p->offset, base->props + p->offset);
+linker.cpp | 1 | load | struct_copy(o->cls, o->props, base->props);  // by the plan of the class
+linker.cpp | 1 | load | struct_copy(type, o->props + p->offset + j * p->elem_size, type->defaults.data());
+live_camera.cpp | 1 | lent | if (out) std::memcpy(out, &actor, sizeof actor);
+live_camera.cpp | 1 | lent | std::memcpy(info + p->offset, &hit.actor, sizeof hit.actor);
+live_camera.cpp | 1 | lent | std::memcpy(info + p->offset, &hit.component, sizeof hit.component);
+live_camera.cpp | 1 | lent | std::memcpy(vt + target->offset, &actor, sizeof actor);
+matinee.cpp | 1 | call | if (auto* to = fn->find_prop(names().make("NewViewTarget"))) std::memcpy(args + to->offset, &target, sizeof target);
+matinee.cpp | 1 | call | std::memcpy(out.data, sets.data(), sets.size() * sizeof(Object*));
+me_ai.cpp | 1 | call | if (auto* p = fn->find_prop(names().make("TargetArea"))) std::memcpy(parms + p->offset, &area, sizeof area);
+me_cover.cpp | 1 | lent | if (link) std::memcpy(link, &best, sizeof best);
+me_navigation.cpp | 1 | call | std::memcpy(args + apt::find_property(fn, "Other")->offset, &other, sizeof other);
+me_navigation.cpp | 1 | null | std::memcpy(nav, &target, sizeof target);
+me_parkour.cpp | 1 | call | if ((p->prop_flags & CPF_Parm) && p->pk == PropKind::Object) std::memcpy(args + p->offset, &victim, sizeof victim);
+me_parkour.cpp | 1 | call | if (result) std::memcpy(result, &found, sizeof found);
+me_parkour.cpp | 1 | call | if (result) std::memcpy(result, &seq, sizeof seq);
+me_parkour.cpp | 1 | call | std::memcpy(args + other->offset, &pawn, sizeof pawn);
+me_parkour.cpp | 1 | lent | std::memcpy(out + p->offset, &value, sizeof value);
+me_parkour.cpp | 1 | lent | std::memcpy(out_actor, &actor, sizeof actor);
+me_parkour.cpp | 1 | lent | std::memcpy(row + actor->offset, &hit.actor, sizeof hit.actor);
+me_path.cpp | 1 | same | if (list[i] != user) list[n++] = list[i];
+me_path.cpp | 1 | same | std::memcpy(o->props, copy.before.data(), copy.before.size());
+me_path.cpp | 1 | same | std::memmove(nodes, nodes + 1, (route.num - 1) * sizeof(Object*));
+me_path.cpp | 1 | same | std::memmove(nodes, nodes + i, (route.num - i) * sizeof(Object*));
+me_player.cpp | 1 | lent | if (out) std::memcpy(out, &other, sizeof other);
+me_player.cpp | 1 | null | slots[i] = nullptr;
+me_player.cpp | 1 | same | slots[i] = slots[right];
+me_player.cpp | 1 | call | std::memcpy(args + field(fn, "Other", PropKind::Object)->offset, &other, sizeof other);
+me_player.cpp | 1 | call | std::memcpy(args + owner->offset, &pc, sizeof pc);
+me_player.cpp | 1 | call | std::memcpy(args + seq->offset, &sequence, sizeof sequence);
+me_player.cpp | 1 | null | std::memcpy(camera->props + pending->offset + actor->offset, &none, sizeof none);
+me_player.cpp | 1 | lent | std::memcpy(out, &n, sizeof n);
+me_rigid_body.cpp | 1 | call | if ((p->prop_flags & CPF_Parm) && (p->pk == PropKind::Component || p->pk == PropKind::Object) && next < 2) std::memcpy(parms + p->offset, &parts[next++], sizeof(Object*));
+me_sp01.cpp | 1 | call | if (auto* p = fn->find_prop(names().make("PC"))) std::memcpy(parms + p->offset, &pc, sizeof pc);
+me_sp01.cpp | 1 | same | else if (!add) values[count++] = values[i];
+me_sp01.cpp | 1 | call | if (result) std::memcpy(result, &client, sizeof client);
+me_sp01.cpp | 1 | call | if (result) std::memcpy(result, &found, sizeof found);
+me_sp01.cpp | 1 | call | if (result) std::memcpy(result, &hit, sizeof hit);
+me_sp01.cpp | 1 | call | if (result) std::memcpy(result, &node, sizeof node);
+me_sp01.cpp | 1 | call | if (result) std::memcpy(result, &store, sizeof store);
+me_sp01.cpp | 2 | call | if (result) std::memcpy(result, &value, sizeof value);
+me_swing.cpp | 1 | call | if (result) std::memcpy(result, &target, sizeof target);
+me_training.cpp | 1 | call | if (result) std::memcpy(result, &physical, sizeof physical);
+me_world.cpp | 1 | call | if (result) std::memcpy(result, &client, sizeof client);
+me_world.cpp | 1 | call | if (result) std::memcpy(result, &previous, sizeof previous);
+me_world.cpp | 1 | call | if (result) std::memcpy(result, &scene, sizeof scene);
+me_world.cpp | 1 | call | if (result) std::memcpy(result, &system, sizeof system);
+me_world.cpp | 1 | call | if (result) std::memcpy(result, &value, sizeof value);
+me_world.cpp | 1 | lent | std::memcpy(value + target->offset, &actor, sizeof actor);
+me_world.cpp | 1 | call | struct_copy(settings, result, src);
+movement.cpp | 1 | call | if (p && p->pk==PropKind::Class) std::memcpy(args+p->offset,&type,sizeof type);
+movement.cpp | 1 | call | std::memcpy(parms + p->offset, &pawn, sizeof pawn);
+movement.cpp | 1 | call | std::memcpy(parms + p->offset, &target, sizeof target);
+movement.cpp | 1 | call | std::memcpy(parms + p->offset, &value, sizeof value);
+mover_push.cpp | 1 | call | if (const auto* p = fn->find_prop(names().make("Other"))) std::memcpy(parms + p->offset, &other, sizeof other);
+natives_anim.cpp | 1 | lent | if (out) std::memcpy(out, &node, sizeof node);
+natives_engine.cpp | 1 | plain | else prop_copy(dest, output, input);
+natives_engine.cpp | 1 | plain | if (from && from == to) prop_copy(from, replacement->props + to->offset, old->props + from->offset);
+natives_engine.cpp | 5 | lent | if (out) std::memcpy(out, &a, sizeof a);
+natives_engine.cpp | 2 | lent | if (out) std::memcpy(out, &c, sizeof c);
+natives_engine.cpp | 1 | lent | if (out) std::memcpy(out, &cur, sizeof cur);
+natives_engine.cpp | 1 | lent | if (out_actor) std::memcpy(out_actor, &h.actor, sizeof h.actor);
+natives_engine.cpp | 1 | call | if (p && p->pk == PropKind::Class) std::memcpy(args + p->offset, &type, sizeof type);
+natives_engine.cpp | 1 | call | if (p && p->pk == PropKind::Object) std::memcpy(args + p->offset, &pawn, sizeof pawn);
+natives_engine.cpp | 1 | null | if (p->pk == PropKind::Object) std::memcpy(component->props + p->offset, &none, sizeof none);
+natives_engine.cpp | 1 | call | if (r) std::memcpy(r, &controller, sizeof controller);
+natives_engine.cpp | 1 | plain | prop_copy(destination, component->props + destination->offset, channels);
+natives_engine.cpp | 1 | later | prop_copy(original, snapshot, overrides);
+natives_engine.cpp | 1 | plain | prop_copy(prop, inst->props + prop->offset, defaults->props + prop->offset);
+natives_engine.cpp | 1 | lent | std::memcpy(info + p->offset, &hit.actor, sizeof(Object*));
+natives_engine.cpp | 1 | lent | std::memcpy(info + p->offset, &hit.component, sizeof(Object*));
+natives_engine.cpp | 1 | lent | std::memcpy(material_out, &material, sizeof material);
+natives_engine.cpp | 1 | lent | std::memcpy(out + p->offset, &value, sizeof(value));
+natives_engine.cpp | 3 | lent | std::memcpy(out, &a, sizeof a);
+natives_engine.cpp | 1 | call | std::memcpy(parms + p->offset, &pawn, sizeof pawn);
+natives_engine.cpp | 1 | call | std::memcpy(parms + p->offset, arg, sizeof(Object*));
+natives_engine.cpp | 1 | local | std::memcpy(record.data() + p->offset, &asset, sizeof asset);
+natives_engine.cpp | 1 | same | std::memcpy(self->props + p->offset, &current, sizeof current);
+natives_engine.cpp | 1 | null | std::memcpy(self->props + p->offset, &none, sizeof none);
+natives_engine.cpp | 1 | lent | std::memcpy(static_cast<uint8_t*>(arr->data) + i * size_t(inner->elem_size), &nav,
+natives_engine.cpp | 1 | plain | struct_copy(channels, component->props + destination->offset, mask);
+natives_kynapse.cpp | 1 | caller | std::memcpy(field(name), &value, sizeof value);
+npc_notifies.cpp | 1 | call | std::memcpy(parms + p->offset, &value, sizeof value);
+npc_notifies.cpp | 2 | call | std::memcpy(parms + slot->offset, &component, sizeof component);
+npc_projectile.cpp | 1 | caller | if (p && bytes && p->elem_size == sizeof(T)) std::memcpy(bytes + p->offset, &value, sizeof(T));
+particle_life.cpp | 1 | null | std::memcpy(component->props + dp->offset, &none, sizeof none);
+particle_life.cpp | 1 | null | std::memcpy(oldest->props + dp->offset, &none, sizeof none);
+projectile.cpp | 1 | caller | std::memcpy(bytes + p->offset, &value, sizeof value);
+props.cpp | 1 | caller | if (instance != original) std::memcpy(entry, &instance, sizeof instance);
+props.cpp | 1 | caller | if (st) struct_copy(st, dst, src);
+props.cpp | 1 | caller | if (p != left_out && p->offset >= 0) prop_copy(p, dst + p->offset, src + p->offset);
+props.cpp | 1 | caller | prop_copy(p, dst + p->offset, src + p->offset);
+props.cpp | 1 | local | struct_copy(s, value.get(), src);
+streaming.cpp | 1 | load | if (op.property) prop_copy(op.property, dst + op.offset, src + op.offset);
+streaming.cpp | 1 | load | prop_copy(p, dst + p->offset, src + p->offset);
+streaming.cpp | 1 | local | struct_copy(cls, bytes.data(), o.props);
+streaming.cpp | 1 | load | struct_copy(ss, buf + p->offset + size_t(i) * size_t(es), ss->defaults.data());
+template_copy.cpp | 1 | caller | if (copy != original) std::memcpy(value, &copy, sizeof copy);
+ui_bridge.cpp | 1 | call | std::memcpy(data + p->offset, &source, sizeof source);
+vm.cpp | 1 | call | else prop_copy(p, locals + p->offset, t.data());
+vm.cpp | 1 | struct | for (int32_t i = from; i < to; ++i) struct_copy(ss, elem(i), ss->defaults.data());
+vm.cpp | 1 | struct | if (!ss->defaults.empty()) struct_copy(ss, cur, ss->defaults.data());
+vm.cpp | 1 | lent | if (item) prop_copy_elem(inner, item, static_cast<uint8_t*>(arr->data) + i * inner->elem_size);
+vm.cpp | 1 | lent | if (item) std::memcpy(item, &o, sizeof o);
+vm.cpp | 1 | call | if (prop_addr) prop_copy(member, result, prop_addr);
+vm.cpp | 1 | call | if (result) prop_copy(member, result, buffer.data + member->offset);
+vm.cpp | 1 | call | if (result) prop_copy_elem(inner, result, prop_addr);
+vm.cpp | 1 | call | if (result) prop_copy_elem(prop, result, prop_addr);
+vm.cpp | 1 | call | if (result) { ScriptDelegate d; std::memcpy(result, &d, sizeof d); }
+vm.cpp | 1 | call | if (result) { ScriptInterface si; si.object = o; std::memcpy(result, &si, sizeof si); }
+vm.cpp | 1 | call | prop_copy(p, result, prop_addr);
+vm.cpp | 1 | lent | prop_copy_elem(inner, elem(at), item.data());
+vm.cpp | 2 | call | std::memcpy(result, &d, sizeof d);
+vm.cpp | 1 | call | std::memcpy(result, &si, sizeof si);
+vm.cpp | 1 | struct | struct_copy(ss, locals + lp->offset + i * lp->elem_size, ss->defaults.data());
+vm.cpp | 2 | struct | struct_copy(ss, static_cast<uint8_t*>(arr->data) + i * inner->elem_size,
+vm.h | 1 | call | inline void put_object(uint8_t* r, Object* o) { std::memcpy(r, &o, sizeof o); }
+vm_decoded.cpp | 1 | call | if (prop_addr) prop_copy(member, result, prop_addr);
+vm_decoded.cpp | 1 | struct | struct_copy(type, slot, type->defaults.data());
+vm_fastpath.cpp | 1 | local | if (!return_buffer.empty()) prop_copy(rp, alternate_result, result);
+vm_fastpath.cpp | 1 | call | prop_copy(p[i], info + p[i]->offset, step_info + p[i + 5]->offset);
+vm_fastpath.cpp | 1 | local | struct_copy(body.fn, copy.locals, f.locals);
+vm_inline.h | 4 | caller | prop_copy(p, dst, src);
+weapon_contact.cpp | 1 | caller | std::memcpy(data + property->offset, &value, sizeof value);
+world.cpp | 1 | local | prop_copy(poses, it->second.before.data(), model->props + poses->offset);
+world.cpp | 1 | call | std::memcpy(parms + p->offset, arg, sizeof(Object*));
+world.cpp | 1 | call | std::memcpy(parms.data + p->offset, &arg, sizeof arg);

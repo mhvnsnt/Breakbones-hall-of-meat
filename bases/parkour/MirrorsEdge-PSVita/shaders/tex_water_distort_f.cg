@@ -1,0 +1,20 @@
+// RefShaderCache-PC-D3D-SM3 offset 64224339. ONE + ONE into RG/BA.
+// Reuse the colour pass coordinates from tex_water_v.
+float4 main(float4 view : TEXCOORD1,
+            float2 uvE : TEXCOORD4, float2 uvC : TEXCOORD5,
+            float2 uvB : TEXCOORD6, float2 uvA : TEXCOORD7,
+            uniform sampler2D maskE, uniform sampler2D maskC,
+            uniform sampler2D maskB, uniform sampler2D maskA,
+            uniform float uOpacity)
+{
+    float z = view.w * rsqrt(max(dot(view.xyz,view.xyz),1e-6f));
+    float f = max(abs(1.0f-max(0.0f,z)),0.0001f);
+    float a = tex2D(maskA,uvA).r;
+    float b = tex2D(maskB,uvB).r;
+    float c = tex2D(maskC,uvC).r;
+    float e = tex2D(maskE,uvE).r;
+    float alpha = (1.0f-1.1f*f*f)*a*b*(2.0f*c+b*(1.0f-2.0f*c))*e*uOpacity;
+    float d = 40.0f*alpha;
+    d = 2.0f*d*d < 0.1f ? 0.0f : d;
+    return saturate(float4(d,d,-d,-d)/255.0f);
+}

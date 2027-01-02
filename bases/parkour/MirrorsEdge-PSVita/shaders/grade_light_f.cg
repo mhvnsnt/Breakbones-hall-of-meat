@@ -1,0 +1,10 @@
+// The colour table with the added light as its second side: vita/added_light.h, LightTable. grade_w1_lut_f without light.
+float4 main(float2 uv : TEXCOORD0, uniform sampler2D tex, uniform sampler2D table, uniform sampler2D light) {
+    float4 c = tex2D(tex, uv);
+    float3 u = c.rgb * (255.0 / 256.0) + (0.5 / 256.0);
+    float3 v = tex2D(light, uv).rgb * (63.0 / 64.0) + (0.5 / 64.0);
+    c.rgb = float3(tex2D(table, float2(u.r, v.r)).r,
+                   tex2D(table, float2(u.g, v.g)).g,
+                   tex2D(table, float2(u.b, v.b)).b);
+    return c;
+}

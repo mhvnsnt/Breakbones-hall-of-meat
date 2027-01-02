@@ -1,0 +1,7 @@
+window Elev_R1-St1 20
+# Still in the lift, for the table of the actors (docs/FINDING_DIFFERENCES.md): only the window plays.
+check Start 5
+wait 1
+check Elev_R1-St1 5
+wait 60
+check Plaza 1

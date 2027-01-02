@@ -1,0 +1,47 @@
+// Lit character fragment: diffuse sample, alpha test, the instance's probe
+// light from vColor, and the same Xbox PWL transfer the level pass uses so the
+// children sit in the room's exposure instead of on top of it.
+// uTransfer.w is zero for textures the cook did not tag SRGB (no transfer).
+// The transfer runs in half: its constants, sums and the saturate are all
+// 16-bit-safe (the output is quantized to 8 bits), and the compiler then pairs
+// them for 5 fewer primary instructions. The grade stays float32.
+half3 decodeXbox(half3 x) {
+    // x is a UNORM texture sample, so its 0..1 range needs no clamp.
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0)) + 1.0-508.0*255.0/(63.0*1023.0)));
+}
+half3 encodeXbox(half3 x) {
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+// Same three-way scene grade as tex_lit_f so characters and room share it.
+float3 gradeScene(float3 c) {
+    float l = dot(c, float3(0.2126, 0.7152, 0.0722));
+    float l2 = l * l;
+    float3 g = float3(1.0, 1.0, 1.0) + l * float3(0.5, 0.5, 0.3)
+             + l2 * float3(-1.0, -1.0, -0.3);
+    c = c * g + (1.0 - l) * (1.0 - l) * float3(0.0015, 0.0005, -0.00005);
+    float n = dot(c, float3(0.2126, 0.7152, 0.0722));
+    return saturate(lerp(float3(n, n, n), c, 0.65));
+}
+// uTransfer.w is exactly 0 or 1 (render.cpp), so the two paths are one lerp
+// instead of a branch around the transfer: 5 primary instructions for the same
+// values, 5 more from the fp16 transfer above and 2 from the clamp it no
+// longer needs on a UNORM sample. 58 -> 46 instructions.
+float4 main(float2 vTexcoord : TEXCOORD0,
+            float4 vColor : COLOR0,
+            uniform sampler2D tex,
+            uniform float4 uTint,
+            uniform float4 uTransfer,
+            uniform float uAlphaCutoff)
+{
+    float4 c = tex2D(tex, vTexcoord);
+    if (c.a * uTint.a < uAlphaCutoff) discard;
+    float3 v = vColor.rgb * uTint.rgb;
+    float3 z = c.rgb * v;
+    float3 e = encodeXbox(decodeXbox(c.rgb) * v);
+    c.rgb = lerp(z, e, uTransfer.w);
+    c.rgb = gradeScene(c.rgb);
+    return c;
+}

@@ -1,0 +1,83 @@
+# Computed by tools/stream_ahead.py for SP07 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Boat_Bac 90 0
+reader Boat_Ind-Cont_Slc 38 0
+reader Boat_Ind-Cont_Aud 22 0
+reader Boat_Cont 65 0
+reader Boat_Cont_Art 34 0
+reader Boat_Cont_Aud 24 0
+reader Boat_Cont_Spt 31 0
+reader Boat_Cont_LW 24 0
+reader Boat_Cont_Lgts 22 0
+reader Boat_Harb 175 0
+reader Boat_Harb_Art 22 0
+reader Boat_Harb_Aud 24 0
+reader Boat_Cont-PDeck_Spt 46 0
+reader Boat_Cont-PDeck_Aud 22 0
+reader Boat_PDeck 256 0
+reader Boat_PDeck_Art 53 0
+reader Boat_PDeck_Aud 25 0
+reader Boat_PDeck_Spt 61 0
+reader Boat_PDeck_Lgts 24 0
+reader Boat_PDeck-Deck_Slc 97 0
+reader Boat_PDeck-Deck_Aud 25 0
+reader Boat_PDeck-Deck_Lgts 22 0
+reader Boat_Deck 162 0
+reader Boat_Deck_Art 122 0
+reader Boat_Deck_Aud 26 0
+reader Boat_Deck_Bac 22 0
+reader Boat_Deck_Spt 62 0
+reader Boat_Deck_Lgts 22 0
+reader Boat_Deck-Chase_Slc 64 0
+reader Boat_Deck-Chase_Aud 23 0
+reader Boat_Deck-Chase_Spt 45 0
+reader Boat_Deck-Chase_Lgts 22 0
+reader Boat_Chase 167 0
+reader Boat_Chase_Art 27 0
+reader Boat_Chase_Aud 24 0
+reader Boat_Chase_Spt 47 0
+reader Boat_Chase_Lgt 31 0
+reader Boat_End 115 0
+reader Boat_End_Art 28 0
+reader Boat_End_Aud 26 0
+reader Boat_End_Bac 52 0
+reader Boat_End_Spt 46 0
+reader Boat_End_LW 23 0
+reader Boat_Ext_Lgts 22 0
+reader Boat_SB01_Mus 31 0
+reader Boat_SB02_Mus 26 0
+reader Boat_SL01_Mus 24 0
+reader Boat_LookAt 22 0
+reader Boat_Bac_Lgts 22 0
+mark Start 0
+mark Truck 0
+mark Boat_Truckride 0
+mark CarDeck 0
+mark CarDeck_Upper 0
+mark Vent_Start 0
+mark Ventilation 0
+mark Ventilation_2 0
+mark Ventilation_3 0
+mark TopBoat 0
+mark Boat_Sniper_Top 0
+mark Boat_Sniper_Interior 0
+mark Approaching_Sniper 0
+mark Celeste_Chase 0
+mark Celeste_Chase2 0
+mark Celeste 0
+free 0 11069 0

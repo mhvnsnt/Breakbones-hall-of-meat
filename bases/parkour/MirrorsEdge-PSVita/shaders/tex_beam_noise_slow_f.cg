@@ -1,0 +1,36 @@
+// Shaft of light with slow stripes: two layers of the same noise, no texture
+// for the shape. The rest is the frame of tex_beam_f.cg.
+// Exact inverse of encodeXbox for a code of 0 to 255: where no light falls the frame keeps its value.
+float3 decodeFrame(float3 code)
+{
+    return max(max(code*(1.0/1023.0), (code-32.0)*(1.0/511.5)),
+               max((code-64.0)*(1.0/255.75), (code-128.0)*(1.0/127.875)));
+}
+float3 encodeXbox(float3 x)
+{
+    return saturate(min(min(x*(1023.0/255.0), x*(511.5/255.0)+32.0/255.0),
+                        min(x*(255.75/255.0)+64.0/255.0, x*(127.875/255.0)+128.0/255.0)));
+}
+__nativecolor __regformat unsigned char4 main(
+            float4 vView : TEXCOORD0,
+            float4 vRoom : TEXCOORD1,
+            float4 vRay : TEXCOORD2,
+            __regformat unsigned char4 frame : FRAGCOLOR,
+            uniform sampler2D tex,
+            uniform float4 uLight,   // colour times exposure, strength
+            uniform float4 uFade,    // as in tex_beam_f.cg; z = 1: a card that also fades at its sides
+            uniform float4 uScroll)  // offsets of the two layers
+{
+    float u = vRay.w, v = vView.w;
+    float facing = 2.0f * saturate(normalize(vView.xyz).z) - 1.0f;
+    float ends = v * (1.0f - v);
+    ends = lerp(ends, saturate(3.0f * ends * u * (1.0f - u)), uFade.z);
+    float light = facing * ends * (1.0f - v) * 5.0f *
+                  tex2D(tex, float2(u * 0.3f, v * 0.01f) + uScroll.xy).g *
+                  tex2D(tex, float2(u * 0.2f, v * 0.01f) + uScroll.zw).g;
+    float3 t = vRoom.xyz / max(abs(vRay.xyz), 0.001f);
+    float room = min(t.x, min(t.y, t.z)) * vRoom.w;
+    light *= saturate(uFade.x * vRoom.w + uFade.w) * saturate(uFade.y * room) * uLight.w;
+    float3 sum = encodeXbox(decodeFrame(float3(frame.rgb)) + uLight.rgb * saturate(light));
+    return unsigned char4(unsigned char3(sum * 255.0f + 0.5f), frame.a);
+}

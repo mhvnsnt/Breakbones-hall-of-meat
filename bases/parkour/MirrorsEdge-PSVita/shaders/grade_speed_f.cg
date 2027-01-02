@@ -1,0 +1,10 @@
+// grade_w1_lut_f with the blur of a fast run, TdMotionBlurPostProcess, after speed_v.
+float4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3,
+            uniform sampler2D tex, uniform sampler2D postLut) {
+    float4 c = tex2D(tex, vA) * 0.41667 + tex2D(tex, vB) * 0.30556 + tex2D(tex, vC) * 0.19444 + tex2D(tex, vD) * 0.08333;
+    float3 u = c.rgb * (4095.0 / 4096.0) + (0.5 / 4096.0);
+    c.rgb = float3(tex2D(postLut, float2(u.r, .5)).r,
+                   tex2D(postLut, float2(u.g, .5)).g,
+                   tex2D(postLut, float2(u.b, .5)).b);
+    return c;
+}

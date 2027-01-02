@@ -1,0 +1,55 @@
+amr vita world
+build Nov 15 2026 08:18:35
+heap newlib_request_bytes 268435456 main_stack_bytes 1048576
+log ux0:data/amr/amr.log
+memory before user_free 104857600 cdram_free 117440512 phycont_free 27262976 rc 0
+heap before arena 20480 used 19944 free 536
+clock before arm 333 bus 222 gpu 0 gpu_xbar 111 MHz
+clock set rc arm 0 bus 0 gpu 0 gpu_xbar -2144665600
+clock after arm 444 bus 222 gpu 222 gpu_xbar 111 MHz
+package list 9 entries
+run config ux0:data/amr/run.cfg: ticks 900, dt 0.033333, every 30, input forward:30-150, route chapter1_progress, start checkpoint
+run mode game
+audio port config: len 1024 freq 48000 mode 1 volume 32768/32768 rc 0
+audio out: port 7, 48000 Hz stereo, grain 1024 frames (21.3 ms), ring 16384 frames (32768 samples, 341.3 ms), policy drop-new, prefill 1024 frames
+game mode: autopilot paced, ticks 900, dt 0.033333, input forward:30-150, route chapter1_progress, start checkpoint
+game scene ux0:data/amr/Chapter1_L1.vsc: 106318 vertices, 326661 indices, 285 draws, 57 textures, load 882.5 ms
+render: render scale 1.00, drawing straight to the 960x544 display (no scene target, no upscale)
+render: gxm init 960x544, cdram 4194304 B, user 7143424 B
+route chapter1_progress: start PathNode_9 (35915.65, 1735.99, 116783.00) from the checkpoint restore, 16 stops; walks the loaded levels' collision
+route chapter1_progress stop 1/16 south corridor at (35853.84, 1737.36, 116783.00)
+route chapter1_progress stop 2/16 south corridor at (35651.47, 1741.07, 116783.00)
+route chapter1_progress stop 3/16 south corridor at (35454.04, 1739.53, 116783.00)
+route chapter1_progress stop 4/16 corner at (35350.37, 1739.98, 116783.00)
+game camera first pull at frame 91: t 0.894 at (35465.3 1671.2 116847.3) normal (0.00 1.00 0.00) brush; pivot (35332.8 1740.1 116833.0)
+route chapter1_progress stop 5/16 north corridor at (35275.25, 1854.12, 116783.00)
+route chapter1_progress stop 6/16 DocUp Trigger_4 at (35309.12, 2001.84, 116783.00)
+route chapter1_progress stop 7/16 context doorway at (35308.74, 2006.82, 116783.00)
+route chapter1_progress stop 8/16 context doorway at (35138.69, 2047.26, 116783.00)
+route chapter1_progress stop 9/16 context room at (35031.65, 2008.93, 116783.00)
+route chapter1_progress stop 10/16 ContextActor_0 at (34905.08, 2045.22, 116783.00)
+route chapter1_progress stop 10 ContextActor_0: context press accepted 1, dispatched 1, script ok 1, context started 0, synchronous event delta 1; diagnostic activation disabled
+game frames 1..300: tick ms 5.87/15.57/123.43 skin 2.07/5.50/7.69 submit 0.86/0.97/1.14 gpu wait 0.00/3.93/23.81 frame 15.94/26.78/178.78 (min/median/p99), 37.3 fps
+route chapter1_progress stop 11/16 context doorway at (34978.86, 2060.45, 116783.00)
+route chapter1_progress stop 12/16 context doorway at (35058.97, 1974.01, 116783.00)
+route chapter1_progress stop 13/16 context doorway at (35249.78, 2018.12, 116783.00)
+route chapter1_progress stop 14/16 south strip at (35245.34, 1633.75, 116783.00)
+route chapter1_progress stop 15/16 DocUp Trigger_3 at (35016.34, 1457.72, 116783.00)
+route chapter1_progress stop 16/16 DocUp Trigger_3 at (35011.43, 1456.79, 116783.00)
+game frames 301..600: tick ms 15.69/16.71/22.51 skin 3.54/5.67/6.35 submit 0.93/0.97/1.07 gpu wait 0.00/4.52/7.14 frame 21.46/27.74/34.91 (min/median/p99), 36.0 fps
+game frames 601..900: tick ms 15.62/16.15/22.43 skin 4.27/5.57/5.96 submit 0.94/0.97/1.07 gpu wait 0.01/5.90/8.31 frame 22.49/28.36/34.37 (min/median/p99), 35.3 fps
+route chapter1_progress kismet: 6 touch firings, 31 event activations, 68 op activations
+route chapter1_progress: 16/16 stops reached
+route chapter1_progress actions: 1 attempted, 1 accepted, 0 observed started, 1 synchronous events; waypoint arrival is not interaction success; public axes and common collision; original-game equivalence unproven
+game frames 900 in 84.62 s (35.9 fps from the median frame); tick ms 5.87/16.14/64.88 skin 2.07/5.62/7.30 submit 0.86/0.97/1.09 gpu wait 0.00/5.16/22.44 frame 15.94/27.88/74.76 (min/median/p99)
+game alice: pose frames animtree 900, van 0, clip switches 0; camera pulls 72, pad errors 0; normal word on every other frame (positions every frame)
+game npc skin: 900 frames, skinned/frame 2.33 (median 2, min 0, max 5), culled/frame 5.41 (median 6, max 8), 8 rows, 3 lanes; normal word on 1061 of 2095 row-frames (alternate frames per row, always on a row's first frame or after a clip switch)
+game camera: fov 70 deg horizontal, offset (160 48 16), last (35163.7 1433.5 116849.0) yaw -530.45 pitch 0.00 deg
+game final pawn location (34997.95, 1454.26, 116783.00) rotation (0, -96566, 0)
+heap after_game arena 156983296 used 70472880 free 86510416
+game result ok (exit 0), frames 900, 35.9 fps, pose frames animtree 900 van 0
+game pawn final location (34997.95, 1454.26, 116783.00) rotation (0, -96566, 0)
+audio out final: capacity 16384 frames (32768 samples), submitted 1440000, accepted 1440000, played 1440000, dropped 0, silence 111360, queued 0 frames (0 samples), discarded 0, underrun grains 302, output errors 0
+audio cues 13 nodes 26 assets 976; requests 8 ambient 6 finishes 0 stops 0 native 6 errors 0
+audio mix: 1440000 frames in 5545.20 ms (6.161 ms per tick), encoded resident 3043040 B, vorbis streams 1
+autoexit file present, exiting without START

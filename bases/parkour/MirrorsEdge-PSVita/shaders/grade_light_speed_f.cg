@@ -1,0 +1,11 @@
+// grade_speed_f with the added light, as in grade_light_f. The light itself is not blurred: it is smooth already.
+float4 main(float2 vA : TEXCOORD0, float2 vB : TEXCOORD1, float2 vC : TEXCOORD2, float2 vD : TEXCOORD3,
+            float2 vAt : TEXCOORD4, uniform sampler2D tex, uniform sampler2D table, uniform sampler2D light) {
+    float4 c = tex2D(tex, vA) * 0.41667 + tex2D(tex, vB) * 0.30556 + tex2D(tex, vC) * 0.19444 + tex2D(tex, vD) * 0.08333;
+    float3 u = c.rgb * (255.0 / 256.0) + (0.5 / 256.0);
+    float3 v = tex2D(light, vAt).rgb * (63.0 / 64.0) + (0.5 / 64.0);
+    c.rgb = float3(tex2D(table, float2(u.r, v.r)).r,
+                   tex2D(table, float2(u.g, v.g)).g,
+                   tex2D(table, float2(u.b, v.b)).b);
+    return c;
+}

@@ -1,0 +1,14 @@
+# camera	material	error	reason
+r1_white	M_GenericDecals.Dirt.MD_RunningDirt_03	0.177	71 pixels: PC 0.65 0.71 0.70, ours 0.82 0.88 0.88. The capture moved by 3, -2 pixels gives 0.007, so probably the camera and not the colour. Not proven
+r1_white2	i_Office.BSPMaterials.MI_OfficeMetalWhite_01	0.182	82 pixels at an edge: PC 0.93 0.79 0.78, ours 0.94 0.97 0.96. The capture moved by -3, -4 pixels gives 0.009, so probably the camera and not the colour. Not proven
+r1_slc	P_Generic.CableSystem_01.M_CableSystem_01	0.314	not examined
+r1_lift	P_Generic.Elevators.M_ElevatorFrame_01	0.293	the lift is open in the PC capture and shut in the scene
+r1_lift2	P_Maintenance.PX_PlasticDivider_01.M_PlasticDividerMetal_01	0.301	thin bars, too dark: PC 0.86 0.60 0.56, ours 0.56 0.44 0.39
+st1_plaza	B_C_02.M_C_02_Facade_02	0.165	too dark: PC 0.50 0.41 0.50, ours 0.37 0.26 0.34. It was at 0.329 before the check had the haze; the four other materials of this front are right with it. The rest is not explained
+st1_plaza2	P_SP01.WaterSculpture_01.M_WaterSculpture_02	0.161	too light in a small view, 75 pixels, since a surface that slides has a still picture (rule-sliding-pictures): PC 0.41 0.36 0.56, ours 0.57 0.51 0.63. The large view of the same water, st1_plaza with 1732 pixels, is at 0.080
+st1_plaza2	G_PlazaTemplates.MI_PlazaStairRail_01_B	0.151	61 pixels of a thin rail: PC 0.04 0.06 0.36, ours 0.10 0.05 0.21. The capture moved by 0, -4 pixels gives 0.005, so probably the camera and not the colour. Not proven
+st1_b3	P_SP01.BSPMaterials.M_OfficePlasterWall_05	0.228	too light: PC 0.81 0.81 0.68, ours 1.00 1.00 0.91. Not explained: the exposure alone does not bring the three surfaces of this camera to the PC
+st1_b3	i_Maintenance.MaintenanceDoor_01.M_MaintenanceDoor_01	0.203	too light: PC 0.66 0.20 0.14, ours 0.86 0.17 0.13. At an exposure of 1.0 it is at 0.064, so the exposure noted for this capture may be wrong; that would not explain the walls next to it
+st1_b3	P_SP01.BSPMaterials.M_STPLasterWall_01	0.178	the PC has more blue: PC 0.86 0.80 0.26, ours 0.99 0.91 0.09. No exposure gives it. Not explained
+mall3_90	i_Mall.MallDoorRollup.M_MallDoorRollup_Open_02	0.213	reflection taken as one grey
+mall3_90	i_SubWay.SubWayPillarRound_01.MI_SubWayPillarRound_01_White	0.177	not examined

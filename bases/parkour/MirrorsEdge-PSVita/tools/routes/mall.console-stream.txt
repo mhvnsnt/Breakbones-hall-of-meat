@@ -1,0 +1,109 @@
+# Computed by tools/stream_ahead.py for SP05 from the console's times in Flight: a level takes
+# 21 ticks and 3.0 per megabyte, which covers 90 % of the 43 measured levels.
+record ready 2.69
+record components 5.67
+record collision 1.63
+record startup 77.27
+record visible 0.74
+record read_names 1.77
+record shells 2.38
+record outers 2.25
+record paths 8.21
+record imports 1.54
+record classes 0.55
+record fields 1.56
+record layout 2.09
+record instantiate 41.07
+record gather 4.15
+reader Mall_Ext_Lgts 22 0
+reader Mall_bac 73 0
+reader Mall_HW 216 0
+reader Mall_HW_Art 159 0
+reader Mall_HW_Lw 26 0
+reader Mall_HW_Aud 25 0
+reader Mall_HW_Bac 109 0
+reader Mall_HW_Spt 74 0
+reader Mall_HW_Lgts 24 0
+reader Mall_HW-R1_Slc 62 0
+reader Mall_HW-R1_Slc_Building 56 0
+reader Mall_HW-R1_Bac 140 0
+reader Mall_HW-R1_Aud 29 0
+reader Mall_HW-R1_Lgts 23 0
+reader Mall_R1 135 0
+reader Mall_R1_Art 124 0
+reader Mall_R1_Lw 25 0
+reader Mall_R1_Aud 26 0
+reader Mall_R1_Bac 53 0
+reader Mall_R1_Spt 66 0
+reader Mall_R1_Lgts 22 0
+reader Mall_R1-R2_Slc 78 0
+reader Mall_R1-R2_Bac 82 0
+reader Mall_R1-R2_Aud 25 0
+reader Mall_R1-R2_Lgts 23 0
+reader Mall_R2 150 0
+reader Mall_R2_Art 101 0
+reader Mall_R2_Aud 25 0
+reader Mall_R2_Bac 94 0
+reader Mall_R2_Spt 55 0
+reader Mall_R2_LW 25 0
+reader Mall_R2_Lgts 22 0
+reader Mall_R2-Mall_Slc 57 0
+reader Mall_R2-Mall_Slc_Spt 45 0
+reader Mall_R2-Mall_Slc_Building 41 0
+reader Mall_R2-Mall_Bac 26 0
+reader Mall_R2-Mall_Aud 24 0
+reader Mall_R2-Mall_Slc_Lgts 23 0
+reader Mall_MallExterior 122 0
+reader Mall_MallExterior_Aud 26 0
+reader Mall_MallExterior_Lw 26 0
+reader Mall_MallExterior_Lgts 22 0
+reader Mall_MallLoadingBay 53 0
+reader Mall_MallLoadingBay_Art 56 0
+reader Mall_MallLoadingBay_Spt 26 0
+reader Mall_MallLoadingBay_Aud 23 0
+reader Mall_MallLoadingBay_Lgts 30 0
+reader Mall_Mall 98 0
+reader Mall_Mall_Art_Pt1 172 0
+reader Mall_Mall_Art_Pt2 192 0
+reader Mall_Mall_Aud 26 0
+reader Mall_Mall_Lw 37 0
+reader Mall_Mall_Bac 40 0
+reader Mall_Mall_Spt 100 0
+reader Mall_Mall_Lgts_Pt1 41 0
+reader Mall_Mall_Lgts_Pt2 42 0
+reader Mall_Mall-Roof_Slc 63 0
+reader Mall_Mall-Roof_Spt 25 0
+reader Mall_Mall-Roof_Bac 33 0
+reader Mall_Mall-Roof_Aud 24 0
+reader Mall_Mall-Roof_Lgts 23 0
+reader Mall_Roof 29 0
+reader Mall_Roof_Art 47 0
+reader Mall_Roof_Aud 22 0
+reader Mall_Roof_Bac 31 0
+reader Mall_Roof_Spt 27 0
+reader Mall_Roof_Lgts 22 0
+reader Mall_SB01_Mus 34 0
+reader Mall_SB02_Mus 35 0
+reader Mall_SL01_Mus 24 0
+reader Mall_LookAt 22 0
+mark LevelStart 0
+mark LevelAfter_cutscene 0
+mark After_puzzle 0
+mark Sluice_Hw 0
+mark CombatRooftops 0
+mark R1_FinalCombat_Checkpoint 0
+mark R1_AfterCombat_Checkpoint 0
+mark CombatPuzzle1_Finished 0
+mark Stretch 0
+mark R2beforevent 0
+mark R2_Stretch_Checkpoint 0
+mark R2_tomall 0
+mark Mall_outside 0
+mark Mall 0
+mark Mall_Ambush 0
+mark After_Ambush 0
+mark Blue_Vent 0
+mark After_fan 0
+mark CP_afterSWAT 0
+mark LastCP 0
+free 0 11069 0

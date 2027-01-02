@@ -1,0 +1,26 @@
+// FLocalVertexFactory, UV0 and UV1 (SM3 TEXCOORD0.zw is UV1.yx).
+void main(float3 aPosition : POSITION, float2 aUV : TEXCOORD0,
+          float3 aNormal : NORMAL, float2 aSecond : TEXCOORD1,
+          uniform float4x4 wvp, uniform float3 uEye,
+          uniform float4 uFirst, uniform float4 uSecond,
+          uniform float4 uE, uniform float4 uC, uniform float4 uB, uniform float4 uA,
+          float4 out position : POSITION, float4 out uv : TEXCOORD0,
+          float4 out view : TEXCOORD1,
+          float2 out uvFirst : TEXCOORD2,
+          float2 out uvSecond : TEXCOORD3,
+          float2 out uvE : TEXCOORD4,
+          float2 out uvC : TEXCOORD5,
+          float2 out uvB : TEXCOORD6,
+          float2 out uvA : TEXCOORD7)
+{
+    position = mul(float4(aPosition,1.0f),wvp);
+    uv = float4(aUV,aSecond);
+    float3 ray = uEye-aPosition;
+    view = float4(ray,dot(ray,aNormal*2.0f-1.0f));
+    uvFirst = aSecond * uFirst.xy + uFirst.zw;
+    uvSecond = aSecond * uSecond.xy + uSecond.zw;
+    uvE = aSecond * uE.xy + uE.zw;
+    uvC = aSecond * uC.xy + uC.zw;
+    uvB = aUV * uB.xy + uB.zw;
+    uvA = aSecond * uA.xy + uA.zw;
+}

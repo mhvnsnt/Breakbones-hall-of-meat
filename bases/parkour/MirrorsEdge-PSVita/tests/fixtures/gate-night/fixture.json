@@ -1,0 +1,128 @@
+{
+ "kind": "reader switch",
+ "note": "a made-up fight and film: the ways to read a run as good when it is not",
+ "run": [
+  "{python}",
+  "{root}/tools/gate.py",
+  "night",
+  "--game",
+  "{here}/game.json",
+  "--run",
+  "{here}/run",
+  "--pc",
+  "{here}/pc",
+  "--cook",
+  "k1",
+  "--commit",
+  "c1",
+  "--src",
+  "{here}/src",
+  "--no-proofs"
+ ],
+ "clean": true,
+ "switches": {
+  "watch only": {
+   "remove": [
+    "run/film-skip.events"
+   ],
+   "red": [
+    "skip-cell-not-run"
+   ]
+  },
+  "swapped markers": {
+   "replace": {
+    "run/film-skip.events": [
+     [
+      "ev=matinee_seek",
+      "ev=x"
+     ],
+     [
+      "ev=matinee_completed",
+      "ev=matinee_seek"
+     ],
+     [
+      "ev=x",
+      "ev=matinee_completed"
+     ]
+    ]
+   },
+   "red": [
+    "skip-order"
+   ]
+  },
+  "missing film id": {
+   "replace": {
+    "run/film-skip.events": [
+     [
+      "ev=matinee_seek id=Pack.Film_1",
+      "ev=matinee_seek id=Pack.Film_2"
+     ]
+    ]
+   },
+   "red": [
+    "skip-without-seek"
+   ]
+  },
+  "skip run of another build": {
+   "replace": {
+    "run/film-skip.stamp.json": [
+     [
+      "\"c1\"",
+      "\"c0\""
+     ]
+    ]
+   },
+   "red": [
+    "skip-cell-not-run"
+   ]
+  },
+  "nobody watched": {
+   "remove": [
+    "run/film-watch.events"
+   ],
+   "red": [
+    "watch-cell-not-run"
+   ]
+  },
+  "seek in the watching run": {
+   "append": {
+    "run/film-watch.events": "device f=401 ev=matinee_seek id=Pack.Film_1 quad=- grid=- nomat=0\n"
+   },
+   "red": [
+    "watch-has-seek"
+   ]
+  },
+  "button in the watching run": {
+   "append": {
+    "run/film-watch.events": "device f=401 ev=skip_input id=- quad=- grid=- nomat=0\n"
+   },
+   "red": [
+    "watch-has-input"
+   ]
+  },
+  "trace cut": {
+   "append": {
+    "run/film-watch.events": "device f=401 ev=trace_full id=- quad=- grid=- nomat=0\n"
+   },
+   "red": [
+    "log-cut"
+   ]
+  },
+  "actors turn too much": {
+   "copy": {
+    "run/fight.census.tsv": "turning.census.tsv"
+   },
+   "red": [
+    "scene-turns"
+   ]
+  },
+  "no round fired": {
+   "copy": {
+    "run/fight.census.tsv": "silent.census.tsv"
+   },
+   "red": [
+    "scene-never-fires"
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+# Host build and public tests. There is no game data here: a green run says nothing about parity.
+name: host
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build libzstd-dev liblzo2-dev ccache
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: host-${{ github.sha }}
+          restore-keys: host-
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+      - run: ctest --test-dir build --output-on-failure --no-tests=error -R '^(cooked_revision|vita_updater)$'
+      - run: ninja -C build
+      - name: Public tests
+        run: |
+          cd build && ./amr_unit_tests | tee units.txt | tail -1
+          grep -q " 0 failed" units.txt
+      - run: python3 tests/tool/test_deploy.py

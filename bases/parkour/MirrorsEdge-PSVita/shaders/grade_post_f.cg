@@ -1,0 +1,17 @@
+// PC SM3 zero-bloom/DOF uber resolve, adapted to our encoded RGBA8 store.
+// Global cache bytecode 0x194bd; CPU constants: LIGHTING.md (CX).
+float3 decodeXbox(float3 x) {
+    return max(max(x*(255.0/1023.0), x*(510.0/1023.0)-64.0/1023.0),
+               max(x*(387.0*255.0/(96.0*1023.0))-259.0/1023.0,
+                   x*(508.0*255.0/(63.0*1023.0))+1.0-508.0*255.0/(63.0*1023.0)));
+}
+float4 main(float2 vTexcoord : TEXCOORD0, uniform sampler2D tex,
+            uniform float uInverseDisplayGamma) {
+    float4 c = tex2D(tex, vTexcoord);
+    float3 tone = 1.0-exp2(-1.7*decodeXbox(c.rgb));
+    float3 level = saturate(tone-float3(.0015,.0005,-.00005))*float3(2,2,1);
+    float3 q = pow(max(abs(level),1.e-6),float3(1.25,1.25,1.15));
+    float gray = dot(q,float3(.3,.59,.11))*.35;
+    c.rgb = pow(max(saturate(gray+q*.65),1.e-6),uInverseDisplayGamma);
+    return c;
+}
