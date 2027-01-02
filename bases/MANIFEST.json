@@ -1560,8 +1560,63 @@
    "files_kept": 3,
    "bytes_kept": 23917,
    "prune_rule": "actual source subset via GitHub API, license kept"
+  },
+  {
+   "group": "bullet-time-decomp",
+   "name": "gtaiv-bullettime-killcam",
+   "upstream": "https://github.com/HerbalZebra/GTAIV-BulletTime-KillCam",
+   "head": "cb5f6ca1f3a0ddd03f8b67360817ce2228194289",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time-decomp/gtaiv-bullettime-killcam",
+   "files_kept": 4,
+   "bytes_kept": 50504,
+   "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
+  },
+  {
+   "group": "bullet-time-decomp",
+   "name": "maxpayne-modernization",
+   "upstream": "https://github.com/beppegoodoldrebel/MaxPayne-ModernizationPatch",
+   "head": "e3a6b6269a307cf8a8daad00d563a5e43515096b",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time-decomp/maxpayne-modernization",
+   "files_kept": 3,
+   "bytes_kept": 24999,
+   "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
+  },
+  {
+   "group": "bullet-time-decomp",
+   "name": "max-payne-recomp",
+   "upstream": "https://github.com/aldotoa/max-payne-recomp",
+   "head": "d1821bfc568a66e23491dd58e2c526b8076794b4",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time-decomp/max-payne-recomp",
+   "files_kept": 2,
+   "bytes_kept": 7405,
+   "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
+  },
+  {
+   "group": "bullet-time-decomp",
+   "name": "killerbean-nx",
+   "upstream": "https://github.com/ChanseyIsTheBest/killerbean_nx",
+   "head": "1c9cdaea071e042c877b5ab66ef1f27672246bda",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time-decomp/killerbean-nx",
+   "files_kept": 2,
+   "bytes_kept": 4812,
+   "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
+  },
+  {
+   "group": "bullet-time-decomp",
+   "name": "deadtorightsr-recomp",
+   "upstream": "https://github.com/zonehammer/DeadToRightsR-Recomp",
+   "head": "25b9960fff23d0a2f2d6965901fe0da0cbc7e552",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time-decomp/deadtorightsr-recomp",
+   "files_kept": 4,
+   "bytes_kept": 15475,
+   "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
   }
  ],
- "total_files": 18209,
- "total_bytes": 208004139
+ "total_files": 18224,
+ "total_bytes": 208107334
 }

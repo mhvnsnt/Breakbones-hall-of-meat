@@ -247,3 +247,6 @@ bases/bullet-time three Clock + tweenjs, manifest 56 projects.
 Doc docs/BREAKBONES-BULLET-TIME-JAN1.md, pack
 crossgame-packs/breakbones-bullet-time-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 bullet-time decomp pull — Muse Fringe
+Owner 22:30 CST: get decomps Killer Bean/Max Payne/Dead to Rights/GTA focus, pull files, wire in. Vendored MIT actual files bases/bullet-time-decomp/ (GTAIV BulletTime/KillCam cb5f6ca1, MaxPayne Modernization e3a6b626, max-payne-recomp d1821bfc, killerbean_nx 1c9cdaea loader no game code, DeadToRightsR-Recomp 25b9960f focus offsets), registry README for retail/no-license (registry only, no retail bytes). Wired src/bullet-time/bulletTimeDecomp.mjs gate PASS 23: SOURCE_VALUES exact, GTA IV ramp 0.15/linger 0.35/out 0.30, Killer Bean perfect evade +10, Max Payne audio 1.0->0.92 step 0.0125/30ms, kill-cam scrub 0.05-0.5. Doc docs/BREAKBONES-BULLET-TIME-DECOMP-JAN1.md, pack crossgame-packs/breakbones-bullet-time-decomp-jan1/ sha256 390cf5f8. Manifest 56->61 projects. Spawn film/publish via Savi owed. Zero deletions.
