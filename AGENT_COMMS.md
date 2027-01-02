@@ -37,3 +37,6 @@ design bible docs/BREAKBONES-DESIGN-BIBLE-JAN1.md, Savi pack
 crossgame-packs/breakbones-skate-bases-jan1/ (direction wave 1).
 GTA VI: no public decomp, no GTA6 code held. Story/RPG = wave 3, not done.
 — Muse Fringe
+
+## Jan 1 2027 wave 2 streaming — Muse Fringe
+Owner: renders slow, one-at-a-time pop-in, upgrade everything. Diagnosis+board docs/BREAKBONES-UPGRADE-BOARD-JAN1.md; src/streaming/streaming.mjs gate PASS; bases/streaming meshoptimizer/glTF-Transform/three LOD+InstancedMesh; Savi pack 2 crossgame-packs/breakbones-streaming-jan1/. Zero deletions.
