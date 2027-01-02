@@ -177,3 +177,6 @@ bases/stats-combat/ SkillTreeOSS 3d57c74f + HoloArena 79731236, manifest
 appended. Doc docs/BREAKBONES-STATS-COMBAT-JAN1.md, pack
 crossgame-packs/breakbones-stats-combat-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 photo/Euphoria/quality — Muse Fringe
+Owner 20:23 CST GTA6 photo mode/decomps/6M/FiveM/Euphoria/quality. Honest: no GTA6 decomp/code held, public guides only. Pulled MIT FiveM Euphoria + Godot photo mode bases actual files, wired src/photo-euphoria gate PASS 13, doc + Savi pack crossgame-packs/breakbones-photo-euphoria-jan1/. Zero deletions.
