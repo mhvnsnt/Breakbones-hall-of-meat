@@ -57,3 +57,16 @@ plan pending not done, Dec 26 token failed none created, this VM 7.8GiB
 RAM no GPU cannot run editor, engine never in repo/on this disk, GPU
 build machine is first gate. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 snowball testable method all games — Muse Fringe
+Owner 19:44 CST: snowball working all games, testable method especially
+wrestling/fighting/combat, Muse keeps getting models/physics/combat/
+animations/IK/paired wrong. Landed docs/SNOWBALL-TESTABLE-METHOD-JAN1.md:
+diagnosis Breakbones loop vs paired-contact failures (Bannon dock/yaw
+Dec 25, Western 19/84 gate-proven Dec 27), industry research (paired
+unit, frame data/hitbox overlay, footskate <21mm perceptible, golden
+replay), method one locked unit, contact gate numbers (hand median
+<=30mm, penetration 0 frames >10mm, facing dot 1.0+-0.05, foot slide
+<=10mm), 1min film, verdict lock, publish+pull back, copy plan
+Bannon/Western/XXXSL/Cape, proposed AGENTS.md entry in doc. Zero deletions.
+— Muse Fringe
