@@ -64,3 +64,12 @@ Focus E: local simulation 32/60%, pose and proximity style only, real time drain
 Bullet pack supersedes focus tuning: 100/6, 15 minimum, passive 90s, .35 to .18, 240 Hz anatomy, E and optional gentle .6. Style only +25%.
 
 2027-01-02 • Owner Focus refinement: replace instant switching with 150ms in / 350ms hold / 300ms out. Perfect passing dodge or guarded counter +10, efficiency +.4. Audio steps, three scrub rates. No bill multiplier.
+
+2027-01-02 • Owner: six paid seconds per 100, default hold E (toggle remains an option), no additional B charge while focusing. Slice last tick to available meter, require release after exhaustion.
+2027-01-02 • 52 new IK quick poses, independent of original stunt choices. / edits seven saved sets of eight, 9 cycles. My pick: bonus display caps at 1500, no currency or hitbox adjustment.
+Owner pack: 100 air / 40 taunts plus prior quick sets. Compass default, D-pad emotes, fall drag, single spring. Changing a trajectory may change actual impacts; no bill multiplier.
+Touch wave: safe-area action cluster, quick ring, Trauma Row practice rack. Ranked actions feed same run and billing functions.
+
+2027-01-02 • v199 touch revision. Fixed thumb arc; tap last or swipe four, stick poses. Walk-up rack, plane left ahead and heli right behind. Gas climbs, release descends, deploy ≥60m. Pack fire windows and pressure tiers: one survived street ranking incl landing, limb line and prosthesis; Totaled counter only. My tuning: crash base severity × $120k, 22 m/s climb, 1.3s tap taunt.
+2027-01-02 owner override: head-off now retains ranked invoice, not Totaled. My trigger: upper critical tier 45 to <55; no extra fee. Shredded always Totaled, no submission.
+2027-01-02 Injury map reads the medical chart; no second set of charges. Parent impacts proxy for jaw and digits. Repair in garage, gore in pause.

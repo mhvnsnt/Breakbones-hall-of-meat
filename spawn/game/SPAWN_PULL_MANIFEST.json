@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "00a5667958d9bcc463582b1dc8b53f531e273514",
- "copied_utc": "2027-01-02T04:42:16.009350+00:00",
+ "spawn_head": "ba4fc455b65a86002cb41fcab3375a2269e0cae1",
+ "copied_utc": "2027-01-02T05:09:44.216648+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -18,6 +18,11 @@
    "path": "CLAUDE.md",
    "bytes": 11,
    "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+  },
+  {
+   "path": "airKit.js",
+   "bytes": 12207,
+   "sha256": "97b2ad9663e9cf7878780c1a0669fcb1a27a895ff90857ccccb307cae3da3057"
   },
   {
    "path": "alignment.js",
@@ -106,8 +111,8 @@
   },
   {
    "path": "bulletTime.js",
-   "bytes": 4959,
-   "sha256": "8c94a06b74802c3329630042ea6daa86d2a5731774b3cebaea454eb48928cb81"
+   "bytes": 5083,
+   "sha256": "821de849d105df17912bd9db12448c1acc4f0fa5d36ab6ce27ad24d97ad92142"
   },
   {
    "path": "bulletTimeDecomp.js",
@@ -176,8 +181,8 @@
   },
   {
    "path": "design.md",
-   "bytes": 14935,
-   "sha256": "f43869f579025505519571453a3467a6505eff6d1010533886b14b21ead050c0"
+   "bytes": 16348,
+   "sha256": "5a398f943b00906549f9099935ab51fb860cb3999ec057cdaa7266d2d2a607de"
   },
   {
    "path": "director.js",
@@ -211,18 +216,18 @@
   },
   {
    "path": "focus.js",
-   "bytes": 3404,
-   "sha256": "305f81b4b123f305bfe2fd3c7e20f3062c68d1ce4e43bb1484b1ac0c09c82e7e"
+   "bytes": 3753,
+   "sha256": "342604f8c227ec510314e4242a9aaaee01d95e9410e7985e5ac2abbae282b330"
   },
   {
    "path": "follow.js",
-   "bytes": 5491,
-   "sha256": "e441eba1dd8ae98cdf43c18ab4fe4ccec0044e447b8a1bc8ea2a6469f8a73ba4"
+   "bytes": 6235,
+   "sha256": "4b83f3fb411b14526d20e51c71845ee6d4700451c7097d6d6d48f3a633d7a207"
   },
   {
    "path": "foot.js",
-   "bytes": 19767,
-   "sha256": "e2fcac1d9b4a8fb356ad9e8acc8b0914c3c0f2e845b505aaf72b67e132b47627"
+   "bytes": 20402,
+   "sha256": "7829103275460e44efe616634c6f964fd250edd2af16a97b000221ad9a1c3c9a"
   },
   {
    "path": "fx/effects.js",
@@ -231,8 +236,8 @@
   },
   {
    "path": "garage.js",
-   "bytes": 1911,
-   "sha256": "3232bb059bbbe2a43c5c3451b10f06646f5670c1cc77acdf84851b2d04a0a0bc"
+   "bytes": 1929,
+   "sha256": "39f6d88dd98a768c4e9b80946bfb7642749f56dfc1c0f90db412135820d25603"
   },
   {
    "path": "gear.js",
@@ -253,6 +258,11 @@
    "path": "growth.js",
    "bytes": 1672,
    "sha256": "cddbef06a7741ee84740b1f0f3751f5087f44d466f0070771313ce723f17be2a"
+  },
+  {
+   "path": "hangar.js",
+   "bytes": 1252,
+   "sha256": "6c838c6f4e0e852089861af8da877e8a1a8acbc36169fa3ee0096319c7dc1a68"
   },
   {
    "path": "hatch.js",
@@ -281,8 +291,8 @@
   },
   {
    "path": "league.js",
-   "bytes": 8776,
-   "sha256": "ca6d4a86ed5ac09c813f3f6909f94628fac402468ebebd2df767bc5009b50e2e"
+   "bytes": 8837,
+   "sha256": "fc3e2b5e2f5ea6885a6aabd9b076a26be61c9b4ecabce7d17a0e94b008ab24d1"
   },
   {
    "path": "locomotion.js",
@@ -301,13 +311,18 @@
   },
   {
    "path": "medic.js",
-   "bytes": 3274,
-   "sha256": "805567b722f371fd6b5052207a0c8c4f6ba87f6648f77f8be50c2ccd95e6e131"
+   "bytes": 3329,
+   "sha256": "6c463c3df0ef4b2255f33502ce6318c9ef154befc9cda4b9e1761a83a0ef6cf7"
   },
   {
    "path": "meter.js",
    "bytes": 1397,
    "sha256": "222012aefa5219fa25b6f64d0e280a7d2670f4028e60a5985f5ab22eba093701"
+  },
+  {
+   "path": "mobileMount.js",
+   "bytes": 8293,
+   "sha256": "f4c255021afc2b4d9df7b8823e20c1c978be6811f35e34e90894931d6fd78855"
   },
   {
    "path": "moves0.js",
@@ -371,13 +386,18 @@
   },
   {
    "path": "pad.js",
-   "bytes": 13023,
-   "sha256": "ffb2c242d42527ac05d95815a3c728550350d79846617c3a7625a3fbedd6d99b"
+   "bytes": 13091,
+   "sha256": "4bb3de9da75750e8383bb55817dbea4919a94278c2ac5b6febfb5fd4d06b11b2"
   },
   {
    "path": "photoEuphoria.js",
    "bytes": 3254,
    "sha256": "64a3ad313730e85b55e4189de58a6c16552280df7eefea7113e6752c69a29264"
+  },
+  {
+   "path": "physicalDamage.js",
+   "bytes": 5534,
+   "sha256": "d9b951b9207e729b77f359332125111991a57f9ad4e367c431f49ee2fb630845"
   },
   {
    "path": "physicsMedical.js",
@@ -390,6 +410,11 @@
    "sha256": "3c6e4f44439f12ebd4221766be138cfef8a1fef8ea6e993b7d06ddc3aa6cb605"
   },
   {
+   "path": "posesTaunts.js",
+   "bytes": 17541,
+   "sha256": "fdaf82a74c199d369f1dc765a8e7c0963596e1a85870c122a576b2685d1b3192"
+  },
+  {
    "path": "postBill.js",
    "bytes": 486,
    "sha256": "4407d6fe07e6be4b2ee7d248d411f4cfe1f4fe645ab0063af6661af7b88c34d9"
@@ -398,6 +423,11 @@
    "path": "prints.js",
    "bytes": 4306,
    "sha256": "ddc6376c2cc8666912b667a5563a34d8ede4345ff7898bfd7a82dd4d6ef874ae"
+  },
+  {
+   "path": "rackOnly.js",
+   "bytes": 38,
+   "sha256": "e56bc80f08b5560d6ce725769113dc85412e572421f829b63a56fe685bb8ec23"
   },
   {
    "path": "reflex.js",
@@ -1861,8 +1891,8 @@
   },
   {
    "path": "shutter.js",
-   "bytes": 2966,
-   "sha256": "cea82992ba9b799deae7231bac71abea87e221d0a15c359c9548674b7e7ae5ed"
+   "bytes": 3095,
+   "sha256": "035e37700ba225a68bee3f1e812c8dc56290fb1b86970e324e38923222a8deb6"
   },
   {
    "path": "skel0.js",
@@ -2025,6 +2055,11 @@
    "sha256": "84d690f0b7d859da99dc77881e5eaf3dabfb840d039517f1082e672a405e4c17"
   },
   {
+   "path": "sortie.js",
+   "bytes": 5305,
+   "sha256": "1639db9c3971dee35c12ce860e1b631388dfc812fde7c9764e8dbec039f1210c"
+  },
+  {
    "path": "sound/mix.js",
    "bytes": 1331,
    "sha256": "78b731e9014a3b89f7636e6bfe81e3d82c6d8954bd96ac2d8de75d49ac8ccec6"
@@ -2125,6 +2160,11 @@
    "sha256": "7047ed246dc74e1db4fc37e292fa87c0c2e1bfd0a3f4a945bfe3ea45e9d5e27a"
   },
   {
+   "path": "thumb.js",
+   "bytes": 4574,
+   "sha256": "0fafcca0838849d8112c50f57f1e7d399a810080019d221ab78b2f2f716f2d70"
+  },
+  {
    "path": "tour-ledger.json",
    "bytes": 51299,
    "sha256": "edce9c50939465d9015c6fe546e38c3290137edb1e92b0d96a0c06d41361ae94"
@@ -2148,6 +2188,11 @@
    "path": "transfer.js",
    "bytes": 1712,
    "sha256": "727d1eee5622a847eeb63df81e9b841b0334c6d42ac3b1fb3781aa7239061527"
+  },
+  {
+   "path": "trauma.js",
+   "bytes": 1489,
+   "sha256": "f7219487f847c767537b70c2335d3fea9ac5db1e5c093a970243660a9fcc838e"
   },
   {
    "path": "trophies/chair.json",
@@ -2251,8 +2296,13 @@
   },
   {
    "path": "walk.js",
-   "bytes": 22285,
-   "sha256": "ab4d0955a5da35395fc46f30a4df71798c8c4ab7df1974b53804731df6ee657e"
+   "bytes": 23003,
+   "sha256": "1088e2ddd1e358ae398f6d2200f4d098ad62294070408f7c45c881d3bba0a749"
+  },
+  {
+   "path": "ward.js",
+   "bytes": 4501,
+   "sha256": "a8430998282cea3208108bf36c657d94695a367db7d1b95dd3871952bc381d21"
   },
   {
    "path": "world.config.yaml",

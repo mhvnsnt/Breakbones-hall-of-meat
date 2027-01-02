@@ -5,7 +5,7 @@ import {box} from 'lib/boxes/fit'
 groups.Gravity=['Earth','Moon landing','Zero G']
 groups.Vehicle=['Deck','On foot','BMX cycle','Car','Spring stick','One wheel'];groups.Parkour=['Run','Dive','Roll'];groups.Period=['Week','Season','All time'];groups.Profile=['My awards']
 groups.Wheels=['Wheelchair']
-groups.Street=['Hip throw'];const titles=Object.values(groups).flat();groups.Gravity.push('Mars');titles.splice(66,0,'Mars');const money=n=>'$'+n.toLocaleString('en-US'),tag=n=>n>=100000?'LEGEND':n>=75000?'GOLD':n>=50000?'SILVER':n>=25000?'BRONZE':'ROOKIE'
+groups.Street=['Hip throw'];const titles=Object.values(groups).flat();groups.Gravity.push('Mars');titles.splice(66,0,'Mars');groups.Street.push('Blast');titles.push('Blast');const money=n=>'$'+n.toLocaleString('en-US'),tag=n=>n>=100000?'LEGEND':n>=75000?'GOLD':n>=50000?'SILVER':n>=25000?'BRONZE':'ROOKIE'
 function read(s){try{return JSON.parse(s||'{}')}catch{return {}}}
 let open=false,group=0,index=0,personal=0,pool=[],last=''
 export function settle(t){let w=t.walk;if(t.practice)return
@@ -50,4 +50,4 @@ export function league(t){let w=t.walk,[x,y,W,H]=canvas.safeArea,s=Math.min((W<H
  }for(let i=n;i<pool.length;i++)pool[i].style='display:none';return open||n>2
 }
 
-export function rankThrow(t,n,desc){if(t.focusState?.q?.usedThisRun)desc="FOCUS • "+desc;let w=t.walk,a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{},items=[];for(let i of [0,67]){a[i]=[...(a[i]||[]),[n,desc]].sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]||b[i][0]<n)b[i]=[n,desc];items.push([i,n,desc])}w.rankRoom=room.name;w.personal=JSON.stringify(a);w.standings=JSON.stringify(b);w.items=JSON.stringify(items);w.submit++}
+export function rankThrow(t,n,desc,index=67){if(t.focusState?.q?.usedThisRun)desc="FOCUS • "+desc;let w=t.walk,a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{},items=[];for(let i of [0,index]){a[i]=[...(a[i]||[]),[n,desc]].sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]||b[i][0]<n)b[i]=[n,desc];items.push([i,n,desc])}w.rankRoom=room.name;w.personal=JSON.stringify(a);w.standings=JSON.stringify(b);w.items=JSON.stringify(items);w.submit++}

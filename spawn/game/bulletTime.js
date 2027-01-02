@@ -21,17 +21,19 @@ export function canStart(s,ctx){return CONTEXTS.includes(ctx)&&s.meter>=FOCUS.mi
 export function start(s,ctx){if(!canStart(s,ctx))return false;s.active=true;s.context=ctx;s.usedThisRun=true;return true;}
 export function stop(s){s.active=false;s.context=null;return s;}
 export function bailDive(s){ // Dead to Rights/Max Payne dive: burst even low meter
+  if(s.active){s.context='duringBail';return true;}
   if(s.meter<1)return false;s.meter=Math.max(0,s.meter-FOCUS.bailDiveCost);
   s.active=true;s.context='duringBail';s.usedThisRun=true;return true;}
 export function tick(s,realDt){ // returns sim dt; physics uses sim dt + substeps
   const scale=worldScale(s);
-  if(s.active){s.meter-=FOCUS.drainPerSec*realDt;s.focusSimSec+=realDt*scale;
-    if(s.meter<=0){s.meter=0;stop(s);}}
+  const paid=s.active?Math.min(realDt,s.meter/FOCUS.drainPerSec):0;
+  if(s.active){s.meter-=FOCUS.drainPerSec*paid;s.focusSimSec+=paid*scale;
+    if(s.meter<=1e-8){s.meter=0;stop(s);}}
   else s.meter=Math.min(FOCUS.meterMax,s.meter+FOCUS.passiveRefillPerSec*realDt);
   if(s.effHold>0){const excess=realDt-s.effHold;s.effHold=Math.max(0,s.effHold-realDt);
     if(excess>0)s.efficiency=Math.max(0,s.efficiency-FOCUS.efficiencyDecayPerSec*excess);}
   else s.efficiency=Math.max(0,s.efficiency-FOCUS.efficiencyDecayPerSec*realDt);
-  return {simDt:realDt*scale,scale,substeps:Math.max(1,Math.ceil(realDt*scale/(1/240))),
+  return {paid,simDt:realDt*scale,scale,substeps:Math.max(1,Math.ceil(realDt*scale/(1/240))),
           inputScale:s.active?FOCUS.playerInputScale:1,
           camera:{fovDelta:s.active?FOCUS.fovDelta:0,vignette:s.active?FOCUS.vignette:0,
                   desaturate:s.active?FOCUS.desaturate:0,audioPitch:s.active?FOCUS.audioPitch:1,

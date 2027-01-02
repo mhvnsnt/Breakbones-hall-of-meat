@@ -1,3 +1,4 @@
+import {wounds} from "./ward.js"
 import {GRAVITY_PRESETS,MOON_MISSION,assessImpact,ANATOMY,hospitalBill,JOINTS,windshieldEjection,kineticEnergy} from './physicsMedical.js'
 export const gravity=i=>GRAVITY_PRESETS[['earth','moon','zeroG','mars'][i]].g
 export const mass=w=>75+(w.orbit===1?MOON_MISSION.suitMassKg:0)
@@ -13,6 +14,6 @@ export function examine(t,d,n,s){init(d);let i=d.nodes.indexOf(n),v=s.speed,w=(t
  hit(ids[i],v);if(i===4)hit('cervical',v*.82)
  let j=['hip','hip','shoulder','shoulder','neck','','','elbow','wrist','elbow','wrist','knee','ankle','knee','ankle'][i],joint=JOINTS[j];if(joint&&!d.dis[i]){let a=d.nodes[[11,13,7,9,5,6,5,2,7,3,9,0,11,1,13][i]].p,x=n.p[0]-a[0],y=n.p[1]-a[1],z=n.p[2]-a[2],lever=Math.sqrt(Math.max(0,x*x+y*y+z*z-(x*s.a+y*s.b+z*s.c)**2)),torque=kineticEnergy(1/n.im,v)*lever*.18/dist
  if(torque>joint.dislocateTorqueNm){n.limp=true;d.dirty=true;d.dis[i]={label:(i===4?'':([0,2,7,8,11,12].includes(i)?'Left ':'Right '))+j+' dislocation',icd10:joint.icd10,cost:Math.round(joint.cost[0]+(joint.cost[1]-joint.cost[0])*Math.min(1,torque/joint.dislocateTorqueNm-1))}}}
- update(t,d);return w.bones>before}
+ update(t,d);if(t.walk)wounds(t,d);return w.bones>before}
 export function cabin(t,d){init(d);let w=(t.patient||t.walk),r=t.exit;if(r.ejected){for(let h of r.hits)record(t,d,mass(w)===75?h:assessImpact({boneId:h.boneId,speed:r.exitSpeed,stopDistanceM:.04,bodyMassKg:mass(w),energyShare:h.keJ/kineticEnergy(75,r.exitSpeed)}))}else{let v=t.entrySpeed;w.energy=Math.round(kineticEnergy(mass(w),v));w.peakHit=Math.round(v*3.6);w.surface='Belt';record(t,d,assessImpact({boneId:'ribcage',speed:v,bodyMassKg:mass(w),energyShare:.006,stopDistanceM:.64}));d.dirty=true}update(t,d)}
 export function exit(t,eject){t.entrySpeed=(t.patient||t.walk).speed;t.exit=windshieldEjection(t.entrySpeed,!eject);if(eject)(t.patient||t.walk).speed=t.exit.exitSpeed;return t.exit.ejected}

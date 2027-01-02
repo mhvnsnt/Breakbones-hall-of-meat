@@ -7,7 +7,7 @@ let ui=[],n=0
 export function shutter(t,dt){let w=t.walk;for(let b of ui)b.style='display:none';n=0
  function key(i,v){let b=ui[n++]??=box('',true);b.text=v;b.style=`position:absolute;z-index:9600;left:${3+i%4*22}%;bottom:${4+Math.floor(i/4)*7}%;width:21%;height:6%;display:grid;place-items:center;background:#161527ed;color:#efff33;font:italic 900 clamp(10px,1.2vw,17px) Arial`;return b.press.pressed}
  if(w.screen!==1||t.lesson)return false
- if(!t.lensKit){if(!(w.shutter.pressed||key(11,'O • PHOTO')))return false;if(t.inStory&&w.phase>0&&w.phase<3)t.froze=true;t.lensKit={a:0,b:.23,r:4,f:.86,x:0,y:0,z:0,filter:0};stripHud();return true}
+ if(!t.lensKit){let clicked=key(11,'O • PHOTO');if(pointer.touch)ui[0].style+=';bottom:35%;height:4%'+(canvas.width>canvas.height?';right:27%;width:11%':'');if(!(w.shutter.pressed||clicked))return false;if(t.inStory&&w.phase>0&&w.phase<3)t.froze=true;t.lensKit={a:0,b:.23,r:4,f:.86,x:0,y:0,z:0,filter:0};stripHud();return true}
  let p=t.lensKit;p.st??=createPhotoState();let st=p.st
  if(p.hide){if(pointer.down||w.shutter.pressed)p.hide=false;return true}
  if(key(3,'RESUME')||w.shutter.pressed||w.home.pressed){t.lensKit=null;return false}

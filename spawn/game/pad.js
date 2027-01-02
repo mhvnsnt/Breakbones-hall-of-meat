@@ -18,7 +18,7 @@ export function hud(w,dt){
  const wide=a>b*1.19,desk=a>870, form=s>=2,scale=form?Math.min(1.45,a/(wide?670:352),b/(wide?319:575)):Math.min(desk?1.42:1.1,a/360,b/348,desk?b/570:2)
  let W=a/scale,H=b/scale,n=0,used=0
  const time=Math.max(0,Math.ceil(w.left)),clock=Math.floor(time/60)+':'+two(time%60),mode=w.mode,lvl=w.orbit?(w.orbit===1?'MOON':w.orbit===3?'MARS':'ZERO G'):'LV '+two(w.level||1),tries=`RUN ${w.attempt||1}/3`,score=cash(w.total),goal=cash(w.goal),speed=Math.floor(w.speed*3.6),alt=Math.round(w.height||0)
- let rows=JSON.parse(w.chart||"[]");if(w.direct)rows.push(["+","Hospital cross",10000]);if(w.bonus)rows.push(["+","Crash premium",w.bonus]);let pages=Math.max(1,Math.ceil(rows.length/7)),pg=s===4?Math.floor((globalTime()-w.chartStart)/3.6)%pages:0;const id=[pg,Math.round(w.airSec*10),w.chart,w.comp,w.pop,w.orbit,Math.round(w.motionV),w.severity,w.prize,w.bonus,w.belt,w.high,w.combo,w.points,w.cause,w.reflex,s,p,touch,l,t,a,b,clock,mode,w.flip,lvl,tries,score,goal,speed,alt,w.best,w.record,w.peakHit,w.champion,w.done,shown,w.won,w.styled,w.direct,w.bones,w.sum,w.bill,w.trick,w.surface,raw,Math.min(10,Math.floor(idle*2))].join('/')
+ let rows=JSON.parse(w.chart||"[]");if(w.cause&&s===4)rows.push(["+",w.cause+" • included",0]);if(w.direct)rows.push(["+","Hospital cross",10000]);if(w.bonus)rows.push(["+","Crash premium",w.bonus]);let pages=Math.max(1,Math.ceil(rows.length/7)),pg=s===4?Math.floor((globalTime()-w.chartStart)/3.6)%pages:0;const id=[pg,Math.round(w.airSec*10),w.chart,w.comp,w.pop,w.orbit,Math.round(w.motionV),w.severity,w.prize,w.bonus,w.belt,w.high,w.combo,w.points,w.cause,w.reflex,s,p,touch,l,t,a,b,clock,mode,w.flip,lvl,tries,score,goal,speed,alt,w.best,w.record,w.peakHit,w.champion,w.done,shown,w.won,w.styled,w.direct,w.bones,w.sum,w.bill,w.trick,w.surface,raw,Math.min(10,Math.floor(idle*2))].join('/')
  if(last===id)return input;last=id
  function draw(x,y,u,v,text='',size=16,color=paper,bg='',extra='',i=-1,plain=false){
  let el=i<0?(pool[n]??=box()):btn[i];if(i<0)n++;else used|=1<<i
@@ -64,7 +64,7 @@ export function hud(w,dt){
  }else{
  const label=p===3?'IMPACT':p===1?(w.flip?['','KICKFLIP','SHOVE-IT'][w.flip]:mode===0?'OLLIE   /   B  BAIL':'B   BAIL NOW!'):p===2?(w.styled?pose[w.trick]+'  ×2':'STRIKE A POSE  ×2'):mode===1?'B  DIVE  /  ← → + B  ROLL':mode===4?'POGO   /   X  PUMP':(w.orbit===1?(mode===3?"LUNAR ROVER":"LANDER   /   EVA +55 KG"):ride[mode])
  draw(W/2-85,W>535?18:112,170,32,label,19,p?ink:paper,p?acid:dark,slant)
- if(p===3){}else if(p===1){
+ if(p===3||touch){}else if(p===1){
  if(mode===0){let d=Math.min(124,(W-35)/3);['B  BAIL','X  KICKFLIP','Y  SHOVE-IT'].forEach((v,i)=>draw(W/2+(i-1.5)*d,H-62,d-5,47,v,16,ink,[hot,ice,paper][i],slant,i+1))}
  else if(touch){let bx=W-63,by=H-119;draw(bx,by,59,59,'B',27,paper,hot,'border-radius:50%;border:2px solid white;padding-bottom:13px;',1);small(bx,by+34,59,16,'BAIL',paper,'',11)}
  else draw(W/2-88,H-49,176,35,'B   EJECT',20,paper,hot,slant,1)
