@@ -27,7 +27,7 @@ Wire exactly:
    rank, player, score, bill, arena, mode, mission, vehicle, style.
    Filters for arena, mode, mission, vehicle, style, parkour, week,
    season, alltime. Around me row highlighted.
-4. Achievement popups from the 47 in competitive.mjs, profile shows
+4. Achievement popups from the 53 in competitive.mjs, profile shows
    earned list, score tier and rating tier.
 5. Mission stars 1 to 5 on story missions, 3 attempts best counts.
 6. Online ready: keep toOnlineRecord shape and validation bounds in the
@@ -56,3 +56,4 @@ Update Jan 1 19:48 to 19:50 CST, owner achievements and vehicles:
     profile as pending, do not present as owner approved.
 Proof add: steal a car popup, wheelchair bail popup, flying judo kick
 person hit popup. Name references only, no logos or likeness.
+12. Owner approved second set: Tony Hawk, BeamNG, Wipeout, Zero Gravity, Traffic, Big Bill first $100,000 bill exact.
