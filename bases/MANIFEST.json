@@ -1407,6 +1407,30 @@
     }
    ],
    "prune_rule": "starter morph set 22 targets + modifier json + license; full 1612 targets at upstream"
+  },
+  {
+   "group": "stats-combat",
+   "name": "SkillTreeOSS",
+   "upstream": "https://github.com/Preptics/SkillTreeOSS",
+   "head": "3d57c74fed54721d1dbb91ff332c4d873f9e8593",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "vendored_path": "bases/stats-combat/skilltreeoss",
+   "files_kept": 3,
+   "bytes_kept": 14271,
+   "prune_rule": "license + core source subset only, text, no binaries/media/third-party; full tree at upstream head"
+  },
+  {
+   "group": "stats-combat",
+   "name": "HoloArena",
+   "upstream": "https://github.com/ItipatS/HoloArena",
+   "head": "797312368880502502079ccbe6538f1b0f08ef51",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "vendored_path": "bases/stats-combat/holoarena",
+   "files_kept": 5,
+   "bytes_kept": 22547,
+   "prune_rule": "license + core source subset only, text, no binaries/media/third-party; full tree at upstream head"
   }
  ],
  "total_files": 18166,

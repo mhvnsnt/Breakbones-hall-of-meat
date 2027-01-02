@@ -166,3 +166,14 @@ crossgame-packs/breakbones-creator-jan1/. Zero deletions.
 ## Jan 1 2027 story custom lead — Muse Fringe
 Owner 20:17 CST story follows custom character Skate + WWE 2K MyRISE way, Spawn Rider #13 main/default mentor/rival. Design docs/BREAKBONES-STORY-JAN1.md 7 chapters/21 missions/7 choices/5 endings, bill debt career, respect/heat rivalry, free roam missions, RPG stats. Code src/story/ gate PASS 48. Pack crossgame-packs/breakbones-story-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 stats trees + combat — Muse Fringe
+Owner 20:19 CST Skyrim stat trees sports/vehicles/canon, combat GTA/
+wrestling, skateboard hit, scooter/bike/motorcycle kick, car door hit,
+kick door out no door. 8 trees/40 perks use-based 15-100, perk points,
+Legendary reset, 10 combat moves frame data paired gate snowball numbers.
+Code src/stats-combat/ gate PASS 34. Bases MIT actual files
+bases/stats-combat/ SkillTreeOSS 3d57c74f + HoloArena 79731236, manifest
+appended. Doc docs/BREAKBONES-STATS-COMBAT-JAN1.md, pack
+crossgame-packs/breakbones-stats-combat-jan1/. Zero deletions.
+— Muse Fringe
