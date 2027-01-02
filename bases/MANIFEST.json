@@ -1615,8 +1615,19 @@
    "files_kept": 4,
    "bytes_kept": 15475,
    "prune_rule": "actual source/doc subset via GitHub, license kept, no retail bytes"
+  },
+  {
+   "group": "poses-taunts",
+   "name": "scripthookvdotnet-euphoria",
+   "upstream": "https://github.com/scripthookvdotnet/scripthookvdotnet",
+   "head": "2627b0ed87a18f35dbe216e890eafcd178e74642",
+   "license_spdx": "Zlib",
+   "vendored_path": "bases/poses-taunts/scripthookvdotnet",
+   "files_kept": 4,
+   "bytes_kept": 36204,
+   "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA6/Skate registry-only in bases/poses-taunts/README.md"
   }
  ],
- "total_files": 18224,
- "total_bytes": 208107334
+ "total_files": 18228,
+ "total_bytes": 208143538
 }

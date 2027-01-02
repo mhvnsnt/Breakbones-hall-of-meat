@@ -258,3 +258,21 @@ Owner approved all future Breakbones Spawn pulls Jan 1 22:15 CST despite executi
 ## Jan 1 2027 Spawn pull v189 — Muse Fringe
 Owner approved all future Breakbones Spawn pulls Jan 1 22:15 CST despite execution-risk flag. Pull landed Breakbones-hall-of-meat main 92de6ff36dae7d8e102a41f8a00e126c35100dd0 on base fb41cbc0, spawn/game/ 453 files, 111,163,176 bytes, spawn head 00a5667958d9bcc463582b1dc8b53f531e273514. Vs v188 pull (452 files, spawn head b3a04ff7): +1 added (bulletTimeDecomp.js), 10 game changed (crack.js, design.md, director.js, focus.js, follow.js, haze.js, league.js, shutter.js, studio.js, walk.js), 442 unchanged, 0 vanished. Commit statuses 1 added + 12 modified (10 game + SPAWN_PULL.md + manifest), zero deletions. Manifest read back from origin at landed commit, all 453 sha256/byte counts match clone, zero mismatches. Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md + tools/spawn_pull_land.py. Local clone swept after verification.
 — Muse Fringe
+
+## Jan 1 2027 poses/taunts GTA Skate Hall of Meat — Muse Fringe
+Owner 22:43 CST GTA5/6 Skate/Hall of Meat everything Euphoria ragdoll/whiff/
+air reactions unless holding pose/taunt, stick poses loadout swap, 50-100
+poses IK Superman/clothesline/lariat/dropkick, taunts GTA/Fortnite/WWE.
+Audit v189 poses.js 14 stunt clips no loadout. Sources: Skate HoM stick
+Up Cannonball/Down Spread Eagle/Left Torpedo/Right Judo Kick exact;
+GTA V NaturalMotion 83 helpers vendored Zlib bases/poses-taunts/
+scripthookvdotnet; GTA VI VIper Highfall GPL registry-only thresholds
+3.5m/-9.0m/s T304 + hidden NM tasks, Agii's Euphoria ARR registry-only,
+no retail/GTA6 code held. Wired src/poses-taunts gate PASS 31: 100 poses,
+40 taunts, 8 stick + 4 dpad loadout swap no dupes, IK targets in reach,
+aero terminal/drag spread brakes torpedo dives, pose/taunt overrides
+HighFall flail, style only bill never inflated. Doc
+docs/BREAKBONES-POSES-TAUNTS-JAN1.md, pack
+crossgame-packs/breakbones-poses-taunts-jan1/ zip sha256 7346acb4.
+Manifest 61->62 projects. Spawn film/publish via Savi owed. Zero deletions.
+— Muse Fringe
