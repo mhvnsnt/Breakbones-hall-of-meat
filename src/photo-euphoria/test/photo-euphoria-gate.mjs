@@ -1,0 +1,10 @@
+import assert from"node:assert";import{createPhotoState,orbit,setFov,addLight,captureMeta,FILTERS,ASPECTS,pickBehavior,boneTorque,autoQuality,QUALITY}from"../photoEuphoria.mjs";
+let n=0;const ok=(c,m)=>{assert(c,m);n++;};
+const s=createPhotoState();ok(s.frozen&&s.hideHud,"freeze+hud");ok(FILTERS.length===17,"17 filters");ok(Object.keys(ASPECTS).length===8,"8 aspects");
+orbit(s,1,5,100);ok(s.cam.el===1.4&&s.cam.dist===30,"orbit clamp");ok(setFov(s,10)===20&&setFov(s,200)===90,"fov clamp");
+for(let i=0;i<6;i++)addLight(s);ok(s.lights.length===5,"5 lights cap");
+const m=captureMeta(s,{bill:60150});ok(m.bill===60150&&m.advertising.includes("marsnetwork9335"),"meta ad");
+ok(pickBehavior({carHit:true,speed:20})==="flail","car flail");ok(pickBehavior({airborne:true,fallM:10})==="windmill","windmill");
+ok(pickBehavior({airborne:true,fallM:2})==="brace","brace");ok(boneTorque("brace",5,10)===50,"torque");
+ok(autoQuality({fps:20})==="low"&&autoQuality({fps:120})==="ultra","auto quality");ok(QUALITY.high.pixelRatio===1.5,"quality tier");
+console.log(`PASS ${n} checks`);
