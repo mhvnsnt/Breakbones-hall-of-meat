@@ -1,6 +1,7 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={n:'u8'}
+export const schema={n:'u8',tier:'u8'}
+export const local=true
 let a=new OffscreenCanvas(512,1024),p=a.getContext('2d')
 p.fillStyle='#243245';p.fillRect(0,0,512,1024)
 for(let j=0;j<20;j++)for(let i=0;i<10;i++){
@@ -18,10 +19,10 @@ export const textures={pane:{source:a}},shader=material({},textures,0,{fragment:
  s.color=mix(s.color,s.color*.65+environment(glaze)*.22,glass);s.emissive+=office*vec3f(1.6,.63,.19);s.roughness=.28;
  `})
 export function mesh(m,l,t){build(m,g=>{
- let n=t.tower.n
- g.color(null).texture('pane').box([-.49,-.5,-.49],[.49,.5,.49]);g.texture(null)
+ let n=t.tower.n;if(t.tower.tier===3)return
+ g.color(null).texture('pane').box([-.49,-.5,-.49],[.49,.5,.49]);g.texture(null);if(t.tower.tier===2)return
  g.color('#defaff').box([-.5,.499,-.5],[.5,.51,.5]);g.color('#374157').box([-.32,.51,-.32],[.23,.56,.18]);
- for(let i=0;i<5;i++){let y=i*.2-.496;g.color('#26354b').box([-.503,y,-.503],[.503,y+.009,.503]);g.color('#7c8ba0').box([-.502,y+.009,-.502],[.502,y+.012,.502])}
+ if(t.tower.tier===1)return;for(let i=0;i<5;i++){let y=i*.2-.496;g.color('#26354b').box([-.503,y,-.503],[.503,y+.009,.503]);g.color('#7c8ba0').box([-.502,y+.009,-.502],[.502,y+.012,.502])}
  for(let j of [-1,1])for(let d of [-1,1])g.color('#586a80').box([j*.48-.021,-.5,d*.48-.021],[j*.48+.021,.5,d*.48+.021])
  if(n===0){g.color('#343447').cylinder([.21,.51,.22],[.21,.643,.22],.126,.126,16);for(let h of [.54,.605,.64])g.color('#bc775a').cylinder([.21,h,.22],[.21,h+.005,.22],.13,.13,16);g.color('#354056').cylinder([.21,.645,.22],[.21,.68,.22],.14,.018,16)}
  if(n===2){g.color('#344766').box([-.39,.5,-.39],[.39,.592,.39]);g.color('#233148').box([-.29,.59,-.29],[.29,.669,.29]);g.emissive('#ff9355',.85).box([-.3,.655,-.3],[.3,.66,.3]);g.emissive('#000',0)}

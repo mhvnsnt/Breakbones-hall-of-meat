@@ -1,5 +1,5 @@
 const mistData=new Float32Array(4)
 export const buffers={mistData}
-on('frame',()=>{for(let o of having('walk'))if(o.player===me&&mistData[0]!==Math.fround(o.mist||0)){mistData[0]=o.mist||0;gpu.writeBuffer(mistData)}})
+on('frame',()=>{for(let o of having('walk'))if(o.player===me&&(mistData[0]!==Math.fround(o.mist||0)||mistData[1]!==o.walk.orbit)){mistData[0]=o.mist||0;mistData[1]=o.walk.orbit;gpu.writeBuffer(mistData)}})
 export const shader=`var<uniform> mistData:vec4f;
-fn post(c:vec3f,uv:vec2f)->vec3f{if(mistData.x<=0.){return c;}return mix(c,vec3f(.34,.42,.59),1.-exp(-mistData.x*min(depth(uv),150.)));}`
+fn post(c:vec3f,uv:vec2f)->vec3f{var col=c;if(mistData.y>0.){let lum=dot(c,vec3f(.24,.68,.08));col=mix(c,lum*vec3f(.65,.82,1.14),.56);if(depth(uv)>230.){let ray=normalize(camera.forward+camera.right*(uv.x-.5)*1.6+camera.up*(.5-uv.y));let p=ray.xy-vec2f(.24,.08);let r=length(p);let land=sin(p.x*120.+sin(p.y*91.))+cos(p.y*82.+sin(p.x*58.));let earth=mix(vec3f(.03,.24,.65),vec3f(.72,.94,1.),smoothstep(.42,1.6,land))*smoothstep(-.07,.05,p.y-p.x*.6);let star=step(.998,hash(u32((ray.x+1.)*410.),u32((ray.y+1.)*410.)).x);col=mix(vec3f(.006,.012,.038)+star*.7+vec3f(.02,.17,.35)*exp(-80.*abs(r-.085)),earth,1.-smoothstep(.083,.086,r));}}if(mistData.y==3.){col=mix(c,c*vec3f(1.4,.66,.38),.8);}if(mistData.x<=0.){return col;}return mix(col,vec3f(.34,.42,.59),1.-exp(-mistData.x*min(depth(uv),150.)));}`

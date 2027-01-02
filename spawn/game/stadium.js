@@ -19,7 +19,7 @@ export function mesh(m,l,t){build(m,g=>{
  for(let s of [-1,1]){
  for(let j=0;j<2;j++){
  g.save().translate(s*8.5,18,-10).rotate(j?.291457:0,0,0);let d=j?6.264:34,z=(j?-1:1)*d/2
- box(0,.55,z,.95,1.1,d,K,.04);box(0,1.15,z,1,.1,d,Y);box(0,.23,z,.96,.1,d,T);for(let k=0;k<(j?1:5);k++)sign(k%2?'hall':'bb',-.5*s,.63,j?-3:3+k*6,5.7,.87,-s*1.571);g.restore()}
+ box(0,.55,z,.95,1.1,d,K,.04);box(0,1.15,z,1,.1,d,Y);box(0,.23,z,.96,.1,d,T);for(let k=0;k<(j?1:5);k++)sign(j||k===1?'mars':k===2?'bannon':k%2?'hall':'bb',-.5*s,.63,j?-3:3+k*6,5.7,.87,-s*1.571);g.restore()}
  g.save().surface('iron',1.4).roughness(.36).metalness(.62)
  for(let j=0;j<10;j++){
  let z=7-j*2.4,y=18+Math.max(0,-10-z)*.3,x=s*8.61
@@ -40,7 +40,7 @@ export function mesh(m,l,t){build(m,g=>{
  for(let j=0;j<8;j++){let x=side*(6+j*2.6);box(x,34.2,-95.4,.17,1.8,.17,K);box(x,35,-95.4,2.6,.14,.14,K);g.color(K).cylinder([x,33.5,-95.4],[x+2.55*side,35,-95.4],.061,.061,7)}
  for(let j=0;j<24;j++){let z=-19-j*3.2;box(side*7.58,.009,z,.12,.016,2.64,K);g.save().emissive(T,1.2);box(side*7.58,.023,z,.082,.012,2.37,T);g.restore()}}
  box(0,17,-95.69,52,34,.24,W);for(let j=0;j<9;j++){box(0,8+j*2.8,-95.46,51,1.75,.14,'#23304b');for(let i=-10;i<=10;i++)box(i*2.39,8+j*2.8,-95.31,2.22,1.57,.08,(i+j*7)%7?'#55748f':'#ffcf86')}
- sign('med',0,3,-95,25,4.8);sign('hall',0,15,-95,29,5);sign('bb',0,22,-95,36,7);box(0,32,-95.16,11,11,.14,R);g.save().emissive(W,.8);box(0,32,-95.048,8,2.8,.04,W);box(0,32,-95.02,2.8,8,.04,W);g.restore()
+ sign('mars',0,9,-94.93,28,4);sign('bannon',0,27,-94.92,22,2.7);sign('med',0,3,-95,25,4.8);sign('hall',0,15,-95,29,5);sign('bb',0,22,-95,36,7);box(0,32,-95.16,11,11,.14,R);g.save().emissive(W,.8);box(0,32,-95.048,8,2.8,.04,W);box(0,32,-95.02,2.8,8,.04,W);g.restore()
  }else if(kind===1){
  box(8.446,.61,0,.828,1.22,13,K,.04);box(8.43,1.25,0,.86,.09,13,Y)
  for(let s of [-1,1])sign(s>0?'hall':'bb',8,.62,3.25*s,6.1,1,-Math.PI/2)
@@ -51,7 +51,7 @@ export function mesh(m,l,t){build(m,g=>{
  for(let s of [-1,1])box(7.99,y,s*(half-.06),.019,.19,.12,Y,.008)
  }
  for(let row=0;row<5+i%5;row++){let i=row,x=10+i*1.2,y=2.68+i*.75;box(x,y,0,1.2,.76,13,i%3?K:R);box(x,y+.4,0,1.2,.06,13,'#728898');for(let j of [-1,1])sign('fans',x,y+1.26,j*3.19,6.4,1.95,-1.35-(i%2)*.43)}
- for(let n=0;n<i;n++)box(19,10+n*.85,0,.5,.4,12.9,n%2?Y:R);box(20,8,0,1,4,13,K);sign('bb',19.43,9,0,12,2,-Math.PI/2);box(19,12,0,.2,9,.2,K);sign('flag',18.72,13,0,2.3,6,-1.21)
+ for(let n=0;n<i;n++)box(19,10+n*.85,0,.5,.4,12.9,n%2?Y:R);box(20,8,0,1,4,13,K);sign(i%2?'mars':'bannon',19.43,9,0,12,2,-Math.PI/2);box(19,12,0,.2,9,.2,K);sign('flag',18.72,13,0,2.3,6,-1.21)
  for(let j=-2;j<=2;j++){box(9.22,3.06,j*2.54,.08,1.1,.08,K);g.save().emissive(Y,.74);box(9.19,3.63,j*2.54,.09,.067,2.5,Y);g.restore()}
  }else if(kind===2){box(0,.09,0,4,.20,6,K,.07);top('plus',0,4,-3,.2,3,.2)}
  else{box(0,.785,0,1.96,1.59,1.96,K,.065);for(let j=0;j<4;j++){g.save().rotate(0,j*1.57079633,0);sign('face',0,.8,1,1.72,1.42);box(.917,.795,.917,.16,1.61,.16,R,.03);g.restore()}top('face',0,1.84,-.92,1.6,.92,1.6)}

@@ -1,79 +1,76 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 85,
-  "updatedAt": "2026-12-26T22:11:53.171Z",
-  "summary": "Breakbones: Hall of Meat is a rooftop ride, bail and crash-scoring game with eight selectable course lines, six ride modes and a practice replay theater. world.yml orders shared tools; each player's walk.js owns play, while studio.js selects courses, venues and rig/music previews.",
+  "basedOnSpecVersion": 121,
+  "updatedAt": "2027-01-02T01:56:47.943Z",
+  "summary": "Breakbones: Hall of Meat is a rooftop ride, bail, crash-billing and competitive-score game with seven ride modes, level progression and Moon/Zero-G variants. world.yml orders shared tools; each player's walk.js owns play, while studio.js, garage.js and league.js provide selection and career/scoreboard UI.",
   "scriptPaths": [],
   "places": [
-    "space 1 - rooftop course; you.yml starts the player at [1,0,19.05,0], roof.yml supplies roof/deck/hospital, city.js repeats skyline and relics.yml places props; routes.js selects three crosses and four bumpers.",
-    "space 2 - arena bowl view; rings.yml places the passable bowl at [2,0,0,-66]; studio.js/stands.js select a venue shell and build the stands, course targets and shell around the space-1 course."
+    "space 1 - rooftop run; you.yml starts each player at [1,0,19.05,0], roof.yml places roof/deck/hospital; relics.yml lays out 23 props, city.js streams skyline batches, routes.js supplies course targets.",
+    "space 2 - bowl/showcase view; rings.yml places bowl at [2,0,0,-66]; studio.js/stands.js select among eight venue shells and rebuild course targets around the space-1 scoring route."
   ],
   "kit": [
-    "Interface - pad.js hud.draw/small build buttons and panels via lib/boxes/fit box/art; ink/paper/hot/acid/ice, face font and logo cdn/value.56c17581d4c56214cce516c3dbd8879d1ad89e58ae4d6e1cb546b3ab6c8b3b68.png; studio.js panel.tile draws tabs.",
-    "Screens - pad.js draws title, run HUD, pause, instructions and receipt; studio.js adds ARENA/LEVEL/MUSIC/RIG/CREW tabs; director.js adds practice recorder, replay timeline, camera marks, haze, spectator and copy-shot controls.",
-    "Mods - no mods/<name> or runtime mod catalog; crossgame.md, pack-ledger.json and tour-ledger.json record source references and adaptations.",
-    "Characters/models - you.yml starts the player in kit.json; poses.js/balance.js use riderBank.js and 32 skel*.js chunks via rigData.js/sourceRig.js; gear.js builds six ride kinds; relic.js uses shapes.js props.",
-    "Pictures - prints.js bakes course textures, tower.js generates windows, stadium.js uses asphalt/iron PBR; winter rooftop sunset, lit skyline, metalwork and safety graphics. Logo: cdn/value.56c17581d4c56214cce516c3dbd8879d1ad89e58ae4d6e1cb546b3ab6c8b3b68.png.",
-    "Sounds - crack.js maps ride/control/impact cues, music and crowd/wind through lib/sound; sound/mix.js exports generated tire, deck, rush, sole, spring, pop and hub buffers but has no current import.",
-    "Effects and materials - stadium.js exposes tarmac/iron PBR and adds hospital bay lights, roof trusses and runway strips; prints.js textures course, shadePatch.js contact shade, haze.js local post fog, walk.js/arrival.js emit bursts.",
-    "Repeated play - routes.js defines eight three-cross/four-bumper lines; anatomy.js runs 15-node crash ragdolls against selected targets and props, while walk.js scores unique fractures, style multipliers and crosses."
+    "Interface - pad.js draws HUD/screens using lib/boxes/fit box/art (face font, ink/paper/hot/acid/ice, logo); studio.js tiles ARENA/LEVEL/MUSIC/RIG/CREW, garage.js and league.js add vehicle/profile/boards panels.",
+    "Screens - pad.js title, run HUD, pause, help, crash receipt; studio.js course/venue, levels, music and rig tabs; garage.js vehicle shop; league.js profile, records, leaderboards and gravity selection; director.js practice theater.",
+    "Mods - no mods/<name> directories or mod catalog; bases/ has five reference/adaptation modules, while pack-ledger.json and tour-ledger.json record source assets and adaptations.",
+    "Characters/models - you.yml creates the player; poses.js/balance.js use riderBank.js plus 32 skel*.js chunks via rigData.js/sourceRig.js; gear.js builds 7 rides; relic.js indexes shapes.js props; venue0.js–venue7.js supply 8 GLBs.",
+    "Pictures - pad.js uses distressed winter rooftop/arcade layout and logo plus screen backdrop; course prints and tower.js panes are generated. Logo: cdn/value.56c17581d4c56214cce516c3dbd8879d1ad89e58ae4d6e1cb546b3ab6c8b3b68.png.",
+    "Sounds - crack.js plays ride/control/impact cues, music and crowd/wind with lib/sound; tour.js has 60 indexed music values; sound/mix.js has no observed importer.",
+    "Effects and materials - stadium.js and relic.js use tarmac/iron/prop PBR; land/ground.js cold asphalt; prints.js creates course textures; haze.js local post; arrival.js ticket/spark bursts; glass.js draws windshield fragments.",
+    "Repeated play - routes.js selects three crosses/four bumpers per course; anatomy.js resolves crash/ragdoll and billing; walk.js handles runs, bails, gravity, windshield and vehicle events; league.js settles scores."
   ],
   "roots": [
-    "world.yml - ordered tools lib/land, lib/light, lib/sky, lib/sound, lib/physics, city, arrival, haze, follow; starts terrain, render, physics, skyline, arrival, local haze post and camera follow.",
-    "you.yml - one player-owned walk thing per player, starting in kit.json at [1,0,19.05,0]; walk.js schema/starts/step own ride controls, progress, crash and practice state.",
-    "eye.js - local camera thing; follow.js follows rider/obstacles and director.js lens can drive first-person, free, replay-mark or spectated views.",
-    "roof.yml and sun.yml - space-1 rooftop/deck/hospital boxes and winter directional sun with rim/key lamps; land/ground.js and look.js provide terrain and lighting/sky appearance.",
-    "rings.yml - space-2 bowl marker; studio.js calls stands.js to rebuild course targets and one selected venue0–venue7 shell from venueData.js.",
-    "relics.yml - numbered passable props along the course; relic.js draws indexed shapes and field.js supplies collision bounds/labels shared by ragdoll, cloth and loose gear.",
-    "routes.js - eight course names and target arrays; stands.js selects course targets and shares its obstacle list with anatomy.js and walk.js collision.",
-    "pad.js - HUD renderer called by walk.js; studio.js adds selection/practice desk and director.js owns in-run practice theater controls."
+    "world.yml - tools in order lib/land, lib/light, lib/sky, lib/sound, lib/physics, city, arrival, haze, follow; initializes terrain/render/physics, skyline, arrival effects, local haze and camera follow.",
+    "you.yml - one player-owned walk thing per player, at [1,0,19.05,0]; walk.js schema/starts/step own ride input, mode, run state, crash and career fields.",
+    "eye.js and follow.js - local camera root follows rider/course; director.js can take first-person, free, replay-mark or spectator view.",
+    "roof.yml and sun.yml - space-1 rooftop/deck/hospital boxes and winter light; land/ground.js, look.js, lib/light and lib/sky provide terrain and appearance.",
+    "rings.yml - space-2 bowl; studio.js calls stands.js to construct the selected venue shell and route targets around the course.",
+    "relics.yml - 23 passable numbered props along course; relic.js draws indexed shapes and field.js provides collision bounds/labels.",
+    "routes.js - eight course names and target arrays; stands.js installs selected targets shared with anatomy.js and walk.js collision.",
+    "pad.js - walk.js calls HUD; studio.js, garage.js and league.js render menu, career/shop and leaderboard interfaces."
   ],
   "shared": [
-    "walk.js imports director.js, studio.js, pad.js, contact.js, fabric.js, field.js, contour.js, tour.js, transfer.js, poses.js, crack.js and anatomy.js; owns per-player run and ride state.",
-    "routes.js imports prop data from field.js; courses and mutable obstacles are shared by stands.js, anatomy.js and walk.js so selected visual targets match collisions.",
-    "anatomy.js, contact.js, fabric.js, field.js and contour.js share prop geometry/bounds and fabricFaces; dressed cloth and loose ride test prop triangles/support surfaces.",
-    "contour.js exports supports() for walk.js detached-ride contact against sampled gear vertices, runway bounds and active obstacle boxes; gearHit() and contour() handle related collisions.",
-    "poses.js calls balance.js for rider clips and flight.js for bail playback; balance.js/sourceRig.js use riderBank.js, banks.js, rigData.js, alignment.js and lazy runs/r*.js blocks.",
-    "flight.js reads sample() from balance.js and flail clips from riderBank.js rows; balance.js exports sample() for indexed frame decoding.",
-    "tour.js holds indexed throw guides, injury tiers and music themes; walk.js reads motionSample/tier while studio.js previews songs and rig takes.",
-    "studio.js imports routes.js, venueData.js, stands.js, riderBank.js, scope.js, crack.js and tour.js; stands.js builds stadium parts and selected venue shell, stadium.js uses ringside.js and prints.js.",
-    "gear.js uses lib/mesh and contact.js stroke; relic.js reads shapes.js, city.js spawns tower.js, and prints.js supplies generated textures to course rendering.",
-    "sound/mix.js exports sounds but grep found no import or tool registration; crack.js cue() sends unlisted cue names to lib/sound directly."
+    "walk.js imports director.js, studio.js, pad.js, garage.js, league.js, contact.js, fabric.js, field.js, contour.js, tour.js, transfer.js, poses.js, crack.js, anatomy.js and pack.js; owns player game state.",
+    "routes.js and stands.js share selected course targets; anatomy.js and walk.js consume them for ragdoll and ride collisions; stadium.js renders deck, bumpers and crosses.",
+    "anatomy.js/contact.js/fabric.js/field.js/contour.js share prop geometry, bounds and fabricFaces for impacts, outfit fit and detached ride contact.",
+    "poses.js calls balance.js and flight.js; balance.js/sourceRig.js read riderBank.js, banks.js, rigData.js, alignment.js and lazily loaded runs/r*.js motion blocks.",
+    "tour.js supplies music, indexed throw motion and injury tiers; walk.js reads motionSample/tier, studio.js previews themes and rig takes; crack.js routes sound cues.",
+    "career.js imports pure competitive.js score/rating/achievement/board helpers; league.js settles a run and updates personal career; garage.js uses vehicle catalog/purchase and theft rules.",
+    "walk.js spawns entry.js for configured leaderboard submissions, postBill.js for bill records, leaders.js for queries and medal.js for achievements; world.config.yaml configures boards/awards.",
+    "city.js uses streaming.js placement/LOD helpers and spawns tower.js with tier; stadium.js uses ringside.js/prints.js; studio.js selects venueData.js and venue0.js–venue7.js."
   ],
   "ownership": [
-    "walk.js - per-player controls, course, screen/mode/phase, flip, movement, score/bill, attempts, level/record/champion and impact stats; step runs six ride modes, effects and round/practice flow.",
-    "pad.js - hud draws CSS screen content from walk fields and returns presses; studio.js owns arena/music/rig/level tabs and practice jumps; director.js owns recorder, marks, free camera, mist and spectator fields.",
-    "anatomy.js - fall/tumble/release/dress manage ragdoll nodes, constraints, contacts, bone hits and player pose/at; transfer.js provides response, folded lengths, cycles and shell/rail rebound.",
-    "contact.js/fabric.js - cloth shader and fabricFaces buffer fit dressed avatar triangles to prop meshes and supporting planes; contact.js aligns BMX, pogo and unicycle feet to their ride pedals.",
-    "poses.js/balance.js/flight.js select and blend rider pose, source animation and bail rotation; rigData.js maps 36 joints and sourceRig.js retargets source frames.",
-    "gear.js - squash, spin, kind, crank, sprint, pedalL/pedalR fields draw six gear kinds; walk.js updates ride transform, pogo compression, BMX lean and wheel spin.",
-    "stadium.js - kind/tour render deck, stands, bumper, cross and print textures, plus lit hospital bays, roof trusses and runway strips; stands.js rebuilds targets and venue shell.",
-    "city.js/tower.js - skyline placement and procedural window/crown/tank details; prints.js owns generated course texture canvases, crack.js audio, and arrival.js local ticket bursts/lights.",
-    "walk.js also integrates detached rides with contour.supports(), applying contact correction, rebound, drag and timed clack/dust; loose ride lifetime fades by ends."
+    "walk.js - per-player inputs, selection, mode, screen/phase, movement, score/bill, attempts/level, career/inventory/wallet, gravity, submitted/query state; step runs rides, crash flow and effects.",
+    "pad.js - hud(w,dt) draws screens from walk fields and returns UI inputs; studio.js owns course/preview tabs, garage.js vehicle UI, league.js profile/boards/gravity UI, director.js practice recorder/camera fields.",
+    "anatomy.js - fall/tumble/release/dress manage ragdoll nodes, constraints, contacts, bone hits and player pose/at; transfer.js gives rebound and rail response; reflex.js selects reflex behavior.",
+    "contact.js/fabric.js - fabric shader and buffers fit dressed avatar to props/support planes; contact.js aligns BMX, pogo and unicycle feet to pedals.",
+    "poses.js/balance.js/flight.js select rider poses, indexed source motion and bail rotation; rigData.js maps 36 joints, sourceRig.js retargets sampled hierarchy.",
+    "gear.js draws seven ride kinds from spin/crank/pedal/squash and deformation fields; glass.js draws launched windshield fragments; walk.js updates their state.",
+    "career.js computes run score, stars, earned achievements and career totals; competitive.js owns score model, vehicle/achievement catalogs and board record validation; league.js writes/submits standings.",
+    "stadium.js renders course, stands, bumpers, crosses and venue detail; city.js/tower.js own streamed skyline placement/window LOD; prints.js owns generated print canvases, crack.js owns music/cues."
   ],
   "flows": [
-    "you.yml creates a walk thing per player → walk.js reads player stick/buttons and writes walk state plus player at/rotation.",
-    "walk.js writes screen/mode/phase/score/impact/course fields → pad.js draws HUD and returns touch presses → walk.js combines presses with controls.",
-    "walk.js calls studio.js panel → studio.js selects course/venue and routes names into stands.js; it also chooses rig/music previews and practice checkpoint jumps.",
-    "studio.js/stands.js select course index → routes.js replaces the first seven entries in obstacles → anatomy.js ragdoll and walk.js loose gear collide with the same target line.",
-    "walk.js creates gear.kind and shadePatch.host → gear.js draws ride, shadePatch.js draws its contact shadow; walk.js writes gear.spin/squash and transforms for animation.",
-    "walk.js calls anatomy.js fall/tumble with impact callback → anatomy.js moves ragdoll; callback writes hits, bones, bill, total, peakHit, energy and surface.",
-    "anatomy.js/contour.js read field.js props and ringside.js rails plus transfer.js response → resolve contacts; shared prop triangles drive fabric fitting and walk.js loose-gear rebound.",
-    "walk.js asks poses.js for mode/trick pose → balance.js/sourceRig.js read riderBank.js and decoded animation blocks; flight.js decodes indexed bailout and unstyled panic-flail motions.",
-    "walk.js reads tour.js motionSample/tier and transfer.js cycles → bail rotation and injury fees; crack.js mixes mode-specific cues/music through lib/sound and logs finished themes.",
-    "walk.js sends detached ride and obstacles to contour.supports() → contact vertices are corrected and velocity/spin rebound or drag; hard contact calls crack.js cue and emits dust.",
-    "walk.js mode and motion state → crack.js selects looping ride bed and cue names; lib/sound plays external cues, music and crowd; sound/mix.js has no observed caller.",
-    "city.js spawns tower.n → tower.js varies procedural panes; stands.js spawns stadium.kind and selected venue shell → stadium.js builds course structures using prints.js textures."
+    "you.yml creates one walk thing per player → walk.js reads stick/buttons and writes player at/rotation plus run state.",
+    "walk.js writes screen/mode/phase/bill/score/course fields → pad.js renders and returns presses → walk.js combines controls and state transitions.",
+    "walk.js calls studio.js → studio selects course/venue and asks stands.js to configure routes; studio previews music/rig via tour.js/riderBank.js.",
+    "studio.js/stands.js select course → routes.js installs three crosses/four bumpers → stadium.js renders them and anatomy.js/walk.js collide against same targets.",
+    "walk.js creates gear.kind and shadePatch.host → gear.js draws selected ride and shadePatch.js draws contact shadow; walk.js updates motion/pose fields.",
+    "walk.js calls anatomy.js fall/tumble with impact callback → anatomy.js moves ragdoll and callback writes hits, bones, bill, energy, surface and impact details.",
+    "walk.js calls career/league settle on a scored run → career.js computes competitive score/stars/career and league.js updates personal records plus creates leaderboard submissions.",
+    "walk.js creates entry/postBill/medal/leaders jobs → entry.js submits board score, postBill.js writes validated bills, medal.js submits award; leaders.js returns requested rankings.",
+    "walk.js selects garage → garage.js draws/buys vehicles through competitive.js; inventory/career fields persist per player and mode selection determines ride behavior.",
+    "walk.js sends rider pose/props to contact.js/fabric.js and detached ride to contour.supports() → fitting, support correction, rebound and effects use shared prop surfaces.",
+    "walk.js mode/crash state → crack.js chooses cues, loop and theme → lib/sound plays samples; arrival.js spawns ticket bursts and windshield crash spawns glass.js fragments.",
+    "city.js updates streaming manager from mainCamera → tower.js tier varies pane/crown detail; studio.js venue choice selects venue0.js–venue7.js model."
   ],
   "behaviorFamilies": [
-    "gear.js - gear.kind selects skateboard (0), parkour (1), BMX (2), roadster (3), pogo stick (4, squash field) or unicycle (5); spin, crank and pedals animate ride details.",
-    "walk.js - mode 0 skate has push, buffered ollie and timed kickflip/shove-it; mode 1 parkour dives/rolls; mode 4 pumps pogo spring; mode 5 unicycle sways; all share course/bail scoring.",
-    "stadium.js - kind selects deck (0), stands (1), bumper (2), cross (3); routes.js varies three crosses/four bumpers across eight courses and stands.js picks one venue shell.",
-    "tower.js - tower.n varies procedural panes and skyline details across city.js's repeated office towers.",
-    "relic.js - relic u8 indexes source mesh geometry in shapes.js; relics.yml places each numbered prop, with finishIndex/color varied by studio selection.",
-    "poses.js - balance.js blends indexed rider clips and stance by ride mode, adding skate push/tricks and pogo/unicycle stances; flight.js combines bail clips with unstyled panic flailing.",
-    "anatomy.js - a shared 15-node constrained ragdoll uses crash pose, counterforce reflexes, 9.81 gravity, styled brace, prop contact, surface response and per-bone thresholds.",
-    "contour.js - supports() samples the loose ride's gear-mesh vertices, rotates them by ride pose and tests runway edges, slope and obstacles for contact; gearHit() handles prop faces."
+    "gear.js mode/kind covers skateboard (0), parkour (1), BMX (2), roadster (3), pogo (4), unicycle (5), wheelchair (6); ride controls and pose offsets vary by mode.",
+    "walk.js shares course, jump, bail and billing across modes; skate has buffered ollie/tricks, parkour dive/roll, pogo spring, unicycle balance, roadster belt/windshield eject, wheelchair adapted bail.",
+    "stadium.js kind selects deck, stands, bumper or cross; routes.js varies three crosses/four bumpers across eight courses and stands.js selects one of eight venue shells.",
+    "tower.js varies generated pane/crown details by tower.n and tier; city.js streams repeated tower families by camera distance.",
+    "relic.js relic u8 selects source geometry in shapes.js; relics.yml places numbered props, with finishIndex/color selected by studio.",
+    "poses.js/balance.js blend indexed clips with ride/trick pose; flight.js combines bailout motion, while reflex.js selects active ragdoll responses.",
+    "anatomy.js uses constrained 15-node ragdoll, contact normals/materials, injury thresholds and collision callback; poses, surfaces and impact vary per crash.",
+    "competitive.js computes bills/bones/air/vehicle/style/object buckets and combo multiplier; career.js adds achievements, stars and career progression per scored run."
   ],
   "probableOrphans": [
     "fx/effects.js",
@@ -81,11 +78,11 @@
   ],
   "migrationNotes": [
     "Preserve world.yml tool order: lib/land, lib/light, lib/sky, lib/sound, lib/physics, city, arrival, haze, follow.",
-    "Course physics uses space 1, y-up, negative z down-course; arena viewing bowl is space 2. Camera and collision coordinates are metres.",
-    "Keep course index synchronized: studio.js selects it, stands.js calls routes.route(i), and routes.obstacles is the shared active target list for rendering and collisions.",
-    "walk.js owns per-player progress; three scored attempts, active timer and levels 1–12 persist separately from practice jumps/theater, which do not award progress.",
-    "walk.js, gear.js, poses.js and crack.js share six ride mode indices; gear kinds map 0–5, and mode-specific controls/animation/audio must stay aligned.",
-    "Ragdoll, cloth fitting and loose-gear collision share field.js prop geometry and routes.js obstacles; anatomy.js integrates at 180 Hz with 9.81 m/s² gravity; supports() uses gear mesh vertices for detached ride contacts."
+    "Course physics uses space 1, y-up, negative z down-course; bowl view is space 2. Course geometry, player, camera and collisions use metres.",
+    "Keep course index aligned: studio.js selects, stands.js calls routes.route(i), and routes.obstacles is the shared active target list for visuals and collisions.",
+    "walk.js owns per-player progression; scored runs, career/inventory, levels 1–12 and gravity setting are distinct from practice theater, which does not award progression.",
+    "Keep seven mode indices aligned across walk.js, gear.js, poses.js, crack.js and league.js; mode 3 roadster belt/glass ejection and mode 6 wheelchair have distinct collision/award paths.",
+    "Ragdoll, cloth fitting and detached gear share field.js prop data/routes.js obstacles; anatomy integrates at 180 Hz and gravity varies Earth/Moon/Zero G."
   ],
-  "basedOnManifest": "62d89e16d93543754da964d1d309b9374524ab1f77f26cec1121f76d3f9f58ac"
+  "basedOnManifest": "7043f3781ebfe966c3eeedc1be4ecab0fa36d111f696858295fd4f5da3901347"
 }

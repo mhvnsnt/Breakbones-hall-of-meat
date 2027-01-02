@@ -13,7 +13,7 @@ export function mix(w,dt,t){listen(t,music,selection);
  if(music)music.gain=w.screen===1?w.phase===3?.12:.24:.085
  if(w.screen===1&&!w.phase&&w.mode===0&&w.speed>1){
  t.seam=(t.seam||0)+dt*w.speed;if(t.seam>3.15){t.seam-=3.15;cue('pop',.15)}}
- let track=w.screen===1&&!w.phase&&w.speed>.5?['deck',tracks[1],tracks[2],tracks[3],'','tire'][w.mode]:''
+ let track=w.screen===1&&!w.phase&&w.speed>.5?['deck',tracks[1],tracks[2],tracks[3],'','tire','tire'][w.mode]:''
  if(track!==last){roll?.stop(.05);roll=track?sound(track,null,{gain:.19,loop:true}):null;last=track}
  if(roll){if(track==='tire'||track==='deck')roll.gain=.11+.019*w.speed;else roll.rate=.76+w.speed*.026}
  t.rolling=track

@@ -1,19 +1,14 @@
-import {data as d0} from './moves0.js'
-import {data as d1} from './moves1.js'
-import {data as d2} from './moves2.js'
-import {data as d3} from './moves3.js'
-import {data as d4} from './moves4.js'
-import {data as d5} from './moves5.js'
-import {data as d6} from './moves6.js'
-import {data as d7} from './moves7.js'
+const fetchers=[()=>import('./moves0.js'),()=>import('./moves1.js'),()=>import('./moves2.js'),()=>import('./moves3.js'),()=>import('./moves4.js'),()=>import('./moves5.js'),()=>import('./moves6.js'),()=>import('./moves7.js')], streams=[],busy=[]
+export function ahead(i){if(fetchers[i]&&!busy[i]){busy[i]=true;fetchers[i]().then(m=>streams[i]=m.data)}return streams[i]}
 import {bank} from './bank.js'
 import {pose} from 'lib/motion'
 import {sample} from './balance.js'
 import {rows} from './riderBank.js'
 const panic=['G_BODYTWEAK_BR_CYC_FLAIL','G_BODYTWEAK_NB_CYC_FLAIL','G_BODYTWEAK_NB_CYC_FLAIL_H'].map(n=>rows.flat().find(c=>c[0]===n))
-const blocks=[d0,d1,d2,d3,d4,d5,d6,d7],alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+const blocks=streams,alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 const names=['hips','spine','chest','neck','head',...['left','right'].flatMap(s=>['UpperArm','LowerArm','Hand','UpperLeg','LowerLeg','Foot'].map(k=>s+k))]
 export function cast(t,active){
+ let upcoming=bank[((t.take??(t.walk.level*31+t.walk.mode*7))+1)%bank.length];ahead(Math.floor(upcoming[1]/337500));ahead(Math.floor((upcoming[1]+upcoming[2]*68-1)/337500))
  if(!active){if(t.reel){for(let n of names)pose(t,n,0,0,0,0);t.reel=null}return}
  if(!t.walk.styled){
  let track=panic[t.walk.mode===1?1:t.walk.up< -6?2:0],u=t.airtime*track[3]%(track[2]-1),f=track[1]+Math.floor(u),v=u%1
@@ -26,6 +21,7 @@ export function cast(t,active){
  pose(t,names[b],...r,.89)
  }return}
  let id=(t.take||0)%bank.length,[name,start,count,hit]=bank[id]
+ if(!ahead(Math.floor(start/337500))||!ahead(Math.floor((start+count*68-1)/337500)))return
  if(t.reel?.id!==id){let buf=new Int8Array(count*68);for(let j=0;j<buf.length;j++){let k=start+j,o=Math.floor(k*4/3),p=o%450000,b=Math.floor(o/450000),a=alphabet.indexOf(blocks[b][p]),c=alphabet.indexOf(blocks[b+(p===449999?1:0)][(p+1)%450000]);buf[j]=(a*64+c)>>(4-2*(k%3))}t.reel={id,buf,name}}
  let u=Math.min(1,t.airtime/Math.min(1.95,count/60)),f=u*(count-1),i=Math.floor(f),j=Math.min(i+1,count-1),w=t.walk.styled?.24:.99
  t.reel.frame=i

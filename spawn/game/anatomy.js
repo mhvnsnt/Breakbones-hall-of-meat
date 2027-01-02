@@ -1,3 +1,4 @@
+import {gravity} from './medic.js'
 import {contour} from './contour.js'
 import {props} from './field.js'
 import {strip,releaseHeight} from './ringside.js'
@@ -46,23 +47,24 @@ function span(a,b){
 function contacts(n){let p=n.p,r=n.r,x=p[0],y=p[1],z=p[2],wall=y<2&&strip(y,z)?'Rail':'Wall';if(x>8-r)push(n,-1,0,0,x+r-8,wall);if(x<r-8)push(n,1,0,0,r-8-x,wall);if(z<r-95)push(n,0,0,1,r-95-z,'Hospital');if(y<r)push(n,0,1,0,r-y,'Asphalt');if(z>=-16&&y>16){let s=z<-10?.3:0,k=1/Math.hypot(1,s);push(n,0,k,s*k,r+(18-s*(z+10)-y)*k,'Ramp')}
  if(z< -16&&z> -17&&y<19.8)push(n,0,0,-1,z+16+r,'Ramp');if(y>2)return;for(let [cx,cz,hw,h,hd,label] of obstacles){if(Math.abs(x-cx)>=hw+r||Math.abs(z-cz)>=hd+r||p[1]>=h+r)continue;if(label!=="Cross"&&label!=="Bumper"){contour(n,props.findIndex(o=>o[5]===label),cx,cz,label,push);continue}let dx=x-clamp(x,cx-hw,cx+hw),dz=z-clamp(z,cz-hd,cz+hd),dy=Math.max(0,p[1]-h),l=Math.hypot(dx,dy,dz);if(l>.000001)push(n,dx/l,dy/l,dz/l,r-l,label);else {let ax=hw-Math.abs(x-cx),az=hd-Math.abs(z-cz),ay=h-p[1];if(ay<=Math.min(ax,az))push(n,0,1,0,ay+r,label);else if(ax<az)push(n,x<cx?-1:1,0,0,ax+r,label);else push(n,0,0,z<cz?-1:1,az+r,label)}}
 }
+import {react} from './reflex.js'
 const h=1/180
-function integrate(t,d,onHit){d.age+=h
+function integrate(t,d,onHit){d.age+=h;react(t,d,h,onHit)
  // Counterforces at the shoulder or hip keep limb reflexes from propelling the body.
  if(d.first<0||d.age-d.first<.44){let live=d.first<0?(t.walk.styled?.32:1):Math.exp(-8*(d.age-d.first)),phase=(d.age+(t.airtime||0))*11
  for(let i of [8,10,12,14]){let arm=i<12,a=d.nodes[i],b=d.nodes[arm?2+(i-8)/2:(i-12)/2],s=i%4===0?-1:1,m=live*h*s*(arm?37:23)
  for(let j=0;j<3;j++){let dv=m*(j===0?.45*Math.sin(phase):j===1?Math.cos(phase):Math.sin(phase));a.v[j]+=dv;b.v[j]-=dv*b.im/a.im}}}
- for(let n of d.nodes){n.v[1]-=9.81*h;n.hit=null;for(let i=0;i<3;i++){n.old[i]=n.p[i];n.p[i]+=n.v[i]*h}contacts(n)}
+ for(let n of d.nodes){n.v[1]-=gravity(t.walk.orbit)*h;n.hit=null;for(let i=0;i<3;i++){n.old[i]=n.p[i];n.p[i]+=n.v[i]*h}contacts(n)}
  // Toribash-style hold then relax: brace paired wrists and ankles until low or struck.
  if(t.walk.styled&&d.first<0&&d.nodes[0].p[1]>releaseHeight){
  for(let i of [8,12]){let a=d.nodes[i],b=d.nodes[i+2],v=sub(a.p,b.p),len=Math.hypot(...v);if(!a.span)a.span=len
  let f=.18*(len-a.span)/(len+.0001);for(let j=0;j<3;j++){a.p[j]-=v[j]*f;b.p[j]+=v[j]*f}}
  }
- for(let k=0;k<12;k++){for(let {a,b,min,max} of d.links){let p=a.p,q=b.p,x=q[0]-p[0],y=q[1]-p[1],z=q[2]-p[2],l=x*x+y*y+z*z;if(l>=min*min&&l<=max*max||l<1e-10)continue;l=Math.sqrt(l);let f=(1-clamp(l,min,max)/l)/(a.im+b.im),u=f*a.im,v=f*b.im;p[0]+=x*u;p[1]+=y*u;p[2]+=z*u;q[0]-=x*v;q[1]-=y*v;q[2]-=z*v}if(k===1||k===5||k===9)shell(d.nodes);if(k%2===0){let q=d.nodes;for(let j of [0,1]){span(q[j],q[11+2*j]);span(q[11+2*j],q[12+2*j]);span(q[2+j],q[7+2*j]);span(q[7+2*j],q[8+2*j])}}for(let n of d.nodes)contacts(n)}
+ for(let k=0;k<12;k++){for(let {a,b,min,max} of d.links){if((a.limp||b.limp)&&min!==max&&k%4)continue;let p=a.p,q=b.p,x=q[0]-p[0],y=q[1]-p[1],z=q[2]-p[2],l=x*x+y*y+z*z;if(l>=min*min&&l<=max*max||l<1e-10)continue;l=Math.sqrt(l);let f=(1-clamp(l,min,max)/l)/(a.im+b.im),u=f*a.im,v=f*b.im;p[0]+=x*u;p[1]+=y*u;p[2]+=z*u;q[0]-=x*v;q[1]-=y*v;q[2]-=z*v}if(k===1||k===5||k===9)shell(d.nodes);if(k%2===0){let q=d.nodes;for(let j of [0,1]){span(q[j],q[11+2*j]);span(q[11+2*j],q[12+2*j]);span(q[2+j],q[7+2*j]);span(q[7+2*j],q[8+2*j])}}for(let n of d.nodes)contacts(n)}
  if(d.first<0)for(let n of d.nodes)n.incoming=n.v.slice()
  let peak=0,center=[0,0,0];for(let n of d.nodes){let v=n.v,s=n.hit,pre=Math.hypot(...v);for(let i=0;i<3;i++)v[i]=(n.p[i]-n.old[i])/h
- if(s){let {a,b,c,speed,surface}=s,[mu,rebound]=response(surface),normal=a*v[0]+b*v[1]+c*v[2],bounce=speed>1.4?speed*rebound*(n.im>.4?.9:.72):0,drag=Math.min(1,(Math.max(.055,speed)*(.215*mu))/(Math.sqrt(Math.max(0,dot(v,v)-normal*normal))+.01));if(speed>1.4)onHit(t,d,n,s,pre);let f=Math.max(bounce,Math.min(normal,bounce+.42))-normal*(1-drag);v[0]=v[0]*(1-drag)+f*a;v[1]=v[1]*(1-drag)+f*b;v[2]=v[2]*(1-drag)+f*c}
- let len=Math.sqrt(dot(v,v)),cap=Math.min(.9993,37/(len+.001));for(let i=0;i<3;i++){v[i]*=cap;center[i]+=v[i]/15}peak=Math.max(peak,len*cap)}
+ if(s){let {a,b,c,speed,surface}=s,[mu,rebound]=response(surface),normal=a*v[0]+b*v[1]+c*v[2],bounce=speed>1.4?speed*(n.limp?.35:1)*rebound*(n.im>.4?.9:.72):0,drag=Math.min(1,(Math.max(.055,speed)*(.215*mu))/(Math.sqrt(Math.max(0,dot(v,v)-normal*normal))+.01));if(speed>1.4)onHit(t,d,n,s,pre);let f=Math.max(bounce,Math.min(normal,bounce+.42))-normal*(1-drag);v[0]=v[0]*(1-drag)+f*a;v[1]=v[1]*(1-drag)+f*b;v[2]=v[2]*(1-drag)+f*c}
+ let len=Math.sqrt(dot(v,v)),cap=Math.min(t.walk.orbit===1||t.walk.orbit===2?1:.9993,37/(len+.001));for(let i=0;i<3;i++){v[i]*=cap;center[i]+=v[i]/15}peak=Math.max(peak,len*cap)}
  for(let n of d.nodes)for(let i=0;i<3;i++)n.v[i]+=(center[i]-n.v[i])*(d.first<0?.0015:.004)
  d.peak=Math.max(d.peak,peak);d.quiet=peak<.64?d.quiet+h:0;t.walk.speed=Math.hypot(...center);t.walk.up=center[1]
 }

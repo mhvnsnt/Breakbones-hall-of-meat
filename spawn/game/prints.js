@@ -1,3 +1,4 @@
+import {ADVERTISING} from './bases/advertising.js'
 export const K='#111928',R='#ff4423',Y='#eeff23',W='#f9f6ec',T='#50ecdf'
 let seed=97
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -12,6 +13,7 @@ function paint(w,h,bg,fn){
 }
 function title(name,bg,fg){return paint(1024,192,bg,(b,t)=>{t(name,43,149,908,112,fg);b(10,12,990,6,fg);b(10,174,990,6,fg)})}
 const inks={
+ mars:title(ADVERTISING.lines.billboard,K,W),bannon:title('BANNON  UNIVERSE',Y,K),
  bb:title('BREAKBONES',R,W),hall:title('HALL OF MEAT',K,Y),med:title('+   EMERGENCY   +',W,R),
  face:paint(512,512,K,(b,t,p)=>{b(0,0,512,45,Y);b(0,467,512,45,Y);for(let i=-1;i<8;i++)for(let y of [0,467]){let x=i*80;p([[x,y],[x+34,y],[x+64,y+45],[x+30,y+45]],K)}
  for(let i=0;i<9;i++)b(20,66+i*46,472,5,'#314251');p([[256,64],[443,256],[256,448],[69,256]],Y);t('!',199,367,86,218,K)}),

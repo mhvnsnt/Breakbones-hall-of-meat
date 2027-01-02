@@ -1,4 +1,69 @@
 name: 'Breakbones: Hall of Meat'
-description: 'Four rides. One rooftop. How high can you run up the hospital bill?'
+description: 'Six ways to launch. Three runs. How high can you run up the hospital bill?'
 engine:
   core: 2
+achievements:
+  chair: { name: "Happy Wheels", description: "Bail from the wheelchair.", trophy: trophies/chair.json }
+  kick: { name: "Bruce Lee", description: "Connect a flying judo kick with another player.", trophy: trophies/kick.json }
+  jack: { name: "Grand Theft Auto", description: "Jack your first unowned stunt car on foot.", trophy: trophies/jack.json }
+  eight: { name: "Crack Attack", description: "Break eight bones in one crash.", trophy: trophies/eight.json }
+  target: { name: "Direct Hit", description: "Land on a hospital cross.", trophy: trophies/target.json }
+  clear: { name: "Over Budget", description: "Clear a round goal.", trophy: trophies/clear.json }
+  crown: { name: "Hall of Meat", description: "Clear level 12.", trophy: trophies/crown.json }
+  glass: { name: "Air Mail", description: "Break eight bones after a windshield ejection.", trophy: trophies/glass.json }
+  stack: { name: "Six Figures", description: "Run up $100,000 in one crash.", trophy: trophies/stack.json }
+cover: "https://spawnfile.io/dev/character-assets/1798851766728-box-art-d9fa7c7a-796e-4358-8391-b16539e9a1c8-keyart-1990s-cd-rom-game-1798851740413-1798851766725-x1536.webp"
+
+leaderboards:
+  bill0: { name: "Single crash", direction: desc }
+  bill1: { name: "Full round", direction: desc }
+#   bill2: { name: "Level 1", direction: desc }
+#   bill3: { name: "Level 2", direction: desc }
+#   bill4: { name: "Level 3", direction: desc }
+#   bill5: { name: "Level 4", direction: desc }
+#   bill6: { name: "Level 5", direction: desc }
+#   bill7: { name: "Level 6", direction: desc }
+#   bill8: { name: "Level 7", direction: desc }
+#   bill9: { name: "Level 8", direction: desc }
+#   bill10: { name: "Level 9", direction: desc }
+#   bill11: { name: "Level 10", direction: desc }
+#   bill12: { name: "Level 11", direction: desc }
+#   bill13: { name: "Level 12", direction: desc }
+  bill14: { name: "Skateboard", direction: desc }
+  bill15: { name: "Parkour", direction: desc }
+  bill16: { name: "BMX", direction: desc }
+  bill17: { name: "Roadster", direction: desc }
+  bill18: { name: "Pogo", direction: desc }
+  bill19: { name: "Unicycle", direction: desc }
+#   bill20: { name: "Trauma Row", direction: desc }
+#   bill21: { name: "Switchback", direction: desc }
+#   bill22: { name: "ICU Express", direction: desc }
+#   bill23: { name: "Pinball", direction: desc }
+#   bill24: { name: "The Gauntlet", direction: desc }
+#   bill25: { name: "Blind Side", direction: desc }
+#   bill26: { name: "Split Decision", direction: desc }
+#   bill27: { name: "Last Call", direction: desc }
+#   bill28: { name: "Spread Eagle", direction: desc }
+#   bill29: { name: "Cannonball", direction: desc }
+#   bill30: { name: "Torpedo", direction: desc }
+#   bill31: { name: "Judo Kick", direction: desc }
+#   bill32: { name: "Freestyle", direction: desc }
+#   bill33: { name: "Kickflip", direction: desc }
+#   bill34: { name: "Shove-it", direction: desc }
+#   bill35: { name: "Shaka", direction: desc }
+#   bill36: { name: "Horns", direction: desc }
+#   bill37: { name: "Wave", direction: desc }
+#   bill38: { name: "Point", direction: desc }
+#   bill39: { name: "Fist pump", direction: desc }
+#   bill40: { name: "Windshield", direction: desc }
+#   bill41: { name: "Seatbelt", direction: desc }
+#   bill42: { name: "Bail", direction: desc }
+#   bill43: { name: "Rail crash", direction: desc }
+#   bill44: { name: "Fall", direction: desc }
+#   bill45: { name: "Parkour dive", direction: desc }
+#   bill46: { name: "Shoulder roll", direction: desc }
+#   bill47: { name: "Direct hit", direction: desc }
+#   bill48: { name: "Traffic", direction: desc }
+#   bill49: { name: Earth, direction: desc }
+  bill50: { name: Moon landing, direction: desc }
+  bill51: { name: Zero G, direction: desc }

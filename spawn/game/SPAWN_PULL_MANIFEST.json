@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "e610d101052faaad0d8ef13c83f765627bb19261",
- "copied_utc": "2027-01-02T00:51:36.257879+00:00",
+ "spawn_head": "2ff295652a0471f1ea60a97ddfb25c025280c418",
+ "copied_utc": "2027-01-02T02:09:34.316096+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -21,13 +21,13 @@
   },
   {
    "path": "anatomy.js",
-   "bytes": 10280,
-   "sha256": "d43dde586c691a9aa5e16613fb9e68705e1094cc817dfaf984319a6b86808e6b"
+   "bytes": 10482,
+   "sha256": "ae13a993efb41c1d017b892f4a89874a9960facc5f31c2a3d0b1b11c5941b731"
   },
   {
    "path": "architecture.txt",
-   "bytes": 12237,
-   "sha256": "497ea3064f8e71f9277d420a4036f20786a3ce1d45f254642a59fad312f2b63f"
+   "bytes": 11400,
+   "sha256": "fd566233d15cdd1af21985c0219ae7566b3abbe92e6570397f0a0346e9b3a109"
   },
   {
    "path": "arrival.js",
@@ -36,8 +36,8 @@
   },
   {
    "path": "balance.js",
-   "bytes": 2413,
-   "sha256": "f7c7da6fcbd0827709a4ce2276a5147e6007b64e9f3dbaec5095fed4426cd284"
+   "bytes": 2629,
+   "sha256": "f12b7707beb0b29dc01e41027f14dc719329cca4312422b0abfdcbd805d1e2f9"
   },
   {
    "path": "bank.js",
@@ -50,19 +50,54 @@
    "sha256": "d3d7caca91de2654cf06a5957b3ceeb822cd47fe8129376d4a9767651dc19b70"
   },
   {
+   "path": "bases/abin36.js",
+   "bytes": 3225,
+   "sha256": "ae3bf8607cd19bb1ae363df6ea5cee9ff7166448d4cf779452559fddc01b8215"
+  },
+  {
+   "path": "bases/advertising.js",
+   "bytes": 859,
+   "sha256": "25b3ef866e4a0fe7a1101937f1361c215eb6331ae0462ac77b7fdbdd99aa3af6"
+  },
+  {
+   "path": "bases/euphoria-behaviors.js",
+   "bytes": 1378,
+   "sha256": "5a09511d6eae6fdc4d1570e094496930e7c9499ef21996323e4540418efad4db"
+  },
+  {
+   "path": "bases/meat.js",
+   "bytes": 8259,
+   "sha256": "5353c982450b88f21de4dfa9fb82e9f2cdb80881a5138c85b26b5fac551b0889"
+  },
+  {
+   "path": "bases/softbody.js",
+   "bytes": 3588,
+   "sha256": "6dd770a1bd18a62b11b843e7deb0b21a5fbd6078d233648d7b062be8cab60d95"
+  },
+  {
    "path": "bowl.js",
    "bytes": 127,
    "sha256": "e56c06c896a4ab44222768c67b0816dcf454b733de84080b1f62f4720d995fa7"
   },
   {
+   "path": "career.js",
+   "bytes": 2457,
+   "sha256": "5e5d73b31f27fc7bf8632fb3d2e3a17705a849dc5dfb78c40e81d4ab55db35b9"
+  },
+  {
    "path": "city.js",
-   "bytes": 292,
-   "sha256": "f951a5d9635a4867d769e7285db4b38ad510b8c7acb17b438aa7c5d5a8eedad6"
+   "bytes": 1075,
+   "sha256": "c031d705c8684f0dd14946d30236260026b072156649c7e7932e5ad4dff09b9b"
+  },
+  {
+   "path": "competitive.js",
+   "bytes": 21254,
+   "sha256": "16d7f79f2c7447e5765cf46340f4cfdc2b1aeb55fc76c769dde45bde7836722a"
   },
   {
    "path": "contact.js",
-   "bytes": 4040,
-   "sha256": "915d51037d79ed2f5bb00147bc6267c1286c01a93f15c873b16d0662008969cd"
+   "bytes": 4061,
+   "sha256": "771748c3c166b49ef4d66f5fd76da46ef9b2078167c8b2385259debb6e743a2f"
   },
   {
    "path": "contour.js",
@@ -71,13 +106,18 @@
   },
   {
    "path": "crack.js",
-   "bytes": 2715,
-   "sha256": "51a1ea2cdedad0d9eeca91835e78a3b63c6ef919188032030f4ebb803536866b"
+   "bytes": 2722,
+   "sha256": "47e1d9366b5cec12540c7552a9eec968d2532c0b44b89e3ffefba0cbd8bd8c7e"
   },
   {
    "path": "crossgame.md",
    "bytes": 3121,
    "sha256": "29d36f99e4072cae1c91b1885418deee0925a3345b64f58e7906732a4c7f79c1"
+  },
+  {
+   "path": "database.sql",
+   "bytes": 218,
+   "sha256": "71bc1ba4ddf6370cc0913f355069b4bdd9b1fccd463f4a01a944b78e0c297052"
   },
   {
    "path": "decoded-index.json",
@@ -86,13 +126,18 @@
   },
   {
    "path": "design.md",
-   "bytes": 8810,
-   "sha256": "6f5fe34460a7517d4bc28fb4421c6925f47196a96bd7c58efe820a8fde54b9d8"
+   "bytes": 11696,
+   "sha256": "d8e85e55c2c539b8a22be082c8d6cba2da46ca8e84257728ac6659f50302c617"
   },
   {
    "path": "director.js",
    "bytes": 4922,
    "sha256": "4688014d7c36ea0097177f34007d532f427f1651b55579cbe48e071c62a899a1"
+  },
+  {
+   "path": "entry.js",
+   "bytes": 169,
+   "sha256": "4655f25fa588d6a28085537caa1aba6b48a91ff435d022f8bbda42153675a9f5"
   },
   {
    "path": "eye.js",
@@ -111,13 +156,13 @@
   },
   {
    "path": "flight.js",
-   "bytes": 2531,
-   "sha256": "2554d293ae65d434827a2e82c3e5a89bde4184c5ea781af1a41487d834cf87a4"
+   "bytes": 2834,
+   "sha256": "cf07c98bd8a54af988ed6a5b47958b381c82526cc6fa45a6d7653b4368f73e59"
   },
   {
    "path": "follow.js",
-   "bytes": 3999,
-   "sha256": "5c7140464ccec18dacc82e7b2141df37645a7fe8c1b871d3af34a9e816f68731"
+   "bytes": 4163,
+   "sha256": "5583538c333d9821d6d524f4c9a0191081218912bb2af4e5bcbe5adb3622ee70"
   },
   {
    "path": "fx/effects.js",
@@ -125,9 +170,14 @@
    "sha256": "cd667dcb7b611772ca8c6e44167b103c29908a8d017c61058d94a13332eb2e32"
   },
   {
+   "path": "garage.js",
+   "bytes": 1911,
+   "sha256": "3232bb059bbbe2a43c5c3451b10f06646f5670c1cc77acdf84851b2d04a0a0bc"
+  },
+  {
    "path": "gear.js",
-   "bytes": 10205,
-   "sha256": "cd794a589a2609d6913f4ea5a7a0012c84d8bd91597b211012994295dbec9bb1"
+   "bytes": 11978,
+   "sha256": "b84f68e08e3fc6232ea73e0249f50104b8f5e8b7fb19a6d283f1671d675e21bf"
   },
   {
    "path": "geometry/scatter.js",
@@ -135,14 +185,19 @@
    "sha256": "45da97a36b5a3aa5f1dedb500a91051aa758641def1c01012f2276d419c636ca"
   },
   {
+   "path": "glass.js",
+   "bytes": 439,
+   "sha256": "a3476279ed52147bcb9f45cf58c52799a928341bfc4697b65b9b86319e8522a8"
+  },
+  {
    "path": "haze.js",
-   "bytes": 406,
-   "sha256": "d5cb9cfc9106d72bf4af632c81f6ac75d4dc92444f806c29cf4af14d0ca85167"
+   "bytes": 1121,
+   "sha256": "915af6492f201dc0254a27eb43298c4db63598c83d8816b44e92f46e4a284484"
   },
   {
    "path": "kit.json",
-   "bytes": 711,
-   "sha256": "c2932acc5bac8c8674da444d40f790fd3b4fb986156fba0765ef41a61bacd35c"
+   "bytes": 1072,
+   "sha256": "eae232226957f4a63017120100e2e73c6d63da491b0f1e7f4923a97e5a8af397"
   },
   {
    "path": "land/ground.js",
@@ -150,9 +205,29 @@
    "sha256": "c312a014490868714024a4c614c408cbb351d5b73ce2b3475b9522430bd36459"
   },
   {
+   "path": "leaders.js",
+   "bytes": 425,
+   "sha256": "1088e2313583ad48a3ac80213574364b57c13fa321bd240a55db3a7c3b70b807"
+  },
+  {
+   "path": "league.js",
+   "bytes": 8214,
+   "sha256": "6eeb54e163248354656e1deee9c4838a959828db763bc1e9354f15beab5c03ed"
+  },
+  {
    "path": "look.js",
    "bytes": 6704,
    "sha256": "2cc7d4a573e2c82decac3c61f5f10f7ec978de74d0afc68efe7b7c66991094de"
+  },
+  {
+   "path": "medal.js",
+   "bytes": 171,
+   "sha256": "3f395ff14017c68655cf4e3049794871291c7f2f8b9af6a6e86ac33923a84b04"
+  },
+  {
+   "path": "medic.js",
+   "bytes": 3196,
+   "sha256": "8b3a4f10562fbe04061dc502c131315f979644f09aed217aab51227a6beba197"
   },
   {
    "path": "moves0.js",
@@ -200,9 +275,19 @@
    "sha256": "0ce1b8ae60436836576becf1a39f5f048e12fca0589ecadfdbed5372b008fb13"
   },
   {
+   "path": "pack.js",
+   "bytes": 2457,
+   "sha256": "377949d7eaab9f43a4c59e2366a9ffef2216a6becd86dc0fec83eddb2dd110cb"
+  },
+  {
    "path": "pad.js",
-   "bytes": 10058,
-   "sha256": "8bed8dfdfc8713ad0f1668ecbcf7bf0127e8cff7c3e7be1bda540725b45c87a3"
+   "bytes": 12921,
+   "sha256": "775234dd0e947c313ab169ed9f8c62185cb6c88e026ab67614baf3547602862d"
+  },
+  {
+   "path": "physicsMedical.js",
+   "bytes": 10832,
+   "sha256": "918167eb4b09a9465c37fe45e7997460e3bbb3fb4eef679255432a806acebf70"
   },
   {
    "path": "poses.js",
@@ -210,9 +295,19 @@
    "sha256": "3c6e4f44439f12ebd4221766be138cfef8a1fef8ea6e993b7d06ddc3aa6cb605"
   },
   {
+   "path": "postBill.js",
+   "bytes": 486,
+   "sha256": "4407d6fe07e6be4b2ee7d248d411f4cfe1f4fe645ab0063af6661af7b88c34d9"
+  },
+  {
    "path": "prints.js",
-   "bytes": 4172,
-   "sha256": "4a7aec041cd943a231bfedf1e67a7135e45faf472bc59af72a03a31da47cd8ea"
+   "bytes": 4306,
+   "sha256": "ddc6376c2cc8666912b667a5563a34d8ede4345ff7898bfd7a82dd4d6ef874ae"
+  },
+  {
+   "path": "reflex.js",
+   "bytes": 2255,
+   "sha256": "b901d33ebacbc78fa23cb0c812b2644d3d9e4cd4f3cde81c4c17f9a3bd80dcaf"
   },
   {
    "path": "relic.js",
@@ -226,13 +321,18 @@
   },
   {
    "path": "riderBank.js",
-   "bytes": 152032,
-   "sha256": "8a19f43b691039e7b6523417e9e030d60aa54b1930f866c0cd9fc981e1509459"
+   "bytes": 152029,
+   "sha256": "894f2718b247bb40801507751de030de22ec7e0c5983e28dff0d6f7e888ef599"
   },
   {
    "path": "rigData.js",
-   "bytes": 3923,
-   "sha256": "d11387203aa4886899fe9c7efbad77ffa610810418c5a75c016fe3e6d51b1549"
+   "bytes": 3342,
+   "sha256": "eaf573bb023c2f2b9d013875924290dc91d0497308d72bf1c8045c5b3818d0a5"
+  },
+  {
+   "path": "rim.js",
+   "bytes": 1266,
+   "sha256": "273c45d3b3541379a97ec5e5de71775e2aebd1b87a2f705cedbdc6fd9d0ce9f6"
   },
   {
    "path": "rings.yml",
@@ -1631,8 +1731,8 @@
   },
   {
    "path": "scope.js",
-   "bytes": 1944,
-   "sha256": "6fc6c88b6b60dfea0e600d76ec668376b2c923891a01a7586cfa0b69f7d4a477"
+   "bytes": 1987,
+   "sha256": "3aefa12739d808c2cfe07d905151194cb25114a55a3303f74d397eb13d421e6d"
   },
   {
    "path": "shadePatch.js",
@@ -1811,8 +1911,8 @@
   },
   {
    "path": "sourceRig.js",
-   "bytes": 2444,
-   "sha256": "d766210d2b2ff4bc665dd74fb14ee02e246c1a41510b3df94015d586b41dbbee"
+   "bytes": 2751,
+   "sha256": "8799155e5837df23fbd9ce132b84251e1b0573f189e583b4a8b64bcc12ba0d41"
   },
   {
    "path": "sq0.js",
@@ -1861,8 +1961,8 @@
   },
   {
    "path": "stadium.js",
-   "bytes": 5455,
-   "sha256": "deee9d0b2a4c302bd91e2df3b55ec20bf8c6fd2449f2bf25561eb2fc47d3cfb2"
+   "bytes": 5564,
+   "sha256": "6c20defeb719d4a2e29e559d9a89e79bf3ed68baab08ef628456a0895268a83c"
   },
   {
    "path": "stands.js",
@@ -1870,9 +1970,14 @@
    "sha256": "254c6cafc055be6955931e4b3d30d7a1bb5185c6f66abb8cd87ee8836bbad4e6"
   },
   {
+   "path": "streaming.js",
+   "bytes": 4002,
+   "sha256": "375f0582eee0cdeeabd8d31e3c7ec1d7f9774cff70b0f7d4960f8e16e6f484fa"
+  },
+  {
    "path": "studio.js",
-   "bytes": 4317,
-   "sha256": "2ec1bfea4632cdf02de0e3a90632a8574a17597c6ca429935c81d30238bdb938"
+   "bytes": 4402,
+   "sha256": "e1a9676eaa2587063d8c4bd0bbeeab00d91afffa540e25ce45bdc912af1616f3"
   },
   {
    "path": "sun.yml",
@@ -1891,13 +1996,58 @@
   },
   {
    "path": "tower.js",
-   "bytes": 2521,
-   "sha256": "d180805cdb6bae51a3badff360d32988eb1be1135ace4ea861d1175311f8e441"
+   "bytes": 2636,
+   "sha256": "09d694f77eb96907c0382789a2c9bb96909b3544682a27e0030777f0c6f2da7e"
   },
   {
    "path": "transfer.js",
    "bytes": 1712,
    "sha256": "727d1eee5622a847eeb63df81e9b841b0334c6d42ac3b1fb3781aa7239061527"
+  },
+  {
+   "path": "trophies/chair.json",
+   "bytes": 2806,
+   "sha256": "dbfd8fec8764758226c747397fa4ed714ba510254bf2f20f0af753d21d3b1d4c"
+  },
+  {
+   "path": "trophies/clear.json",
+   "bytes": 2225,
+   "sha256": "6aaac2f8e6a711dcb55df80aa8c9b45e08832ccf48350b058b05200354ff3285"
+  },
+  {
+   "path": "trophies/crown.json",
+   "bytes": 2360,
+   "sha256": "f09e5aee440478a758a26b0f5d26f5670898dd5d134c55b4e05dec6a4e3d7ea3"
+  },
+  {
+   "path": "trophies/eight.json",
+   "bytes": 1912,
+   "sha256": "0a80cc053e218339f66af7119356297b4fa22cb22de9c3bb1b7dbbf38fae1952"
+  },
+  {
+   "path": "trophies/glass.json",
+   "bytes": 403,
+   "sha256": "e1a92abe96c3fc60cd07e9462a9fade12b6a41a3373938df7bc131577d8ae166"
+  },
+  {
+   "path": "trophies/jack.json",
+   "bytes": 2031,
+   "sha256": "d008533c3c5b91b2c08f37232610f96309bebd8c3d2738f9c5492bd2fbda3af2"
+  },
+  {
+   "path": "trophies/kick.json",
+   "bytes": 2483,
+   "sha256": "0b155a89b652c624afa0882befaaf302a02e56435d922543bc5eafcc0ef3ae02"
+  },
+  {
+   "path": "trophies/stack.json",
+   "bytes": 403,
+   "sha256": "9e946a0efba6c36c0454ceb32a43c9127465697c99185ae82ff1efd2d07993ae"
+  },
+  {
+   "path": "trophies/target.json",
+   "bytes": 1698,
+   "sha256": "ef7887d353e4fafad5ca248178a9dd06b1f810b87df7827bbadfba2872e3762d"
   },
   {
    "path": "venue0.js",
@@ -1946,13 +2096,13 @@
   },
   {
    "path": "walk.js",
-   "bytes": 13692,
-   "sha256": "5dc555f04ba55f211e411eff55e7251d106e6ef3efb6568f65bd0169258970f9"
+   "bytes": 21161,
+   "sha256": "49396063044aea98b07658d1b213d30f11e565701026d9ad19f493ab0a91ff79"
   },
   {
    "path": "world.config.yaml",
-   "bytes": 133,
-   "sha256": "2903ff4ed9985a27d0aa6124ceec10de716dc6b8829707619176d036c8ec570a"
+   "bytes": 3906,
+   "sha256": "d30a5408bab6292012af63ed33b81d636746511ba28a06568692a744bdf53bc3"
   },
   {
    "path": "world.yml",

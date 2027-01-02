@@ -1,9 +1,12 @@
 import {stroke} from './contact.js'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
+export const schema={rover:'bool',crush:'f32',broken:'bool',squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
 export const bounds=5
-export const shader=stroke+material({}, {},0,{vertex:`
+import {textures as prints} from './prints.js'
+export const textures={mars:prints.mars}
+export const shader=stroke+material({}, textures,0,{vertex:`
+ if(gear_kind(k)==3.){let nose=smoothstep(.15,2.14,-v.at.z);let crush=gear_crush(k)*nose;c.at+=rotate(vec3f(sign(v.at.x)*crush*.16,crush*(.32+.18*sin(v.at.z*13.)),crush),k);}
  if(gear_kind(k)==4.){
  c.at+=rotate(vec3f(0.,gear_squash(k)*clamp(1.-v.at.y/.38,0.,1.),0.),k);
  }else if(v.color.a>.965 && v.color.a<.995){
@@ -30,6 +33,10 @@ export function mesh(m,l,t){build(m,g=>{
  function pipe(c,a,b,r,n=10){paint(c,.29,c===silver?.78:.34);g.cylinder(a,b,r,r,n)}
  function ring(c,x,y,z,r,w,n=32){paint(c,c===rubber?.84:.35);g.torus([x,y,z],[1,0,0],r,w,n)}
  function hub(c,x,y,z,r,w,n=24){pipe(c,[x-w/2,y,z],[x+w/2,y,z],r,n)}
+ if(k===6){let frame='#ff4423',steel='#afc7d8',black='#151526';box(black,0,.49,0,.52,.09,.48,.038);box(black,0,.76,.235,.52,.49,.07,.028);box(frame,0,.8,.275,.48,.09,.02);box(steel,0,.12,-.48,.44,.04,.24)
+ for(let s of both){let x=s*.31;ring(black,x,.35,.07,.32,.03);ring(steel,x,.35,.07,.286,.012);ring(frame,x*1.13,.35,.07,.258,.013);hub(frame,x,.35,.07,.055,.09);for(let i=0;i<16;i++){let a=tau*i/16;pipe(steel,[x,.35,.07],[x,.35+.29*Math.cos(a),.07+.29*Math.sin(a)],.004,5)}
+ ring(black,x*.75,.096,-.32,.078,.018);hub(steel,x*.75,.096,-.32,.056,.04);pipe(frame,[x*.75,.1,-.32],[x*.75,.49,-.17],.023);pipe(frame,[x*.75,.12,-.49],[x*.75,.46,-.17],.019);pipe(frame,[x*.75,.28,.07],[x*.75,1.08,.28],.026);pipe(black,[x*.75,1.08,.28],[x*.75,1.08,.46],.031);pipe(steel,[x,.35,.07],[0,.35,.07],.023)}return}
+
  if(k===5){
  g.save();g.opacity(.98);for(let j=0;j<56;j++){g.save().translate(0,.393,0).rotate(j*tau/56,0,0);box(j%14?"#302f39":acid,0,.391,0,.049,.005,.021,.002);g.restore()}g.restore();
  ring(rubber,0,.393,0,.353,.04,48);ring(red,0,.393,0,.315,.022,48);hub(silver,0,.393,0,.064,.232)
@@ -86,7 +93,9 @@ export function mesh(m,l,t){build(m,g=>{
  for(let i=0;i<6;i++){let a=i*tau/6;pipe(ink,[.081,.354,.04],[.081,.354+.088*Math.sin(a),.04+.088*Math.cos(a)],.011)}
  hub(ink,0,.354,.04,.057,.208);ring(acid,.081,.354,.04,.094,.013);for(let d of both)pipe(silver,[.081,.354+.097*d,.04],[.081,.31+.046*d,.548],.007)
  }
- if(k===3){
+ if(k===3){if(t.gear.rover){g.save().color('#dddcd2').box([-.67,1.48,-.45],[.67,1.64,.8],.06).cylinder([.5,1.6,.52],[.5,2.2,.52],.029,.029,8).color('#ecac33').sphere([.5,2.2,.52],[.34,.1,.34],12);for(let s of [-1,1])for(let z of [-1.26,1.26])g.color('#252631').torus([s*.97,.4,z],[1,0,0],.32,.12,16);g.restore()}
+ g.save().color('#ffffff').texture('mars').quad([-.89,.76,2.065,0,0],[.89,.76,2.065,1,0],[.89,.48,2.065,1,1],[-.89,.48,2.065,0,1]).restore()
+ if(!t.gear.broken){for(let s of both)pipe(ink,[.62*s,.93,-.84],[.59*s,1.49,-.52],.027);pipe(teal,[-.59,1.49,-.52],[.59,1.49,-.52],.032);for(let i=0;i<6;i++)box(teal,0,1+i*.083,-.8+i*.048,1.17,.014,.012)}
  // Single-seat hillclimb roadster. Carbon tub, separate haunches and blade spoiler
  box(rubber,0,.274,0,1.83,.228,3.83,.085);box(ink,0,.441,0,1.544,.258,3.907,.062)
  box(red,0,.695,-1.311,1.66,.39,1.338,.101);box(red,0,.719,1.22,1.74,.481,1.487,.093)
@@ -115,4 +124,4 @@ export function mesh(m,l,t){build(m,g=>{
  box(ivory,0,.612,2.03,.596,.203,.018);box(ink,0,.612,2.04,.555,.171,.018)
  for(let i=-2;i<=2;i++){g.save();g.translate(.091*i,.612,2.052);g.rotate(0,0,-.38);box(i===0?red:acid,0,0,0,.055,.121,.009,0);g.restore()}
  }
-})}
+},{},textures)}

@@ -25,7 +25,7 @@ export function panel(w,t){stands(pick);if(w.course!==pick)w.course=pick;listen(
  if(tile(-161,13,322,48,`JUMP    /    L ${(t.debugLevel||w.level)-1}    CP ${cp}`,true,'#efff39')){w.level=t.debugLevel||w.level;t.jumpTo=cp;tab=-1;return false}}
  if(tab===2)tile(-161,-106,322,174,`FIRE PRO    /    ${tune+1} OF 60\n\n${songs[tune]}\n\n${t.airLog?.[tune]?"PLAYED  •  "+t.airLog[tune].slice(10,19):"AUDITION"}`,false,'#282439',17)
  if(tab===3){tile(-163,-116,326,26,clips[take][0],false,'#232334',10);showRig(tile,take+(bank?2672:0),clips[take])}
- if(tab===4)tile(-161,-106,322,175,'ARENA CREDITS\n\nWWE 2K19 Essential Pack\nModding Militia   /   8 merged GLBs\nConverted 2026-11-19   •   A1 lane\n\nBreakbones   /   @mhvnsnt')
+ if(tab===4)tile(-161,-106,322,175,'Breakbones is part of the Bannon universe.\nMarsnetwork on YouTube @marsnetwork9335\nARENA CREDITS\n\nWWE 2K19 Essential Pack\nModding Militia   /   8 merged GLBs\nConverted 2026-11-19   •   A1 lane\n\nBreakbones   /   @mhvnsnt')
  for(let d of [-1,1])if(tab!==4&&tile(d<0?-161:86,79,75,38,d<0?'‹ PREV':'NEXT ›',true,'#373745')){if(!tab)pick=(pick+d+8)%8;if(tab===1){t.debugLevel=1+((t.debugLevel||w.level)-1+d+w.record)%w.record};if(tab===2)tune=(tune+d+60)%60;if(tab===3)take=(take+d+clips.length)%clips.length}
  if(tile(-78,79,156,38,tab===3?'SET NEXT RUN':w.screen?'RESUME':'BACK TO ROOF',true,'#efff39')){if(tab===3){if(bank)w.offTake=take;else w.onTake=take}tab=-1}
  if(tab===1){if(command(t,tile)){tab=-1;return false}}else tile(-161,123,322,30,tab===2?'SOUND LOG   /   '+Object.keys(t.airLog||{}).length+' OF 60':'BREAKBONES    /    TOUR DESK',false,'#101019',10)}
