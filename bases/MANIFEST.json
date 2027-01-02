@@ -1637,8 +1637,19 @@
    "files_kept": 4,
    "bytes_kept": 32805,
    "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA/Skate/CDC registry-only in bases/mobile-mount/README.md"
+  },
+  {
+   "group": "physical-damage",
+   "name": "three-decal",
+   "upstream": "https://github.com/mrdoob/three.js",
+   "head": "631b2cba",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/physical-damage/three-decal",
+   "files_kept": 3,
+   "bytes_kept": 52693,
+   "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA/Blade&Sorcery/GTA6 registry-only in bases/physical-damage/README.md"
   }
  ],
- "total_files": 18232,
- "total_bytes": 208176343
+ "total_files": 18235,
+ "total_bytes": 208229036
 }

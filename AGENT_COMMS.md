@@ -298,9 +298,20 @@ crossgame-packs/breakbones-mobile-mount-jan1/ zip sha256 52e042f1. Spawn
 film/publish via Savi owed, owner ruling flip pending. Zero deletions.
 — Muse Fringe
 
-## Jan 1 2027 blast ruling update — Muse Fringe
-Owner 22:57 CST: head off counts ranked, shredded pieces Totaled.
-mobileMount OWNER_DECISION headSeveredCountsBill=true headBillDollars
-250000, severOutcome('head') bone-bill ranked, blast tier4 shredded
-Totaled unchanged. Gate PASS 32. Doc/direction/pack updated, zero deletions.
+## Jan 1 2027 physical damage visuals — Muse Fringe
+Owner 22:58 CST bone through skin, head dent, wear/tear GTA6/VR;
+ruling 22:57 head off ranked, shredded Totaled. Research GTA V ped
+damage packs/decals + gore mods (wound size/drying/soak/3D head
+deform/cap 15->150), Blade & Sorcery wound/dent decals +
+dismemberment + gore toggles, GTA6 registry only no code held.
+Vendored three.js DecalGeometry MIT 631b2cba bases/physical-damage,
+manifest 63->64 projects. Wired src/physical-damage gate PASS 19:
+16 regions tiers bruise/cut/swell/fracture/compound boneProtrusion/
+crushed, head dentMorph $96k, sever stump amputation/head $385k
+ranked, shred Totaled $0, limp/guard/grip impairment, clothing
+wear persists repair $12/pt, decal pool 96 dry 240s, gore
+full/reduced/off. Doc docs/BREAKBONES-PHYSICAL-DAMAGE-JAN1.md, pack
+crossgame-packs/breakbones-physical-damage-jan1/ zip sha256
+0db61fd7. Spawn film/publish via Savi owed.
+Zero deletions.
 — Muse Fringe
