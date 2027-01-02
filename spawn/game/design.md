@@ -52,3 +52,6 @@ Dec 26: loose gear no longer culled at the radius threshold. My pick: 5.8s life,
 
 Jan 2 2027 • Z from title or receipt: on-foot sandbox. My pick: pack 1.6 m/s walk, 3.4 jog, 5.6 run, 7.8 sprint. Miss on reach spends balance, stagger leaves guard open. F roadster, Q side or B roof. Free movement doesn't farm scored bills. Existing launch controls remain.
 F / Pad Y enters, exits, rolls out while moving; Q side launch, B over roll bar. Shift jog into run or add X to sprint. Z at receipt resumes on foot. Measured reach vs target, hinge and boundary drives contact feedback. Story training uses same reach logic.
+
+2027-01-02 • occupied walk roadster F, G contact throw, stance anchors and hand targets, corridor prewarm. Story 02: my pick 1s air + B + bill, sponsor choice advances to 3. Practice/replay outside chapter 2 does not rewrite the story.
+2027-01-02 • pack supersedes 1s: lip, bowl, street rail checkpoints, O in flight, 150k combined bill and style 3. Sponsor effects per nextWave. Occupied F only earns jack; J parked remains separate. Wet road lock. Paired reach + .98 facing, 300–650ms contact.

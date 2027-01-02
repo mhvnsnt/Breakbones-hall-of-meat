@@ -1,4 +1,4 @@
-import {street,hide} from './foot.js'
+import {street,hide,sit,latch,handle} from './foot.js'
 import {shutter} from "./shutter.js"
 import {rise,enter} from "./rise.js"
 import {shop} from "./shop.js"
@@ -28,7 +28,7 @@ function equipment(t){let w=t.walk,p=t.at,m=w.mode,rot=t.rotation;if(m===1||w.ph
 // Suspension spans the seam so neither axle drives through the takeoff ramp.
 function rideDeck(z,mode){let r=[.37,.01,.55,1.28,.04,.17,.3][mode],a=deck(z+r),b=deck(z-r);if(z-r<=-16)b=18+.30*(-10-z+r);return [(a+b)/2,Math.atan2(b-a,2*r)]}
 function free(t){let w=t.walk,g=w.ride;if(g){g.ends=time.now+5.8;g.spinRate=1;g.flight=[w.speed*1.06,w.up-.5,(t.at.x>0?-1:1)*3.4];t.loose=g;w.ride=null}}
-function cleanup(t){t.stole=t.strike=false;if(t.extra?.avatar)destroy(t.extra);t.extra=null;if(t.parked?.gear)destroy(t.parked);t.parked=null;t.walk.borrowed=false;if(t.traffic?.gear)destroy(t.traffic);if(t.carry?.gear)destroy(t.carry);t.carry=null;t.traffic=null;t.passed=false;t.walk.cause='';t.walk.reflex='';if(t.loose?.gear)t.loose.ends=time.now+.001;t.loose=null;if(t.walk.ride){destroy(t.walk.ride);t.walk.ride=null}release(t);pose(t,-1)}
+function cleanup(t){if(t.passenger){destroy(t.passenger);t.passenger=null}t.pullTime=0;t.stole=t.strike=false;if(t.extra?.avatar)destroy(t.extra);t.extra=null;if(t.parked?.gear)destroy(t.parked);t.parked=null;t.walk.borrowed=false;if(t.traffic?.gear)destroy(t.traffic);if(t.carry?.gear)destroy(t.carry);t.carry=null;t.traffic=null;t.passed=false;t.walk.cause='';t.walk.reflex='';if(t.loose?.gear)t.loose.ends=time.now+.001;t.loose=null;if(t.walk.ride){destroy(t.walk.ride);t.walk.ride=null}release(t);pose(t,-1)}
 function start(t,screen=1,fresh=true){let w=t.walk;cleanup(t);w.chart="";w.airSec=0;t.styles=[];t.air=t.highPoint=t.top=t.bailTime=0;w.comp=0;w.pop="";if(fresh)w.stars=0;w.severity="";t.sev=0;t.departed=false;w.prize="";w.bonus=0;resetCard(t);t.strapped=false;t.practice=false;if(screen===1&&w.mode<2){t.sequences??=[-1,-1];t.sequences[w.mode]=w.mode===0?w.onTake++:w.offTake++;t.sportTime=time.now}if(fresh){w.left=120;w.total=w.sum=0;w.attempt=1;w.level=clamp(w.level,1,12);w.record=clamp(Math.max(w.record,w.level),1,12);w.goal=[85000,105000,125000,140000,150000,160000][w.level-1]||160000+2500*(w.level-6)}else w.attempt++;if(w.orbit)w.goal=w.orbit===1?65000:w.orbit===3?78000:90000
  w.flip=0;t.flipTime=t.pushWait=t.kicking=0;t.whiff=false;t.popBuffer=t.caught=0;t.hop=t.spring=t.pressure=t.pump=t.rollDir=t.dive=0;w.guard=[0,0,0,0];w.padFace=[0,0,0,0];w.screen=screen;w.direct=w.styled=w.won=w.done=false;w.energy=w.peakHit=w.phase=w.trick=w.up=w.speed=w.bill=w.bones=w.rest=0;w.height=18;w.hits=w.surface='';t.shake=-1;t.vx=t.buffer=t.airtime=t.bounced=0;t.avatar.grounded=true;t.at=[1,0,18.9+off[w.mode],0];t.rotation=[0,0,0];pose(t,w.mode===6?3:w.mode>=4?w.mode+6:w.mode);equipment(t);if(screen===1)driveSound(w.mode)}
 function driveSound(m){if(m===3)cue('boost',.44,.96);else cue(['sole','sole','tap','','spring','hub','hub'][m],.55)}
@@ -56,11 +56,11 @@ export function step(t,dt){let w=t.walk;
  if(w.screen===0){if(b&&w.record>1){w.level=w.level%w.record+1;start(t,0);cue('tap');return}if(y)switchMode(t);if(a||x||w.move.forward>.2){start(t);if(x)w.speed=7}return}
  if(w.mode===1&&!w.phase&&t.at.z>-10){
  if(!t.parked)t.parked=spawn({gear:{kind:3},at:[1,2.32,18,-5],rotation:[0,0,0],passable:true})
- if((w.jack.pressed||t.tapJack)&&Math.hypot(t.at.x-2.32,t.at.z+5)<3.65){let own=take(t);t.stole=!own;w.selection=3;w.borrowed=!own;w.mode=3;t.at=[1,2.32,18.96,-5];t.vx=0;w.speed=8;w.ride=t.parked;t.parked=null;cue('boost');if(!own&&!(w.honors&64)){w.honors|=64;page.moment('Grand Theft Auto • borrowed the wrong car',10,8);t.jackUntil=time.now+3}}
+ if((w.jack.pressed||t.tapJack)&&Math.hypot(t.at.x-2.32,t.at.z+5)<3.65){let own=take(t);t.stole=!own;w.selection=3;w.borrowed=!own;w.mode=3;t.at=[1,2.32,18.96,-5];t.vx=0;w.speed=8;w.ride=t.parked;t.parked=null;cue('boost');if(!own)page.moment('Borrowed the wrong car',10,8)}
  }else if(t.parked){destroy(t.parked);t.parked=null}t.tapJack=false
  if(!t.extra&&w.phase===2&&w.styled&&w.trick===3){let hit=(w.up+Math.sqrt(w.up*w.up+19.62*Math.max(0,t.at.y-1.8)))/9.81;t.extra=spawn({avatar:{wears:['kit.json']},at:[1,0,1,Math.max(-88,t.at.z-hit*w.speed)],rotation:[0,3.14,0],passable:true})}
  if(!t.passed&&!t.traffic&&w.phase>=1){t.traffic=spawn({gear:{kind:3},at:[1,3.5,0,-94],rotation:[0,Math.PI,0],passable:true})}
- if(t.traffic?.gear){let car=t.traffic;car.at.z=Math.min(-18,car.at.z+dt*16);car.gear.spin+=dt*42;if(car.at.z>=-18){destroy(car);t.traffic=null;t.passed=true}}
+ if(t.traffic?.gear){let car=t.traffic;if(!t.passenger)t.passenger=spawn({avatar:{wears:['kit.json']},at:[1,3.5,.96,-94],rotation:[0,3.14,0],size:[.6,1.8,.6],passable:true});sit(t.passenger,car.at,3.14);car.at.z=Math.min(-18,car.at.z+dt*16);car.gear.spin+=dt*42;if(car.at.z>=-18){destroy(car);destroy(t.passenger);t.passenger=null;t.traffic=null;t.passed=true}}
  if(pointer.down&&!t.swipe)t.swipe=[pointer.x,pointer.y,time.now];if(!pointer.down&&t.swipe){let [sx,sy,when]=t.swipe;t.swipe=null;let dx=pointer.x-sx,dy=pointer.y-sy;if(time.now-when<.42&&Math.hypot(dx,dy)>32){if(dy>Math.abs(dx))b=true;else if(!w.phase){if(dy< -25)a=true;else x=true}else if(dx<0)x=true;else y=true}}
  if(w.mode===1&&w.phase<2){if(!t.carry)t.carry=spawn({gear:{kind:0},at:[1,0,0,0],rotation:[0,0,1.57],passable:true});t.carry.at=[1,t.at.x+.4,t.at.y-.04,t.at.z]}else if(t.carry){destroy(t.carry);t.carry=null}
  t.highPoint=Math.max(t.highPoint,t.at.y);if(w.phase<3)t.top=Math.max(t.top,w.motionV);if(w.phase>0&&w.phase<3)t.air+=dt;w.airSec=t.air;if(w.phase>=2)t.bailTime+=dt
