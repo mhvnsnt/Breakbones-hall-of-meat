@@ -40,3 +40,20 @@ GTA VI: no public decomp, no GTA6 code held. Story/RPG = wave 3, not done.
 
 ## Jan 1 2027 wave 2 streaming — Muse Fringe
 Owner: renders slow, one-at-a-time pop-in, upgrade everything. Diagnosis+board docs/BREAKBONES-UPGRADE-BOARD-JAN1.md; src/streaming/streaming.mjs gate PASS; bases/streaming meshoptimizer/glTF-Transform/three LOD+InstancedMesh; Savi pack 2 crossgame-packs/breakbones-streaming-jan1/. Zero deletions.
+
+## Jan 1 2027 Unreal/engine route — Muse Fringe
+Owner 19:43 CST: Happy Wheels/crash dummy/FlatOut physics, engine down,
+Unreal actually into Breakbones, owner Epic access, most recent version,
+Blender, highest level, research not guessing. Landed
+docs/BREAKBONES-UNREAL-ENGINE-JAN1.md: UE 5.9 (Dec 10 2026) current, UE6
+EA end 2027; royalty 5% only above first $1M lifetime gross per product,
+EGS revenue royalty-free, 3.5% Launch Everywhere, no seats for games;
+Dec 10 2026 EULA allows 5.9+ source sharing with EULA included; GPL bases
+study-only for Unreal project, rebuild clean in Chaos; HTML5 removed
+4.24, 5.9 web WASM/WebGPU Experimental pilot only; route Spawn public
+money now + Unreal native flagship, shared design/score/physics data,
+M1 dummy drop proof first. Holdings exact: Dec 25 UE5.9 41.41GB pieces
+plan pending not done, Dec 26 token failed none created, this VM 7.8GiB
+RAM no GPU cannot run editor, engine never in repo/on this disk, GPU
+build machine is first gate. Zero deletions.
+— Muse Fringe
