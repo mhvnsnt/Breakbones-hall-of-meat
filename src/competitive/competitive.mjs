@@ -200,8 +200,56 @@ export function missionStars(score, thresholds = [10_000, 25_000, 50_000, 100_00
   return thresholds.filter((t) => score >= t).length;
 }
 
+// Vehicles and rides. Owner Jan 1 2027 19:48-19:49 CST: own vehicles in
+// the game like GTA, first steal of a car that is not yours earns the
+// "Grand Theft Auto" achievement, wheelchair is a vehicle option and
+// bailing on it earns "Happy Wheels", flying judo kick pose hitting a
+// civilian/person/player earns "Bruce Lee". Name references only, no
+// logos, art, or likeness from the referenced games or people.
+export const VEHICLES = [
+  { id: 'sedan', name: 'Sedan', kind: 'car', ownable: true, stealable: true, price: 8000, garageSlots: 1 },
+  { id: 'pickup', name: 'Pickup Truck', kind: 'car', ownable: true, stealable: true, price: 12000, garageSlots: 1 },
+  { id: 'sports-car', name: 'Sports Car', kind: 'car', ownable: true, stealable: true, price: 45000, garageSlots: 1 },
+  { id: 'motorcycle', name: 'Motorcycle', kind: 'bike', ownable: true, stealable: true, price: 9000, garageSlots: 1 },
+  { id: 'bicycle', name: 'Bicycle', kind: 'bike', ownable: true, stealable: true, price: 600, garageSlots: 1 },
+  { id: 'wheelchair', name: 'Wheelchair', kind: 'ride', ownable: true, stealable: false, price: 1200, garageSlots: 1 },
+  { id: 'skateboard', name: 'Skateboard', kind: 'ride', ownable: true, stealable: false, price: 150, garageSlots: 0 },
+  { id: 'pogo', name: 'Pogo Stick', kind: 'ride', ownable: true, stealable: false, price: 200, garageSlots: 0 },
+  { id: 'unicycle', name: 'Unicycle', kind: 'ride', ownable: true, stealable: false, price: 350, garageSlots: 0 },
+];
+export const vehicleById = (id) => VEHICLES.find((v) => v.id === slug(id ?? '')) ?? null;
+
+// Garage/ownership. career.garage = [vehicleIds owned], career.stolenCount.
+export function ownsVehicle(career = {}, vehicleId) {
+  return (career.garage ?? []).includes(slug(vehicleId ?? ''));
+}
+export function buyVehicle(career = {}, vehicleId, money = 0) {
+  const v = vehicleById(vehicleId);
+  if (!v || !v.ownable) return { ok: false, reason: 'not-ownable', career };
+  if (ownsVehicle(career, v.id)) return { ok: false, reason: 'already-owned', career };
+  if (money < v.price) return { ok: false, reason: 'not-enough-money', price: v.price, career };
+  return { ok: true, price: v.price, moneyLeft: money - v.price,
+    career: { ...career, garage: [...(career.garage ?? []), v.id] } };
+}
+// Taking a vehicle in free roam. Owned = just get in. Not owned and
+// stealable = a steal; first steal ever flags the GTA achievement fact.
+export function takeVehicle(career = {}, vehicleId) {
+  const v = vehicleById(vehicleId);
+  if (!v) return { ok: false, reason: 'unknown-vehicle', career };
+  if (ownsVehicle(career, v.id)) return { ok: true, stolen: false, career };
+  if (!v.stealable) return { ok: true, stolen: false, borrowed: true, career };
+  const stolenCount = (career.stolenCount ?? 0) + 1;
+  return { ok: true, stolen: true, firstSteal: stolenCount === 1,
+    career: { ...career, stolenCount } };
+}
+
 // Achievements. check(run, career) with run facts + career totals.
 export const ACHIEVEMENTS = [
+  // Owner named reference achievements Jan 1 2027 19:48-19:49 CST, first
+  // and exact. Name reference only: no logos, art, music, or likeness.
+  ['grand-theft-auto', 'Grand Theft Auto', 'Steal a car that is not yours for the first time', (r, c) => r.firstSteal === true || (r.stolenVehicle === true && (c?.stolenCount ?? 1) === 1)],
+  ['bruce-lee', 'Bruce Lee', 'Hit a civilian, person, or player with a flying judo kick', (r) => (r.pose === 'flying-judo-kick' || (r.poses ?? []).includes('flying-judo-kick')) && ['civilian', 'person', 'player'].includes(r.hitTarget)],
+  ['happy-wheels', 'Happy Wheels', 'Bail using the wheelchair', (r) => (r.ride === 'wheelchair' || r.vehicle === 'wheelchair') && r.bailed],
   ['first-bail', 'First Bail', 'Bail once, any way', (r) => r.bailed],
   ['windshield', 'Flew Out The Windshield', 'Get ejected through a windshield', (r) => r.ejection === 'windshield'],
   ['broke-every-bone', 'Broke Every Bone', 'Break every tracked bone in one run', (r) => r.boneCount >= (r.trackedBones ?? 12)],
@@ -230,9 +278,29 @@ export const ACHIEVEMENTS = [
   ['every-ride', 'Everything You Can Get On', 'Score on every ride type', (r, c) => (c?.ridesScored?.length ?? 0) >= 6],
   ['every-arena', 'Every Arena', 'Score in every arena', (r, c) => (c?.arenasScored?.length ?? 0) >= 5],
   ['duel-win', 'Meat Duel Winner', 'Win a head-to-head bail duel', (r) => r.duelWin],
+  // Muse-suggested reference-style set, owner verdict pending Jan 1 2027
+  // 19:49 CST ("Muse can come up achievements too"). Owner can rename,
+  // cut, or approve any of these; owner three above stay exact first.
+  ['wheelchair-score', 'Two Wheels, No Brakes', 'Score on the wheelchair', (r) => (r.ride === 'wheelchair' || r.vehicle === 'wheelchair') && r.score > 0, 'muse-suggested'],
+  ['first-owned', 'Title In My Name', 'Own your first vehicle', (r, c) => (c?.garage?.length ?? 0) >= 1, 'muse-suggested'],
+  ['garage-full', 'Full Garage', 'Own 5 vehicles', (r, c) => (c?.garage?.length ?? 0) >= 5, 'muse-suggested'],
+  // Owner APPROVED Jan 1 2027 19:50 CST, Muse suggestions approved exact.
+  ['flatout', 'FlatOut', 'Eject through a windshield at speed', (r) => r.ejection === 'windshield' && (r.vehicleSpeedMps ?? r.topSpeedMps ?? 0) >= 25, 'owner-approved'],
+  ['mirrors-edge', "Mirror's Edge", 'Bail out of a wall run', (r) => r.parkour === 'wall-run' && r.bailed, 'owner-approved'],
+  ['hall-of-meat', 'Hall of Meat', 'First bone card, break your first bone', (r, c) => r.boneCount >= 1 && (c?.bonesBroken ?? r.boneCount) <= r.boneCount, 'owner-approved'],
+  ['moon-landing', 'Moon Landing', 'First bail on the moon', (r) => (r.arena === 'moon' || r.gravity === 'moon' || r.mode === 'moon') && r.bailed, 'owner-approved'],
+  ['crash-test-dummy', 'Crash Test Dummy', 'Hit the test wall', (r) => r.impactSurface === 'test-wall' || r.hitTarget === 'test-wall', 'owner-approved'],
+  ['stunt-double', 'Stunt Double', 'Earn 5 stars on 3 story missions', (r, c) => (c?.fiveStarMissions ?? 0) >= 3, 'muse-suggested'],
+  ['yard-sale', 'Yard Sale', 'Bail so hard your board and gear scatter', (r) => r.bailed && (r.objectsBroken ?? 0) >= 3, 'muse-suggested'],
+  ['full-send', 'Full Send', 'Hit 40 m/s top speed in a bail', (r) => (r.topSpeedMps ?? 0) >= 40, 'muse-suggested'],
+  ['frequent-flyer', 'Frequent Flyer', '10 seconds of airtime in one bail', (r) => (r.airtimeSec ?? 0) >= 10, 'muse-suggested'],
+  ['bone-collector', 'Bone Collector', 'Break 100 bones in your career', (r, c) => (c?.bonesBroken ?? 0) >= 100, 'muse-suggested'],
+  ['insurance-nightmare', 'Insurance Nightmare', 'Run up $1,000,000 in career hospital bills', (r, c) => (c?.careerBill ?? 0) >= 1000000, 'muse-suggested'],
+  ['meat-wagon', 'Meat Wagon', 'Get hit by an ambulance', (r) => r.hitByVehicleType === 'ambulance', 'muse-suggested'],
+  ['frequent-patient', 'Frequent Patient', 'Finish 25 runs', (r, c) => (c?.runsFinished ?? 0) >= 25, 'muse-suggested'],
 ];
 export function evaluateAchievements(run, career = {}, alreadyEarned = new Set()) {
   return ACHIEVEMENTS
     .filter(([id, , , check]) => !alreadyEarned.has(id) && check(run, career))
-    .map(([id, name, desc]) => ({ id, name, desc }));
+    .map(([id, name, desc, , suggested]) => ({ id, name, desc, ...(suggested === 'owner-approved' ? { ownerVerdict: 'APPROVED' } : suggested ? { suggested, ownerVerdict: 'pending' } : {}) }));
 }
