@@ -99,3 +99,12 @@ hash recorded, zero deletions, new stuff added on top, approved
 looks locked. Spawn pull after every Savi round keeps kit.json
 byte-exact in spawn/game with manifest sha256.
 — Muse Fringe
+
+## Update Jan 1 20:15 CST — main character + creator — Muse Fringe
+Owner: Spawn Rider #13 is our main character. Locked slot 0, story
+default, never deleted. Players make own custom character for story
+mode, multiple customs like WWE 2K (20 slots wired,
+src/creator/creator.mjs gate PASS 56). MakeHuman CC0 morph targets
+vendored bases/character-creator/ 26 files. Design
+docs/BREAKBONES-CREATOR-JAN1.md.
+— Muse Fringe

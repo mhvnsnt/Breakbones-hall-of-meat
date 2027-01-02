@@ -149,3 +149,16 @@ owner Breakbones call (XXXSL statue ban). Customization schema
 src/customization/ gate PASS 9. Savi pack
 crossgame-packs/breakbones-characters-env-jan1/.
 — Muse Fringe
+
+## Jan 1 2027 custom character creator — Muse Fringe
+Owner 20:15 CST Spawn Rider #13 main character, custom character
+story mode multiple customs WWE 2K style, decomps high standard
+GTA6 levels. Main #13 locked slot 0 story default never deleted.
+Pulled MakeHuman CC0 morph targets actual files
+bases/character-creator/ 26 files 2,677,710 B upstream a8bc2d54,
+assets CC0, code AGPL not vendored. Wired src/creator/ 20 custom
+slots, 8 body + 6 face morphs to vendored targets, 12 clothing
+layers, story select, gate PASS 56. Doc
+docs/BREAKBONES-CREATOR-JAN1.md, pack
+crossgame-packs/breakbones-creator-jan1/. Zero deletions.
+— Muse Fringe
