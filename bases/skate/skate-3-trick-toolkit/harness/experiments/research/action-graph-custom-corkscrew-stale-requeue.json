@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "name": "research-action-graph-custom-corkscrew-stale-requeue",
+  "description": "Leave one custom animation request unscored, then require a later LS+RS request to retire the stale lifecycle and complete normally.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_ls_rs",
+      "--skate3_custom_trick_native_consumer",
+      "--skate3_custom_trick_native_dispatch",
+      "--skate3_custom_trick_scoring"
+    ],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-corkscrew-native-consumer.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-stale-request-then-ollie.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": ["0x82DA2340", "0x82DA92B8", "0x82BB5188"],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 2200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 1
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_override_file_loaded": true,
+    "custom_input_token_insert_count_min": 2,
+    "custom_trick_request_count_min": 2,
+    "custom_trick_stale_request_requeue_count_min": 1,
+    "custom_trick_dispatch_count_min": 1,
+    "custom_trick_evaluation_count_min": 1,
+    "custom_trick_carrier_bind_count_min": 1,
+    "custom_trick_carrier_owned_by_target": true,
+    "custom_trick_score_commit_count_min": 1,
+    "custom_trick_lifecycle_complete_count_min": 1
+  }
+}

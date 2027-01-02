@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skate3-anim"
+version = "0.1.0"
+description = "Agent-oriented Skate 3 ABIN and Blender animation pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Skate 3 Research contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+]
+
+[project.scripts]
+skate3-anim = "skate3_anim.cli:main"
+
+[project.optional-dependencies]
+dev = ["numpy>=1.24"]
+
+[tool.setuptools.packages.find]
+include = ["skate3_anim*"]
+
+[tool.setuptools.package-data]
+skate3_anim = ["scripts/*.py", "examples/*.py"]

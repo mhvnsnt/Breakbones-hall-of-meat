@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "name": "research-animation-retail-asset-load-control",
+  "description": "Load the small retail loose cac_edit_male animation database at the SKATER initialization seam, verify an existing unique clip through Andale, attach it, and retain retail Kickflip playback.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-retail-asset-load-control.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/pipeline-focused-idle.json",
+  "sequence": "../../sequences/pipeline-kickflip.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 45,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1500
+  },
+  "retry": {
+    "boot_attempts": 1,
+    "experiment_attempts": 1
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_override_file_loaded": true,
+    "gesture_override_file_status": "loaded",
+    "gesture_override_rule_count": 0,
+    "scorable_override_rule_count": 0,
+    "animation_override_rule_count": 1,
+    "animation_asset_rule_count": 1,
+    "animation_override_count": 0,
+    "custom_animation_asset_load_attempt_count_min": 1,
+    "custom_animation_asset_load_success_count_min": 1,
+    "custom_animation_asset_loaded_rule": "retail-asset-control",
+    "trick": "Kickflip",
+    "animation_trick": "Kickflip",
+    "control_excludes_expected_trick": true,
+    "intent_pipeline_for_expected_trick": true,
+    "animation_completed_transition_for_expected_trick": true,
+    "gesture_mapping_match_for_expected_trick": true,
+    "scorable_start_name": "KICKFLIP",
+    "scorable_start_id": 96,
+    "scorable_start_base_points": 100,
+    "completed_scorable_id": 96,
+    "completed_scorable_value": 100
+  }
+}

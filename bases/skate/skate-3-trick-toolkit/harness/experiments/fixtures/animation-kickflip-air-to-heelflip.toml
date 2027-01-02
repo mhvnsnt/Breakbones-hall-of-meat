@@ -1,0 +1,7 @@
+# Airborne phase only. This fixture intentionally documents that changing the
+# loaded retail air clip is lifecycle-coupled and currently cancels Kickflip.
+
+[[animation_overrides]]
+name = "kickflip-air-to-heelflip"
+source_animation = "B_KICKFLIP_IN_A"
+target_animation = "B_HEELFLIP_IN_A"

@@ -1,0 +1,14 @@
+[
+  {"polls": 20, "buttons": []},
+  {"polls": 4, "buttons": ["A"], "coverage_marker": 1},
+  {"polls": 8, "buttons": []},
+  {
+    "repeat": 160,
+    "steps": [
+      {"polls": 4, "buttons": ["A"]},
+      {"polls": 8, "buttons": []}
+    ]
+  },
+  {"polls": 180, "buttons": []},
+  {"polls": 1, "buttons": [], "coverage_marker": 2}
+]

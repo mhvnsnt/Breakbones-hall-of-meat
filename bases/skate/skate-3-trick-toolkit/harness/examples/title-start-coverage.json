@@ -1,0 +1,28 @@
+[
+  {
+    "polls": 10,
+    "buttons": []
+  },
+  {
+    "polls": 1,
+    "buttons": ["START"],
+    "coverage_marker": 1
+  },
+  {
+    "polls": 4,
+    "buttons": ["START"]
+  },
+  {
+    "polls": 12,
+    "buttons": []
+  },
+  {
+    "polls": 1,
+    "buttons": [],
+    "coverage_marker": 2
+  },
+  {
+    "polls": 10,
+    "buttons": []
+  }
+]

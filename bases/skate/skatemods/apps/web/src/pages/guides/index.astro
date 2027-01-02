@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const games = new Map((await getCollection('games')).map((g) => [g.id, g.data.title]));
+---
+<Base title="Skate mod guides: ReSkate, Skate 3 on PC, maps" description="Step-by-step guides: install ReSkate for skate. (Skate 4), play Skate 3 on PC, add custom maps, and mod THUG Pro, the THPS remakes, Skater XL and Session.">
+  <PageHead title="Skate mod guides" lede="Step-by-step guides to modding skate games: how to download and install ReSkate for the new skate., play Skate 3 on PC with the recomp or RPCS3, convert and install custom maps, and mod the Tony Hawk's games, Skater XL and Session." />
+  <div class="wrap">
+    <ol class="guides">
+      {guides.map((g, i) => (
+        <li>
+          <span class="meta n">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <a href={`/guides/${g.id}/`}>{g.data.title}</a>
+            <p>{g.data.description}</p>
+          </div>
+          <span class="meta side">{games.get(g.data.game) ?? g.data.game}<br />{g.data.level}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .guides { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .guides li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 720px) { .guides li { grid-template-columns: 2.5rem 1fr 13rem; } }
+  .guides a { font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+  .guides a:hover { text-decoration: underline; color: var(--accent); }
+  .guides p { margin: 0.25rem 0 0; color: var(--ink-soft); }
+  .n { color: var(--accent); padding-top: 0.2rem; }
+  .side { grid-column: 2; }
+  @media (min-width: 720px) { .side { grid-column: auto; text-align: right; } }
+</style>

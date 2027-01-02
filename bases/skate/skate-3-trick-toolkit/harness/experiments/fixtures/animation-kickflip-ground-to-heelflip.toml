@@ -1,0 +1,7 @@
+# Ground/takeoff phase only. Reuses a retail asset and is not a custom
+# animation or trick.
+
+[[animation_overrides]]
+name = "kickflip-ground-to-heelflip"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "B_HEELFLIP_IN_G"

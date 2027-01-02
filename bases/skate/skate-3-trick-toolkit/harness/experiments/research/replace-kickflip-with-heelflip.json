@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "name": "research-replace-kickflip-with-heelflip",
+  "description": "Opt-in existing-trick replacement: feed the kickflip gesture sequence into the built-in heelflip descriptor. This is a framework mutation test, not a custom-trick claim.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_trick_replace_kickflip_with_heelflip"
+    ],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/pipeline-focused-idle.json",
+  "sequence": "../../sequences/pipeline-kickflip.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "functions": [
+      "0x82BA07F0",
+      "0x82BA1C30",
+      "0x82DA33E0",
+      "0x82DA5F98",
+      "0x82DA60F0",
+      "0x82DA6260",
+      "0x82DA8A70",
+      "0x82DA9218",
+      "0x82DA92B8",
+      "0x82DA93D8",
+      "0x82DEFB98",
+      "0x82DEFCC0"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 28,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "trick": "Heelflip",
+    "control_excludes_expected_trick": true,
+    "focused_scoring_for_expected_trick": true,
+    "control_excludes_scoring_context": true,
+    "intent_pipeline_for_expected_trick": true,
+    "completed_scorable_id": 92,
+    "gesture_replacement_enabled": true,
+    "gesture_replacement_from": "Kickflip",
+    "gesture_replacement_to": "Heelflip"
+  }
+}

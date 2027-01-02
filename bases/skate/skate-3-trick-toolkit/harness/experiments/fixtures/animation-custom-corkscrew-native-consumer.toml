@@ -1,0 +1,12 @@
+# Load and attach the genuinely altered CODEX_CORKSCREW asset without
+# redirecting any retail animation. The native custom-trick consumer is the
+# only dispatch path in the paired experiment.
+
+[[animation_assets]]
+name = "codex-corkscrew"
+animation = "CODEX_CORKSCREW"
+database_name = "CODEX_TRICKS"
+path = "data/anim/CodexCorkscrewMini.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

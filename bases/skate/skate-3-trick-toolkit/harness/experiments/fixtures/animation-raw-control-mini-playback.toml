@@ -1,0 +1,17 @@
+# RAW encoding control for the genuinely altered corkscrew. Both assets are
+# rebuilt from the same pristine VBR clip with the same retail RAW footer;
+# this one preserves the decoded retail motion.
+
+[[animation_overrides]]
+name = "play-raw-control-mini"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "CODEX_RAW_CONTROL"
+
+[[animation_assets]]
+name = "raw-control-mini"
+animation = "CODEX_RAW_CONTROL"
+database_name = "CODEX_RAW_CONTROL_DB"
+path = "data/anim/CodexRawControlMini.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

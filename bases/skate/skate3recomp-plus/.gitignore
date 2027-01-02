@@ -1,0 +1,64 @@
+# Build output, generated recompilation and local research
+/out/
+/build/
+/generated/
+/generated.backup-*/
+/reports/
+/HANDOFF.md
+/scripts/
+
+# User-supplied retail games, title updates, DLC and prepared game content
+/game/
+/mods/
+/dlc/
+/0000000000000000/
+/TU_*
+*.iso
+*.xex
+*.xexp
+*.big
+*.rx2
+*.bh
+
+# Runtime state and local configuration
+/installer/
+/install-state/
+/install-backups/
+/logs/
+/saves/
+/cache/
+/native_render_snapshots/
+/portable.txt
+/settings.toml
+skate3.toml
+!steamdeck/skate3.toml
+skate3_ultrawide_targets*.toml
+CMakeUserPresets.json
+
+# Compiled products and diagnostics
+*.log
+*.dmp
+*.wpix
+*_gpu_events.csv
+*_gpu_screenshot.png
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exe
+*.dll
+*.map
+*.zip
+
+# Python, editors and CMake scratch
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+/.vs/
+/.vscode/
+/.cache/
+
+# Local diagnostic probes tied to developer game-dump paths
+/tools/dump_entries.py
+/tools/find_identities.py

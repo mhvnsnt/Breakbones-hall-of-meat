@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Arena.Cli — the merged command-line host. Combines the former Arena.Cli (psg-* commands),
+    DlcBuilderCli (`build dlc`), DmoDlcCli (`build dmo`), and FlatWorldBuild (`build world`).
+    RootNamespace stays Arena.Cli for Phase 1 (namespaces are renamed in Phase 2).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Arena.Cli</RootNamespace>
+    <AssemblyName>Arena.Cli</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Arena\Arena.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- `build world` flat test-world generator emits GLBs (flat plane + cube) via SharpGLTF.Toolkit. -->
+    <PackageReference Include="SharpGLTF.Toolkit" Version="1.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Engine pack templates + Stream File Tool.exe the `build world` pack step reads from the default
+         DONOTREMOVE folder next to the exe. -->
+    <Content Include="..\Assets\DONOTREMOVE\**\*"
+             Link="DONOTREMOVE\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

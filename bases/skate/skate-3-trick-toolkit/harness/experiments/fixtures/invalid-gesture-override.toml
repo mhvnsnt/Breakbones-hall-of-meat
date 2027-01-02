@@ -1,0 +1,9 @@
+# Deliberately invalid action used to prove fail-closed configuration loading.
+
+[[gesture_overrides]]
+name = "invalid-kickflip-rule"
+action = "invent-unsupported-action"
+group = 0
+key = "Kickflip"
+primary = "Kickflip"
+secondary = "Heelflip"

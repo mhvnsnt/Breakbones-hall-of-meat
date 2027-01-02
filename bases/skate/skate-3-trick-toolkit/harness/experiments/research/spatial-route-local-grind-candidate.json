@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "name": "research-spatial-route-local-grind-candidate",
+  "description": "Ownership-safe local ollie established two additional cycles before the contact zone, with eight calibrated -23000 steering cycles over the NPC-proven grind landmark near (217, 71, -390). Success requires local collector telemetry, not aggregate grind activity.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 3000,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/spatial-route-local-grind-candidate.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": ["0x82D76D20", "0x82DA4010", "0x82DA40FC", "0x82DA9B08"],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 75,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 1
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "local_score_collector_transition_event_count_min": 1,
+    "local_score_grind_exit_event_count_min": 1
+  }
+}

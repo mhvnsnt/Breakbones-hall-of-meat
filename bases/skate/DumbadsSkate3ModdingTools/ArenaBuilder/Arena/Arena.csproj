@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Arena — unified cross-platform Skate 3 DLC/arena toolkit.
+    Consolidates the former ArenaBuilder.{Core,Collision,Mesh,Texture,Glb,NavPower,WorldPainter,Build}
+    libraries, Arena.Dlc.Core, and Arena.Scene.Formats into a single net9 assembly.
+
+    Phase 1 of the consolidation is a physical (assembly) merge only — namespaces are still the
+    original ones (ArenaBuilder.*, Arena.Dlc.*, Arena.Scene.*); Phase 2 renames them to Arena.*.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Arena</RootNamespace>
+    <AssemblyName>Arena</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <NoWarn>$(NoWarn);CS1591;CS1570</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCnEncoder.Net.ImageSharp" Version="1.1.2" />
+    <PackageReference Include="SharpGLTF.Core" Version="1.0.6" />
+    <PackageReference Include="System.IO.Hashing" Version="8.0.0" />
+    <PackageReference Include="DotRecast.Recast" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 12 mission stub template bytes (Pres/Sim/Tex x pmm/psm/pss/pst). MissionStubsWriter throws
+         if any are missing; OtsMissionFolderWriter silently skips. Matched at runtime by EndsWith. -->
+    <EmbeddedResource Include="Dlc\lib\mission_template\**\*" />
+
+    <!-- External packer binaries BigFilePacker / OtsPsfPacker shell out to. -->
+    <EmbeddedResource Include="Dlc\lib\bigfile.exe" />
+    <EmbeddedResource Include="Dlc\lib\Stream File Tool.exe" />
+
+    <!-- Stock parkassets dropper-DB base recipe (+ companion STOC toc) that DmoDropperRecipeBuilder
+         parses as the base and emits a DLC superset slot from. Runtime needs BOTH. -->
+    <EmbeddedResource Include="Dlc\lib\dynamic_db_dropper_base.recipe" />
+    <EmbeddedResource Include="Dlc\lib\dynamic_db_dropper_base.toc" />
+
+    <!-- Also copy the two exes next to the build output so the on-disk shell-out path can find them. -->
+    <None Include="Dlc\lib\bigfile.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>bigfile.exe</Link>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+    <None Include="Dlc\lib\Stream File Tool.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Stream File Tool.exe</Link>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Non-source design docs live under the tree; keep them out of compilation. -->
+    <None Remove="Dlc\docs\**\*" />
+  </ItemGroup>
+
+</Project>

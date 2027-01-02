@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+work/
+out/
+inputs/
+*.enc
+dist/
+.astro/
+.wrangler/
+apps/web/public/face/mediapipe/

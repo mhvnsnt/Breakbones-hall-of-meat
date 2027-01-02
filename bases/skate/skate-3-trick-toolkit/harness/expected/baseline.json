@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "outcomes": {
+    "idle": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "note": "Animation intent names are not asserted until false-positive matching is resolved."
+    },
+    "ollie": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "expected_trick": "Ollie",
+      "expected_trick_absent_from_control": true
+    },
+    "kickflip": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "expected_trick": "Kickflip",
+      "expected_trick_absent_from_control": true
+    },
+    "heelflip": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "expected_trick": "Heelflip",
+      "expected_trick_absent_from_control": true
+    },
+    "near-miss-release": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "expected_no_trick": true,
+      "expected_processed_nonzero_channels": [23],
+      "note": "A down preload followed by centered release must not select a trick."
+    },
+    "landing": {
+      "sequence_completed": true,
+      "process_alive": true,
+      "expected_trick": "Ollie",
+      "expected_trick_absent_from_control": true,
+      "note": "The supervisor requires authoritative grounded state before each matched capture."
+    }
+  }
+}

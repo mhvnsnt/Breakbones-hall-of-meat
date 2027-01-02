@@ -1,0 +1,24 @@
+[
+  {
+    "polls": 10,
+    "buttons": []
+  },
+  {
+    "polls": 1,
+    "buttons": [],
+    "coverage_marker": 1
+  },
+  {
+    "polls": 12,
+    "buttons": []
+  },
+  {
+    "polls": 1,
+    "buttons": [],
+    "coverage_marker": 2
+  },
+  {
+    "polls": 10,
+    "buttons": []
+  }
+]

@@ -1,0 +1,16 @@
+# Dispatch the uniquely named, genuinely altered corkscrew clip after its
+# minimal additive database has loaded and attached to SKATER playback data.
+
+[[animation_overrides]]
+name = "play-codex-corkscrew"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "CODEX_CORKSCREW"
+
+[[animation_assets]]
+name = "codex-corkscrew"
+animation = "CODEX_CORKSCREW"
+database_name = "CODEX_TRICKS"
+path = "data/anim/CodexCorkscrewMini.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

@@ -1,0 +1,151 @@
+name: Release
+
+# The packages hold no game code: the program inside builds the game on the
+# player's PC, from their own disc. Everything that setup needs is packed.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Build and package for linux
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04  # its glibc decides which distributions can run the program
+    steps:
+      - name: Install build packages
+        run: |
+          apt-get update
+          apt-get install -y ca-certificates curl git python3 ninja-build clang-15 file pkg-config libgl-dev libegl-dev \
+            libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev \
+            libxkbcommon-dev libxtst-dev libwayland-dev wayland-protocols libdecor-0-dev \
+            libasound2-dev libpulse-dev libpipewire-0.3-dev libudev-dev libdbus-1-dev libgbm-dev libdrm-dev
+          curl -fsSL https://github.com/Kitware/CMake/releases/download/v3.31.10/cmake-3.31.10-linux-x86_64.tar.gz |
+            tar -xz -C /usr/local --strip-components=1
+
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build
+        run: |
+          cmake -S . -B build/app -G Ninja -DSKATEIT_GAME_MODULE=ON \
+            -DCMAKE_C_COMPILER=clang-15 -DCMAKE_CXX_COMPILER=clang++-15
+          ninja -C build/app
+          build/app/skateit-recomp --help
+
+      - name: Package
+        run: |
+          python3 tools/package.py linux build/app/skateit-recomp out --version "$(echo "$GITHUB_REF_NAME" | tr / -)"
+          mkdir release && mv out/*.AppImage release/
+
+      - name: Check the setup
+        run: |
+          cd release
+          ./*.AppImage --appimage-extract > /dev/null
+          code=0
+          squashfs-root/AppRun --prepare --data "$PWD/data" > log.txt || code=$?
+          cat log.txt
+          test "$code" = 1 && grep -q "^wrong-input game" log.txt
+          squashfs-root/usr/lib/skateit-recomp/llvm/bin/clang --version
+          squashfs-root/usr/lib/skateit-recomp/llvm/bin/lld -flavor gnu --version
+          rm -r squashfs-root data log.txt
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: release/*
+          if-no-files-found: error
+
+  windows:
+    name: Build and package for windows
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Build
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          python3 -c "import sys; sys.path.insert(0, 'tools'); import package; print(package.fetch(*package.FILES['linux']['llvm']))"
+          mkdir llvm-mingw && tar -xf toolchain/dl/llvm-mingw-*-x86_64.tar.xz -C llvm-mingw --strip-components=1
+          tool="$PWD/llvm-mingw/bin/x86_64-w64-mingw32"
+          cmake -S . -B build/app -G Ninja -DSKATEIT_GAME_MODULE=ON -DCMAKE_SYSTEM_NAME=Windows \
+            -DCMAKE_C_COMPILER="$tool-clang" -DCMAKE_CXX_COMPILER="$tool-clang++" -DCMAKE_RC_COMPILER="$tool-windres"
+          ninja -C build/app
+
+      - name: Package
+        run: |
+          python3 tools/package.py windows build/app/skateit-recomp.exe out --version "${GITHUB_REF_NAME//\//-}"
+          mkdir release && mv out/*.zip release/
+
+      - name: Upload package
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: release/*
+          if-no-files-found: error
+
+  windows-check:
+    name: Check the setup on windows
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v8
+        with:
+          name: windows
+
+      - name: Run the setup without a disc
+        shell: bash
+        run: |
+          7z x -oapp *.zip > /dev/null && cd app
+          code=0
+          ./skateit-recomp.exe --prepare --data "$PWD/data" > log.txt || code=$?
+          cat log.txt
+          test "$code" = 1 && grep -q "^wrong-input game" log.txt
+          setup/llvm/bin/clang.exe --version
+          setup/llvm/bin/lld.exe -flavor gnu --version
+
+  publish:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, windows-check]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Download packages
+        uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Read notes from the changelog
+        run: |
+          set -euo pipefail
+          awk -v head="## [${GITHUB_REF_NAME#v}]" '
+            index($0, "## [") == 1 { on = (index($0, head) == 1); next }
+            on
+          ' CHANGELOG.md > changes.md
+          if ! grep -q '[^[:space:]]' changes.md; then
+            echo "CHANGELOG.md has no notes for ${GITHUB_REF_NAME}" >&2
+            exit 1
+          fi
+          { echo "## What's new"; cat changes.md; } > notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --title "Skate It Recomp ${GITHUB_REF_NAME}" \
+            --notes-file notes.md \
+            --generate-notes \
+            --verify-tag

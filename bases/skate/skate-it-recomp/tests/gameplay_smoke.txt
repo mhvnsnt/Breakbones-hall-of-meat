@@ -1,0 +1,27 @@
+# Gameplay smoke test: run after boot_to_gameplay.txt (concatenate the two).
+# Pushes, ollies, kickflips, steers and saves screenshots; check the log for
+# "game: gesture N injected" and "perf:" lines.
+point off
+wait 6
+log IN_LEVEL
+shot level_start
+repeat 5
+press a
+wait 0.6
+end
+shot pushing
+path 0,0 0,-1 0,-1 0,0 0,1 0.35
+wait 0.3
+shot ollie
+wait 1
+path 0,0 0,-1 0,-1 0,0 -0.7,0.7 0.35
+wait 0.3
+shot kickflip
+wait 1
+lstick -1 0 1.5
+shot steer_left
+lstick 1 0 1.5
+shot steer_right
+capture
+wait 2
+quit

@@ -1,0 +1,17 @@
+# Matched container/control experiment for the custom corkscrew asset. This
+# loads the same one-hierarchy/one-RAW-clip layout, but preserves every retail
+# recovery keyframe and changes only the clip name.
+
+[[animation_overrides]]
+name = "play-retail-recovery-mini"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "CODEX_RECOVERY_RETAIL"
+
+[[animation_assets]]
+name = "retail-recovery-mini"
+animation = "CODEX_RECOVERY_RETAIL"
+database_name = "CODEX_RECOVERY_RETAIL_DB"
+path = "data/anim/CodexRecoveryRetailMini.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

@@ -1,0 +1,140 @@
+# Guest functions replaced by native implementations.
+# <address in the PAL main.dol> <native name> [flags]
+#   setjmp  call sites get returns-twice handling (see tools/recomp.py)
+#   orig    keep the recompiled function, only apply flags
+
+# Threads / contexts (os_hle.cpp)
+0x804E93AC  OSSaveContext  setjmp
+0x804E942C  OSLoadContext
+0x804E9590  OSInitContext
+0x804E950C  OSSwitchFiber
+0x804E953C  OSSwitchFiberEx
+0x8044F354  __setjmp  setjmp
+0x8044F458  longjmp
+
+# Debug output
+0x804E9978  OSReport
+0x804E9A08  OSPanic
+0x8047C020  PPCHalt
+
+# DSP boot handshake: no DSP core is emulated.
+0x804E8A64  nop  # __OSInitAudioSystem
+0x804E8C2C  nop  # __OSStopAudioSystem
+
+# BAT setup through real-mode trampolines; guest memory is mapped natively.
+0x804EDFB8  nop  # RealMode
+
+# Bluetooth: the WUD device manager and the BTA HID host below WPAD are
+# replaced by emulated Wii Remotes (hw/wiimote.cpp). WPAD/KPAD stay guest code.
+0x80511784  WUDInit
+0x80511AE8  WUDGetStatus
+0x805118C8  WUDShutdown
+0x80514398  _WUDGetDevName
+0x80513364  return0  # WUDIsBusy
+0x80511EF8  return1  # WUDSetDisableChannel
+0x8051209C  nop  # WUDSetVisibility
+0x80511DC0  return1  # WUDCancelSyncDevice
+0x80511D80  return0  # WUDStartFastSyncSimple
+0x80511E60  return1  # WUDStopSyncSimple
+0x8047C630  GKI_getbuf
+0x8047C8B8  GKI_freebuf
+0x80484BD4  BTA_HhSendData
+0x80484ABC  nop  # BTA_HhClose
+0x80484D78  nop  # BTA_HhGetAclQueueInfo
+0x80482700  nop  # BTA_DmSendHciReset
+0x80487134  nop  # btm_remove_acl
+0x805015E8  WPADiManageHandler
+
+# DSP: no DSP core. The AX microcode is replaced by a native mixer that
+# interprets AX command lists (ax_hle.cpp).
+0x804A9820  nop  # DSPInit
+0x804A98E0  return1  # DSPCheckInit
+0x804A98E8  DSPAddTask
+0x804A980C  DSPSendMailToDSP
+0x804A97D8  return0  # DSPCheckMailToDSP
+0x804A9998  DSPAssertTask
+0x804A9958  nop  # DSPCancelTask
+
+
+# Controls (game_hooks.cpp): Skate 3 style controller input.
+0x8030CF18  cInputGetState
+0x8030CF2C  cInputGetValue
+0x8034BADC  PopGesture
+
+# Optional post-processing passes (game_hooks.cpp).
+0x802886D4  PostFXBloom
+0x80287450  PostFXDepthOfField
+0x80287E2C  PostFXStylized
+0x80290F48  PostFXVignette
+0x80290A2C  PostFXWipeout
+0x8028CDCC  SkaterShadow
+
+# Display aspect follows the settings (game_hooks.cpp).
+0x804F788C  SCGetAspectRatio
+
+# The emulated extension (Nunchuk) always sends plaintext data, so WPAD's
+# extension decryption (enabled by the key it writes to 0xA40040) must be the
+# identity. Without this, stick/C/Z read as garbage (phantom "cancel" presses).
+0x8050E150  nop  # WPADiDecode
+
+
+# OS idle loop in SelectThread (no runnable thread): sleep instead of spinning.
+@idle 0x804F0184
+
+# Skip the Wii Remote wrist-strap safety screen at boot: after hardware/WPAD
+# init (0x800FC748) jump to where boot continues once the strap sequence
+# (fade in, wait, fade out) has finished (0x800FCBD8). Same stack frame.
+@branch 0x800FC748 0x800FCBD8
+
+# Diagnostics: scheduler task registration (SKATEIT_LOG_TASKS=1).
+0x80352988  AddTaskSmall
+0x803530C0  AddTaskLarge
+
+# Frame rate unlock (game_hooks.cpp): step tracking and one-update presentation.
+0x803A2704  SimulateStep
+0x8035BBA4  PresentationOnTask
+# Gameplay camera aspect: the default (-1) resolves to 4:3 even in widescreen.
+0x8026D8F8  SetPerspectiveRadians
+
+# EA splash: A fast-forwards the boot screen animation (game_hooks.cpp).
+0x80032058  AptUpdate
+# Debug: SKATEIT_TEST_BAIL=1 makes the Nunchuk C button request a wipeout.
+0x8021001C  DoesPlayerRequestWipeout
+# The emulated remote always has its Nunchuk (Skate 3 scheme): the game's
+# control-scheme mismatch check and controller-unplugged popup never fire.
+0x8034ACC4  GetActiveControlScheme
+0x80102C5C  ControllerErrorChannel
+# EA splash skip: FE sound effects held silent until the skipped jingle ends.
+0x802F1E44  SetMasterSfxVolumeFe
+# Sound mixer attack/release envelopes: avoids an endless loop in the game's code.
+0x800E7994  UpdateAREvent
+# Tricks right after landing, and the trick buffer (game_hooks.cpp).
+0x802B158C  DisableTricks
+0x802A9218  TrickStarted
+# Menu cursor: placed directly instead of through the emulated IR camera.
+0x8003211C  AptSetDPDPosition
+# Diagnostics: state graph transitions (SKATEIT_LOG_STATES=1, game_hooks.cpp).
+0x80127B64  GraphNextState
+# Diagnostics: respawn requests (SKATEIT_LOG_STATES=1, game_hooks.cpp).
+0x8020C600  CalcSuggestedState
+0x8015B31C  SkeletonIsBadData
+0x801574B8  UpdateHookPositions
+# Respawning never uses an invalid position (game_hooks.cpp).
+0x80195554  GetSuggestedBreadCrumb
+0x80195C00  DropBreadCrumb
+# The skater's heading filters never keep an invalid number (game_hooks.cpp).
+0x8020E3AC  ReckoningCalculateTransform
+# Why a trick can't start right now (SKATEIT_LOG_STATES=1; see game_hooks.cpp).
+0x802BC1F4  AllowedToTrick
+0x802BB7A0  OkToDoTrickOnStairs
+0x802BCD34  PhysFilteredState
+# How easily the skater falls (game_hooks.cpp).
+0x80153B50  FallCollision
+0x80153A40  FallForce
+0x80153B98  FallSquashed
+0x8020FB50  FallDeckFlipped
+0x8020FC34  FallDeckAcceleration
+0x8020FDB4  FallBadLanding
+# Getting up after a fall and the crouch before a trick (game_hooks.cpp).
+0x80200D78  ManageRecovery
+0x8031743C  FillActionIntents

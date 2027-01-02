@@ -1,0 +1,18 @@
+# Loads and indexes a genuinely altered RAW animation asset under a unique
+# clip/database name, then restores the retail Kickflip descriptor before
+# dispatch. This fixture verifies loading and attachment without exercising
+# the still-unsafe custom playback lifecycle.
+
+[[animation_overrides]]
+name = "load-codex-corkscrew"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "CODEX_CORKSCREW"
+
+[[animation_assets]]
+name = "codex-corkscrew"
+animation = "CODEX_CORKSCREW"
+database_name = "CODEX_TRICKS"
+path = "data/anim/CodexCorkscrewMini.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = true

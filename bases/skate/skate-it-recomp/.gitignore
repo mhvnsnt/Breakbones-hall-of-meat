@@ -1,0 +1,24 @@
+# Disc images and extracted game data: supplied by the user, never committed
+*.iso
+*.rvz
+*.wia
+*.wbfs
+*.ciso
+*.gcz
+*.nkit*
+*.dol
+game/
+# Saves (emulated NAND), settings and logs
+nand/
+skateit.ini
+*.log
+shaders.cache
+# Build output, contains code translated from the game
+build/
+skateit
+skateit.exe
+# Downloaded tools and local files
+toolchain/
+external/
+test-out/
+__pycache__/

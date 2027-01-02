@@ -1,0 +1,40 @@
+# Fresh board-only derivative of the untouched retail low/high 360 Flip.
+# Ground/preload leaves and every skater channel remain retail. In the
+# airborne leaves, SKATEBOARD_ROOT adds one complete revolution and the two
+# native board-parented foot-target channels are recomputed so vanilla foot IK
+# does not inherit that extra board rotation.
+# Flickit mapping, 360Flip state, B_360FLIP_G/A blend tree, TrickHeight
+# parameter, scoring and lifecycle remain retail.
+
+[[animation_assets]]
+name = "vanilla-360flip-double-board-only"
+animation = "CODEX_360FLIP_DBL_LOW_G"
+database_name = "CODEX_360FLIP_DBL_DB"
+path = "data/anim/Vanilla360FlipDoubleBoardOnly.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false
+
+[[animation_leaf_replacements]]
+name = "360flip-low-ground-double-board"
+source_animation = "360FLIP_D_LOW_G"
+target_animation = "CODEX_360FLIP_DBL_LOW_G"
+asset = "vanilla-360flip-double-board-only"
+
+[[animation_leaf_replacements]]
+name = "360flip-low-air-double-board"
+source_animation = "360FLIP_D_LOW_A"
+target_animation = "CODEX_360FLIP_DBL_LOW_A"
+asset = "vanilla-360flip-double-board-only"
+
+[[animation_leaf_replacements]]
+name = "360flip-high-ground-double-board"
+source_animation = "360FLIP_D_HIGH_G"
+target_animation = "CODEX_360FLIP_DBL_HIGH_G"
+asset = "vanilla-360flip-double-board-only"
+
+[[animation_leaf_replacements]]
+name = "360flip-high-air-double-board"
+source_animation = "360FLIP_D_HIGH_A"
+target_animation = "CODEX_360FLIP_DBL_HIGH_A"
+asset = "vanilla-360flip-double-board-only"

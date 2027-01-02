@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "name": "baseline-near-miss-release",
+  "description": "Right-stick preload followed by a centered release, proving that preload alone does not select a trick.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/near-miss-release.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 20,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "calibration_trick": "Kickflip",
+    "no_focused_trick_on_calibration_source": true,
+    "focused_intent_excludes_calibration_trick": true,
+    "processed_nonzero_channels": [23],
+    "control_processed_nonzero_channels": []
+  }
+}

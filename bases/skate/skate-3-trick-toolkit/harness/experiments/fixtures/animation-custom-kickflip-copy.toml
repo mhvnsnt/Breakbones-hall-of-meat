@@ -1,0 +1,10 @@
+# Untouched vanilla 360 Flip ground/air actions exported back from Blender.
+
+[[animation_assets]]
+name = "codex-360flip-roundtrip"
+animation = "CODEX_360FLIP_BLENDER_G"
+database_name = "CODEX_360FLIP_BLENDER_IDENTITY_DB"
+path = "data/anim/Codex360FlipBlenderIdentity.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

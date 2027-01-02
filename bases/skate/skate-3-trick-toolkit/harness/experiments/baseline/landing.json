@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "name": "baseline-landing",
+  "description": "Ollie with a long neutral tail; current telemetry proves completion and process health while landing-state telemetry is reconstructed.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/idle.json",
+  "sequence": "../../sequences/landing.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "functions": [],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "trick": "Ollie",
+    "ollie_confirmed": true,
+    "control_excludes_expected_trick": true,
+    "actor_lifecycle": ["ground", "air", "ground"],
+    "control_excludes_actor_lifecycle": true
+  }
+}

@@ -1,0 +1,11 @@
+# Resolve the target by initialized descriptor name rather than assuming it is
+# the matched record's secondary slot. Both identities remain retail tricks.
+
+[[gesture_overrides]]
+name = "config-replace-kickflip-with-heelflip"
+action = "replace-primary"
+group = 0
+key = "Kickflip"
+primary = "Kickflip"
+secondary = "Heelflip"
+target = "Heelflip"

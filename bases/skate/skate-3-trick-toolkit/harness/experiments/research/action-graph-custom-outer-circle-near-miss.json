@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "name": "research-action-graph-custom-outer-circle-near-miss",
+  "description": "Matched negative control: reverse a partial clockwise right-stick arc and verify that the in-game recognizer publishes no custom trick.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_outer_circle",
+      "--skate3_custom_trick_native_consumer",
+      "--skate3_custom_trick_native_dispatch",
+      "--skate3_custom_trick_kickflip_copy"
+    ],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-kickflip-vbr-control.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-rs-clockwise-outer-circle-near-miss.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82594310",
+      "0x825999F0",
+      "0x82455030",
+      "0x82BA07F0"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 20,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 2
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "custom_input_token_insert_count": 0,
+    "custom_trick_request_count": 0
+  }
+}

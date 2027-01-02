@@ -1,0 +1,14 @@
+<UserControl x:Class="Arena.App.Pages.WorldPainterPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <ui:Card HorizontalAlignment="Center" VerticalAlignment="Center" Padding="40,32">
+    <StackPanel>
+      <ui:SymbolIcon Symbol="Map24" FontSize="44" HorizontalAlignment="Center" Opacity="0.7" />
+      <TextBlock Text="World Painter" FontSize="22" FontWeight="SemiBold"
+                 HorizontalAlignment="Center" Margin="0,14,0,4" />
+      <TextBlock Text="Being rebuilt — coming soon."
+                 Opacity="0.6" HorizontalAlignment="Center" />
+    </StackPanel>
+  </ui:Card>
+</UserControl>

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "name": "research-animation-custom-corkscrew-playback",
+  "description": "Dispatch the loaded, uniquely named and genuinely altered CODEX_CORKSCREW clip through the same ground-flip animation boundary as the matched RAW control. The asset/playback assertions intentionally do not depend on which flip variant the nondeterministic injected gesture resolves to.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-corkscrew-playback.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/pipeline-focused-idle.json",
+  "sequence": "../../sequences/pipeline-kickflip.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 45,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 1,
+    "experiment_attempts": 1
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_override_file_loaded": true,
+    "gesture_override_file_status": "loaded",
+    "gesture_override_rule_count": 0,
+    "scorable_override_rule_count": 0,
+    "animation_override_rule_count": 1,
+    "animation_asset_rule_count": 1,
+    "custom_animation_asset_load_attempt_count_min": 1,
+    "custom_animation_asset_load_success_count_min": 1,
+    "custom_animation_asset_loaded_rule": "codex-corkscrew",
+    "custom_animation_asset_stream_eval_count_min": 1,
+    "custom_animation_asset_evaluated_rule": "codex-corkscrew",
+    "animation_override_count_min": 1,
+    "animation_override_source_prefix": "B_KICKFLIP_IN_G",
+    "animation_override_target_prefix": "CODEX_CORKSCREW"
+  }
+}

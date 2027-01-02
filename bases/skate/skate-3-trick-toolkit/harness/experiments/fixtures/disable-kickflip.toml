@@ -1,0 +1,10 @@
+# A loaded existing-trick removal test. The names must match one recovered
+# GestureTrickMapping record exactly. This does not define a custom trick.
+
+[[gesture_overrides]]
+name = "config-disable-kickflip"
+action = "disable"
+group = 0
+key = "Kickflip"
+primary = "Kickflip"
+secondary = "Heelflip"

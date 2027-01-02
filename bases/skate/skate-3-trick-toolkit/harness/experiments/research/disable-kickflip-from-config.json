@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "name": "research-disable-kickflip-from-config",
+  "description": "Load a project-relative TOML rule and suppress the exact retail Kickflip gesture before intent creation. This verifies editable configuration, not a custom trick.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/disable-kickflip.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/pipeline-focused-idle.json",
+  "sequence": "../../sequences/pipeline-kickflip.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "functions": [
+      "0x82BA07F0",
+      "0x82BA1C30",
+      "0x82DA33E0",
+      "0x82DA8A70",
+      "0x82DA9218",
+      "0x82DA92B8",
+      "0x82DA93D8",
+      "0x82DEFB98",
+      "0x82DEFCC0"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 28,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "gesture_override_file_loaded": true,
+    "gesture_override_file_status": "loaded",
+    "gesture_override_rule_count": 1,
+    "gesture_disabled_trick": "Kickflip"
+  }
+}

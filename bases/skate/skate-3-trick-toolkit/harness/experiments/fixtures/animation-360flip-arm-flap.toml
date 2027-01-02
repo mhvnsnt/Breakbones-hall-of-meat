@@ -1,0 +1,36 @@
+# User-test candidate: the verified custom double-board 360 Flip with only
+# channels 9..16 replaced by synchronized 12 Hz Blender-authored arm flapping.
+# All four low/high and ground/air leaves remain native VBR.
+
+[[animation_assets]]
+name = "360flip-arm-flap"
+animation = "CODEX_360FLIP_DBL_LOW_G"
+database_name = "CODEX_360FLIP_DBL_DB"
+path = "data/anim/Vanilla360FlipArmFlap.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false
+
+[[animation_leaf_replacements]]
+name = "360flip-low-ground-arm-flap"
+source_animation = "360FLIP_D_LOW_G"
+target_animation = "CODEX_360FLIP_DBL_LOW_G"
+asset = "360flip-arm-flap"
+
+[[animation_leaf_replacements]]
+name = "360flip-low-air-arm-flap"
+source_animation = "360FLIP_D_LOW_A"
+target_animation = "CODEX_360FLIP_DBL_LOW_A"
+asset = "360flip-arm-flap"
+
+[[animation_leaf_replacements]]
+name = "360flip-high-ground-arm-flap"
+source_animation = "360FLIP_D_HIGH_G"
+target_animation = "CODEX_360FLIP_DBL_HIGH_G"
+asset = "360flip-arm-flap"
+
+[[animation_leaf_replacements]]
+name = "360flip-high-air-arm-flap"
+source_animation = "360FLIP_D_HIGH_A"
+target_animation = "CODEX_360FLIP_DBL_HIGH_A"
+asset = "360flip-arm-flap"

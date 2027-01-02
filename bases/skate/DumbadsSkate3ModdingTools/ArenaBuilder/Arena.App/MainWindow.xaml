@@ -1,0 +1,42 @@
+<ui:FluentWindow x:Class="Arena.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:pages="clr-namespace:Arena.App.Pages"
+    Title="Arena"
+    Width="1300" Height="860"
+    MinWidth="960" MinHeight="640"
+    ExtendsContentIntoTitleBar="True"
+    WindowBackdropType="None"
+    WindowCornerPreference="Round"
+    Background="#FF1E1E1E"
+    WindowStartupLocation="CenterScreen">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <ui:TitleBar Grid.Row="0" Title="Arena" ShowMaximize="True" ShowMinimize="True">
+      <ui:TitleBar.Icon>
+        <ui:SymbolIcon Symbol="Cube24" />
+      </ui:TitleBar.Icon>
+    </ui:TitleBar>
+
+    <TabControl x:Name="RootTabs" Grid.Row="1" Margin="12,4,12,12">
+      <TabItem Header="Build">
+        <pages:BuildPage />
+      </TabItem>
+      <TabItem Header="World Painter">
+        <pages:WorldPainterPage />
+      </TabItem>
+      <TabItem Header="Synth Normal Map">
+        <pages:NormalMapPage />
+      </TabItem>
+      <TabItem Header="DMO Physics">
+        <pages:DmoPhysicsPage />
+      </TabItem>
+    </TabControl>
+  </Grid>
+</ui:FluentWindow>

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "name": "research-action-graph-custom-corkscrew-native-dispatch",
+  "description": "Dispatch the genuinely altered CODEX_CORKSCREW asset after the new LS+RS token is accepted and a following ollie proves the PlayAnimation context belongs to the requesting Actor's statically bounded SkaterAnim allocation.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_ls_rs",
+      "--skate3_custom_trick_native_consumer",
+      "--skate3_custom_trick_native_dispatch"
+    ],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-corkscrew-native-consumer.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-chord-ls-rs-then-ollie.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82594310",
+      "0x825999F0",
+      "0x82455030",
+      "0x82BB5188",
+      "0x82D18488"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 2
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "gesture_override_file_loaded": true,
+    "gesture_override_file_status": "loaded",
+    "gesture_override_rule_count": 0,
+    "scorable_override_rule_count": 0,
+    "animation_override_rule_count": 0,
+    "animation_asset_rule_count": 1,
+    "animation_override_count": 0,
+    "custom_input_token_insert_count_min": 1,
+    "custom_input_token": "CODEX_CORKSCREW",
+    "custom_trick_consumer_enabled": true,
+    "custom_trick_dispatch_enabled": true,
+    "custom_trick_request_count_min": 1,
+    "custom_trick_controller_match_count_min": 1,
+    "custom_trick_dispatch_count_min": 1,
+    "custom_trick_evaluation_count_min": 1,
+    "custom_trick_state": "evaluated",
+    "custom_trick_registry_count_min": 1,
+    "custom_trick_registry_bind_count_min": 1,
+    "custom_trick_logical_id": 2147483649,
+    "custom_trick_retail_proxy_id": -1,
+    "custom_trick_definition_name": "codex-corkscrew",
+    "custom_trick_base_points": 350,
+    "custom_trick_board_animation": "CODEX_CORKSCREW_BOARD",
+    "custom_trick_score_committed": false,
+    "custom_animation_asset_load_attempt_count_min": 1,
+    "custom_animation_asset_load_success_count_min": 1,
+    "custom_animation_asset_loaded_rule": "codex-corkscrew",
+    "custom_animation_asset_stream_eval_count_min": 1,
+    "custom_animation_asset_evaluated_rule": "codex-corkscrew"
+  }
+}

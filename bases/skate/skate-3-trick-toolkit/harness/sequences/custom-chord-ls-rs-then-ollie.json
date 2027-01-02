@@ -1,0 +1,35 @@
+[
+  {
+    "polls": 20,
+    "buttons": []
+  },
+  {
+    "polls": 4,
+    "buttons": [
+      "LS",
+      "RS"
+    ],
+    "coverage_marker": 1
+  },
+  {
+    "polls": 10,
+    "buttons": []
+  },
+  {
+    "polls": 6,
+    "buttons": [],
+    "rx": 0,
+    "ry": -32768
+  },
+  {
+    "polls": 4,
+    "buttons": [],
+    "rx": 0,
+    "ry": 32767
+  },
+  {
+    "polls": 50,
+    "buttons": [],
+    "coverage_marker": 2
+  }
+]

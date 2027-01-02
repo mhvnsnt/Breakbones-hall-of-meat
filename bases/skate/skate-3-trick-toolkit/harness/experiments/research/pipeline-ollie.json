@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "name": "research-pipeline-ollie",
+  "description": "Matched long-window Ollie experiment for Scorable definition, score, collector, and animation lifecycle telemetry.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/pipeline-focused-idle.json",
+  "sequence": "../../sequences/pipeline-ollie.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "trick": "Ollie",
+    "ollie_confirmed": true,
+    "intent_pipeline_for_expected_trick": true,
+    "animation_completed_transition_for_expected_trick": true,
+    "gesture_mapping_match_for_expected_trick": true,
+    "scorable_start_name": "OLLIE",
+    "scorable_start_id": 128,
+    "scorable_start_base_points": 10,
+    "completed_scorable_id": 128,
+    "completed_scorable_value": 10
+  }
+}

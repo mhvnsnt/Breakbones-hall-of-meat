@@ -1,0 +1,8 @@
+# Copy this to skate3-anim.toml. The local file is ignored by Git.
+[paths]
+game_data = "runtime/game"
+reference_bank = "runtime/game/data/anim/OnBoard.abin"
+rx2 = "runtime/game/data/char/characters"
+
+# Blender is auto-detected. If needed, add paths.blender locally or set
+# BLENDER_EXECUTABLE. Never commit a workstation-specific path.

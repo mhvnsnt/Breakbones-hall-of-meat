@@ -1,0 +1,7 @@
+src/Texture_Files/Original_PSG/data/*
+src/Texture_Files/Original_DDS/data/*
+src/Texture_Files/Original_DDS/data/
+src/Texture_Files/Original_BIG/data/*
+src/quickbms/*
+src/Noesis/*
+*.BIG

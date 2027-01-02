@@ -1,0 +1,65 @@
+# Build output and generated recompilation sources
+/out/
+/build/
+/generated/
+/generated.backup-*/
+/tools/
+
+# Local game dump and retail media. Users must provide their own copy.
+/game/
+/runtime/
+*.iso
+*.xex
+*.abin
+*.rx2
+*.big
+*.viv
+*.toc
+*.blend
+
+# Local runtime/config overrides
+skate3.toml
+skate3-anim.toml
+*.local.toml
+*.receipt.json
+skate3_ultrawide_targets*.toml
+CMakeUserPresets.json
+
+# Diagnostics and binary build products
+*.log
+*.dmp
+*.wpix
+*_gpu_events.csv
+*_gpu_screenshot.png
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exe
+*.dll
+*.map
+*.mp4
+*.mkv
+*.avi
+*.zip
+*.7z
+
+# Editor and CMake scratch
+/.vs/
+/.vscode/
+/.cache/
+
+# Harness output and private evidence
+/harness/logs/
+/harness/results/
+/harness/runs/
+/harness/build-info.json
+/harness/supervisor/checkpoints/
+
+# Python packaging and test output
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/*.egg-info/
+/dist/
+/work/

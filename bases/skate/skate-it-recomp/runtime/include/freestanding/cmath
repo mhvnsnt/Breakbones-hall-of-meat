@@ -1,0 +1,10 @@
+#pragma once
+extern "C" {
+double sqrt(double);
+double nearbyint(double);
+float ldexpf(float, int);
+}
+namespace std {
+inline double nearbyint(double v) { return ::nearbyint(v); }
+inline float ldexp(float v, int e) { return ::ldexpf(v, e); }
+}  // namespace std

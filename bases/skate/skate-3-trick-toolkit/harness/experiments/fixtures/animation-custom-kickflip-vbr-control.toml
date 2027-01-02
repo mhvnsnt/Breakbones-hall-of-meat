@@ -1,0 +1,12 @@
+# Blender-authored Impossible ground/air layers encoded as uniquely named
+# native-VBR clips. Native Ollie locomotion owns pop/air/landing; no retail
+# flip-trick animation is used as a carrier.
+
+[[animation_assets]]
+name = "codex-impossible"
+animation = "CODEX_360FLIP_BLENDER_G"
+database_name = "CODEX_360FLIP_BLENDER_IDENTITY_DB"
+path = "data/anim/Codex360FlipBlenderIdentity.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

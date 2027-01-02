@@ -1,0 +1,11 @@
+# Known-good Blender-authored 360 Flip G/A phases. The custom motion graph
+# selects these clips directly from the disjoint CODEX_360FLIP intent.
+
+[[animation_assets]]
+name = "codex-360flip"
+animation = "CODEX_360FLIP_BLENDER_G"
+database_name = "CODEX_360FLIP_BLENDER_IDENTITY_DB"
+path = "data/anim/Codex360FlipBlenderIdentity.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

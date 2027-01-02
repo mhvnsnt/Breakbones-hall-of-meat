@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Arena.App — WPF (WPF-UI Fluent) tabbed host. References the merged Arena library.
+    Tabs: Build / WorldPainter (placeholder) / Synth Normal Map / DMO Physics — all native WPF.
+    OpenTK.GLWpfControl drives the GL viewports (Synth cube preview, future physics/map viewport).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Arena.App</RootNamespace>
+    <AssemblyName>Arena.App</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Arena\Arena.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
+    <PackageReference Include="OpenTK.GLWpfControl" Version="4.3.3" />
+    <!-- CubeGlRenderer uploads textures via System.Drawing.Bitmap.LockBits. -->
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Engine pack templates + Stream File Tool.exe the DIST pack step reads, next to the exe. -->
+    <Content Include="..\Assets\DONOTREMOVE\**\*"
+             Link="DONOTREMOVE\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

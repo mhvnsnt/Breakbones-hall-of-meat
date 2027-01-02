@@ -1,0 +1,16 @@
+# Positive control for the additive Andale database-loader seam. This uses a
+# small retail loose animation database with unique clip names.
+
+[[animation_overrides]]
+name = "load-retail-asset-control"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "CAS_SINGLE_POSE_1"
+
+[[animation_assets]]
+name = "retail-asset-control"
+animation = "CAS_SINGLE_POSE_1"
+database_name = "CODEX_CAC_CONTROL"
+path = "data/anim/cac_edit_male.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = true

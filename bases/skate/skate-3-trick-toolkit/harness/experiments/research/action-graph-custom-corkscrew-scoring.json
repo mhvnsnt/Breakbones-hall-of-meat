@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "name": "research-action-graph-custom-corkscrew-scoring",
+  "description": "Bind logical custom ID 0x80000001 to an explicit retail Ollie Scorable compatibility carrier, apply the registry's 350-point value, and require ScoreHolder to record the exact carrier instance.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_ls_rs",
+      "--skate3_custom_trick_native_consumer",
+      "--skate3_custom_trick_native_dispatch",
+      "--skate3_custom_trick_scoring"
+    ],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-corkscrew-native-consumer.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-chord-ls-rs-then-ollie-twice.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82DA2340",
+      "0x82DA92B8",
+      "0x82DA5F98",
+      "0x82DA6260",
+      "0x82DA6468",
+      "0x82DA6538",
+      "0x82BB5188",
+      "0x82D18488"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 2200
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 2
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_override_file_loaded": true,
+    "custom_input_token_insert_count_min": 1,
+    "custom_input_token": "CODEX_CORKSCREW",
+    "custom_trick_consumer_enabled": true,
+    "custom_trick_dispatch_enabled": true,
+    "custom_trick_scoring_enabled": true,
+    "custom_trick_request_count_min": 2,
+    "custom_trick_dispatch_count_min": 2,
+    "custom_trick_evaluation_count_min": 2,
+    "custom_trick_state": "completed",
+    "custom_trick_lifecycle_complete_count_min": 2,
+    "custom_trick_landing_policy_check_count_min": 2,
+    "custom_trick_landing_policy_accept_count_min": 2,
+    "custom_trick_collision_wipeout_request_count": 0,
+    "custom_trick_collision_wipeout_motion_match_count": 0,
+    "custom_trick_collision_wipeout_cancel_count": 0,
+    "custom_trick_bank_observation_count_min": 2,
+    "custom_trick_bank_commit_count_min": 2,
+    "custom_trick_bank_cancel_count": 0,
+    "score_reward_event_count_min": 2,
+    "score_bank_event_count_min": 2,
+    "score_reward_events_include": [
+      "0x0>0x429A0000:0x428C0000>0x0",
+      "0x0>0x421A0000:0x420C0000>0x0",
+      ":0x429A0000:1:0x0>0x429A0000:0x429A0000>0x0:0x0>0x429A0000",
+      ":0x42670000:1:0x429A0000>0x4306C000:0x421A0000>0x0:0x0>0x42670000"
+    ],
+    "custom_trick_registry_bind_count_min": 2,
+    "custom_trick_logical_id": 2147483649,
+    "custom_trick_retail_proxy_id": -1,
+    "custom_trick_definition_name": "codex-corkscrew",
+    "custom_trick_base_points": 350,
+    "custom_trick_carrier_bind_count_min": 2,
+    "custom_trick_carrier_retail_id": 128,
+    "custom_trick_carrier_owned_by_target": true,
+    "custom_trick_penalty_observation_count_min": 1,
+    "custom_trick_penalty_adapter_count": 4,
+    "custom_trick_penalty_full_count": 2,
+    "custom_trick_penalty_half_count": 2,
+    "custom_trick_repetition_count": 2,
+    "custom_trick_repetition_isolation_count_min": 2,
+    "custom_trick_retail_repetition_count_after": 0,
+    "custom_trick_observed_retail_repetition_count": 1,
+    "custom_trick_display_name_apply_count_min": 1,
+    "custom_trick_active_display_name": "Corkscrew",
+    "custom_trick_committed_points": 350,
+    "custom_trick_score_commit_count_min": 2,
+    "custom_trick_score_state": "committed",
+    "custom_trick_score_committed": true,
+    "custom_animation_asset_load_success_count_min": 1,
+    "custom_animation_asset_evaluated_rule": "codex-corkscrew"
+  }
+}

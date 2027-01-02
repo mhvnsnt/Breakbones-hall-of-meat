@@ -1,0 +1,12 @@
+# Four Blender-authored native-VBR variants for the independent 720 Flip.
+# The custom motion graph selects the high-pop G/A pair for this first
+# controller candidate; low-pop clips remain registered in the same bank.
+
+[[animation_assets]]
+name = "codex-720flip"
+animation = "CODEX_720FLIP_HIGH_G"
+database_name = "CODEX_720FLIP_DB"
+path = "data/anim/Codex720Flip.abin"
+playback_data = "SKATER"
+memory_group = 3
+load_only = false

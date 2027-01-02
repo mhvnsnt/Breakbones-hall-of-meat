@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import LatestReskate from '../../components/LatestReskate.astro';
+import { latestRelease } from '../../lib/reskate-releases';
+import { Marked } from 'marked';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { id: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content, headings } = await render(guide);
+const game = (await getCollection('games')).find((g) => g.id === guide.data.game);
+const others = (await getCollection('guides')).filter((g) => g.data.game === guide.data.game && g.id !== guide.id).sort((a, b) => a.data.order - b.data.order);
+const faqs = (await getCollection('faq')).filter((f) => f.data.games.includes(guide.data.game)).sort((a, b) => a.data.order - b.data.order).slice(0, 8);
+const toc = [...headings.filter((h) => h.depth === 2), ...(guide.data.faq.length ? [{ depth: 2, slug: 'qa-h', text: 'Quick answers' }] : [])];
+// A guide that tracks ReSkate counts as updated whenever ReSkate ships a release.
+const latest = guide.data.latestReskate ? await latestRelease() : undefined;
+const updated = latest && new Date(latest.date) > guide.data.updated ? new Date(latest.date) : guide.data.updated;
+const edit = `https://github.com/andrewnakas/skatemods/edit/main/apps/web/src/content/guides/${guide.id}.md`;
+// Short Q&As from the frontmatter: rendered at the end, and sent to search engines as FAQPage data (plain text).
+const md = new Marked();
+const qa = guide.data.faq.map((f) => ({ q: f.q, html: md.parseInline(f.a) as string }));
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const article = {
+  '@type': 'Article', headline: guide.data.title, description: guide.data.description, dateModified: updated.toISOString(),
+  author: { '@type': 'Organization', name: 'skatemods', url: 'https://skatemods.com/' }, image: `https://skatemods.com/og/guide-${guide.id}.png`,
+  mainEntityOfPage: `https://skatemods.com/guides/${guide.id}/`,
+};
+const schema = qa.length
+  ? { '@graph': [article, { '@type': 'FAQPage', mainEntity: qa.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.html) } })) }] }
+  : article;
+---
+<Base title={guide.data.title} description={guide.data.description} type="article" image={`/og/guide-${guide.id}.png`} schema={schema}>
+  <PageHead parent={{ href: '/guides/', label: 'Guides' }} eyebrow={game?.data.title} title={guide.data.title} lede={guide.data.description} />
+  <div class="wrap layout">
+    <article class="prose">
+      {guide.data.latestReskate && <LatestReskate />}
+      {guide.data.downloads.length > 0 && (
+        <section class="get" aria-labelledby="get-h">
+          <h2 id="get-h">Downloads and links</h2>
+          <ul>
+            {guide.data.downloads.map((d) => (
+              <li><a href={d.url} rel="noopener">{d.label}</a>{d.note && <span class="note">{d.note}</span>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <Content />
+      {qa.length > 0 && (
+        <section class="qa" aria-labelledby="qa-h">
+          <h2 id="qa-h">Quick answers</h2>
+          {qa.map((f) => <><h3>{f.q}</h3><p set:html={f.html} /></>)}
+        </section>
+      )}
+      {(others.length > 0 || faqs.length > 0) && (
+        <section class="related" aria-labelledby="rel-h">
+          <h2 id="rel-h">Related</h2>
+          <ul>
+            {others.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+            {faqs.map((f) => <li><a href={`/faq/${f.id}/`}>{f.data.question}</a></li>)}
+          </ul>
+        </section>
+      )}
+      <hr />
+      <p class="foot">Updated {updated.toISOString().slice(0, 10)} · <a href={edit}>Improve this guide on GitHub</a></p>
+    </article>
+    {toc.length > 1 && (
+      <aside>
+        <p class="h">On this page</p>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        {game && <p class="back"><a href={`/games/${game.id}/`}>← {game.data.title}</a></p>}
+      </aside>
+    )}
+  </div>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 2rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr) 240px; } aside { position: sticky; top: 84px; align-self: start; } }
+  aside { font-size: 0.9rem; }
+  aside ul { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  aside li a { display: block; padding: 0.3rem 0.8rem; color: var(--ink-soft); text-decoration: none; }
+  aside li a:hover { color: var(--ink); border-left: 2px solid var(--accent); margin-left: -2px; }
+  .h { font-weight: 600; margin: 0 0 0.5rem; }
+  .back { margin-top: 1rem; }
+  .foot { font-size: 0.88rem; color: var(--ink-faint); }
+  .get { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); padding: 0.9rem 0 0.6rem; margin: 0 0 2rem; }
+  .get h2 { font-size: 1.05rem; margin: 0 0 0.5rem; padding: 0; border: 0; }
+  .get ul { list-style: none; margin: 0; padding: 0; }
+  .get li { display: flex; flex-wrap: wrap; gap: 0.15rem 0.75rem; align-items: baseline; padding: 0.35rem 0; border-top: 1px solid var(--line); }
+  .get li:first-child { border-top: 0; }
+  .get a { font-weight: 600; }
+  .get .note { color: var(--ink-faint); font-size: 0.9rem; }
+</style>

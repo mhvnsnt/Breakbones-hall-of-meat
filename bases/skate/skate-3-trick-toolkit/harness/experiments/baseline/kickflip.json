@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "name": "baseline-kickflip",
+  "description": "Kickflip candidate with matched idle control and internal trick telemetry.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/kickflip.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82698FA8",
+      "0x82699230",
+      "0x82995550",
+      "0x8299BDD8",
+      "0x82996FB0",
+      "0x82742E30",
+      "0x82738AC8",
+      "0x826D34B8",
+      "0x82898920",
+      "0x82966F30",
+      "0x8296D0D0",
+      "0x8296D1F0",
+      "0x8296D288",
+      "0x82AED480",
+      "0x82BBFA88"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 20,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1500
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 3
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_replacement_enabled": false,
+    "gesture_disable_enabled": false,
+    "trick": "Kickflip",
+    "control_excludes_expected_trick": true,
+    "focused_scoring_for_expected_trick": true,
+    "intent_pipeline_for_expected_trick": true,
+    "gesture_mapping_match_for_expected_trick": true,
+    "control_excludes_scoring_context": true,
+    "score_reward_event_count_min": 1,
+    "score_bank_event_count_min": 1,
+    "trick_pipeline_events_include": [
+      ":0x60:0x41A00000:3:0x0>0x0:0x0>0x41A00000"
+    ],
+    "score_reward_events_include": [
+      ":0x3F8CCCCD:1:0:0x0>0x41B00000:0x0>0x0:0x41A00000>0x0:0:0",
+      ":0x41B00000:0:0x0>0x0:0x41B00000>0x0:0x0>0x41B00000:0x0>0x0"
+    ],
+    "processed_nonzero_channels": [20, 22],
+    "control_processed_nonzero_channels": []
+  }
+}

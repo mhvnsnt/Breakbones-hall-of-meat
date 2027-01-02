@@ -1,0 +1,26 @@
+[
+  {
+    "polls": 20,
+    "buttons": [],
+    "rx": 0,
+    "ry": 0
+  },
+  {
+    "polls": 6,
+    "buttons": [],
+    "rx": 0,
+    "ry": -32768
+  },
+  {
+    "polls": 4,
+    "buttons": [],
+    "rx": 0,
+    "ry": 0
+  },
+  {
+    "polls": 20,
+    "buttons": [],
+    "rx": 0,
+    "ry": 0
+  }
+]

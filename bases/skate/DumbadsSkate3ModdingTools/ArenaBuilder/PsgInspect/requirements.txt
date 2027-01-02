@@ -1,0 +1,2 @@
+# Visual node-graph view. CLI --dump / --json modes need none of these.
+PySide6>=6.6

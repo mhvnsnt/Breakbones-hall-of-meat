@@ -1,0 +1,42 @@
+# Automated run: fresh boot -> new profile -> main menu -> free skate -> first
+# unlocked location. Pointer coordinates assume the default 16:9 aspect.
+# Use with an empty NAND dir:  skateit --nand /tmp/nand-test --script tests/boot_to_gameplay.txt --shot-dir out
+# Boot -> intro -> title -> autosave notice -> profile slot 1 -> name keyboard
+wait 1
+repeat 16
+press a
+wait 3.5
+end
+point -0.27 -0.15
+wait 1
+press a
+wait 3
+point 0.52 0.09
+wait 1
+shot k0
+press a
+wait 3
+# profile icon: first icon
+point -0.37 -0.2
+wait 1
+press a
+wait 3
+wait 6
+# (the control-scheme screen is skipped; the profile goes to the main menu)
+shot mm
+# main menu: free skate
+point 0.05 -0.33
+wait 1
+press a
+wait 4
+# skater select: OK
+point 0.57 0.55
+wait 1
+press a
+wait 3
+# location select: middle tower (unlocked)
+wait 2
+point 0.06 0.0
+wait 1
+press a
+wait 3

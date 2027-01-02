@@ -1,0 +1,269 @@
+# Internals
+
+Notes on how the recompilation works and on debugging it. The
+[README](../README.md) covers building and playing.
+
+## How it works
+
+- `tools/analyze.py` finds functions and switch tables in `main.dol` and
+  names them using the symbol map of the
+  [Skate It decompilation project](https://github.com/zombiedestroyer29/Skate-It-Decompilation)
+  (aligned to the PAL build).
+- `tools/recomp.py` translates every function to C++ (`PPC_FUNC`), including
+  paired-single math, the gather pipe and MMIO. `config/hle.txt` routes
+  selected SDK functions to native implementations.
+- `runtime/` provides the console: memory map, guest threads on host fibers,
+  interrupts and timers, IOS (disc, NAND/saves, ES, SYSCONF), VI/AI/PI/EXI.
+  It also includes:
+  - **Wii Remote**: WPAD/KPAD run as game code; the Bluetooth stack below them
+    is replaced by emulated remotes speaking the HID report protocol
+    (`runtime/src/hw/wiimote.cpp`).
+  - **Audio**: the AX DSP microcode is replaced by a native mixer that
+    interprets AX command lists (ADPCM/PCM, sample-rate conversion,
+    envelopes, aux sends) (`runtime/src/ax_hle.cpp`).
+  - **Graphics**: the GX command processor feeds an OpenGL 3.3 renderer with
+    generated shaders for the transform unit and TEV, texture decoding,
+    EFB copies and XFB presentation (`runtime/src/gx/`).
+
+## Timing and presentation
+
+Frame rate: the game simulates at a fixed 60 Hz and renders skating at 30 fps
+(one frame per two simulation steps); menus, movies and the intro run at 60 and
+advance per frame, so they always stay at 60. **Unlock gameplay frame rate**
+renders every simulation step during skating (60 game frames a second) and
+fills in the frames above that, up to the FPS cap (60-240; with no cap, the
+display's refresh rate). The step length is hard-coded throughout the game's
+physics, so the simulation always runs at its native rate: speed, tricks and
+slow motion are the same at every cap, and a new cap applies immediately.
+
+The extra frames come from the renderer (`runtime/src/gx/interp.inl`): each
+game frame is recorded as a list of draws, matched with the previous frame's,
+and drawn again for points in time in between with blended camera, object and
+skater positions. The HUD updates at 60. Every game frame carries the number of
+its simulation step, so its place in time comes from the game's clock and not
+from when the PC finished it. Finished pictures are put on screen at their time
+by a thread of its own (`runtime/src/gx/output.inl`), which nothing else can
+hold up. They are kept back 1-11 ms, as much as recent frames needed to be on
+time. Only when frames really are finished too late does it show fewer (steps
+of 60), and tries more again once there is time to spare. Blending shows
+gameplay about one game frame (17 ms) plus that delay later; a cap of 60 has no
+blending. With the unlock on, the
+pause menu is drawn every frame (60 instead of 30).
+
+When the CPU is too busy to simulate and draw 60 times a second, only every
+second step is drawn (as the original game does) and blended up to the cap, so
+the game speed stays right.
+
+Level geometry that doesn't change is kept decoded in video memory; its source
+data is compared every frame.
+
+Against stutters: shaders are compiled by a separate thread with its own GL
+context, and the ones used so far are remembered in `shaders.cache` (next to
+`skateit.ini`, built on your PC while playing; safe to delete) and prepared when
+the game starts. A material seen for the first time during skating may appear a
+few frames late instead of stopping the game. Disc reads run on their own
+thread, and the process raises its priority a little where the system allows it.
+
+If the game stops drawing for 3 seconds, what it is doing is written to the log.
+
+The FPS cap paces presentation on a steady 1/cap schedule; frames that arrive a
+little early because of timing jitter still count for their slot, so a game
+rate close to the cap never drops frames. Menus, movies and Flash screens are
+60 fps content (they advance one step per frame), so a higher cap can't make
+them smoother without speeding them up; they stay at 60.
+
+The GX command stream is executed on a separate render thread, like the real
+GPU running beside the CPU. The game thread keeps an instant "virtual GPU" for
+everything it can observe (FIFO pointers, breakpoints, watermarks and the
+draw-done / token commands, delivered once the render thread has executed up
+to them). `SKATEIT_GX_SYNC=1` runs everything on the game thread instead.
+
+## Menus and prompts
+
+Button prompts: with a gamepad connected (or prompts set to Controller), the
+game's Wii button icons are swapped for controller icons drawn in the same
+style and 32x32 resolution: A, B, and LB/RB for the Wii 1/2 buttons (menu bars and the
+in-game LB panel). Start/Back/Guide icons are ready for the Wii +/-/Home
+prompts once their textures are identified. The icons are generated by
+`runtime/src/gx/prompts.cpp`; textures are matched by content hash (find new
+ones with `SKATEIT_DUMP_TEXTURES=<dir>`).
+
+The game's control-scheme screen (Remote + Nunchuk / Remote / Balance Board)
+is removed: the scheme follows the emulated controller (Remote + Nunchuk with
+the Skate 3 controls), so profile creation and profile loading go straight to
+the main menu, Game Settings > Controls (main menu and pause menu) does nothing
+(it used to open the settings screen again on top of itself, so OK only went
+back to the first copy and settings looked unsaved), and the game's
+"controller changed" popup and in-game reopening of the screen are disabled
+(the emulated remote never loses its Nunchuk). Loading screens are picked
+only from the tips and Wii Remote controls pages, never the Balance Board
+ones.
+
+The cursor is drawn when the picture is put on screen, at the pointer's latest
+position and up to the FPS cap (`runtime/src/gx/cursor.inl`), instead of a few
+frames late as part of the 60 fps menu picture.
+
+
+## Input
+
+Flick-It: pull the right stick down to set up (push it up for nollies),
+then flick (the right stick uses a smaller deadzone, at most 0.12, so light
+touches register). About 40% of the way is enough to set up, anywhere within
+70 degrees of straight down (or up), and a quick light flick
+that passes the set-up point between two input samples still counts. The
+recognizer gets every stick movement the controller reports, not one sample per
+frame. Where the flick leaves the circle decides the trick; a path along the
+edge is a roll, one through the inside is a straight flick.
+
+Manuals: hold the right stick still anywhere between a light tilt and about 85%
+down (up for a nose manual), 0.05 s for a light tilt, 0.13 s further out.
+Snapping the stick to the edge is an ollie set-up and starts no manual; a manual
+that is already held keeps going when the stick is pushed further. With the
+stick held at the edge the tail (nose) scrapes on the ground and slows the
+board down. The game contains this motion, but nothing in it asks for it.
+
+Late flips: an ollie or nollie can be followed by a kickflip, heelflip or pop
+shove-it flicked in mid-air (nollie flicks give the backfoot versions). The
+game scores these and has trick book pages for them, but shipped without a
+state that performs one; it is added to the skater's state graphs in memory
+when they are loaded (`runtime/src/hw/stategraph.cpp`, setting *Late flips*).
+The stick has to be pulled for it after the jump: a second flick made because
+the first jump seemed late does not turn into one.
+
+Falling: the game compares impacts, landings and board angles with fixed, quite
+generous limits. *Falling* scales them: Original (100%), Realistic (70%,
+default) or Hard (50%). Except in Original, the skater also falls when the board
+touches something in the middle of a flip; the game has that rule for grabs only.
+
+Tricks and manuals work at any time while riding. The original ignores tricks
+for 0.3 s after every landing, and tricks or manuals while the skater brakes,
+pushes, reverts, starts a turn, bumps into something or shuffles into switch
+(its state graphs have no way out of those states); *Original trick pauses*
+brings that back. A flick made slightly too early is kept for up to 0.35 s.
+
+The sticks reach the game exactly as set: the game's own Nunchuk stick
+clamp (KPAD ignores offsets under 15 and saturates at 71 of about ±100) is
+compensated when the emulated Nunchuk reports the stick, so the only
+deadzone is the one in the settings menu, and the full range of the stick is
+used.
+
+### Waits in the original
+
+The game's state graphs only leave many states when their animation has ended.
+With *Original trick pauses* off, `runtime/src/hw/stategraph.cpp` adds the
+missing ways out in memory: tricks, manuals, pushes, brakes and grabs from
+landings, pushes, brakes, reverts and bumps. A few more things happen in
+`runtime/src/game_hooks.cpp` and `runtime/src/host_input.cpp`:
+
+- The brake starts on the next step. The game waits 15 steps, because a shorter
+  tap means a 180 slide; the tap still does the slide.
+- A push pressed up to 0.4 s before landing happens at the landing. The game only
+  reads the moment the button goes down.
+- A flick made in the air for the next trick waits up to 0.7 s for the landing.
+- Falls end on any face button or flick, or a second after the skater has come to
+  rest. The original takes 6 s of (slowed down) game time.
+- The skater crouches while the stick is pulled for a trick. The original ties
+  this to a Wii Remote pose.
+- Out of a nose grind the game only does nollie tricks, out of a tail grind only
+  ollie tricks, and turns other flips into a plain hop. The flick is translated
+  to the same flip of the right family.
+
+## Testing and debugging
+
+`tests/run_smoke.sh` boots with an empty save area, creates a profile, goes
+through the menus into free skate, then pushes, ollies, kickflips and steers,
+saving screenshots, a WAV of the audio output and a one-frame GPU capture:
+
+```sh
+tests/run_smoke.sh build/linux test-out
+```
+
+### The released program
+
+The releases hold no game code. `-DSKATEIT_GAME_MODULE=ON` builds the program on
+its own, without a disc:
+
+```sh
+cmake -S . -B build/app -G Ninja -DSKATEIT_GAME_MODULE=ON
+ninja -C build/app
+python3 tools/package.py linux build/app/skateit-recomp out --version v0-test
+```
+
+`tools/package.py` adds what the setup needs: the translator in `tools/`, Clang and
+LLD from llvm-mingw, Python and nodtool, each with a fixed checksum. On the first
+start, or with `--prepare --game=<disc>`, the program runs `tools/setup_game.py`.
+That extracts the disc, translates and compiles the game's code with the headers in
+`runtime/include`, and links it to `build/skateit.module` in the data folder. The
+program loads this module, and the two exchange their functions through the tables
+written by `tools/game_module.py`. `build-id.txt` is a checksum of everything that
+goes into the module; when it changes, the setup runs again.
+
+`--data <dir>` chooses the data folder. `recomplauncher.json` describes the setup
+and the settings to RecompLauncher and has to be in every release.
+
+Other CMake options: `-DGAME_DIR=<path>` points at another extracted disc,
+`-DSKATEIT_HEADLESS=ON` builds without window and audio,
+`-DDECOMP_SYMBOLS=<symbols.txt>` adds function names to the logs. After changing
+`config/hle.txt` or the tools, run `ninja regen`.
+
+Windows builds can be cross-compiled on Linux with MinGW-w64 (GCC 15 or newer):
+`-DCMAKE_TOOLCHAIN_FILE=cmake/mingw-w64-x86_64.cmake`.
+
+Useful options and switches:
+
+| | |
+| --- | --- |
+| `--script <file>` | Scripted controller input (see `runtime/src/input_script.h` for the commands; `capture` records one frame draw by draw) |
+| `--shot-dir <dir>` | Where `shot`/`capture` write their files |
+| `--dump-audio <file.wav>` | Record the audio output |
+| `--test-input` | Tap A every 4 s |
+| `SKATEIT_PROFILE=<file>` | Sampling CPU profile (Linux); `tools/profile_report.py <file> <exe> build/<dir>/functions.json` summarizes it per thread and function |
+| `SKATEIT_TIMING=1` | Logs time per second spent in simulation steps, frame building, GX and presentation, GPU time and blended frames, and what every slow frame spent its time on |
+| `SKATEIT_TRAP_NAN=1` | Linux: records which calculation of the simulation creates an invalid number; logged when the skater's heading or skeleton becomes invalid |
+| `SKATEIT_TEST_NAN=n` | Breaks the skater's heading every n steps (tests the recovery) |
+| `SKATEIT_LOG_STATES=1` | Logs every state change of the skater's action / motion graphs, and why the skater is respawned |
+| `SKATEIT_DEBUG_CURSOR=1` | Logs where the game draws the menu cursor |
+| `SKATEIT_LOG_SKATER=file` | The same for the skater, with the number of body parts that moved without being blended |
+| `SKATEIT_DEBUG_FALLS=1` | Logs hits and landings that come close to a fall limit |
+| `SKATEIT_DEBUG_STICK=1` | Logs the right stick and the manual detection |
+| `SKATEIT_LOG_SHOWN=file` | For every blended frame: when it went to the screen, when it was due, the game time it shows (steps), frames skipped so far, duration of the swap and how late the GPU was (ms) |
+| `SKATEIT_LOG_CAMERA=file` | Writes time, camera position and view direction for every gameplay frame shown (speed and smoothness checks) |
+| `SKATEIT_DEBUG_PACING=1` | Logs simulation steps per second and the resulting game speed (100% = original) every 10 s of skating |
+| `SKATEIT_GX_SYNC=1` | Execute GX on the game thread (no render thread) |
+| `SKATEIT_DEBUG_TEXOFF=<mask>` | Texture maps in the bit mask read as white (find which TEV stage causes an artifact) |
+| `SKATEIT_DEBUG_NOCULL`, `_NODEPTH`, `_FLAT` | Renderer debugging (no culling / no depth test / depth-shaded geometry) |
+| `SKATEIT_DUMP_MEM=addr:len[,...]` | Guest memory ranges (hex) added to the script `dump` output |
+
+The log prints a `perf:` line every 5 s (game fps, guest CPU idle time, draws
+per frame, audio speed and buffer level).
+
+## Status notes
+
+Plays through the full front end into gameplay: profile creation, main menu, skater and location select, and free skating with pushing,
+steering and Flick-It tricks recognized by the game. Gameplay runs at the
+game's own 30 fps (menus at 60), or up to 240 with the unlock.
+
+Widescreen is native: the gameplay camera, which the game leaves at a fixed
+4:3 projection, is switched to 16:9. Audio plays without underruns or repeated
+blocks (`tools/audio_repeats.py <wav>` checks a `--dump-audio` recording); the
+output keeps its buffer level by resampling at most ±0.5% (no audible pitch
+change).
+Wipeout slow motion is rendered at the full frame rate (the game slows its
+input sampling for it, which made bails drop to ~20 fps; the simulation step
+is shortened instead).
+
+The GX FIFO's high/low watermark interrupts are emulated: the game holds the
+GPU at a breakpoint between frames, and without them the CPU could lap it and
+overwrite unread commands (corrupt frames and a hang on the main menu's
+Options screen).
+
+GX indirect texturing is emulated in fixed point like the hardware (indirect
+lookups, static and dynamic matrices, wrapping, add-previous, bump alpha).
+The levels light their surfaces through it: each surface's lightmap value
+indexes a sun/shadow colour ramp. Without it the ramp was sampled with the
+diffuse texture coordinates, which gave dark/black or teal patches and
+checkered shading across the maps.
+
+Known gaps: emboss texgen offsets, Wii Remote speaker
+audio, Balance Board. Menus are pointer driven, like on the Wii: use the mouse
+or either stick to point.

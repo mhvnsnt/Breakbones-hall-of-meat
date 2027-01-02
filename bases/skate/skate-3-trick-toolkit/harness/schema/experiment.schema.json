@@ -1,0 +1,867 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.skate3research.invalid/schema/experiment.schema.json",
+  "title": "Skate 3 autonomous experiment manifest",
+  "description": "Versioned input for one control/experiment run through the agent harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "build",
+    "starting_state",
+    "reset",
+    "sequence",
+    "trace",
+    "timeouts",
+    "retry",
+    "expect"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "feature_flags"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "current",
+            "rebuild"
+          ]
+        },
+        "feature_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "launch_arguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "starting_state": {
+      "$ref": "#/$defs/stateRequirement"
+    },
+    "reset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "settle_ms"
+      ],
+      "properties": {
+        "strategy": {
+          "enum": [
+            "none",
+            "session_marker"
+          ]
+        },
+        "settle_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "required_state": {
+          "$ref": "#/$defs/stateRequirement"
+        }
+      }
+    },
+    "control_sequence": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "string"
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coverage",
+        "input_readers",
+        "telemetry_channels"
+      ],
+      "properties": {
+        "coverage": {
+          "type": "boolean"
+        },
+        "input_readers": {
+          "type": "boolean"
+        },
+        "processed_inputs": {
+          "type": "boolean"
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9A-Fa-f]{8}$"
+          },
+          "uniqueItems": true
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "telemetry_channels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "status",
+              "observation",
+              "coverage",
+              "input_readers",
+              "processed_inputs",
+              "target_trace",
+              "process",
+              "logs"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "timeouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boot_seconds",
+        "experiment_seconds",
+        "heartbeat_seconds",
+        "observation_settle_ms"
+      ],
+      "properties": {
+        "boot_seconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 600
+        },
+        "experiment_seconds": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 300
+        },
+        "heartbeat_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "observation_settle_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boot_attempts",
+        "experiment_attempts"
+      ],
+      "properties": {
+        "boot_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "experiment_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence_completed",
+        "process_alive"
+      ],
+      "properties": {
+        "sequence_completed": {
+          "type": "boolean"
+        },
+        "process_alive": {
+          "type": "boolean"
+        },
+        "trick": {
+          "type": "string"
+        },
+        "no_trick": {
+          "type": "boolean"
+        },
+        "calibration_trick": {
+          "type": "string",
+          "minLength": 1
+        },
+        "no_focused_trick_on_calibration_source": {
+          "type": "boolean"
+        },
+        "processed_nonzero_channels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "uniqueItems": true
+        },
+        "control_processed_nonzero_channels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "uniqueItems": true
+        },
+        "ollie_confirmed": {
+          "type": "boolean"
+        },
+        "control_excludes_expected_trick": {
+          "type": "boolean"
+        },
+        "trick_lifecycle": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "ground",
+              "air"
+            ]
+          }
+        },
+        "animation_trick": {
+          "type": "string",
+          "minLength": 1
+        },
+        "require_animation_trick": {
+          "type": "boolean"
+        },
+        "actor_lifecycle": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "ground",
+              "air"
+            ]
+          }
+        },
+        "control_excludes_actor_lifecycle": {
+          "type": "boolean"
+        },
+        "focused_scoring_for_expected_trick": {
+          "type": "boolean"
+        },
+        "control_excludes_scoring_context": {
+          "type": "boolean"
+        },
+        "intent_pipeline_for_expected_trick": {
+          "type": "boolean"
+        },
+        "animation_completed_transition_for_expected_trick": {
+          "type": "boolean"
+        },
+        "gesture_mapping_match_for_expected_trick": {
+          "type": "boolean"
+        },
+        "gesture_replacement_enabled": {
+          "type": "boolean"
+        },
+        "gesture_replacement_from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gesture_replacement_to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gesture_disable_enabled": {
+          "type": "boolean"
+        },
+        "gesture_disabled_trick": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gesture_override_file_loaded": {
+          "type": "boolean"
+        },
+        "gesture_override_file_status": {
+          "type": "string",
+          "enum": [
+            "not-configured",
+            "loaded",
+            "parse-error",
+            "schema-error",
+            "io-error"
+          ]
+        },
+        "gesture_override_rule_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "scorable_override_rule_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "animation_override_rule_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "animation_asset_rule_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "animation_override_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_animation_asset_load_attempt_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_animation_asset_load_success_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_animation_asset_loaded_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_animation_asset_stream_eval_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "animation_leaf_replacement_rule_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "animation_leaf_replacement_bind_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 256
+        },
+        "animation_leaf_replacement_eval_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_animation_asset_evaluated_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_input_token_insert_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_input_token_insert_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outer_circle_intent_injection_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_input_token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_input_token_unconsumed": {
+          "type": "boolean"
+        },
+        "custom_trick_consumer_enabled": {
+          "type": "boolean"
+        },
+        "custom_trick_dispatch_enabled": {
+          "type": "boolean"
+        },
+        "custom_trick_scoring_enabled": {
+          "type": "boolean"
+        },
+        "custom_trick_request_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_request_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_candidate_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_rejected_candidate_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_controller_match_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_dispatch_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_dispatch_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_evaluation_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_state": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "queued",
+            "dispatching",
+            "dispatched",
+            "evaluated",
+            "landing",
+            "completed",
+            "cancelled",
+            "recovering",
+            "recovered",
+            "failed"
+          ]
+        },
+        "custom_trick_registry_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_registry_bind_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_logical_id": {
+          "type": "integer",
+          "minimum": 2147483648
+        },
+        "custom_trick_retail_proxy_id": {
+          "type": "integer",
+          "maximum": -1
+        },
+        "custom_trick_definition_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_trick_base_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_board_animation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_trick_score_committed": {
+          "type": "boolean"
+        },
+        "custom_trick_score_cancel_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_lifecycle_cancel_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_lifecycle_complete_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_landing_policy_check_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_landing_policy_accept_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_landing_policy_accept_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_collision_wipeout_request_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_collision_wipeout_motion_match_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_collision_wipeout_cancel_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_bank_observation_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_bank_commit_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_bank_cancel_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_bank_cancel_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_bank_published_reward_bits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_recovery_start_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_recovery_complete_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wipeout_requested_true_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_score_state": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "carrier-active",
+            "committed",
+            "cancelled"
+          ]
+        },
+        "custom_trick_carrier_bind_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_carrier_restore_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_carrier_restored_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "score_reward_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score_bank_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score_grind_exit_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score_collector_transition_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "local_score_collector_transition_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "local_score_grind_exit_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score_auxiliary_event_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "score_reward_events_include": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "trick_pipeline_events_include": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "custom_trick_carrier_retail_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 331
+        },
+        "custom_trick_carrier_owned_by_target": {
+          "type": "boolean"
+        },
+        "custom_trick_penalty_observation_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_penalty_adapter_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_penalty_full_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_penalty_half_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_repetition_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_repetition_isolation_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_retail_repetition_count_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "custom_trick_observed_retail_repetition_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "custom_trick_display_name_apply_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "custom_trick_active_display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_trick_committed_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "custom_trick_score_commit_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "animation_override_source_prefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "animation_override_target_prefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorable_start_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorable_start_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 331
+        },
+        "scorable_start_base_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "scorable_override_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scorable_override_from_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "scorable_override_to_points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "display_name_override_count_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trick_display_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trick_display_retail_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trick_display_final_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gesture_mapping_initialized": {
+          "type": "boolean"
+        },
+        "gesture_mapping_table_counts": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "gesture_mapping_bucket_counts": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 7,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "completed_scorable_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 331
+        },
+        "cancelled_scorable_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 331
+        },
+        "completed_scorable_value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "focused_intent_excludes_calibration_trick": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stateRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stable_samples",
+        "sample_interval_ms",
+        "ready",
+        "gameplay_context",
+        "loading_or_frontend",
+        "enabled",
+        "input_managers_min",
+        "input_frames_min"
+      ],
+      "properties": {
+        "stable_samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "sample_interval_ms": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 5000
+        },
+        "ready": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "gameplay_context": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "loading_or_frontend": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "enabled": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "input_managers_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input_frames_min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "player_state_valid": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "on_ground": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "in_air": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "player_state_max_age_frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        }
+      }
+    }
+  }
+}

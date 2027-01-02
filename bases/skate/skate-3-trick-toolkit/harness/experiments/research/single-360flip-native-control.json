@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "name": "research-single-360flip-native-control",
+  "description": "Matched native control for the custom round-trip: synthesize the same built-in 360 Flip intent from the clockwise outer-circle input, but leave the retail B_360FLIP animation tree and all native lifecycle behavior untouched.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_outer_circle",
+      "--skate3_custom_trick_kickflip_copy",
+      "--skate3_outer_circle_retail_360flip_control",
+      "--skate3_360flip_matched_test_height=0.0"
+    ],
+    "launch_arguments": []
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 1800,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-rs-clockwise-outer-circle.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82594310",
+      "0x825999F0",
+      "0x82455030",
+      "0x82BA07F0",
+      "0x82BB5188",
+      "0x82592C90",
+      "0x82BDA0D0"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 30,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 2
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "custom_input_token_insert_count": 1,
+    "outer_circle_intent_injection_count": 1,
+    "trick": "360Flip",
+    "require_animation_trick": false,
+    "intent_pipeline_for_expected_trick": true,
+    "animation_completed_transition_for_expected_trick": true,
+    "actor_lifecycle": [
+      "ground",
+      "air",
+      "ground"
+    ],
+    "control_excludes_actor_lifecycle": true,
+    "trick_pipeline_events_include": [
+      "GI@",
+      "suppressed_outer_circle"
+    ],
+    "custom_trick_consumer_enabled": false,
+    "custom_trick_dispatch_enabled": false,
+    "custom_trick_request_count": 0
+  }
+}

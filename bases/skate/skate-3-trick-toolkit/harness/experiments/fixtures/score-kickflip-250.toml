@@ -1,0 +1,7 @@
+# Exact runtime Scorable edit. The retail definition is resolved first, then
+# only the initialized instance's base-point field is replaced.
+
+[[scorable_overrides]]
+name = "score-kickflip-250"
+scorable = "KICKFLIP"
+base_points = 250

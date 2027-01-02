@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "research-action-graph-custom-corkscrew-manual-bail",
+  "description": "Dispatch the custom logical trick, then press retail's both-triggers plus both-stick-clicks bail chord after the pop and require a logical cancellation at the target actor's offboard transition.",
+  "build": {
+    "mode": "current",
+    "feature_flags": [
+      "--skate3_custom_input_ls_rs",
+      "--skate3_custom_trick_native_consumer",
+      "--skate3_custom_trick_native_dispatch",
+      "--skate3_custom_trick_scoring"
+    ],
+    "launch_arguments": [
+      "--skate3_trick_override_file=experiments/fixtures/animation-custom-corkscrew-native-consumer.toml"
+    ]
+  },
+  "starting_state": {
+    "stable_samples": 3,
+    "sample_interval_ms": 250,
+    "ready": 1,
+    "gameplay_context": 1,
+    "loading_or_frontend": 0,
+    "enabled": 0,
+    "input_managers_min": 1,
+    "input_frames_min": 1,
+    "player_state_valid": 1,
+    "on_ground": 1,
+    "in_air": 0,
+    "player_state_max_age_frames": 120
+  },
+  "reset": {
+    "strategy": "session_marker",
+    "settle_ms": 3000,
+    "required_state": {
+      "stable_samples": 3,
+      "sample_interval_ms": 250,
+      "ready": 1,
+      "gameplay_context": 1,
+      "loading_or_frontend": 0,
+      "enabled": 0,
+      "input_managers_min": 1,
+      "input_frames_min": 1,
+      "player_state_valid": 1,
+      "on_ground": 1,
+      "in_air": 0,
+      "player_state_max_age_frames": 120
+    }
+  },
+  "control_sequence": "../../sequences/focused-idle.json",
+  "sequence": "../../sequences/custom-chord-ollie-manual-bail.json",
+  "trace": {
+    "coverage": true,
+    "input_readers": true,
+    "processed_inputs": true,
+    "functions": [
+      "0x82DB9100",
+      "0x82DA60F0",
+      "0x82DA5F98",
+      "0x82DA6260"
+    ],
+    "objects": [],
+    "telemetry_channels": [
+      "status",
+      "observation",
+      "coverage",
+      "input_readers",
+      "processed_inputs",
+      "target_trace",
+      "process",
+      "logs"
+    ]
+  },
+  "timeouts": {
+    "boot_seconds": 180,
+    "experiment_seconds": 40,
+    "heartbeat_seconds": 5,
+    "observation_settle_ms": 1800
+  },
+  "retry": {
+    "boot_attempts": 2,
+    "experiment_attempts": 2
+  },
+  "expect": {
+    "sequence_completed": true,
+    "process_alive": true,
+    "gesture_override_file_loaded": true,
+    "custom_input_token_insert_count_min": 1,
+    "custom_input_token_insert_count": 1,
+    "custom_input_token": "CODEX_CORKSCREW",
+    "custom_trick_request_count_min": 1,
+    "custom_trick_request_count": 1,
+    "custom_trick_dispatch_count_min": 1,
+    "custom_trick_evaluation_count_min": 1,
+    "custom_trick_state": "recovered",
+    "custom_trick_score_state": "cancelled",
+    "custom_trick_lifecycle_cancel_count_min": 1,
+    "custom_trick_landing_policy_accept_count": 0,
+    "custom_trick_collision_wipeout_request_count": 0,
+    "custom_trick_collision_wipeout_motion_match_count": 0,
+    "custom_trick_collision_wipeout_cancel_count": 0,
+    "custom_trick_recovery_start_count_min": 1,
+    "custom_trick_recovery_complete_count_min": 1,
+    "custom_trick_logical_id": 2147483649,
+    "custom_trick_definition_name": "codex-corkscrew",
+    "actor_lifecycle": ["ground", "unknown", "ground"],
+    "control_excludes_actor_lifecycle": true,
+    "custom_animation_asset_load_success_count_min": 1,
+    "custom_animation_asset_evaluated_rule": "codex-corkscrew"
+  }
+}

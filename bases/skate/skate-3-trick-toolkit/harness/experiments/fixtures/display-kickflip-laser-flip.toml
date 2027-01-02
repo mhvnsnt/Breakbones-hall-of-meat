@@ -1,0 +1,8 @@
+# Exact runtime HUD-name edit. The trick remains retail Kickflip for intent,
+# scoring, animation, physics, landing, and cancellation; only the final
+# TrickDisplayManager text buffer is replaced.
+
+[[scorable_overrides]]
+name = "display-kickflip-laser-flip"
+scorable = "KICKFLIP"
+display_name = "Laser Flip"

@@ -1,0 +1,12 @@
+# Reuses retail animation assets. This is animation substitution, not a
+# genuinely custom animation or trick.
+
+[[animation_overrides]]
+name = "kickflip-ground-to-heelflip"
+source_animation = "B_KICKFLIP_IN_G"
+target_animation = "B_HEELFLIP_IN_G"
+
+[[animation_overrides]]
+name = "kickflip-air-to-heelflip"
+source_animation = "B_KICKFLIP_IN_A"
+target_animation = "B_HEELFLIP_IN_A"
