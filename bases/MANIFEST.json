@@ -1431,6 +1431,32 @@
    "files_kept": 5,
    "bytes_kept": 22547,
    "prune_rule": "license + core source subset only, text, no binaries/media/third-party; full tree at upstream head"
+  },
+  {
+   "group": "locomotion",
+   "name": "ecctrl",
+   "upstream": "https://github.com/pmndrs/ecctrl",
+   "head": "e2cab804f9f15661a642e76f52d09f0b2db63f35",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "vendored_path": "bases/locomotion/ecctrl",
+   "files_kept": 5,
+   "bytes_kept": 6942,
+   "files_excluded": 0,
+   "prune_rule": "animation-state/IK core text files + license only; full tree at upstream head"
+  },
+  {
+   "group": "locomotion",
+   "name": "three-ik",
+   "upstream": "https://github.com/mrdoob/three.js",
+   "head": "ef8cc6431ec0caea30aa9326dcf5d55d83f77391",
+   "license_spdx": "MIT",
+   "default_branch": "dev",
+   "vendored_path": "bases/locomotion/three-ik",
+   "files_kept": 2,
+   "bytes_kept": 15398,
+   "files_excluded": 0,
+   "prune_rule": "animation-state/IK core text files + license only; full tree at upstream head"
   }
  ],
  "total_files": 18166,

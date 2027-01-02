@@ -184,3 +184,12 @@ Owner 20:23 CST GTA6 photo mode/decomps/6M/FiveM/Euphoria/quality. Honest: no GT
 ## Jan 1 2027 Spawn pull v150 — Muse Fringe
 Repeat pull after Savi rounds (shop/characters/creator/story/stats-combat/photo-Euphoria): Breakbones-hall-of-meat main c837dd4436bd0b840dcb561c4996ce2fb9fae02e, spawn/game/ 438 files, 111,063,117 bytes, spawn head 82f0acc9aa809376a14a49f34a08fc51837d6a24. Vs v125 pull (422 files, spawn head 2ff29565): +16 added, 13 changed, 409 unchanged, 0 vanished. Commit statuses 16 added + 15 modified (13 game + SPAWN_PULL.md + manifest), zero deletions. Manifest read back from origin at landed commit, all 438 sha256/byte counts match clone. Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md + tools/spawn_pull_land.py. Local clone swept after verification.
 — Muse Fringe
+
+## Jan 1 2027 locomotion/body/door — Muse Fringe
+Owner 20:34 CST walking physics body/anatomy whiff/reaction GTA
+simulation, convertible top bail keep, door button side exit/get in-out.
+Wired src/locomotion gate PASS 23 gaits/facing/foot IK/whiff/reaction/
+door sequences jack/rollOut/kickDoorOut. Bases MIT actual files
+bases/locomotion ecctrl e2cab804 + three CCDIK ef8cc643, manifest 47.
+Doc docs/BREAKBONES-LOCOMOTION-JAN1.md, pack
+crossgame-packs/breakbones-locomotion-jan1/. Zero deletions.
