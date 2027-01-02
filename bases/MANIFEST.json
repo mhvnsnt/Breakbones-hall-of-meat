@@ -1483,8 +1483,41 @@
    "bytes_kept": 46030,
    "files_excluded": 0,
    "prune_rule": "license + IK core source subset only, text, no binaries/media/models/third-party; full tree at upstream head"
+  },
+  {
+   "group": "upgrade-v167",
+   "name": "cannon-es",
+   "upstream": "https://github.com/pmndrs/cannon-es",
+   "head": "dd971c4a604acdbb211955382e7a80de1f31edfb",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/upgrade-v167",
+   "files_kept": 3,
+   "bytes_kept": 6466,
+   "prune_rule": "selected source+license files only; full tree at upstream head"
+  },
+  {
+   "group": "upgrade-v167",
+   "name": "three-mesh-bvh",
+   "upstream": "https://github.com/gkjohnson/three-mesh-bvh",
+   "head": "5ea9ded90ed492a667de5b7dc50bb429c47106c0",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/upgrade-v167",
+   "files_kept": 5,
+   "bytes_kept": 49565,
+   "prune_rule": "selected source+license files only; full tree at upstream head"
+  },
+  {
+   "group": "upgrade-v167",
+   "name": "three-instancing",
+   "upstream": "https://github.com/mrdoob/three.js",
+   "head": "631b2cbac5456bc34d128fdb139f682f29c2da7b",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/upgrade-v167",
+   "files_kept": 5,
+   "bytes_kept": 49565,
+   "prune_rule": "selected source+license files only; full tree at upstream head"
   }
  ],
- "total_files": 18177,
- "total_bytes": 207850373
+ "total_files": 18185,
+ "total_bytes": 207906404
 }

@@ -1,0 +1,26 @@
+import * as U from '../upgradeV167.mjs';
+let n=0,f=0;const ok=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const mj=U.movingJack({carSpeed:5,playerSpeed:4.6,locked:true,witnesses:1,driver:'fight'});
+ok(mj.canGrab&&mj.phases.includes('smashWindow')&&mj.counter,'moving locked jack');
+ok(U.movingJack({carSpeed:12,playerSpeed:3}).tooFast,'too fast jack refused');
+ok(mj.heat===19,'heat '+mj.heat);
+const ws=U.windowSmash({strikeSpeed:7});ok(ws.broke&&ws.shards>80&&ws.bill>1800,'window smash '+JSON.stringify(ws));
+ok(!U.windowSmash({strikeSpeed:3}).broke,'weak strike no break');
+ok(U.counterAttack({distance:1,facingDot:.9}).connect,'counter connects');
+ok(U.counterAttack({distance:2,facingDot:.9}).whiff,'counter whiff reach');
+ok(U.counterAttack({distance:1,facingDot:.9,playerGuarding:true}).blocked,'counter blocked');
+const rt=U.rankedThrow({});ok(rt.countsTowardBill&&rt.bill>10000&&rt.bones.length>=2,'ranked throw '+JSON.stringify(rt));
+ok(U.rankedThrow({surface:'grass'}).bill<U.rankedThrow({}).bill,'grass softer');
+const ik=U.measureRenderedIK([{hand:[0,1,0],handle:[.01,1,0],foot:[0,0,0],plant:[0,0,.01],slideM:.004},
+ {hand:[.02,1,0],handle:[0,1,0],foot:[0,0,0],plant:[0,0,0],slideM:.006}]);
+ok(ik.pass&&ik.handWorstMm===20,'rendered IK '+JSON.stringify(ik));
+ok(!U.measureRenderedIK([{hand:[.2,1,0],handle:[0,1,0],foot:[0,0,0],plant:[0,0,0]}]).pass,'bad IK fails');
+ok(U.venueAt([0,19,-50])?.id==='rooftop-gap','venue rooftop');
+ok(U.venueAt([0,1,0])?.id==='sponsor-yard','venue yard');
+ok(U.venueLanding(U.VENUES[2],10).peakG<U.venueLanding(U.VENUES[0],10).peakG,'venue surface');
+const towers=Array.from({length:72},(_,i)=>({key:'tower'+(i%6),tier:i%3}));
+const ip=U.instancingPlan(towers);ok(ip.drawCalls===6&&ip.saved===66,'instancing '+JSON.stringify(ip.drawCalls));
+const cam={pos:[0,2,0],forward:[0,0,-1],fovDeg:70,far:500};
+ok(U.frustumVisible(cam,[0,10,-100],10),'frustum front');
+ok(!U.frustumVisible(cam,[0,10,100],10),'frustum behind culled');
+console.log(f?`FAIL ${f}/${n}`:`PASS ${n} checks`);process.exit(f?1:0);
