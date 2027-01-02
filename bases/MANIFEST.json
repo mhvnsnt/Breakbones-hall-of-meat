@@ -1457,8 +1457,34 @@
    "bytes_kept": 15398,
    "files_excluded": 0,
    "prune_rule": "animation-state/IK core text files + license only; full tree at upstream head"
+  },
+  {
+   "group": "next-wave",
+   "name": "THREE.IK",
+   "upstream": "https://github.com/jsantell/THREE.IK",
+   "head": "cdd3650247ca32155a5667a01e729a7ce38de1c4",
+   "license_spdx": "MIT",
+   "default_branch": "master",
+   "vendored_path": "bases/next-wave/three-ik",
+   "files_kept": 8,
+   "bytes_kept": 27072,
+   "files_excluded": 0,
+   "prune_rule": "license + IK core source subset only, text, no binaries/media/models/third-party; full tree at upstream head"
+  },
+  {
+   "group": "next-wave",
+   "name": "IK-threejs",
+   "upstream": "https://github.com/upf-gti/IK-threejs",
+   "head": "7898f4a82c86adf5968d62b807b55e8884c6a29d",
+   "license_spdx": "MIT",
+   "default_branch": "main",
+   "vendored_path": "bases/next-wave/ik-threejs",
+   "files_kept": 3,
+   "bytes_kept": 46030,
+   "files_excluded": 0,
+   "prune_rule": "license + IK core source subset only, text, no binaries/media/models/third-party; full tree at upstream head"
   }
  ],
- "total_files": 18166,
- "total_bytes": 207777271
+ "total_files": 18177,
+ "total_bytes": 207850373
 }
