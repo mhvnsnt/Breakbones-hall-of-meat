@@ -1,3 +1,4 @@
+import {frame} from "./shutter.js"
 import {lens} from './director.js'
 import {obstacles} from './anatomy.js'
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}
@@ -37,4 +38,4 @@ on('frame',(now,dt)=>{for(const t of having('walk'))if(t.player===me)for(const e
  if(cloud&&cy<4&&obstacles.some(([x,z,w,h,d])=>cy<h+1.4&&Math.abs(cx-x)<w+2&&Math.abs(cz-z)<d+2)){
  pitch=1.5707;c=Math.cos(pitch);s=Math.sin(pitch);dist=Math.max(dist,1.54/Math.min(sx,sy)+1.4)}
  if(cloud)for(let n of cloud){let x=n.p[0]-cx,y=n.p[1]-cy,z=n.p[2]-cz,v=a*x+b*z,r=n.r+.29;dist=Math.max(dist,c*v+s*y+r+Math.max((Math.abs(x*b-z*a)+r)/sx,(Math.abs(y*c-v*s)+r)/sy))}
- e.at=[1,cx+a*dist*c,cy+s*dist+k,cz+b*dist*c];e.rotation=[-pitch,yaw+pan,k*.13];if(w.high&&w.screen===1){e.at.y+=3.4;e.rotation.x-=.34}if(t.crashTime>0&&t.loose?.gear){let g=t.loose.at;e.at=[1,g.x+5,2.3,g.z+1];e.rotation=[-.23,1.22,0];fov=1.06}e.camera=fov;lens(t,e)}})
+ e.at=[1,cx+a*dist*c,cy+s*dist+k,cz+b*dist*c];e.rotation=[-pitch,yaw+pan,k*.13];if(w.high&&w.screen===1){e.at.y+=3.4;e.rotation.x-=.34}if(t.crashTime>0&&t.loose?.gear){let g=t.loose.at;e.at=[1,g.x+5,2.3,g.z+1];e.rotation=[-.23,1.22,0];fov=1.06}e.camera=fov;lens(t,e);frame(t,e);if(t.lesson){e.at=[1,0,20.1,3.45];e.rotation=[-.24,0,0];e.camera=phone?1.42:1.03}}})

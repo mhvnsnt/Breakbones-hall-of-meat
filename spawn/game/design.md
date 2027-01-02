@@ -43,3 +43,9 @@ Dec 26: loose gear no longer culled at the radius threshold. My pick: 5.8s life,
 2027-01-02 Updated Muse catalog and award set. Garage earns 10% gameplay cash per scored bill. Center lane training partner for aerial judo contact.
 
 2027-01-02 • Physics/medical pack. N adds Mars after zero G; Moon/Mars now use upward rim launch rather than forced dive. My tuning: lunar 1.15 m/s vertical, Mars 2.45, zero G retains its starting impulse. Moon adds 55 kg. Regional assessments supersede flat break fees; worst per region, each organ once, joint torque via projected contact lever, double styled fracture cost. Game approximations only. Bill rank still includes cross and premium. L toggles belt before takeoff.
+
+2027-01-02 • Bannon shop: U. Spawn entitlements only for paid cosmetics; free claims per player. No physics, scoring or garage cash connection. Commissions are uncharged briefs only.
+2027-01-02 • permanent three-record registry plus original Nova kit; 12 custom slots (my pick), story levels and practice use active look. Wet street optional. ambientCG Asphalt010 / Concrete034 CC0 downloaded separately. No cosmetic stats.
+2027-01-02 • custom leads only, 20 slots. #13 teaches in the stunt yard. Per-slot debt, choices, practice knockback tree; no ranked boosts.
+
+2027-01-02 • Eight imported trees, earned points, chapter one. O freezes local run, save camera preset and request Moment. Ground recovery opposes shoulders and pelvis.

@@ -1,7 +1,7 @@
 import {stroke} from './contact.js'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema={rover:'bool',crush:'f32',broken:'bool',squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
+export const schema={art:'u8',sticker:'u16',rover:'bool',crush:'f32',broken:'bool',squash:'f32',spin:'f32',kind:'u8',crank:'f32',sprint:'f32',pedalL:'f32',pedalR:'f32'}
 export const bounds=5
 import {textures as prints} from './prints.js'
 export const textures={mars:prints.mars}
@@ -22,6 +22,9 @@ export const shader=stroke+material({}, textures,0,{vertex:`
  }`,fragment:`
  let stipple=fract(52.982*fract(dot(c.local.xz+vec2f(.45,.32)*c.local.y,vec2f(106.71,58.32))));
  s.color*=.94+.12*stipple;
+ let a=gear_art(c.thing);let kind=gear_kind(c.thing);let uvp=c.local;let mask=u32(gear_sticker(c.thing));
+ if(a>3.5 && (kind==0. && uvp.y>.1 || kind==3. && uvp.y>.43 && uvp.y<.99)){s.color=mix(vec3f(.013,.12,.17),vec3f(.18,.96,.86),1.-smoothstep(.013,.019,abs(abs(uvp.x)-select(.08,.37,kind==3.))));}if(a>0. && a<3.5 && (kind==0. && uvp.y>.1 || kind==3. && uvp.y>.43 && uvp.y<.99 && uvp.z<2.04)){let wave=sin(17.*uvp.z+abs(uvp.x)*11.+sin(uvp.z*9.));let stripe=select(vec3f(.04,.8,.76),select(vec3f(1.,.12,.02),vec3f(.84,.1,.56),a>2.),a>1.);s.color=mix(stripe,vec3f(.018,.012,.035),smoothstep(-.45,.2,wave));if(abs(wave+.55)<.08){s.color=vec3f(.99,.89,.17);}}
+ if(mask!=0u){let door=kind==3. && (mask&16u)!=0u && abs(uvp.z)<.83;let hood=kind==3. && (mask&32u)!=0u && uvp.z< -.83;let roof=kind==3. && (mask&64u)!=0u && uvp.z>.83 && uvp.z<2.;let smallRide=(kind==0.&&(mask&8u)!=0u)||(kind==6.&&(mask&256u)!=0u)||(kind==4.&&(mask&512u)!=0u)||(kind==5.&&(mask&1024u)!=0u);if(door||hood||roof||smallRide){let p=select(uvp.z+uvp.x,uvp.y,smallRide);if(fract(p*5.)<.34){s.color=vec3f(.92,1.,.03);}}}
  if(c.local.y>.159 && c.local.y<.162 && abs(c.local.x)<.156){s.color*=.65+.72*stipple;s.roughness=.88;}
  
 `})

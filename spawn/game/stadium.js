@@ -1,12 +1,12 @@
 import {half,diameter,levels,radius} from './ringside.js'
 import {build,material} from 'lib/mesh'
-import {K,W,R as red,Y as yellow,T as teal,textures} from './prints.js'
+import {K,W,R as red,Y as yellow,T as teal,textures as art} from './prints.js'
 export {attributes} from 'lib/mesh'
-export {textures}
+export const textures={...art,slabC:{source:'cdn/value.8ceb9186d990b31fce785e06fdc6974c160f1d27c43f6160266f164deba713aa.jpg'},slabN:{source:'cdn/value.e509eb9dfa978e780fbebfd2acacc2ce158b5b7ced722ddc0759039dd51e18ca.jpg'},slabR:{source:'cdn/value.a4a9e39857a19afd23a778e5abf44fcdf6bd7f93918f1cf6878b41933e553511.jpg'}}
 export const schema={kind:'u8',tour:'u8'}
 export const local=true
 export const surfaces={tarmac:'cdn/texture-worn-cold-gray-city-asphalt-with-fine-gravel.png.pbr.json',iron:'cdn/texture-iron.png.pbr.json'}
-export const shader=material(surfaces,textures,.5,{recolor:['tarmac','iron'],wear:.016,normalScale:.22,fragment:`if(c.at.y>17.99 && c.at.y<19.81 && abs(c.at.x)<7.9){s.roughness=.89;}`})
+export const shader=material(surfaces,textures,.5,{recolor:['tarmac','iron'],wear:.016,normalScale:.22,fragment:`if(c.at.y>17.99 && c.at.y<19.81 && abs(c.at.x)<7.9){let uv=fract(c.at.xz*vec2f(.13,.26));s.color*=.38+slabC(uv).rgb*1.25;s.roughness=.72;if(camera.detail>.52){let q=slabN(uv).xy;s.normal=normalize(s.normal+vec3f(q.x-.215,0.,.215-q.y)*2.);s.roughness=.48+.46*slabR(uv).r;}}`})
 export function mesh(m,l,t){build(m,g=>{
  const kind=t.stadium.kind,i=t.stadium.tour,R=['#fb3824','#117eff','#e99212','#bb4fff','#ffbb09','#04b89e','#ff387d','#09defa'][i],Y=[yellow,'#8bfdff','#fff5bd','#f5a4ff','#fff','#aaff41','#ffe778','#ff46ab'][i],T=i?R:teal
  if(kind===0){for(let side of [-1,1])for(let j=0;j<=i;j++){let x=side*(11+j*.48),h=4+Math.sin(i+j)*2;box(x,18+h/2,-15+j*1.7,.35,h,.35,R);box(x,18+h,-15+j*1.7,.47,.4,.47,Y)}
@@ -34,6 +34,14 @@ export function mesh(m,l,t){build(m,g=>{
  box(s*9.7,22,-15,.22,8,.22,K);sign('flag',s*9.42,23,-14.8,2.38,6,-s*.29)
  for(let z of [-12,-5,2]){box(s*10,20,z,.18,6,.18,K);box(s*10,23,z,2.6,1.12,.22,K);g.save().emissive(W,3);for(let i=-2;i<=2;i++)for(let j of [-1,1])box(s*10+i*.49,23+j*.25,z+.13,.39,.39,.06,W);g.restore()}
  }
+ for(let side of [-1,1]){
+ for(let k=0;k<4;k++){let x=side*(24+k%2*2),z=-27-k*18,h=22+((k+side+2)%3)*4
+ box(x,h/2,z,10,h,17,'#533a42',.14);x-=side*5
+ for(let y=8;y<h;y+=3){box(x,y,z,.42,.22,17,'#998d85');for(let j=-2;j<=2;j++){let lit=(y+j*k)%5<2;g.save();if(lit)g.emissive('#ffbe68',.74);box(x,y+1.42,z+j*3,.25,2.1,2.42,lit?'#ffcf97':'#29354b');g.restore();box(x-side*.14,y+1.42,z+j*3,.09,2.15,.095,K)}
+ box(x-side*.82,y,z,1.68,.14,5,K);box(x-side*1.61,y+1,z,.08,.08,5,K);for(let j=-5;j<=5;j++)box(x-side*1.61,y+.5,z+j*.47,.05,1,.05,K);g.color(K).cylinder([x-side,y,z-2],[x-side,y+3,z+2],.19,.19,6)}
+ box(x-side,7.65,z,2,.35,14,R);sign('mars',x-side*1.8,12,z,10,1.5,-side*1.571)}
+ let x=side*6.6;box(x,18.68,-7,2,1.36,2,K,.09);for(let j=0;j<9;j++)box(x,18.14+j*.125,-5.98,1.85,.055,.09,'#8292a4');g.color('#536476').cylinder([x,19.36,-7],[x,19.46,-7],.76,.76,24)
+ g.color('#945335').cylinder([x,18,3],[x,21,3],1,1,28);for(let j=0;j<5;j++)g.color(K).torus([x,18.2+j*.68,3],[0,1,0],1,.05,24);g.color('#384356').cylinder([x,21,3],[x,21.65,3],1.12,.08,24)}
  // emergency entrance with lit bay edges, rooftop lattice and runway lights
  for(let side of [-1,1]){
  for(let n=0;n<3;n++){let x=side*(14.8+n*4.3);box(x,2.4,-95.32,4,4.8,.23,K);for(let j=0;j<12;j++)box(x,.18+j*.34,-95.17,3.62,.32,.055,j===8?'#182034':'#647384');g.save().emissive(R,1.6);box(x,4.57,-95.14,3.8,.12,.08,R);g.restore()}

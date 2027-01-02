@@ -1,3 +1,4 @@
+export const textures={streetC:{source:'cdn/value.412598f9cfa046ff222a76ecd66fde576e42f5141938ffe3be2e2c0e9082e5c8.jpg'},streetN:{source:'cdn/value.2dce239d12302f29d57ad92fe92377ca0533a17628a535a5d07677c10884617e.jpg'},streetR:{source:'cdn/value.5f0f9ee453565de9fdf838140a425f59b215ca3c87a3c269e39247d6f688c13f.jpg'}}
 export const onRoad=having("walk","at")
 export const surfaces={road:'cdn/texture-worn-cold-gray-city-asphalt-with-fine-gravel.png.pbr.json'}
 export function column(x,z){return Math.max(0,Math.abs(x)-130)*.25}
@@ -25,5 +26,8 @@ fn fragment(c:VertexOutput)->Lit{
   if(dy<1.8){let gap=c.at.xz-vec2f(at_x(k),at_z(k));ao*=1.-.68*exp(-dot(gap,gap)*2.94)*(1.-smoothstep(.26,1.8,dy));}
  }
  }
- return Lit(paint*ao*(.45+2.4*a.color),c.at,a.normal,.69,0.,vec3f(0.));
+ let uv=c.at.xz*.29;let grain=streetC(fract(uv)).rgb;var n=a.normal;var rough=.73;
+ if(camera.detail>.48){let nm=streetN(fract(uv)).xy; n=normalize(n+vec3f(nm.x-.215,0.,.215-nm.y)*1.7);rough=.45+.52*streetR(fract(uv)).r;}
+ for(var j=0u;j<onRoad_count();j++){let h=onRoad_k(j);if(player(h)==me() && walk_rain(h)>0.){rough=mix(.08,.34,smoothstep(.032,.096,grain.r));}}
+ return Lit(paint*ao*(.38+6.2*grain),c.at,n,rough,0.,vec3f(0.));
 }`

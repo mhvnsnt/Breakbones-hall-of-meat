@@ -67,3 +67,19 @@ leaderboards:
 #   bill49: { name: Earth, direction: desc }
   bill50: { name: Moon landing, direction: desc }
   bill51: { name: Zero G, direction: desc }
+sell:
+  deckart01: { name: "Owner Art Deck 1", price: 25, once: true }
+  deckart02: { name: "Owner Art Deck 2", price: 25, once: true }
+  deckart03: { name: "Owner Art Deck 3", price: 25, once: true }
+  jerseyart01: { name: "Owner Art Jersey 1", price: 40, once: true }
+  jerseyart02: { name: "Owner Art Jersey 2", price: 40, once: true }
+  jerseyart03: { name: "Owner Art Jersey 3", price: 40, once: true }
+  paintart01: { name: "Owner Paint Job 1", price: 50, once: true }
+  paintart02: { name: "Owner Paint Job 2", price: 50, once: true }
+  paintart03: { name: "Owner Paint Job 3", price: 50, once: true }
+  shirtart01: { name: "Owner Shirt Design", price: 25, once: true }
+  pantsart01: { name: "Owner Pants Design", price: 25, once: true }
+  decalart01: { name: "Owner Decal Pack", price: 25, once: true }
+  hairart01: { name: "Owner Hairstyle", price: 50, once: true }
+  skinart01: { name: "Owner Skin", price: 100, once: true }
+  cardpack01: { name: "Trading Card Pack (5)", price: 50, once: false }
