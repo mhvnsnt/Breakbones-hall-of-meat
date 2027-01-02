@@ -27,7 +27,7 @@ ok(bill(b).lines[0].amount === 148000, 'arm amputation bill');
 
 // head off ranked (owner Jan 1 22:57), shredded Totaled unranked
 b = newBody(); sever(b, 'head');
-ok(b.headOff && bill(b).ranked && bill(b).total === 385000, 'head off ranked $385k');
+ok(b.headOff && bill(b).ranked && bill(b).total === 250000, 'head off ranked $250k');
 b = newBody(); applyImpact(b, 'torso', 15, 'blast'); shred(b);
 ok(bill(b).total === 0 && !bill(b).ranked, 'shredded totaled unranked');
 

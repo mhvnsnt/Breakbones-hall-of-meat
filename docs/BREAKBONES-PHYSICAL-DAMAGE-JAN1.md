@@ -27,7 +27,7 @@ physical damage and wear/tear like GTA 6 / VR games. Fairness ruling
 - Head table: blackEye, swelling, dentMorph depressed skull $96k,
   crushed $240k.
 - Impact kinds blunt/cut/pierce/blast/burn scale damage; hard cut
-  severs (stumpCap, amputation bill leg/arm/hand/foot, head $385k
+  severs (stumpCap, amputation bill leg/arm/hand/foot, head $250k
   ranked per owner ruling); shred() = Totaled $0 unranked.
 - Impairment: limp, speed multiplier, arm guard, grip penalty feed
   locomotion/combat, not just looks.

@@ -105,7 +105,7 @@ export function impairment(body) {
 
 // Bill: sum region tier bills + severed surcharge. Head-off ranked
 // per owner ruling; shredded Totaled = $0 ranked.
-export const SEVER_BILL = { head: 385000, handL: 92000, handR: 92000, footL: 88000, footR: 88000 };
+export const SEVER_BILL = { head: 250000, handL: 92000, handR: 92000, footL: 88000, footR: 88000 };
 export function bill(body) {
   if (body.totaled && OWNER_DECISION.shreddedTotaled) return { total: 0, ranked: false, lines: [] };
   const lines = [];
