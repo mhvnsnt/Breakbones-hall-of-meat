@@ -70,3 +70,21 @@ replay), method one locked unit, contact gate numbers (hand median
 <=10mm), 1min film, verdict lock, publish+pull back, copy plan
 Bannon/Western/XXXSL/Cape, proposed AGENTS.md entry in doc. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 competitive scoreboards achievements ranking — Muse Fringe
+Owner 19:39-19:40 CST: make moments, upgrade score higher possible,
+competitive scoreboards online+offline every mission/mode/arena/vehicle/
+thing you can get on/style/parkour, achievements, ranking, plus overall
+umbrella highest score all arenas+modes with entry displaying arena/mode/
+mission/vehicle/style. Landed docs/BREAKBONES-COMPETITIVE-JAN1.md,
+src/competitive/competitive.mjs + gate PASS 38 checks (windshield run
+441700, mega run 2788000, multiplier cap 10, bill uncapped), bases/
+competitive actual files Nakama leaderboard core+rank cache, Nakama JS
+client test, FalseSkill Glicko-2, all Apache-2.0 licenses preserved,
+OpenMatch registry only. Honest comparison in doc: no exact game like
+Breakbones found, pieces in Skate Hall of Meat, PAIN, Turbo Dismount,
+FlatOut, Happy Wheels, BeamNG mods, Stuntman, People Playground, GTA,
+combination unique. Savi pack crossgame-packs/breakbones-competitive-jan1.
+Online server + Spawn boards screen are next waves, named plain. Zero
+deletions.
+— Muse Fringe

@@ -1,0 +1,81 @@
+{
+  "wave": "competitive-jan1",
+  "signed": "Muse Fringe",
+  "bases": [
+    {
+      "upstream": "https://github.com/heroiclabs/nakama",
+      "head": "50fa3bfe5bb7e9b254ac559c9ae44672a68d64b2",
+      "license": "Apache-2.0",
+      "note": "server leaderboard core + rank cache, pruned from full server",
+      "files": [
+        {
+          "path": "bases/competitive/nakama/core_leaderboard.go",
+          "bytes": 35784,
+          "sha256": "9504a8cfc3109bbb075ddb71a2de40bf96116c5fdfb49e38929ad3e731ed9664"
+        },
+        {
+          "path": "bases/competitive/nakama/leaderboard_rank_cache.go",
+          "bytes": 16684,
+          "sha256": "bb726e6168a7ad96ee0dfb62d899568bad86c12e54a1b79d4292fa12dc83c830"
+        },
+        {
+          "path": "bases/competitive/nakama/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "totalBytes": 63826
+    },
+    {
+      "upstream": "https://github.com/heroiclabs/nakama-js",
+      "head": "c7ae5c9f5123f41d1572668deeeb48a11756e574",
+      "license": "Apache-2.0",
+      "note": "JS client leaderboard test shape",
+      "files": [
+        {
+          "path": "bases/competitive/nakama-js/client-leaderboard.test.ts",
+          "bytes": 5325,
+          "sha256": "6e74ff55d4e1573c1be74bf9e28be1c4f15f7a5910acb76672a8fa695a24c427"
+        },
+        {
+          "path": "bases/competitive/nakama-js/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "totalBytes": 16683
+    },
+    {
+      "upstream": "https://github.com/dcodeIO/FalseSkill",
+      "head": "0fa4506dc3096506b65041ab8fed4506efc19e55",
+      "license": "Apache-2.0",
+      "note": "Glicko-2 TypeScript",
+      "files": [
+        {
+          "path": "bases/competitive/falseskill/falseskill.ts",
+          "bytes": 13298,
+          "sha256": "0725ec74895b8792bb9e229539ad45975de76dab4b9b2d170d4389d2fe9cb50c"
+        },
+        {
+          "path": "bases/competitive/falseskill/test.js",
+          "bytes": 1093,
+          "sha256": "b1e9dc6e30651c2a3cc7f870418e9a29f46332da061c8f55ce56244337a66273"
+        },
+        {
+          "path": "bases/competitive/falseskill/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "totalBytes": 25749
+    },
+    {
+      "upstream": "https://github.com/googleforgames/open-match",
+      "head": "d781be1a3ce1b6b7fce495345b23256089f55de9",
+      "license": "Apache-2.0",
+      "note": "registry only, matchmaking later, not vendored",
+      "files": [],
+      "totalBytes": 0
+    }
+  ]
+}

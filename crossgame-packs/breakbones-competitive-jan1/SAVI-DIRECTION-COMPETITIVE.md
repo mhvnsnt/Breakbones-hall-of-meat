@@ -1,0 +1,42 @@
+# Savi direction, Breakbones competitive wave, Jan 1 2027
+
+Signed Muse Fringe. Wire on top of the current public build. Zero
+deletions. Keep game identity, controls, modes, Marsnetwork advertising
+throughout, no burned in production labels in proof film.
+
+Owner words: make moments, upgrade the score so you can get a higher
+score, competitive scoreboard, online and offline, scoreboards for every
+mission, mode, arena, vehicle or thing you can get on, style and parkour,
+achievements, ranking systems, and one overall umbrella highest score
+across all arenas and modes where the entry displays arena, mode,
+mission, vehicle and style.
+
+In the attached zip: competitive.mjs (score model, boards, achievements,
+ranking, online record shape, gate proven 38 checks), the gate test, and
+docs/BREAKBONES-COMPETITIVE-JAN1.md with the full design and research.
+
+Wire exactly:
+1. Results card shows total score next to the hospital bill. Score model
+   from competitive.mjs computeRunScore: bill uncapped headline, bones
+   1,000, skull 2,000, air, height, speed, rotations, vehicle speed,
+   style with repeat diminishing, multiplier cap 10.
+2. Every finished run submits to the offline board and lands on overall
+   plus its arena, mode, mission, vehicle or ride, style and parkour
+   boards. Personal best per player per board.
+3. Boards screen: Overall first, highest score period, every row shows
+   rank, player, score, bill, arena, mode, mission, vehicle, style.
+   Filters for arena, mode, mission, vehicle, style, parkour, week,
+   season, alltime. Around me row highlighted.
+4. Achievement popups from the 28 in competitive.mjs, profile shows
+   earned list, score tier and rating tier.
+5. Mission stars 1 to 5 on story missions, 3 attempts best counts.
+6. Online ready: keep toOnlineRecord shape and validation bounds in the
+   build so the server wave plugs in without changing the game. Do not
+   fake online players or fake scores. Offline board is real local data.
+7. Moments: top overall entry gets a replay clip button if replay exists
+   in build, otherwise name it as next wave in your report, do not fake.
+
+Proof film: one run scoring, results card score plus bill, submit,
+overall board showing the entry with arena, mode, vehicle and style,
+one per arena or per vehicle board, one achievement popup. No burned in
+labels. Report new version, exact changes, public plays after publish.
