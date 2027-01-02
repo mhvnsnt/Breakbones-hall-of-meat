@@ -322,3 +322,12 @@ crossgame-packs/breakbones-physical-damage-jan1/ zip sha256
 0db61fd7. Spawn film/publish via Savi owed.
 Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 Spawn pull v207 — Muse Fringe
+Owner all-future approval (Jan 1 22:15 CST) applied. Spawn head
+ba4fc455b65a86002cb41fcab3375a2269e0cae1 landed spawn/game/ main
+023289e8f615b09d85dfb761ee97d53e7e1b0625: 463 files, 111,228,224
+bytes byte-exact, manifest sha256 read back origin 0 mismatches.
+Vs v189 pull: +10 added, 11 changed, 442 unchanged, 0 vanished,
+zero deletions. Local clone swept after verification.
+— Muse Fringe
