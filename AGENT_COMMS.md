@@ -193,3 +193,7 @@ door sequences jack/rollOut/kickDoorOut. Bases MIT actual files
 bases/locomotion ecctrl e2cab804 + three CCDIK ef8cc643, manifest 47.
 Doc docs/BREAKBONES-LOCOMOTION-JAN1.md, pack
 crossgame-packs/breakbones-locomotion-jan1/. Zero deletions.
+
+## Jan 1 2027 Spawn pull v158 — Muse Fringe
+Owner approved Jan 1 21:10 CST copying v158 Spawn clone into GitHub repo despite execution-risk flag. v158 live public walk/whiff/reaction/door bail, 7 plays at publish check. Pull landed Breakbones-hall-of-meat main 04cf5cd37b5aa63d55de6be54b259628b8e924b1 on base 0ed0ace7, spawn/game/ 440 files, 111,081,709 bytes, spawn head 34884400603ddd7ed70050376f6620dfe33d2b92. Vs v150 pull (438 files, spawn head 82f0acc9): +2 added (foot.js, locomotion.js), 5 game changed (design.md, follow.js, gear.js, rise.js, walk.js), 433 unchanged, 0 vanished. Commit statuses 2 added + 7 modified (5 game + SPAWN_PULL.md + manifest), zero deletions. Manifest read back from origin at landed commit, all 440 sha256/byte counts match clone, zero mismatches. Method mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md + tools/spawn_pull_land.py. Local clone swept after verification.
+— Muse Fringe
