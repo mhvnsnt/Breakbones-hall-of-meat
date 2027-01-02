@@ -162,3 +162,7 @@ layers, story select, gate PASS 56. Doc
 docs/BREAKBONES-CREATOR-JAN1.md, pack
 crossgame-packs/breakbones-creator-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 story custom lead — Muse Fringe
+Owner 20:17 CST story follows custom character Skate + WWE 2K MyRISE way, Spawn Rider #13 main/default mentor/rival. Design docs/BREAKBONES-STORY-JAN1.md 7 chapters/21 missions/7 choices/5 endings, bill debt career, respect/heat rivalry, free roam missions, RPG stats. Code src/story/ gate PASS 48. Pack crossgame-packs/breakbones-story-jan1/. Zero deletions.
+— Muse Fringe
