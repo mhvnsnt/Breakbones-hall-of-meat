@@ -1538,8 +1538,30 @@
    "files_kept": 10,
    "bytes_kept": 36678,
    "prune_rule": "actual source subset via GitHub API, license kept"
+  },
+  {
+   "group": "bullet-time",
+   "name": "three-clock",
+   "upstream": "https://github.com/mrdoob/three.js",
+   "head": "631b2cbac5456bc34d128fdb139f682f29c2da7b",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time/three",
+   "files_kept": 2,
+   "bytes_kept": 3325,
+   "prune_rule": "actual source subset via GitHub API, license kept"
+  },
+  {
+   "group": "bullet-time",
+   "name": "tweenjs",
+   "upstream": "https://github.com/tweenjs/tween.js",
+   "head": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/bullet-time/tweenjs",
+   "files_kept": 3,
+   "bytes_kept": 23917,
+   "prune_rule": "actual source subset via GitHub API, license kept"
   }
  ],
- "total_files": 18204,
- "total_bytes": 207976897
+ "total_files": 18209,
+ "total_bytes": 208004139
 }

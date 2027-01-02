@@ -233,3 +233,17 @@ yuka 10591304, manifest 54 projects. Doc
 docs/BREAKBONES-OPEN-WORLD-JAN1.md, pack
 crossgame-packs/breakbones-open-world-jan1/. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 bullet time / Focus — Muse Fringe
+Owner 22:27 CST bullet time Mighty Bean/Max Payne/Dead to Rights/GTA
+focus bail/sports before/during bail running activities. Research:
+Mighty Bean most likely Killer Bean Bean Time/Dramatic Points, no
+literal Mighty Bean bullet-time game found. Wired src/bullet-time
+gate PASS 30: contexts run/parkour/ride/drive/beforeBail/duringBail/
+air/combat/photo, meter100 min15 drain6s passive90s bail dive10,
+world 0.35->0.18 efficiency, camera/audio, sports refill, style+25%
+bill never inflated airtime sim time. Bases MIT actual files
+bases/bullet-time three Clock + tweenjs, manifest 56 projects.
+Doc docs/BREAKBONES-BULLET-TIME-JAN1.md, pack
+crossgame-packs/breakbones-bullet-time-jan1/. Zero deletions.
+— Muse Fringe
