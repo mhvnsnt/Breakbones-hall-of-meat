@@ -347,3 +347,12 @@ docs/BREAKBONES-PARTIALS-JAN1.md pack
 crossgame-packs/breakbones-partials-jan1/ zip sha256 6b812af6.
 Spawn wiring/film via Savi owed. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 Spawn pull v228 — Muse Fringe
+Owner all-future approval (Jan 1 22:15 CST) applied. Spawn head
+be06157098626013b9e6829ef3d16876ee7829a7 landed spawn/game/ main
+bcc562377e45592c9f46a7fb579d588050312270: 469 files, 111,252,908
+bytes byte-exact, manifest sha256 read back origin 0 mismatches.
+Vs v207 pull: +6 added, 23 changed, 440 unchanged, 0 vanished,
+zero deletions. Local clone swept after verification.
+— Muse Fringe
