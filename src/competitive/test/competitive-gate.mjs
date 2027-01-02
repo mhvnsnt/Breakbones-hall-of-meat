@@ -1,7 +1,8 @@
 // Gate: node src/competitive/test/competitive-gate.mjs
 import assert from 'node:assert';
 import { computeRunScore, Scoreboard, boardIdsFor, toOnlineRecord, validateOnlineRecord,
-  scoreTier, ratingTier, updateRating, missionStars, evaluateAchievements, ACHIEVEMENTS }
+  scoreTier, ratingTier, updateRating, missionStars, evaluateAchievements, ACHIEVEMENTS,
+  VEHICLES, vehicleById, ownsVehicle, buyVehicle, takeVehicle }
   from '../competitive.mjs';
 
 let n = 0; const ok = (cond, label) => { assert(cond, label); n++; console.log('ok', label); };
@@ -56,5 +57,29 @@ const earnedIds = earned.map((a) => a.id);
 for (const id of ['first-bail','windshield','bill-60k','head-first','no-seatbelt'.replace('no-seatbelt','seatbelt-off'),'overall-top10'])
   ok(earnedIds.includes(id), `achievement ${id}`);
 ok(ACHIEVEMENTS.length >= 25, `${ACHIEVEMENTS.length} achievements defined`);
+
+// Owner achievements + vehicle ownership Jan 1 19:48-19:49 CST.
+ok(vehicleById('wheelchair')?.name === 'Wheelchair', 'wheelchair in vehicle list');
+ok(VEHICLES.length >= 9 && VEHICLES.every((v) => v.id && v.name), `${VEHICLES.length} vehicles catalogued`);
+const steal1 = takeVehicle({}, 'sedan');
+ok(steal1.stolen && steal1.firstSteal && steal1.career.stolenCount === 1, 'first steal flags GTA fact');
+const steal2 = takeVehicle(steal1.career, 'pickup');
+ok(steal2.stolen && !steal2.firstSteal, 'second steal not first');
+const bought = buyVehicle({}, 'wheelchair', 5000);
+ok(bought.ok && bought.moneyLeft === 3800 && ownsVehicle(bought.career, 'wheelchair'), 'buy wheelchair into garage');
+ok(!buyVehicle({}, 'sports-car', 100).ok, 'cannot afford sports car rejected');
+ok(takeVehicle(bought.career, 'wheelchair').stolen === false, 'owned vehicle is not a steal');
+const refIds = evaluateAchievements({ firstSteal: true, pose: 'flying-judo-kick', hitTarget: 'civilian', ride: 'wheelchair', bailed: true, score: 5000 }, bought.career).map((a) => a.id);
+for (const id of ['grand-theft-auto','bruce-lee','happy-wheels','wheelchair-score','first-owned'])
+  ok(refIds.includes(id), `owner achievement ${id}`);
+ok(!evaluateAchievements({ pose: 'flying-judo-kick', hitTarget: 'wall' }).some((a) => a.id === 'bruce-lee'), 'bruce lee needs person hit');
+ok(!evaluateAchievements({ ride: 'wheelchair', bailed: false }).some((a) => a.id === 'happy-wheels'), 'happy wheels needs bail');
+ok(ACHIEVEMENTS.slice(0,3).map((a)=>a[1]).join('|') === 'Grand Theft Auto|Bruce Lee|Happy Wheels', 'owner three exact first');
+const sugg = evaluateAchievements({ bailed: true, objectsBroken: 4, topSpeedMps: 45, airtimeSec: 11 }, { bonesBroken: 120, careerBill: 2000000, runsFinished: 30 });
+const suggOnly = sugg.filter((a) => a.suggested);
+ok(suggOnly.length >= 5 && suggOnly.every((a) => a.suggested === 'muse-suggested' && a.ownerVerdict === 'pending'), 'muse-suggested set marked verdict pending');
+const approved = evaluateAchievements({ ejection: 'windshield', vehicleSpeedMps: 30, parkour: 'wall-run', bailed: true, boneCount: 2, arena: 'moon', impactSurface: 'test-wall' }, { bonesBroken: 2 });
+for (const id of ['flatout','mirrors-edge','hall-of-meat','moon-landing','crash-test-dummy'])
+  ok(approved.some((a) => a.id === id && a.ownerVerdict === 'APPROVED'), `owner approved ${id}`);
 
 console.log(`PASS competitive gate ${n} checks, boards=${sb.boardIds().length}, runTotal=${run.total}, megaTotal=${bigger.total}`);
