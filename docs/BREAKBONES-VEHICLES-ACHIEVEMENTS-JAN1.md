@@ -32,6 +32,11 @@ give more names.
 
 Marked ownerVerdict APPROVED in code.
 
+Owner approved second set Jan 1 19:50 CST: Tony Hawk land skate trick
+combo, BeamNG soft body crash crumple 0.4 strain or more, Wipeout full
+wipeout state, Zero Gravity bail in zero gravity, Traffic get hit in
+traffic, Big Bill exact first $100,000 hospital bill.
+
 ## Muse suggested, owner verdict pending
 
 Two Wheels No Brakes (wheelchair score), Title In My Name (first owned
@@ -74,8 +79,8 @@ legal advice. Owner named these, owner decides.
 
 ## Gate
 
-node src/competitive/test/competitive-gate.mjs PASS 59 checks.
-47 achievements defined. Owner three exact first, approved five marked
+node src/competitive/test/competitive-gate.mjs PASS 67 checks.
+53 achievements defined. Owner three exact first, approved five marked
 APPROVED, suggested set marked pending, wheelchair in vehicle list,
 steal, buy, owned not a steal, all gate proven.
 
