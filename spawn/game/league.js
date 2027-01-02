@@ -50,4 +50,4 @@ export function league(t){let w=t.walk,[x,y,W,H]=canvas.safeArea,s=Math.min((W<H
  }for(let i=n;i<pool.length;i++)pool[i].style='display:none';return open||n>2
 }
 
-export function rankThrow(t,n,desc){let w=t.walk,a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{},items=[];for(let i of [0,67]){a[i]=[...(a[i]||[]),[n,desc]].sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]||b[i][0]<n)b[i]=[n,desc];items.push([i,n,desc])}w.rankRoom=room.name;w.personal=JSON.stringify(a);w.standings=JSON.stringify(b);w.items=JSON.stringify(items);w.submit++}
+export function rankThrow(t,n,desc){if(t.focusState?.q?.usedThisRun)desc="FOCUS • "+desc;let w=t.walk,a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{},items=[];for(let i of [0,67]){a[i]=[...(a[i]||[]),[n,desc]].sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]||b[i][0]<n)b[i]=[n,desc];items.push([i,n,desc])}w.rankRoom=room.name;w.personal=JSON.stringify(a);w.standings=JSON.stringify(b);w.items=JSON.stringify(items);w.submit++}

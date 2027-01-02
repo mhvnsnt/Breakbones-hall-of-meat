@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "b3a04ff74fbba54cd197a21fe48d6ff91166a708",
- "copied_utc": "2027-01-02T04:36:10.005760+00:00",
+ "spawn_head": "00a5667958d9bcc463582b1dc8b53f531e273514",
+ "copied_utc": "2027-01-02T04:42:16.009350+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -110,6 +110,11 @@
    "sha256": "8c94a06b74802c3329630042ea6daa86d2a5731774b3cebaea454eb48928cb81"
   },
   {
+   "path": "bulletTimeDecomp.js",
+   "bytes": 7698,
+   "sha256": "a01c36bf3c046b38325c901ace9784028fc5a60ef06eae6a231aefc3b9b6d112"
+  },
+  {
    "path": "career.js",
    "bytes": 2457,
    "sha256": "5e5d73b31f27fc7bf8632fb3d2e3a17705a849dc5dfb78c40e81d4ab55db35b9"
@@ -146,8 +151,8 @@
   },
   {
    "path": "crack.js",
-   "bytes": 2826,
-   "sha256": "98de93d7f17900e38bbee152783ed5cd80d3461529dbeb3486216dff28f182f5"
+   "bytes": 2922,
+   "sha256": "9bd07046da004b6e77490f85d0b44249c009a736bfa6bd02334e4134f686f430"
   },
   {
    "path": "creator.js",
@@ -171,13 +176,13 @@
   },
   {
    "path": "design.md",
-   "bytes": 14715,
-   "sha256": "e190482ac63dc899ae168966573baa96d3f1ed2a10e7648b8634fd7bec1411fb"
+   "bytes": 14935,
+   "sha256": "f43869f579025505519571453a3467a6505eff6d1010533886b14b21ead050c0"
   },
   {
    "path": "director.js",
-   "bytes": 4922,
-   "sha256": "4688014d7c36ea0097177f34007d532f427f1651b55579cbe48e071c62a899a1"
+   "bytes": 5026,
+   "sha256": "4f6fa4667c89f4198612b852e1008deda8a93485f366c8e2c1cdaa8818e4a9ee"
   },
   {
    "path": "entry.js",
@@ -206,13 +211,13 @@
   },
   {
    "path": "focus.js",
-   "bytes": 2173,
-   "sha256": "74116dbb8b9fbdf53563f719e8b32872e20e66f41722a7a5ff54c7704940aaf1"
+   "bytes": 3404,
+   "sha256": "305f81b4b123f305bfe2fd3c7e20f3062c68d1ce4e43bb1484b1ac0c09c82e7e"
   },
   {
    "path": "follow.js",
-   "bytes": 5454,
-   "sha256": "66f28e84d002dc6ce6f896d57187f53df2d6e7953e7eb31d80e44804a4c20504"
+   "bytes": 5491,
+   "sha256": "e441eba1dd8ae98cdf43c18ab4fe4ccec0044e447b8a1bc8ea2a6469f8a73ba4"
   },
   {
    "path": "foot.js",
@@ -256,8 +261,8 @@
   },
   {
    "path": "haze.js",
-   "bytes": 2447,
-   "sha256": "2f19671ea6d7c9079de2609640169371d8cc923292f72867eb1a4baf6df668ba"
+   "bytes": 2493,
+   "sha256": "f732cb5c8b0088ebd541f08a38087b26a0e5246249667fedacc42dd520b5b4c3"
   },
   {
    "path": "kit.json",
@@ -276,8 +281,8 @@
   },
   {
    "path": "league.js",
-   "bytes": 8721,
-   "sha256": "0a6cb621769bceae7a05989e34840b381c53d627ba9cd7494af89fc536d76c99"
+   "bytes": 8776,
+   "sha256": "ca6d4a86ed5ac09c813f3f6909f94628fac402468ebebd2df767bc5009b50e2e"
   },
   {
    "path": "locomotion.js",
@@ -1856,8 +1861,8 @@
   },
   {
    "path": "shutter.js",
-   "bytes": 2729,
-   "sha256": "4aef3ed3808a4fcfe35e5dcc868c642ad13074110c7314e168a0f76d723227b2"
+   "bytes": 2966,
+   "sha256": "cea82992ba9b799deae7231bac71abea87e221d0a15c359c9548674b7e7ae5ed"
   },
   {
    "path": "skel0.js",
@@ -2106,8 +2111,8 @@
   },
   {
    "path": "studio.js",
-   "bytes": 4402,
-   "sha256": "ef4104396f5ed2e5b67410f827af02dbeb7592b4c3b69c5b5d8fcdae2207c7e3"
+   "bytes": 4425,
+   "sha256": "ed7fcfc6be3f51efc9bd61e3ba9eba7a35b44c735cb57d93a82c0bdbd9c556d2"
   },
   {
    "path": "sun.yml",
@@ -2246,8 +2251,8 @@
   },
   {
    "path": "walk.js",
-   "bytes": 22242,
-   "sha256": "d45fed84fe03ef4780324fe681369ef16c3b34294351a50100840a63379b2aaf"
+   "bytes": 22285,
+   "sha256": "ab4d0955a5da35395fc46f30a4df71798c8c4ab7df1974b53804731df6ee657e"
   },
   {
    "path": "world.config.yaml",

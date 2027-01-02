@@ -1,4 +1,5 @@
 import {box} from 'lib/boxes/fit'
+import {scrubScale} from './bulletTimeDecomp.js'
 const keys={copyShot:'KeyE',fogUp:'Period',fogDown:'Comma',watchKey:'F7',shiftKey:'ShiftLeft',fps:'KeyF',freeze:'F6',fly:'F8',upKey:'KeyQ',downKey:'KeyZ',slow:'KeyT',wide:'BracketLeft',tight:'BracketRight',film:'NumpadMultiply',prev:'ArrowLeft',next:'ArrowRight',enter:'Enter',erase:'Backspace',l:'KeyL',c:'KeyC',sep:'Space',...Object.fromEntries(Array.from({length:10},(_,i)=>['num'+i,'Digit'+i]))}
 export const inputs=Object.fromEntries(Object.keys(keys).map(k=>[k,'button'])),bindings=keys
 let badge=box('')
@@ -8,10 +9,10 @@ export function direct(t,dt){let w=t.walk;badge.style='display:none';if(w.screen
  if(w.fly.pressed)t.fly=t.fly?null:[mainCamera.at.x,mainCamera.at.y,mainCamera.at.z,mainCamera.rotation.x,mainCamera.rotation.y];t.zoom=Math.max(-.36,Math.min(.6,(t.zoom||0)+dt*(Number(w.wide.held)-Number(w.tight.held))+(t.fly?pointer.wheel*.0004:0)))
  if(w.watchKey.pressed){let others=[...having('walk')].filter(o=>o!==t);t.spectating=others[others.indexOf(t.spectating)+1]||null}
  t.mist=Math.max(0,Math.min(.09,(t.mist||0)+dt*.04*(Number(w.fogUp.held)-Number(w.fogDown.held))))
- if(w.film.pressed){t.rec=((t.rec||0)+1)%3;if(t.rec===1){t.tape=[];t.marks=[];t.copyStatus=null;t.practice=true}if(t.rec===2){t.cursor=t.tape.length-1;t.rate=0}if(!t.rec&&t.tape.length){restore(t,t.tape.at(-1));t.fly=null}}
+ if(w.film.pressed){t.rec=((t.rec||0)+1)%3;if(t.rec===1){t.tape=[];t.marks=[];t.copyStatus=null;t.practice=true}if(t.rec===2){t.pos=t.cursor=t.tape.length-1;t.rate=0}if(!t.rec&&t.tape.length){restore(t,t.tape.at(-1));t.fly=null}}
  if(t.rec===1&&t.tape.length<3600)t.tape.push(snapshot(t));if(t.rec===2&&t.tape.length){
  if(w.copyShot.pressed){let data=JSON.stringify({course:w.course,frames:t.tape,marks:t.marks});t.copyStatus='COPY FAILED';try{navigator.clipboard.writeText(data).then(()=>t.copyStatus='COPIED',()=>{})}catch{}}
- let speed=w.shiftKey.held?5:1;if(w.a.pressed)t.rate=t.rate?0:w.shiftKey.held?-1:1;let seek=Number(w.next.held)-Number(w.prev.held);if(seek)t.rate=0;t.cursor=Math.max(0,Math.min(t.tape.length-1,t.cursor+seek*speed+t.rate));restore(t,t.tape[t.cursor]);
+ let speed=scrubScale(w.shiftKey.held?1:w.move.forward);if(w.a.pressed)t.rate=t.rate?0:w.shiftKey.held?-1:1;let seek=Number(w.next.held)-Number(w.prev.held);if(seek)t.rate=0;t.pos=Math.max(0,Math.min(t.tape.length-1,t.pos+(seek||t.rate)*speed));t.cursor=Math.round(t.pos);restore(t,t.tape[t.cursor]);
  for(let i=1;i<=9;i++)if(w['num'+i].pressed){let f=t.fly||view(mainCamera);t.marks[i]=[t.cursor,...f,mainCamera.camera];t.fly=null}
  }
  if(t.fly){let f=t.fly;f[4]-=pointer.dx*.004;f[3]=Math.max(-1.56,Math.min(1.56,f[3]-pointer.dy*.004));let c=Math.cos(f[4]),s=Math.sin(f[4]);f[0]+=dt*12*(c*w.move.right-s*w.move.forward);f[1]+=dt*12*(Number(w.upKey.held)-Number(w.downKey.held));f[2]-=dt*12*(s*w.move.right+c*w.move.forward)}

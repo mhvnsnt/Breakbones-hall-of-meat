@@ -62,3 +62,5 @@ Jan 2 upgrade: traffic 4.3 m/s relative gate 3.2, Shift guard, cut reduces accel
 Bannon map compresses nine districts along south bridge, chapter marker circuit tracks rewards per slot separately from narrative. Visited transit costs 25; first mission clear +1000 and training point.
 Focus E: local simulation 32/60%, pose and proximity style only, real time drains, refills from recovery, impacts and payouts. No ranked multiplier.
 Bullet pack supersedes focus tuning: 100/6, 15 minimum, passive 90s, .35 to .18, 240 Hz anatomy, E and optional gentle .6. Style only +25%.
+
+2027-01-02 • Owner Focus refinement: replace instant switching with 150ms in / 350ms hold / 300ms out. Perfect passing dodge or guarded counter +10, efficiency +.4. Audio steps, three scrub rates. No bill multiplier.
