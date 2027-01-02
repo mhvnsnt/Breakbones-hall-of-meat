@@ -276,3 +276,24 @@ docs/BREAKBONES-POSES-TAUNTS-JAN1.md, pack
 crossgame-packs/breakbones-poses-taunts-jan1/ zip sha256 7346acb4.
 Manifest 61->62 projects. Spawn film/publish via Savi owed. Zero deletions.
 — Muse Fringe
+
+## Jan 1 2027 mobile controls/mount/planes/blast bill — Muse Fringe
+Owner 22:48 CST mobile taunt controls D-pad->touch, Skate-translated buttons
+jump/run, ONE mount button board/bike/pogo/car/etc, planes/helis maybe,
+explosion shred vs survive + decapitation/limb bill undecided. Audit
+MobileHUD joystick/pose/taunt exists, vehicle carousel not walk-up mount, no
+aircraft/blast. Recommendation wired default OWNER_DECISION flips: survived
+blast/amputation = bone bill ranked (leg $196k/arm $148k + prosthetic
+cosmetic), shredded/head-off/nose-in = Totaled separate no ranked bill.
+Blast CDC psi tiers <5 knocked/5 eardrum $8.5k/15 lung $96k/35 critical
+$385k/55+ totaled, cube-root falloff, cover/confined modifiers. Mobile fixed
+cluster MOUNT/BAIL 72dp JUMP/RUN/FOCUS/TAUNT 56dp labels remap 7 contexts,
+left stick move ground / 8-way pose airborne, taunt tap-last hold-radial
+swipe D-pad slots. Unified mount 11 mountables prompt verb+name jack,
+hold-moving bail, aircraft eject/parachute auto-equip min deploy 60m crash
+energy/fire escape 5-6s. Vendored nipplejs MIT ea425b3e bases/mobile-mount,
+manifest 62->63 projects. Wired src/mobile-mount gate PASS 32. Doc
+docs/BREAKBONES-MOBILE-MOUNT-JAN1.md, pack
+crossgame-packs/breakbones-mobile-mount-jan1/ zip sha256 52e042f1. Spawn
+film/publish via Savi owed, owner ruling flip pending. Zero deletions.
+— Muse Fringe

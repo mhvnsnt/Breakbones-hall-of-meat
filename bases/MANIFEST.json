@@ -1626,8 +1626,19 @@
    "files_kept": 4,
    "bytes_kept": 36204,
    "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA6/Skate registry-only in bases/poses-taunts/README.md"
+  },
+  {
+   "group": "mobile-mount",
+   "name": "nipplejs",
+   "upstream": "https://github.com/yoannmoinet/nipplejs",
+   "head": "ea425b3e81deaed14e384a2edcfbbd6a9a50f45b",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/mobile-mount/nipplejs",
+   "files_kept": 4,
+   "bytes_kept": 32805,
+   "prune_rule": "actual source subset via GitHub, license kept, no retail bytes; GTA/Skate/CDC registry-only in bases/mobile-mount/README.md"
   }
  ],
- "total_files": 18228,
- "total_bytes": 208143538
+ "total_files": 18232,
+ "total_bytes": 208176343
 }
