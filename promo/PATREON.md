@@ -5,14 +5,16 @@ Nothing created. Nothing entered. Owner gates at the bottom.
 Page name: Breakbones: Hall of Meat
 URL to try first: patreon.com/Breakbones. If taken, patreon.com/BreakbonesGame, then patreon.com/Marsnetwork.
 
+Copy rule: his words, how he talks about the game. No em dashes, no AI slop.
+
 About:
-I am building Breakbones: Hall of Meat in public. It is a ragdoll crash game where breaking bones is the score and every bone gets added to your hospital bill. Skateboard, BMX, car, pogo stick, unicycle, on foot, more coming.
+This is Breakbones: Hall of Meat, my game. How high can you run up the hospital bill, that is the whole game. You can injure yourself a whole bunch of ways, not just bailing out of vehicles, crashes, flying out of windshields, getting hit by vehicles, skateboard bails, all of it. Every bone you break gets priced on the bill.
 
 It is public and free to play right now: https://www.spawn.co/@mhvnsnt/breakbones-hall-of-meat
 
-Patreon is how the game gets built faster and better. Physics upgrades, free roam city, story mode, parkour, soft body car crashes. Patrons test builds early, vote on what gets added next, and get their name in the credits.
+We are in beta and testing phase and building it in the open. GTA 6 levels mixed with skate levels, parkour stuff and Mirror's Edge stuff wired in ways where you can do it all. Free roam, jump off whatever, get in vehicles. Flesh out the modes, flesh out the gameplay, story mode, RPG elements and stats. Making it actually just as good as the stuff we are getting decomps of, and better.
 
-Beta testing phase, honest about it. Builds go up weekly. You are not buying a finished game, you are backing one being built and getting a say in it.
+Patreon is how it gets built faster. Patrons test builds early, vote on what should be added next, and get their name in the credits. You are not buying a finished game. You are backing one getting built and getting a say in it.
 
 ## Tiers and the real math
 
@@ -24,7 +26,7 @@ Patreon takes 10 percent platform fee. Processing is about 2.9 percent plus $0.3
 100 patrons at $5 is about $405 a month kept. 100 at $10 is about $841. That is the honest scale, no fake numbers.
 
 Tier names, human not corporate:
-- $3 Meat Tester. Early build posts, vote in polls for what gets added next, name in credits.
+- $3 Meat Tester. Early build posts, vote in polls for what should be added next, name in credits.
 - $5 Hall of Meat. Everything above, early videos before they go public, dev build access when a build is ready to test.
 - $10 Bone Collector. Everything above, monthly Q and A post where I answer build questions, your name bigger in credits, vote counts double in mode polls.
 - $25 Hospital Board. Everything above, pick a challenge or vehicle setup to be built and tested on video, name on a billboard in the game when billboards go custom.
@@ -34,16 +36,16 @@ Benefits have to stay true. Dev builds only promised when a build is actually re
 ## First 3 posts, drafted
 
 Post 1, public, launch day:
-Title: Breakbones is public, here is the plan
-Body: The game is live and free on Spawn. Link in the About. This Patreon is for building it bigger. Physics first, then free roam, parkour, story mode. Patrons vote on the order. First poll goes up this week. Tell me in the comments what you want built first.
+Title: Breakbones is public, beta and testing phase
+Body: The game is live and free on Spawn, link in the About. How high can you run up the hospital bill, go find out. This Patreon is for building it bigger. Physics first, then free roam, parkour, story mode, RPG elements and stats. Patrons vote on the order. First poll goes up this week. Tell me in the comments what you think should be added first.
 
 Post 2, patrons, first week:
 Title: First vote, what gets built next
-Body: Three options. One, soft body car crumple so crashes fold like real cars. Two, free roam rooftop parkour. Three, story mode missions. Vote in the poll. Winner goes into the next builds and I post the proof video here first.
+Body: Three options. One, cars crumpling like real cars so crashes fold right and you fly out the windshield. Two, free roam parkour, jump off whatever, Mirror's Edge stuff wired in. Three, story mode missions. Vote in the poll. Winner goes into the next builds and I post the proof video here first.
 
 Post 3, patrons, after next build:
-Title: New build is up, go break something
-Body: New build live on Spawn, link inside. What changed is listed plain, what still breaks is listed plain too. Test it, comment what broke, exact vehicle and what happened. Fixes go on the board.
+Title: New build is up, go run up a hospital bill
+Body: New build live on Spawn, link inside. What changed is listed plain, what still breaks is listed plain too. Beta and testing phase, so test it and comment what broke, exact vehicle and what happened. Fixes go on the board.
 
 ## Launch checklist
 
