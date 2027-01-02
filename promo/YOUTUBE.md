@@ -84,7 +84,7 @@ Thumbnail: rider mid bail, art/frame-4s.jpg crop. Text: $60,150. Real number onl
 
 ### Video 3. Car and windshield.
 
-Title: Flew out the windshield, every bone on the bill
+Title: Flew out the windshield, broke every bone
 
 Description:
 Car runs in Breakbones. Crash it, fly out the windshield, get hit by vehicles, the game prices every bone. Ribs, femur, skull, all of it on the hospital bill at the end.
@@ -141,7 +141,7 @@ Thumbnail: hospital bill screen. Text: YOU PICKED IT.
 Film is 46.37 seconds. Cut vertical 9:16, captions burned from real speech or plain text, no fake claims.
 - Short 1, 0:04 to 0:14. Title: How high can you run up the hospital bill. Title shot into skate launch and bail. On screen text: how high can you run up the hospital bill. Caption: My game is public, beta and testing phase, play link in comments. What should be added?
 - Short 2, 0:18 to 0:26. Title: They priced every bone, $60,150. Car crash into the $60,150 bill screen. On screen text: $60,150. Caption: Every bone on the bill. Play it free, link in comments.
-- Short 3, 0:34 to 0:46. Title: Flew out the windshield. Car launch, ejection, $13,100 bill. On screen text: flew out the windshield. Caption: Beta and testing phase now, what do you think should be added?
+- Short 3, 0:34 to 0:46. Title: Flew out the windshield, broke every bone. Car launch, ejection, $13,100 bill. On screen text: flew out the windshield. Caption: Beta and testing phase now, what do you think should be added?
 Post Shorts on different days, not all at once. Pin the Spawn link comment on each. Shorts are 62 percent of what ranks in the crash lane, this is the discovery engine.
 
 ## Comment revisit loop
