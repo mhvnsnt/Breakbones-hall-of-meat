@@ -91,3 +91,16 @@ kMaxWipeoutImpulseFrames=21, kDotToStopPush=-0.75, WipeoutType 0-22
 NOT in Skate (2007) readable code (predates it; score/ is trick scoring).
 sk8pcport license: no root LICENSE; source/ is EA code, no licence stated
 (THIRD_PARTY.md) — study/wiring reference, upstream credit, not ours.
+
+## Physics + medical wave Jan 1 2027 — Muse Fringe
+Jolt (MIT), Rapier (Apache-2.0), Box2D (MIT), MuJoCo (Apache-2.0),
+Bullet (Apache-2.0), PhysX (BSD-3), Chrono (BSD-3) in bases/physics/;
+SOFA (LGPL-2.1), OpenSim (Apache-2.0), FEBio (MIT), BioGears
+(Apache-2.0) in bases/medical/. Core source subsets, manifest entries
+appended. Wired: src/physics-medical/physicsMedical.mjs gravity presets
+Earth/Moon/Mars/zero-G, KE/impact-g, anatomy ICD-10 fracture/bill,
+joint dislocation, organ lines, windshield ejection, moon mission.
+Gate src/physics-medical/test/physics-medical-gate.mjs PASS.
+Doc docs/BREAKBONES-PHYSICS-MEDICAL-JAN1.md. Registry-only plain:
+Euphoria, BeamNG core, GTA/RAGE, Skate, FlatOut, KSP, SpaceEngine,
+SMPL-X data non-commercial.

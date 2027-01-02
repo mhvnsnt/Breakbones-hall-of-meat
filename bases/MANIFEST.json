@@ -1084,8 +1084,140 @@
    "files_excluded": 6,
    "only_paths": null,
    "prune_rule": "tarball stream; no binaries/archives/media/retail formats/>2MB/third-party dirs; RoR physics-source paths only"
+  },
+  {
+   "group": "physics",
+   "name": "JoltPhysics",
+   "upstream": "https://github.com/jrouwe/JoltPhysics",
+   "head": "294d99a680c085d9afcd398a8e38c84854e249eb",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/physics/JoltPhysics",
+   "files_kept": 220,
+   "bytes_kept": 1792284,
+   "files_excluded": null,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "rapier",
+   "upstream": "https://github.com/dimforge/rapier",
+   "head": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+   "license_spdx": "Apache-2.0",
+   "vendored_path": "bases/physics/rapier",
+   "files_kept": 180,
+   "bytes_kept": 2535818,
+   "files_excluded": null,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "box2d",
+   "upstream": "https://github.com/erincatto/box2d",
+   "head": "3fb7f9d72d4c0ac653cce9f184add2610074ebe3",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/physics/box2d",
+   "files_kept": 85,
+   "bytes_kept": 1548267,
+   "files_excluded": null,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "mujoco",
+   "upstream": "https://github.com/google-deepmind/mujoco",
+   "head": "7cc70c801112f1403d0f6bf2c833f93d506524c7",
+   "license_spdx": "Apache-2.0",
+   "vendored_path": "bases/physics/mujoco",
+   "files_kept": 146,
+   "bytes_kept": 4809117,
+   "files_excluded": 17,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "bullet3",
+   "upstream": "https://github.com/bulletphysics/bullet3",
+   "head": "cf334e55189076776ae77acdc356d52f65df3020",
+   "license_spdx": "Apache-2.0",
+   "vendored_path": "bases/physics/bullet3",
+   "files_kept": 200,
+   "bytes_kept": 2060429,
+   "files_excluded": 4,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "PhysX",
+   "upstream": "https://github.com/NVIDIA-Omniverse/PhysX",
+   "head": "f87feb8a733d81fe168e427656bdcc11be104187",
+   "license_spdx": "BSD-3-Clause",
+   "vendored_path": "bases/physics/PhysX",
+   "files_kept": 200,
+   "bytes_kept": 1648396,
+   "files_excluded": 736,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "physics",
+   "name": "chrono",
+   "upstream": "https://github.com/projectchrono/chrono",
+   "head": "ffa1307374143fe6f7fc01754a40056aad8a56c5",
+   "license_spdx": "BSD-3-Clause",
+   "vendored_path": "bases/physics/chrono",
+   "files_kept": 180,
+   "bytes_kept": 1452539,
+   "files_excluded": 459,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "medical",
+   "name": "sofa",
+   "upstream": "https://github.com/sofa-framework/sofa",
+   "head": "c91f0c5a11efab6a03ced36f98022bc5291db561",
+   "license_spdx": "LGPL-2.1",
+   "vendored_path": "bases/medical/sofa",
+   "files_kept": 180,
+   "bytes_kept": 1086944,
+   "files_excluded": 1793,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "medical",
+   "name": "opensim-core",
+   "upstream": "https://github.com/opensim-org/opensim-core",
+   "head": "7e60ab548bd77562a78d1fdac1447a7bec64c17f",
+   "license_spdx": "Apache-2.0",
+   "vendored_path": "bases/medical/opensim-core",
+   "files_kept": 180,
+   "bytes_kept": 2365361,
+   "files_excluded": 509,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "medical",
+   "name": "FEBio",
+   "upstream": "https://github.com/febiosoftware/FEBio",
+   "head": "be0e195418ac9e6db17fb02ee34201cbb459aa1f",
+   "license_spdx": "MIT",
+   "vendored_path": "bases/medical/FEBio",
+   "files_kept": 160,
+   "bytes_kept": 1197326,
+   "files_excluded": 70,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
+  },
+  {
+   "group": "medical",
+   "name": "biogears",
+   "upstream": "https://github.com/BioGearsEngine/core",
+   "head": "3f16a5fa1dade9c511b88d923606fa51cc35e95d",
+   "license_spdx": "Apache-2.0",
+   "vendored_path": "bases/medical/biogears",
+   "files_kept": 180,
+   "bytes_kept": 550355,
+   "files_excluded": 10,
+   "prune_rule": "core physics/medical source subset; text ext; <=300KB/file; no tests/examples/third-party/binaries/media; full tree at upstream head"
   }
  ],
- "total_files": 16218,
- "total_bytes": 176949992
+ "total_files": 18129,
+ "total_bytes": 197996828
 }

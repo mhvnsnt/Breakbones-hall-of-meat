@@ -89,12 +89,34 @@ Online server + Spawn boards screen are next waves, named plain. Zero
 deletions.
 — Muse Fringe
 
-## Jan 1 2027 19:48-19:50 CST owner achievements and vehicles, Muse Fringe
-Owner named Grand Theft Auto (first steal car not yours, own vehicles
-like GTA), Bruce Lee (flying judo kick hit civilian/person/player),
-Happy Wheels (wheelchair vehicle, bail on it). Muse suggestions
-welcome, marked pending. Owner approved FlatOut, Mirror's Edge, Hall
-of Meat, Moon Landing, Crash Test Dummy. Wired competitive.mjs
-VEHICLES 9 incl wheelchair, garage buy/take/steal, 47 achievements,
-gate PASS 59. Doc docs/BREAKBONES-VEHICLES-ACHIEVEMENTS-JAN1.md.
-Reference names only, no logos/likeness, risk noted plain in doc.
+## Jan 1 2027 physics/medical wave — Muse Fringe
+Owner 19:42 CST: real physics/medical/anatomy, gravity+non-gravity,
+moon mission, velocity scientific, pull/wire decomps+repos, do research
+not halfway. Landed: 11 bases (Jolt/Rapier/Box2D/MuJoCo/Bullet/PhysX/
+Chrono/SOFA/OpenSim/FEBio/BioGears) pruned source bases/physics+medical,
+manifest appended; src/physics-medical/physicsMedical.mjs wired core
+(gravity presets, fall/jump/launch/drag/terminal, KE/impact-g, 13-bone
+anatomy ICD-10 fracture thresholds+bill ranges, joint dislocation,
+organ lines, windshield ejection, moon mission) gate PASS numbers in
+docs/BREAKBONES-PHYSICS-MEDICAL-JAN1.md; Savi pack
+crossgame-packs/breakbones-physics-medical-jan1/. Zero deletions.
+Gaps: Spawn wiring via Savi pack not yet public; FEBio/SOFA/OpenSim/
+BioGears offline calibration not web runtime; Drake/ArtiSynth/
+Principia/Basilisk registered not vendored; closed Euphoria/BeamNG/
+GTA/Skate/FlatOut/KSP/SpaceEngine registry only, SMPL-X non-commercial.
+
+## Jan 1 2027 physics/medical wave — Muse Fringe
+Owner 19:42 CST: real physics/medical/anatomy, gravity+non-gravity,
+moon mission, velocity scientific, pull/wire decomps+repos, do research
+not halfway. Landed: 11 bases (Jolt/Rapier/Box2D/MuJoCo/Bullet/PhysX/
+Chrono/SOFA/OpenSim/FEBio/BioGears) pruned source bases/physics+medical,
+manifest appended; src/physics-medical/physicsMedical.mjs wired core
+(gravity presets, fall/jump/launch/drag/terminal, KE/impact-g, 13-bone
+anatomy ICD-10 fracture thresholds+bill ranges, joint dislocation,
+organ lines, windshield ejection, moon mission) gate PASS numbers in
+docs/BREAKBONES-PHYSICS-MEDICAL-JAN1.md; Savi pack
+crossgame-packs/breakbones-physics-medical-jan1/. Zero deletions.
+Gaps: Spawn wiring via Savi pack not yet public; FEBio/SOFA/OpenSim/
+BioGears offline calibration not web runtime; Drake/ArtiSynth/
+Principia/Basilisk registered not vendored; closed Euphoria/BeamNG/
+GTA/Skate/FlatOut/KSP/SpaceEngine registry only, SMPL-X non-commercial.
