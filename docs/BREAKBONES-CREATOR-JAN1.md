@@ -64,3 +64,7 @@ slider demand. Clothing meshes per layer still to build/fit; shop
 catalog items are schema until meshes land. Hair meshes, skin
 textures, face scan/photo import not in this wave.
 — Muse Fringe
+
+## Story lead update Jan 1 20:17 CST
+Story follows the custom character, Skate + MyRISE way; #13 main/default, mentor then rival. Full design docs/BREAKBONES-STORY-JAN1.md, code src/story/ gate PASS 48.
+— Muse Fringe
