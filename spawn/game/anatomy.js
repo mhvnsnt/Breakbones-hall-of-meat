@@ -13,13 +13,13 @@ function euler([x,y,z]){return [Math.asin(clamp(-z[1],-1,1)),Math.atan2(z[0],z[2
 function align(a,b){let u=unit(b),c=dot(a,u),n=cross(a,u);if(c<-.99995)return axes(0,0,Math.PI);return [[1,0,0],[0,1,0],[0,0,1]].map(v=>{let w=cross(n,v),q=cross(n,w);return v.map((x,i)=>x+w[i]+q[i]/(1+c))})}
 const locked=['root','hips','spine','chest','neck','head'];for(let s of ['left','right'])for(let j of ['UpperArm','LowerArm','Hand','UpperLeg','LowerLeg','Foot'])locked.push(s+j)
 const held=motion(PERSON,'impactHold',1,p=>{for(let name of locked)p.turn(name,0,0,0)},{loop:true})
-export function release(t){if(!t.doll&&!t.walk.rest)return;for(let bone of locked)joint(t,bone,0,0,0,0);stop(t,held,0);t.doll=null}
+export function release(t){if(!t.doll&&!(t.patient||t.walk).rest)return;for(let bone of locked)joint(t,bone,0,0,0,0);stop(t,held,0);t.doll=null}
 export function dress(t,d){let q=d.nodes.map(n=>n.p),hip=mid(q[0],q[1]),up=unit(sub(mid(q[2],q[3]),hip)),back=unit(cross(sub(q[3],q[2]),up)),right=unit(cross(up,back)),m=[right,up,back];t.rotation=euler(m);t.at=[1,...hip.map((x,i)=>x-up[i]*.058)]
  for(let bone of locked.slice(0,6))joint(t,bone,0,0,0)
  let neck=unturn(m,unit(sub(q[4],mid(q[2],q[3]))));joint(t,'neck',clamp(neck[2]*.84,-.5,.44),0,-neck[0]*.85)
  for(let [i,a,b,s,arm] of [[2,7,8,-1,true],[3,9,10,1,true],[0,11,12,-1,false],[1,13,14,1,false]]){let side=s<0?'left':'right',limb=arm?'Arm':'Leg',v=arm?[s*Math.SQRT1_2,-Math.SQRT1_2,0]:[0,-1,0],A=align(v,unturn(m,sub(q[a],q[i]))),B=align(v,unturn(A,unturn(m,sub(q[b],q[a]))));joint(t,side+'Upper'+limb,...euler(A));joint(t,side+'Lower'+limb,...euler(B));joint(t,side+(arm?'Hand':'Foot'),0,0,0)}
 }
-export function fall(t,vx){let w=t.walk,rot=axes(t.rotation.x,t.rotation.y,t.rotation.z),nodes=[],links=[],k=w.phase===2&&w.styled?w.trick:4,p=t.at,d=t.doll={nodes,links,acc:0,age:0,peak:0,slow:0,first:-1,quiet:0,hits:[],touched:new Set(),echo:-1};play(t,held,{fade:0})
+export function fall(t,vx){let w=(t.patient||t.walk),rot=axes(t.rotation.x,t.rotation.y,t.rotation.z),nodes=[],links=[],k=w.phase===2&&w.styled?w.trick:4,p=t.at,d=t.doll={nodes,links,acc:0,age:0,peak:0,slow:0,first:-1,quiet:0,hits:[],touched:new Set(),echo:-1};play(t,held,{fade:0})
  function point(x,y,z,r,m,name,limit){let a=turn(rot,[x,y+.058,z]),pos=[p.x+a[0],p.y+a[1],p.z+a[2]],spin=[-1.7,2.5,-2.6,2,-2.4][k],roll=t.rollDir*5.4-.94;nodes.push({p:pos,old:pos.slice(),v:[vx-roll*a[1],w.up-spin*a[2]+roll*a[0],-w.speed+spin*a[1]],r,im:1/m,name,limit})}
  for(let s of [-1,1])point(s*.113,0,0,.159,6,'Pelvis',8)
  for(let s of [-1,1])point(s*.16,.455,0,.123,4,s<0?'L clavicle':'R clavicle',6.7)
@@ -48,15 +48,15 @@ function contacts(n){let p=n.p,r=n.r,x=p[0],y=p[1],z=p[2],wall=y<2&&strip(y,z)?'
  if(z< -16&&z> -17&&y<19.8)push(n,0,0,-1,z+16+r,'Ramp');if(y>2)return;for(let [cx,cz,hw,h,hd,label] of obstacles){if(Math.abs(x-cx)>=hw+r||Math.abs(z-cz)>=hd+r||p[1]>=h+r)continue;if(label!=="Cross"&&label!=="Bumper"){contour(n,props.findIndex(o=>o[5]===label),cx,cz,label,push);continue}let dx=x-clamp(x,cx-hw,cx+hw),dz=z-clamp(z,cz-hd,cz+hd),dy=Math.max(0,p[1]-h),l=Math.hypot(dx,dy,dz);if(l>.000001)push(n,dx/l,dy/l,dz/l,r-l,label);else {let ax=hw-Math.abs(x-cx),az=hd-Math.abs(z-cz),ay=h-p[1];if(ay<=Math.min(ax,az))push(n,0,1,0,ay+r,label);else if(ax<az)push(n,x<cx?-1:1,0,0,ax+r,label);else push(n,0,0,z<cz?-1:1,az+r,label)}}
 }
 import {react} from './reflex.js'
-const h=1/180
+const h=1/240
 function integrate(t,d,onHit){d.age+=h;react(t,d,h,onHit)
  // Counterforces at the shoulder or hip keep limb reflexes from propelling the body.
- if(d.first<0||d.age-d.first<.44){let live=d.first<0?(t.walk.styled?.32:1):Math.exp(-8*(d.age-d.first)),phase=(d.age+(t.airtime||0))*11
+ if(d.first<0||d.age-d.first<.44){let live=d.first<0?((t.patient||t.walk).styled?.32:1):Math.exp(-8*(d.age-d.first)),phase=(d.age+(t.airtime||0))*11
  for(let i of [8,10,12,14]){let arm=i<12,a=d.nodes[i],b=d.nodes[arm?2+(i-8)/2:(i-12)/2],s=i%4===0?-1:1,m=live*h*s*(arm?37:23)
  for(let j=0;j<3;j++){let dv=m*(j===0?.45*Math.sin(phase):j===1?Math.cos(phase):Math.sin(phase));a.v[j]+=dv;b.v[j]-=dv*b.im/a.im}}}
- for(let n of d.nodes){n.v[1]-=gravity(t.walk.orbit)*h;n.hit=null;for(let i=0;i<3;i++){n.old[i]=n.p[i];n.p[i]+=n.v[i]*h}contacts(n)}
+ for(let n of d.nodes){n.v[1]-=gravity((t.patient||t.walk).orbit)*h;n.hit=null;for(let i=0;i<3;i++){n.old[i]=n.p[i];n.p[i]+=n.v[i]*h}contacts(n)}
  // Toribash-style hold then relax: brace paired wrists and ankles until low or struck.
- if(t.walk.styled&&d.first<0&&d.nodes[0].p[1]>releaseHeight){
+ if((t.patient||t.walk).styled&&d.first<0&&d.nodes[0].p[1]>releaseHeight){
  for(let i of [8,12]){let a=d.nodes[i],b=d.nodes[i+2],v=sub(a.p,b.p),len=Math.hypot(...v);if(!a.span)a.span=len
  let f=.18*(len-a.span)/(len+.0001);for(let j=0;j<3;j++){a.p[j]-=v[j]*f;b.p[j]+=v[j]*f}}
  }
@@ -64,14 +64,14 @@ function integrate(t,d,onHit){d.age+=h;react(t,d,h,onHit)
  if(d.first<0)for(let n of d.nodes)n.incoming=n.v.slice()
  let peak=0,center=[0,0,0];for(let n of d.nodes){let v=n.v,s=n.hit,pre=Math.hypot(...v);for(let i=0;i<3;i++)v[i]=(n.p[i]-n.old[i])/h
  if(s){let {a,b,c,speed,surface}=s,[mu,rebound]=response(surface),normal=a*v[0]+b*v[1]+c*v[2],bounce=speed>1.4?speed*(n.limp?.35:1)*rebound*(n.im>.4?.9:.72):0,drag=Math.min(1,(Math.max(.055,speed)*(.215*mu))/(Math.sqrt(Math.max(0,dot(v,v)-normal*normal))+.01));if(speed>1.4)onHit(t,d,n,s,pre);let f=Math.max(bounce,Math.min(normal,bounce+.42))-normal*(1-drag);v[0]=v[0]*(1-drag)+f*a;v[1]=v[1]*(1-drag)+f*b;v[2]=v[2]*(1-drag)+f*c}
- let len=Math.sqrt(dot(v,v)),cap=Math.min(t.walk.orbit===1||t.walk.orbit===2?1:.9993,37/(len+.001));for(let i=0;i<3;i++){v[i]*=cap;center[i]+=v[i]/15}peak=Math.max(peak,len*cap)}
+ let len=Math.sqrt(dot(v,v)),cap=Math.min((t.patient||t.walk).orbit===1||(t.patient||t.walk).orbit===2?1:.9993,37/(len+.001));for(let i=0;i<3;i++){v[i]*=cap;center[i]+=v[i]/15}peak=Math.max(peak,len*cap)}
  for(let n of d.nodes)for(let i=0;i<3;i++)n.v[i]+=(center[i]-n.v[i])*(d.first<0?.0015:.004)
- d.peak=Math.max(d.peak,peak);d.quiet=peak<.64?d.quiet+h:0;t.walk.speed=Math.hypot(...center);t.walk.up=center[1]
+ d.peak=Math.max(d.peak,peak);d.quiet=peak<.64?d.quiet+h:0;(t.patient||t.walk).speed=Math.hypot(...center);(t.patient||t.walk).up=center[1]
 }
 // One outward support plane per nearby solid, chosen from the contact manifold.
 // All corners of every triangle stay in the same free half-space, even on a
 // diagonal across a bumper edge. Choose the least displacement for these limbs.
-function clearance(t,d){let p=t.at,w=t.walk;w.guard=[0,0,0,0];w.padFace=[0,0,0,0]
+function clearance(t,d){let p=t.at,w=(t.patient||t.walk);w.guard=[0,0,0,0];w.padFace=[0,0,0,0]
  if(p.y>3.8)return
  for(let [x,z,a,h,b,what] of obstacles){if(Math.abs(x-p.x)>a+2||Math.abs(z-p.z)>b+2||p.y>h+2)continue
  let best=Infinity,plane,s=p.x<x?-1:1,u=p.z<z?-1:1,px=x+s*a,pz=z+u*b
@@ -82,4 +82,4 @@ function clearance(t,d){let p=t.at,w=t.walk;w.guard=[0,0,0,0];w.padFace=[0,0,0,0
  }}
 const normals=[[0,1,0],[1,0,0],[0,0,1]]
 for(let i=0;i<=6;i++)for(let j=0;j<=6-i;j++){let k=6-i-j;if(Math.max(i,j,k)<6)normals.push(unit([i,j,k]))}
-export function tumble(t,dt,hit){let d=t.doll;d.acc+=Math.min(dt,.1)*(d.slow>0?.35:1);d.slow=Math.max(0,d.slow-dt);while(d.acc>=h){integrate(t,d,hit);d.acc-=h}dress(t,d);clearance(t,d);t.walk.rest=d.age;return d.age>9||d.first>=0&&((d.age-d.first>1.25&&d.quiet>.24)||d.age-d.first>4.4&&t.at.y<1.4||d.age>7)}
+export function tumble(t,dt,hit){let d=t.doll;d.acc+=Math.min(dt,.1)*(d.slow>0?.35:1);d.slow=Math.max(0,d.slow-dt);while(d.acc>=h){integrate(t,d,hit);d.acc-=h}dress(t,d);clearance(t,d);(t.patient||t.walk).rest=d.age;return d.age>9||d.first>=0&&((d.age-d.first>1.25&&d.quiet>.24)||d.age-d.first>4.4&&t.at.y<1.4||d.age>7)}

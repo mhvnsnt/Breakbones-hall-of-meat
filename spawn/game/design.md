@@ -55,3 +55,10 @@ F / Pad Y enters, exits, rolls out while moving; Q side launch, B over roll bar.
 
 2027-01-02 • occupied walk roadster F, G contact throw, stance anchors and hand targets, corridor prewarm. Story 02: my pick 1s air + B + bill, sponsor choice advances to 3. Practice/replay outside chapter 2 does not rewrite the story.
 2027-01-02 • pack supersedes 1s: lip, bowl, street rail checkpoints, O in flight, 150k combined bill and style 3. Sponsor effects per nextWave. Occupied F only earns jack; J parked remains separate. Wet road lock. Paired reach + .98 facing, 300–650ms contact.
+
+2027-01-02 — Street: left lane locked traffic at 2.8 m/s, F intercept, witness heat and counter; throw release to anatomy, individual street and overall bill. Sponsor line now requires swept gate hits + $25/75/150K thresholds (my picks), same freeze and style. Three resident skyline batches.
+City Tour • Jan 2: Z south from spawn, three contiguous districts. P tracks markers and previews kits; first clears pay $2500/5000/7500 garage currency per rider slot plus one sprint training point; local style multiplier only, not ranked. My tuning.
+Jan 2 upgrade: traffic 4.3 m/s relative gate 3.2, Shift guard, cut reduces acceleration. Chapter sponsor gate thresholds corrected for grass × .55. Wrist and ankle joint audit, not skin vertices.
+Bannon map compresses nine districts along south bridge, chapter marker circuit tracks rewards per slot separately from narrative. Visited transit costs 25; first mission clear +1000 and training point.
+Focus E: local simulation 32/60%, pose and proximity style only, real time drains, refills from recovery, impacts and payouts. No ranked multiplier.
+Bullet pack supersedes focus tuning: 100/6, 15 minimum, passive 90s, .35 to .18, 240 Hz anatomy, E and optional gentle .6. Style only +25%.

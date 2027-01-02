@@ -2,7 +2,7 @@ import {EUPHORIA,pickBehavior} from './photoEuphoria.js'
 // Accelerations in m/s², paired with an opposing force on the proximal joint.
 import {selectEuphoriaBehavior,BEHAVIOR_TENSION} from './bases/euphoria-behaviors.js'
 export function react(t,d,h,hit){
- const n=d.nodes,w=t.walk,age=d.age,after=d.first<0?-1:age-d.first
+ const n=d.nodes,w=(t.patient||t.walk),age=d.age,after=d.first<0?-1:age-d.first
  let behavior=selectEuphoriaBehavior({airborne:after<0,contact:after>=0,speed:w.speed,impact:after<.25?w.peakHit/3.6:0,broken:w.bones,conscious:!(w.bones>7&&after>.75),nearGrab:!!d.grip}),tension=BEHAVIOR_TENSION[behavior]
  let action=pickBehavior({speed:w.speed,airborne:after<0,carHit:!!d.struck,fallM:Math.max(0,n[0].p[1])}),tune=EUPHORIA[action]||EUPHORIA.balance
  function pull(i,j,x,y,z,strength){let a=n[i],b=n[j],goal=[x,y,z];for(let k=0;k<3;k++){let dv=h*tension*strength*(.86+.24*tune.strength)*(i<11?1:.94)*Math.max(-80,Math.min(80,155*(goal[k]+b.p[k]-a.p[k])-(9+4*tune.damp)*(a.v[k]-b.v[k])));a.v[k]+=dv;b.v[k]-=dv*b.im/a.im}}

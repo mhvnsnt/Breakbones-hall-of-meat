@@ -10,7 +10,7 @@ export function team(t,s,tile,L,T,z,Wd,H,busy){let w=t.walk,was=openTeam
  function pick(j){a.i=(j+a.list.length)%a.list.length;s.e=a.list[a.i].e;field.text='';save()}
  function add(copy){if(a.list.length>=MAX_CUSTOM_SLOTS+4)return;a.list.push({name:'Rookie '+(a.list.length-3),e:copy?JSON.parse(JSON.stringify(e)):{...DEFAULT_LOADOUT,outfit:0,number:10+a.list.length}});pick(a.list.length-1)}
  let f=(x,y,b,h,v,c=W,d=D,n=12)=>tile(x+X,y+Y0,b,h,v,c,d,n,true)
- tile(-10,-10,Wd/z+20,H/z+20,'',W,'#08091af5',10,true);f(0,0,338,416,'',W,K);f(0,0,296,37,'BANNON   /   RIDER FILES     '+(i+1)+' • '+a.list.length,K,Y,16);if(f(297,0,41,37,'×',W,R,20)||w.riderKey.pressed||w.home.pressed)openTeam=false
+ tile(-10,-10,Wd/z+20,H/z+20,'',W,'#08091a65',10,true);f(0,0,338,416,'',W,K);f(0,0,296,37,'BANNON   /   RIDER FILES     '+(i+1)+' • '+a.list.length,K,Y,16);if(f(297,0,41,37,'×',W,R,20)||w.riderKey.pressed||w.home.pressed)openTeam=false
  if(f(0,41,43,53,'‹',W,D,26))pick(i-1);f(46,41,246,53,r.name+'\n'+(i<4?'TEAM KIT':'CUSTOM')+'    /    #'+(e.number??13),W,inks[e.outfit]?'#283950':R,15);if(f(295,41,43,53,'›',W,D,26))pick(i+1)
  if(!t.fitPage&&f(0,98,108,32,'+ NEW',K,B))add(false);if(!t.fitPage&&f(111,98,111,32,'DUPLICATE',K,B))add(true);if(!t.fitPage&&f(225,98,113,32,w.rain?'WET ROAD':'DRY ROAD'))w.rain=!w.rain
  field.style=`position:absolute;z-index:6000;left:${L+X*z}px;top:${T+(Y0+134)*z}px;width:${165*z}px;height:${31*z}px;color:black;background:white;font:bold ${14*z}px Arial`

@@ -2,8 +2,8 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema={n:'u8',tier:'u8'}
 export const local=true
-let a=new OffscreenCanvas(512,1024),p=a.getContext('2d')
-p.fillStyle='#243245';p.fillRect(0,0,512,1024)
+let a=new OffscreenCanvas(512,512),p=a.getContext('2d')
+p.scale(1,.5);p.fillStyle='#243245';p.fillRect(0,0,512,512)
 for(let j=0;j<20;j++)for(let i=0;i<10;i++){
  let x=i*51,y=j*51,k=Math.sin(617*i+113*j)
  p.fillStyle=k>.89?'#ffcd83':j%5===0?'#394964':'#72889c';p.fillRect(x,y,46,38)
@@ -13,11 +13,19 @@ for(let j=0;j<20;j++)for(let i=0;i<10;i++){
  if(lit){p.fillStyle='#43323c';p.fillRect(x+7,y+29,30,9);p.fillRect(x+22,y+18,10,14);p.fillStyle='#fff6dc';p.fillRect(x+6,y+4,30,2)}
  p.fillStyle='#ffffff33';p.fillRect(x,y,46,7);p.fillStyle='#23314799';p.fillRect(x+19,y,2,38)
 }
-export const textures={pane:{source:a}},shader=material({},textures,0,{fragment:`
+export const bounds=520,instances=24
+let rows=[[],[],[]];for(let i=0;i<4;i++)for(let j=0;j<9;j++)for(let s of [-1,1]){let h=14+i*8+((i*23+j*37+(s+1)*17)%39);rows[(j+i+(s+1))%3].push(s*(32+i*24+Math.sin(j*31)*4),h/2,20-j*22-i*4,0,14+3*Math.sin(j*17),h,15+2*Math.sin(i+j),0)}
+export const buffers={skyBlocks:new Float32Array(rows.flat())}
+export const textures={pane:{source:a}},shader=`var<storage,read> skyBlocks:array<vec4f>;`+material({},textures,0,{vertex:`
+ let slot=(u32(tower_n(k))*24u+blockNumber)*2u;
+ let ctr=skyBlocks[slot].xyz; let dim=skyBlocks[slot+1u].xyz;
+ c.at=ctr+dim*v.at;
+ if(distance(camera.at,ctr)>500.0){c.at=ctr;}
+ `,fragment:`
  let eyeRay=normalize(c.at-camera.at);let glaze=reflect(eyeRay,c.normal);
  let glass=smoothstep(.042,.16,s.color.b);let office=smoothstep(.16,.4,s.color.r-s.color.b);
- s.color=mix(s.color,s.color*.65+environment(glaze)*.22,glass);s.emissive+=office*vec3f(1.6,.63,.19);s.roughness=.28;
- `})
+ if(camera.detail>.45){s.color=mix(s.color,s.color*.65+environment(glaze)*.22,glass);}s.emissive+=office*vec3f(1.6,.63,.19);s.roughness=.28;
+ `}).replace("fn vertex(v: VertexInput, k: Thing)","fn vertex(v: VertexInput, k: Thing, blockNumber:u32)")
 export function mesh(m,l,t){build(m,g=>{
  let n=t.tower.n;if(t.tower.tier===3)return
  g.color(null).texture('pane').box([-.49,-.5,-.49],[.49,.5,.49]);g.texture(null);if(t.tower.tier===2)return

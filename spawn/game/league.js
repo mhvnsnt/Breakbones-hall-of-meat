@@ -5,7 +5,7 @@ import {box} from 'lib/boxes/fit'
 groups.Gravity=['Earth','Moon landing','Zero G']
 groups.Vehicle=['Deck','On foot','BMX cycle','Car','Spring stick','One wheel'];groups.Parkour=['Run','Dive','Roll'];groups.Period=['Week','Season','All time'];groups.Profile=['My awards']
 groups.Wheels=['Wheelchair']
-const titles=Object.values(groups).flat();groups.Gravity.push('Mars');titles.push('Mars');const money=n=>'$'+n.toLocaleString('en-US'),tag=n=>n>=100000?'LEGEND':n>=75000?'GOLD':n>=50000?'SILVER':n>=25000?'BRONZE':'ROOKIE'
+groups.Street=['Hip throw'];const titles=Object.values(groups).flat();groups.Gravity.push('Mars');titles.splice(66,0,'Mars');const money=n=>'$'+n.toLocaleString('en-US'),tag=n=>n>=100000?'LEGEND':n>=75000?'GOLD':n>=50000?'SILVER':n>=25000?'BRONZE':'ROOKIE'
 function read(s){try{return JSON.parse(s||'{}')}catch{return {}}}
 let open=false,group=0,index=0,personal=0,pool=[],last=''
 export function settle(t){let w=t.walk;if(t.practice)return
@@ -20,7 +20,7 @@ export function settle(t){let w=t.walk;if(t.practice)return
  w.prize=last?'★ '+last+'   /   '+tag(n):tag(n)+'   /   '+money(n)
  if(glass||n>=75000||first)page.moment((glass?'Flew out the windshield, ':groups.Ride[w.mode]+' • ')+(w.bones===14?'broke every bone':'broke '+w.bones+' bones')+' • '+money(n),10,8)
  let [week,season,pk]=compete(t,groups);let items=[],desc=groups.Arena[w.course]+' / '+(w.orbit?['','Moon','0G','Mars'][w.orbit]:'L'+w.level)+' / '+['Skate','Parkour','Bike','Motor','Bounce','Balance','Adaptive'][w.mode]+': '+['Deck','Foot','BMX','Car','Pogo','Uni','Chair'][w.mode]+' / '+groups.Style[w.styled?w.trick:4]
- desc=(w.lead?w.lead+' • ':'')+desc;desc+=' • '+w.comp+' pts';let a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{};w.rankRoom=room.name
+ desc=(t.focusState?.q?.usedThisRun?'FOCUS • ':'')+(w.lead?w.lead+' • ':'')+desc;desc+=' • '+w.comp+' pts';let a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{};w.rankRoom=room.name
  function post(i,v){let row=(a[i]||[]).filter(Array.isArray);row.push([v,desc]);a[i]=row.sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]?.[0]||v>b[i][0])b[i]=[v,desc];items.push([i,v,desc])}
  post(w.mode===6?65:52+w.mode,n);if(pk)post(58+['run','dive','roll'].indexOf(pk),n);post(10000+week,n);post(50000+season,n);post(w.orbit===3?66:49+w.orbit,n);post(0,n);if(!w.orbit)post(1+w.level,n);if(final){post(1,w.total);}if(w.mode!==6)post(14+w.mode,n);post(20+w.course,n);post(28+(w.styled?w.trick:4),n);if(w.mode===0&&t.caught)post(32+t.caught,n);if(t.gestureIndex)post(35+(t.gestureIndex-1)%5,n)
  let cause=['WINDSHIELD','SEATBELT','BAIL','RAIL CRASH','FALL','PARKOUR'].indexOf(w.cause);post(cause<0?48:40+cause+(cause===5&&t.rollDir?1:0),n);if(w.direct)post(47,n)
@@ -49,3 +49,5 @@ export function league(t){let w=t.walk,[x,y,W,H]=canvas.safeArea,s=Math.min((W<H
  }
  }for(let i=n;i<pool.length;i++)pool[i].style='display:none';return open||n>2
 }
+
+export function rankThrow(t,n,desc){let w=t.walk,a=read(w.personal),b=w.rankRoom===room.name?read(w.standings):{},items=[];for(let i of [0,67]){a[i]=[...(a[i]||[]),[n,desc]].sort((x,y)=>y[0]-x[0]).slice(0,5);if(!b[i]||b[i][0]<n)b[i]=[n,desc];items.push([i,n,desc])}w.rankRoom=room.name;w.personal=JSON.stringify(a);w.standings=JSON.stringify(b);w.items=JSON.stringify(items);w.submit++}

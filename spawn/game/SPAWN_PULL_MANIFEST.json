@@ -1,8 +1,8 @@
 {
  "game": "breakbones-hall-of-meat",
  "name": "Breakbones: Hall of Meat",
- "spawn_head": "e781fa1a20bf1428d1df5522d4f0e38c85ac76ef",
- "copied_utc": "2027-01-02T04:17:50.152228+00:00",
+ "spawn_head": "b3a04ff74fbba54cd197a21fe48d6ff91166a708",
+ "copied_utc": "2027-01-02T04:36:10.005760+00:00",
  "files": [
   {
    "path": "AGENTS.md",
@@ -26,18 +26,23 @@
   },
   {
    "path": "anatomy.js",
-   "bytes": 10692,
-   "sha256": "ef1eb20e1fd2188a64bd315f706339f92f9eb4db197b746bbceade7c2dbf8735"
+   "bytes": 10835,
+   "sha256": "fb2bf41e4c5a4b7e9b49d0b97e0bdca19897ddeba96622870e7cf73d72b55692"
   },
   {
    "path": "architecture.txt",
-   "bytes": 11418,
-   "sha256": "0acb560ca3b78e437ae5cc4ccbbaa0b5a395b1edb816ac43651517f2d41e6156"
+   "bytes": 11865,
+   "sha256": "8623d8feb7cfc9dfdb05b3659235829fe3bd3db2dbec43fbc3346650d5124b71"
   },
   {
    "path": "arrival.js",
    "bytes": 1212,
    "sha256": "a0ddbee3e143e6a41aeef76dccc0733e3d220e77707b7f92c81d38e258e9f099"
+  },
+  {
+   "path": "atlas.js",
+   "bytes": 2990,
+   "sha256": "fd1398ea6260f32e6c3484c12dbbc2e38a6103f4fe0408cfb754b1a6641c55ba"
   },
   {
    "path": "balance.js",
@@ -80,6 +85,16 @@
    "sha256": "6dd770a1bd18a62b11b843e7deb0b21a5fbd6078d233648d7b062be8cab60d95"
   },
   {
+   "path": "beacon.js",
+   "bytes": 430,
+   "sha256": "35d15085db028518a6ebeb333ef2e978775a2b6d0b6d29f95c07e714a4df2203"
+  },
+  {
+   "path": "borough.js",
+   "bytes": 1704,
+   "sha256": "243d27e2d8e6f56fe6964e15f7f4884b80b9c79c6ddcdc3bf5a002c6af99babd"
+  },
+  {
    "path": "bowl.js",
    "bytes": 127,
    "sha256": "e56c06c896a4ab44222768c67b0816dcf454b733de84080b1f62f4720d995fa7"
@@ -88,6 +103,11 @@
    "path": "brief.js",
    "bytes": 395,
    "sha256": "1b28f9aae93967fe7beeedee0aa2c9251774d411f801e78221b1208b3ff8406f"
+  },
+  {
+   "path": "bulletTime.js",
+   "bytes": 4959,
+   "sha256": "8c94a06b74802c3329630042ea6daa86d2a5731774b3cebaea454eb48928cb81"
   },
   {
    "path": "career.js",
@@ -101,8 +121,8 @@
   },
   {
    "path": "city.js",
-   "bytes": 1776,
-   "sha256": "7ae1dee7835375ba34a82a475392e01f5b772283c4a9ff4a48d79759599c6365"
+   "bytes": 846,
+   "sha256": "beab4caef304727baa6cd82b076134468e012ca0760ba94eb8d9316f6f3431c5"
   },
   {
    "path": "competitive.js",
@@ -126,8 +146,8 @@
   },
   {
    "path": "crack.js",
-   "bytes": 2722,
-   "sha256": "47e1d9366b5cec12540c7552a9eec968d2532c0b44b89e3ffefba0cbd8bd8c7e"
+   "bytes": 2826,
+   "sha256": "98de93d7f17900e38bbee152783ed5cd80d3461529dbeb3486216dff28f182f5"
   },
   {
    "path": "creator.js",
@@ -151,8 +171,8 @@
   },
   {
    "path": "design.md",
-   "bytes": 13477,
-   "sha256": "56b43a2b5df8acca2419b3b6d96d8ae578d7f43586f4bfaad5016f532dcec6c7"
+   "bytes": 14715,
+   "sha256": "e190482ac63dc899ae168966573baa96d3f1ed2a10e7648b8634fd7bec1411fb"
   },
   {
    "path": "director.js",
@@ -185,14 +205,19 @@
    "sha256": "cf07c98bd8a54af988ed6a5b47958b381c82526cc6fa45a6d7653b4368f73e59"
   },
   {
+   "path": "focus.js",
+   "bytes": 2173,
+   "sha256": "74116dbb8b9fbdf53563f719e8b32872e20e66f41722a7a5ff54c7704940aaf1"
+  },
+  {
    "path": "follow.js",
-   "bytes": 4763,
-   "sha256": "bd817a5dcad35797dcaa9adb06a7caa783cf2cbbd7586294dee53900c383b162"
+   "bytes": 5454,
+   "sha256": "66f28e84d002dc6ce6f896d57187f53df2d6e7953e7eb31d80e44804a4c20504"
   },
   {
    "path": "foot.js",
-   "bytes": 16348,
-   "sha256": "8e92b8b52fdcc97d3edda5bb396560a1fa9fcfaf7f2c531f5d2f62f74dcab561"
+   "bytes": 19767,
+   "sha256": "e2fcac1d9b4a8fb356ad9e8acc8b0914c3c0f2e845b505aaf72b67e132b47627"
   },
   {
    "path": "fx/effects.js",
@@ -231,8 +256,8 @@
   },
   {
    "path": "haze.js",
-   "bytes": 2255,
-   "sha256": "37d9ed8d5873468da756d9addc98612c6c6e902776fca77a67e247de3ac7af9f"
+   "bytes": 2447,
+   "sha256": "2f19671ea6d7c9079de2609640169371d8cc923292f72867eb1a4baf6df668ba"
   },
   {
    "path": "kit.json",
@@ -251,8 +276,8 @@
   },
   {
    "path": "league.js",
-   "bytes": 8251,
-   "sha256": "b8843cba7933d8156128204c80a9ffc7ee5f4ed32d1025788b0a8ea1c5b0fb4b"
+   "bytes": 8721,
+   "sha256": "0a6cb621769bceae7a05989e34840b381c53d627ba9cd7494af89fc536d76c99"
   },
   {
    "path": "locomotion.js",
@@ -271,8 +296,13 @@
   },
   {
    "path": "medic.js",
-   "bytes": 3196,
-   "sha256": "8b3a4f10562fbe04061dc502c131315f979644f09aed217aab51227a6beba197"
+   "bytes": 3274,
+   "sha256": "805567b722f371fd6b5052207a0c8c4f6ba87f6648f77f8be50c2ccd95e6e131"
+  },
+  {
+   "path": "meter.js",
+   "bytes": 1397,
+   "sha256": "222012aefa5219fa25b6f64d0e280a7d2670f4028e60a5985f5ab22eba093701"
   },
   {
    "path": "moves0.js",
@@ -320,6 +350,11 @@
    "sha256": "1b8143976732fe5b58699b96e51cded99dda8e8ff003c15695d2957ef15124f8"
   },
   {
+   "path": "openWorld.js",
+   "bytes": 15955,
+   "sha256": "e9678753449a262724b9e4d527beff946ab06bc5d38bdec6b02f77f4fedc594e"
+  },
+  {
    "path": "pack-ledger.json",
    "bytes": 10275,
    "sha256": "0ce1b8ae60436836576becf1a39f5f048e12fca0589ecadfdbed5372b008fb13"
@@ -361,8 +396,8 @@
   },
   {
    "path": "reflex.js",
-   "bytes": 2836,
-   "sha256": "f8b6867ddca0c0ea178b40c9a9908125e00475ee2bcf6e400ee1fab41a8c98b8"
+   "bytes": 2849,
+   "sha256": "2fd8c7d5f8c8876b6f802d0b52d65cfab7942d69b2bcb6a2c6120f23331f1a6d"
   },
   {
    "path": "registry.js",
@@ -411,8 +446,8 @@
   },
   {
    "path": "rise.js",
-   "bytes": 7139,
-   "sha256": "99a240c78c287199c625e85dd689ab73bc73723277ee8bc8b165c02096dcae7b"
+   "bytes": 7264,
+   "sha256": "ddc1bda10c4e5fbf2c067b750256a7bbd91de79e525fbc39969574ff67132277"
   },
   {
    "path": "roof.yml",
@@ -1816,8 +1851,8 @@
   },
   {
    "path": "shop.js",
-   "bytes": 7571,
-   "sha256": "ee6dd1d7f8aa3ccd297760287d72e4e32ef77dae66cb2f79a22343db5ae8b31c"
+   "bytes": 7586,
+   "sha256": "2a9839c9a40f0097c33c79efefa508a043d8766c71532202aa7e1f3c25572352"
   },
   {
    "path": "shutter.js",
@@ -1995,6 +2030,11 @@
    "sha256": "8799155e5837df23fbd9ce132b84251e1b0573f189e583b4a8b64bcc12ba0d41"
   },
   {
+   "path": "spots.js",
+   "bytes": 1837,
+   "sha256": "18c965ae4143947f2b17f65cb98780c8697e68daf894b1f8333b742b105fbc45"
+  },
+  {
    "path": "sq0.js",
    "bytes": 420022,
    "sha256": "2c07683d7945ce41f0bd5cc49e5a94d4123bca356696ecf61876e9debfb89667"
@@ -2067,7 +2107,7 @@
   {
    "path": "studio.js",
    "bytes": 4402,
-   "sha256": "e1a9676eaa2587063d8c4bd0bbeeab00d91afffa540e25ce45bdc912af1616f3"
+   "sha256": "ef4104396f5ed2e5b67410f827af02dbeb7592b4c3b69c5b5d8fcdae2207c7e3"
   },
   {
    "path": "sun.yml",
@@ -2077,7 +2117,7 @@
   {
    "path": "team.js",
    "bytes": 4907,
-   "sha256": "4aae4509b1f924038987ca4f79a9493f2da59d8135e785c4ccf373f7cfae5a04"
+   "sha256": "7047ed246dc74e1db4fc37e292fa87c0c2e1bfd0a3f4a945bfe3ea45e9d5e27a"
   },
   {
    "path": "tour-ledger.json",
@@ -2090,9 +2130,14 @@
    "sha256": "df6dee1d5342c231a15dc2ec307cf71fd90fa4385c04fd370c907cfbd2de2158"
   },
   {
+   "path": "tourCity.js",
+   "bytes": 4670,
+   "sha256": "c7e3455fff80bb177033fcc6fae12a7efa648baba8185e37324d9a546761ace0"
+  },
+  {
    "path": "tower.js",
-   "bytes": 2636,
-   "sha256": "09d694f77eb96907c0382789a2c9bb96909b3544682a27e0030777f0c6f2da7e"
+   "bytes": 3342,
+   "sha256": "5fa8bcc42dd48a85b2b1932466acb4208cc5b93189dfb5487a071b7a8530a373"
   },
   {
    "path": "transfer.js",
@@ -2150,6 +2195,11 @@
    "sha256": "a9b0dfb87d0f0145604f91aa5354594874d1693367eeb85013ec2d1d9786ca48"
   },
   {
+   "path": "upgradeV167.js",
+   "bytes": 5397,
+   "sha256": "ff37294cb1097cb14b4ee6b63f691d168010cd7500f1683406719f3bbd079595"
+  },
+  {
    "path": "venue0.js",
    "bytes": 124,
    "sha256": "05494b66c9c15741b78c4d1f8469977d7a473168396fc3ce87bdfd954fdb3cd4"
@@ -2196,8 +2246,8 @@
   },
   {
    "path": "walk.js",
-   "bytes": 22027,
-   "sha256": "56ae55ef6d81e2ba93e80080f0f600a6fcc21b176822f78877454d5e2536754c"
+   "bytes": 22242,
+   "sha256": "d45fed84fe03ef4780324fe681369ef16c3b34294351a50100840a63379b2aaf"
   },
   {
    "path": "world.config.yaml",
@@ -2206,8 +2256,8 @@
   },
   {
    "path": "world.yml",
-   "bytes": 90,
-   "sha256": "a6246f3f5b47f207dc1cb9883bcb2b9c1d5ff410a6562973fbcb1bbd3f7e2bc8"
+   "bytes": 97,
+   "sha256": "14a733fb0affc632aeaffaab2f4f0320f0ba5fd84a214b571b4c213b0bd570b2"
   },
   {
    "path": "you.yml",
