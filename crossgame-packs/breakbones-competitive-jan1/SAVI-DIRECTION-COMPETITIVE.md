@@ -27,7 +27,7 @@ Wire exactly:
    rank, player, score, bill, arena, mode, mission, vehicle, style.
    Filters for arena, mode, mission, vehicle, style, parkour, week,
    season, alltime. Around me row highlighted.
-4. Achievement popups from the 28 in competitive.mjs, profile shows
+4. Achievement popups from the 47 in competitive.mjs, profile shows
    earned list, score tier and rating tier.
 5. Mission stars 1 to 5 on story missions, 3 attempts best counts.
 6. Online ready: keep toOnlineRecord shape and validation bounds in the
@@ -40,3 +40,19 @@ Proof film: one run scoring, results card score plus bill, submit,
 overall board showing the entry with arena, mode, vehicle and style,
 one per arena or per vehicle board, one achievement popup. No burned in
 labels. Report new version, exact changes, public plays after publish.
+
+Update Jan 1 19:48 to 19:50 CST, owner achievements and vehicles:
+8. Owner three exact first: Grand Theft Auto first steal of a car not
+   yours, Bruce Lee flying judo kick pose hitting civilian/person/
+   player, Happy Wheels bail using wheelchair. Wheelchair is a vehicle
+   option in vehicle select, ownable, per vehicle board.
+9. Vehicle ownership and garage like GTA: buy vehicles, owned garage,
+   steal not owned cars, first steal popup. Catalog and prices in
+   competitive.mjs VEHICLES, buyVehicle, takeVehicle.
+10. Owner approved: FlatOut windshield ejection at speed, Mirror's Edge
+    wall run bail, Hall of Meat first bone card, Moon Landing first
+    moon bail, Crash Test Dummy test wall.
+11. Muse suggested set marked owner verdict pending in code, show in
+    profile as pending, do not present as owner approved.
+Proof add: steal a car popup, wheelchair bail popup, flying judo kick
+person hit popup. Name references only, no logos or likeness.
